@@ -115,6 +115,19 @@ async def main():
         await relay.pump()
         check('game device shows the connection', 'Verbunden mit: iPad' in await text(game, '#table-status'))
         check('table device is connected', 'eingestellt' in await text(table, '#tb-text'), await text(table, '#scr-table'))
+
+        # --- player names: entered on the game device, listed on both
+        for team_index, names in ((0, ['Lena', 'Tom']), (1, ['Mia'])):
+            for name in names:
+                await game.fill(f'#player-add-{team_index}', name)
+                await game.press(f'#player-add-{team_index}', 'Enter')
+        check('names are listed in the settings',
+              'Lena' in await text(game, '#players-0') and 'Tom' in await text(game, '#players-0') and 'Mia' in await text(game, '#players-1'))
+        await asyncio.sleep(1.1)
+        await relay.pump()
+        roster = await text(table, '#tb-roster')
+        check('table lists the teams with their players', 'Lena, Tom' in roster and 'Mia' in roster, roster)
+        await shot(game, 'game-names')
         await shot(table, 'table-waiting')
 
         # --- calibration: table microphone is 6 dB less sensitive
@@ -126,10 +139,14 @@ async def main():
         # --- a turn
         await game.click('#btn-start')
         await relay.pump()
-        check('table shows who is next', 'gleich dran' in await text(table, '#tb-text'))
+        check('game device names the explainer', 'Lena erklärt' in await text(game, '#hand-player') and 'Gib Lena das Handy' in await text(game, '#hand-text'))
+        check('table shows who is next', 'Lena ist gleich dran' in await text(table, '#tb-text'))
+        await shot(game, 'game-hand')
         await game.click('#btn-go')
         await relay.pump()
-        check('table shows the running turn', 'Team Blau erklärt' in await text(table, '#tb-title'))
+        check('table shows the running turn', 'Lena erklärt' in await text(table, '#tb-title'))
+        check('table shows who follows', 'Danach: Mia, Team Orange' in await text(table, '#tb-text'), await text(table, '#tb-text'))
+        check('card names the explainer', 'Lena erklärt · Team Blau' in await text(game, '#card-team'))
         check('buzzer is enabled', await table.is_enabled('#tb-buzz'))
         await shot(table, 'table-play')
 
@@ -155,7 +172,8 @@ async def main():
         await relay.pump()
         check('game device waits for the table', 'Tischgerät' in await text(game, '#dlg-box'))
         check('game device has no buttons', await game.locator('#dlg-box .btn').count() == 0)
-        check('table asks the question', words[0] in await text(table, '#dlg-box'), await text(table, '#dlg-box'))
+        asked = await text(table, '#dlg-box')
+        check('table asks the question by name', words[0] in asked and 'Hat Lena das gesagt?' in asked, asked)
         await shot(table, 'table-question')
         await table.click('#dlg-box .btn:has-text("Ja, 1 Punkt Abzug")')
         await relay.pump()
@@ -190,7 +208,7 @@ async def main():
         await game.evaluate("window.NativeBridge.onReset()")
         await game.evaluate("w => window.NativeBridge.onHeard(w, false)", target)
         await relay.pump()
-        await table.click('#dlg-box .btn:has-text("Die Person, die erklärt")')
+        await table.click('#dlg-box .btn:has-text("Lena hat es selbst gesagt")')
         await relay.pump()
         check('foul of the person explaining', 'Team Blau -2' in await score() and await table.is_hidden('#dlg'), await score())
 
@@ -228,6 +246,21 @@ async def main():
         await game.click('#dlg-box .btn:has-text("Spiel beenden")')
         await game.click('#btn-setup')
         check('game device searches for a table device again', 'Suche Tischgerät' in await text(game, '#table-status'), await text(game, '#table-status'))
+
+
+        # --- the players of a team take turns
+        await game.click('#btn-start')
+        check('first turn: first player of the first team', 'Lena erklärt' in await text(game, '#hand-player'))
+        seen = []
+        for expected_next in ('Weiter: Mia, Team Orange', 'Weiter: Tom, Team Blau', 'Weiter: Mia, Team Orange'):
+            await game.click('#btn-go')
+            await game.click('#btn-pause')
+            await game.click('#dlg-box .btn:has-text("Runde beenden")')
+            seen.append((await text(game, '#sum-eyebrow'), await text(game, '#btn-next')))
+            check('summary offers ' + expected_next, expected_next in seen[-1][1], seen[-1])
+            await game.click('#btn-next')
+        check('summary names who explained', 'Lena hat erklärt' in seen[0][0] and 'Mia hat erklärt' in seen[1][0] and 'Tom hat erklärt' in seen[2][0], seen)
+        check('second turn of team Blau: second player', 'Mia erklärt' in await text(game, '#hand-player'))
 
         check('no script errors', not errors, errors)
         await browser.close()

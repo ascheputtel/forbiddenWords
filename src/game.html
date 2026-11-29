@@ -68,11 +68,27 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   font:italic 700 1.15rem/1.05 var(--font-display);text-transform:uppercase;letter-spacing:.03em}
 .seg input:checked+span{background:var(--sun);color:var(--on-solid)}
 .seg input:focus-visible+span{outline:3px solid var(--team);outline-offset:1px}
-.names{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.names label{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-width:0}
-.names input{flex:1;min-width:0;border:0;background:transparent;min-height:46px;font-size:1rem;font-weight:500}
+.names{display:flex;flex-direction:column;gap:8px}
+.teambox{display:flex;flex-direction:column;gap:6px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:2px 12px 4px}
+.teambox:focus-within{border-color:var(--sun-mid)}
+.teamname{display:flex;align-items:center;gap:8px;min-width:0}
+.names input{flex:1;min-width:0;border:0;background:transparent;min-height:44px;font-size:1rem;font-weight:500}
 .names input:focus{outline:none}
-.names label:focus-within{border-color:var(--sun-mid)}
+.teamname input{font-size:1.05rem;font-weight:600}
+.players{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.pchip{display:inline-flex;align-items:center;gap:6px;min-height:34px;max-width:100%;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 .95rem/1.2 var(--font-body);cursor:default}
+button.pchip{cursor:pointer}
+.pchip span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pchip .x{color:var(--muted);font-size:1.15rem;line-height:1}
+.pchip.now{border-color:var(--team);box-shadow:inset 0 0 0 1px var(--team);font-weight:600}
+.addplayer{display:flex;align-items:center;gap:8px;margin:0;border-top:1px solid var(--line)}
+.addplayer button{flex:none;width:40px;height:34px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}
+.who{font:italic 700 2rem/1 var(--font-display);text-transform:uppercase}
+.rosters{display:flex;flex-direction:column;gap:6px}
+.rosters p{display:flex;align-items:baseline;gap:8px;min-width:0;overflow-wrap:anywhere;font-size:1.1rem}
+.rosters .dot{align-self:center}
+.rosters span:last-child{color:var(--muted)}
+.log small{display:block;font-weight:400;font-size:.85rem;color:var(--muted)}
 .dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c,var(--team));box-shadow:0 0 8px var(--c,var(--team))}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cats label{position:relative;display:block}
@@ -177,6 +193,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       <h2>Teams</h2>
       <div class="seg" id="seg-teams" role="radiogroup" aria-label="Anzahl Teams"></div>
       <div class="names" id="team-names"></div>
+      <p class="hint">Spielernamen sind freiwillig. Mit Namen zeigt die App an, wer erklärt, in der Reihenfolge der Eingabe.</p>
     </div>
 
     <div class="group">
@@ -234,7 +251,9 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <div class="stack">
       <p class="eyebrow" id="hand-round">Runde 1 von 4</p>
       <h2 class="bigname" id="hand-team">Team Blau</h2>
+      <p class="who" id="hand-player" hidden></p>
       <p id="hand-text">Gib das Handy der Person, die erklärt. Das eigene Team darf nicht aufs Display schauen.</p>
+      <div class="players" id="hand-roster" hidden></div>
     </div>
     <div class="scores big" id="hand-scores"></div>
     <div class="stack">
@@ -272,7 +291,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
   <section id="scr-sum" class="screen" hidden>
     <div class="stack">
-      <p class="eyebrow">Zeit um</p>
+      <p class="eyebrow" id="sum-eyebrow">Zeit um</p>
       <h2 class="bigname" id="sum-title">Team Blau +3</h2>
     </div>
     <ul class="log" id="sum-list"></ul>
@@ -302,6 +321,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       <p class="eyebrow" id="tb-eyebrow">Tischgerät</p>
       <h2 class="bigname" id="tb-title">Suche Spielgerät …</h2>
       <p id="tb-text"></p>
+      <div class="rosters" id="tb-roster" hidden></div>
     </div>
     <div class="timer" id="tb-timer" hidden>
       <span class="tnum" id="tb-num">60</span>
@@ -685,12 +705,15 @@ var store = {
 
 var TEAM_NAMES = ['Team Blau','Team Orange','Team Türkis','Team Lila'];
 var cfg = {teams:2, names:TEAM_NAMES.slice(), secs:60, rounds:4, words:5, skip:'free', cats:['a','i','f','s'], mic:true,
-           table:false, role:'game', levelOffset:0, calibrated:false};
+           table:false, role:'game', levelOffset:0, calibrated:false, players:[[],[],[],[]]};
+var MAX_PLAYERS = 12;
 (function(){
   var saved = store.get('forbiddenWords.cfg', null);
   if (saved && typeof saved === 'object') Object.keys(cfg).forEach(function(k){ if (saved[k] != null) cfg[k] = saved[k]; });
   if (!Array.isArray(cfg.names) || cfg.names.length !== 4) cfg.names = TEAM_NAMES.slice();
   if (!Array.isArray(cfg.cats)) cfg.cats = ['a','i','f','s'];
+  if (!Array.isArray(cfg.players)) cfg.players = [];
+  for (var i = 0; i < 4; i++) if (!Array.isArray(cfg.players[i])) cfg.players[i] = [];
 })();
 function saveCfg(){ store.set('forbiddenWords.cfg', cfg); }
 function teamName(i){ return (cfg.names[i] || '').trim() || TEAM_NAMES[i]; }
@@ -907,16 +930,61 @@ function seg(hostId, name, opts, key, after){
     l.append(i, el('span', null, o[1])); host.append(l);
   });
 }
+/* players of a team, and whose turn it is to explain: the names take turns in the order they were entered */
+function playersOf(i){ return (cfg.players[i] || []).filter(function(n){ return typeof n === 'string' && n; }); }
+function explainerAt(turn){
+  var list = playersOf(turn % cfg.teams);
+  return list.length ? list[Math.floor(turn / cfg.teams) % list.length] : '';
+}
+function nextUp(){
+  if (!G || G.turn + 1 >= G.total) return null;
+  return {team:teamName((G.turn + 1) % cfg.teams), player:explainerAt(G.turn + 1)};
+}
+function nextLabel(n){ return n.player ? n.player + ', ' + n.team : n.team; }
+/* the names of a team as a row of tags; `now` marks the one who explains */
+function renderRoster(host, names, now){
+  host.textContent = '';
+  names.forEach(function(name){ host.append(el('span', 'pchip' + (name === now ? ' now' : ''), name)); });
+  host.hidden = !names.length;
+}
+function renderPlayers(n){
+  var list = $('players-' + n); list.textContent = '';
+  playersOf(n).forEach(function(name, k){
+    var chip = el('button', 'pchip'); chip.type = 'button';
+    chip.setAttribute('aria-label', name + ' entfernen');
+    chip.append(el('span', null, name), el('span', 'x', '×'));
+    chip.addEventListener('click', function(){ cfg.players[n] = playersOf(n); cfg.players[n].splice(k, 1); saveCfg(); renderPlayers(n); });
+    list.append(chip);
+  });
+  list.hidden = !playersOf(n).length;
+}
 function renderNames(){
   var host = $('team-names'); host.textContent = '';
   for (var n = 0; n < cfg.teams; n++){
     (function(n){
-      var l = el('label'), d = el('span', 'dot'), i = el('input');
+      var box = el('div', 'teambox'), head = el('label', 'teamname'), d = el('span', 'dot'), i = el('input');
       d.style.setProperty('--c', 'var(--t' + n + ')');
       i.type = 'text'; i.id = 'name-' + n; i.maxLength = 18; i.value = cfg.names[n] || ''; i.placeholder = TEAM_NAMES[n];
       i.setAttribute('aria-label', 'Name von Team ' + (n + 1));
       i.addEventListener('input', function(){ cfg.names[n] = i.value; saveCfg(); });
-      l.append(d, i); host.append(l);
+      head.append(d, i);
+      var list = el('div', 'players'); list.id = 'players-' + n;
+      var form = el('form', 'addplayer'), add = el('input'), plus = el('button', null, '+');
+      add.type = 'text'; add.id = 'player-add-' + n; add.maxLength = 20; add.placeholder = 'Name hinzufügen';
+      add.autocomplete = 'off'; add.setAttribute('autocapitalize', 'words'); add.setAttribute('enterkeyhint', 'done');
+      add.setAttribute('aria-label', 'Spielername für Team ' + (n + 1));
+      plus.type = 'submit'; plus.setAttribute('aria-label', 'Name hinzufügen');
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var name = add.value.trim().replace(/\s+/g, ' ');
+        if (!name) return;
+        cfg.players[n] = playersOf(n);
+        if (cfg.players[n].length < MAX_PLAYERS && cfg.players[n].indexOf(name) < 0){ cfg.players[n].push(name); saveCfg(); renderPlayers(n); }
+        add.value = ''; add.focus();
+      });
+      form.append(add, plus);
+      box.append(head, list, form); host.append(box);
+      renderPlayers(n);
     })(n);
   }
 }
@@ -1004,13 +1072,18 @@ function toHand(){
   var t = team(); setTeamColor(t);
   $('hand-round').textContent = 'Runde ' + (Math.floor(G.turn / cfg.teams) + 1) + ' von ' + cfg.rounds;
   $('hand-team').textContent = teamName(t);
+  var who = explainerAt(G.turn);
+  $('hand-player').textContent = who + ' erklärt'; $('hand-player').hidden = !who;
+  $('hand-text').textContent = (who ? 'Gib ' + who + ' das Handy.' : 'Gib das Handy der Person, die erklärt.') + ' Das eigene Team darf nicht aufs Display schauen.';
+  renderRoster($('hand-roster'), playersOf(t), who);
   $('btn-go').textContent = 'Los, ' + cfg.secs + ' Sekunden';
   renderScores('hand-scores', t);
   show('hand');
 }
 function startTurn(){
   G.log = []; G.delta = 0; G.left = cfg.secs * 1000; lastS = -1;
-  $('card-team').textContent = teamName(team()) + ' erklärt';
+  var who = explainerAt(G.turn);
+  $('card-team').textContent = who ? who + ' erklärt · ' + teamName(team()) : teamName(team()) + ' erklärt';
   show('play'); nextCard(); resume();
 }
 function nextCard(){
@@ -1055,6 +1128,8 @@ function foul(word){ score(-1); G.log.push({t:G.cur.t, r:'foul', word:word}); ne
 
 function renderSummary(){
   var t = team();
+  var who = explainerAt(G.turn);
+  $('sum-eyebrow').textContent = who ? 'Zeit um · ' + who + ' hat erklärt' : 'Zeit um';
   $('sum-title').textContent = teamName(t) + ' ' + (G.delta > 0 ? '+' : '') + G.delta;
   var ul = $('sum-list'); ul.textContent = '';
   if (!G.log.length) ul.append(el('li', 'empty', 'Keine Karte geschafft.'));
@@ -1072,7 +1147,7 @@ function endTurn(){
   micStop(); sfx.end();
   renderSummary();
   var last = G.turn + 1 >= G.total;
-  $('btn-next').textContent = last ? 'Zum Ergebnis' : 'Weiter: ' + teamName((G.turn + 1) % cfg.teams);
+  $('btn-next').textContent = last ? 'Zum Ergebnis' : 'Weiter: ' + nextLabel(nextUp());
   show('sum');
 }
 function nextTurn(){ G.turn++; if (G.turn >= G.total) endGame(); else toHand(); }
@@ -1090,6 +1165,7 @@ function endGame(){
     var li = el('li'), nm = el('span');
     var d = el('span', 'dot'); d.style.setProperty('--c', 'var(--t' + o.i + ')'); d.style.display = 'inline-block'; d.style.marginRight = '8px';
     nm.append(d, document.createTextNode(teamName(o.i)));
+    if (playersOf(o.i).length) nm.append(el('small', null, playersOf(o.i).join(', ')));
     li.append(nm, el('span', null, o.s + (Math.abs(o.s) === 1 ? ' Punkt' : ' Punkte'))); ul.append(li);
   });
   show('end');
@@ -1138,13 +1214,14 @@ function checkSpeech(fresh, text){
   if (hit.kind === 'forbidden' && who === 'team'){ G.muted[hit.label] = Date.now() + 3000; markSkip(); return; }
   pause();
   var said = String(text).trim().split(/\s+/).slice(-8).join(' ');
+  var name = explainerAt(G.turn);
   var mute = function(){ G.muted[hit.label] = Date.now() + 6000; resume(); };
   var unmark = function(){ Array.prototype.forEach.call($('forbidden-list').children, function(li){ li.classList.remove('hit'); }); };
   if (hit.kind === 'forbidden'){
     sfx.buzz();
     Array.prototype.forEach.call($('forbidden-list').children, function(li){ li.classList.toggle('hit', li.textContent === hit.label); });
     ask({alarm:true, eyebrow:'Verbotenes Wort', title:hit.label, said:said,
-      text:'Hat die Person, die erklärt, das gesagt?',
+      text:name ? 'Hat ' + name + ' das gesagt?' : 'Hat die Person, die erklärt, das gesagt?',
       buttons:[
         {label:'Ja, 1 Punkt Abzug', fn:function(){ foul(hit.label); resume(); }},
         {label:'Nein, Fehlalarm', cls:'alt', fn:function(){ unmark(); mute(); }}
@@ -1156,7 +1233,7 @@ function checkSpeech(fresh, text){
     ask({eyebrow:'Begriff gehört', title:hit.label, said:said, text:hint + 'Wer hat es gesagt?',
       buttons:[
         {label:'Das Team: richtig geraten', cls:'ok', fn:function(){ correct(); resume(); }},
-        {label:'Die Person, die erklärt', cls:'foul', fn:function(){ sfx.buzz(); foul(hit.label); resume(); }},
+        {label:name ? name + ' hat es selbst gesagt' : 'Die Person, die erklärt', cls:'foul', fn:function(){ sfx.buzz(); foul(hit.label); resume(); }},
         {label:'Niemand, Fehlalarm', cls:'quiet', fn:mute}
       ]});
   }
@@ -1197,10 +1274,11 @@ function onLocalLevel(db){
 }
 /* The game device sends its whole state every time, so a table device that joins late is up to date at once. */
 function tableState(){
-  var s = {t:'state', phase:view, teams:[], current:0, round:1, rounds:cfg.rounds, secs:cfg.secs, left:0, running:false, card:null, prompt:null};
-  for (var i = 0; i < cfg.teams; i++) s.teams.push({name:teamName(i), score:G ? G.scores[i] : 0});
+  var s = {t:'state', phase:view, teams:[], current:0, round:1, rounds:cfg.rounds, secs:cfg.secs, left:0, running:false, card:null, prompt:null, explainer:'', next:null};
+  for (var i = 0; i < cfg.teams; i++) s.teams.push({name:teamName(i), score:G ? G.scores[i] : 0, players:playersOf(i)});
   if (G){
     s.current = team(); s.round = Math.floor(G.turn / cfg.teams) + 1;
+    if (view !== 'end'){ s.explainer = explainerAt(G.turn); s.next = nextUp(); }
     s.running = G.running; s.left = G.running ? Math.max(0, G.endAt - performance.now()) : G.left;
     if (view === 'play' && G.cur) s.card = {t:G.cur.t, w:G.cur.w.slice(0, cfg.words)};
   }
@@ -1291,7 +1369,12 @@ function cleanState(m){
   var text = function(v, max){ return String(v == null ? '' : v).slice(0, max); };
   var s = {phase:text(m.phase, 10), current:m.current | 0, round:m.round | 0, rounds:m.rounds | 0, secs:Number(m.secs) || 60,
            left:Number(m.left) || 0, running:!!m.running, card:null, prompt:null,
-           teams:m.teams.slice(0, 4).map(function(t){ return {name:text(t && t.name, 30), score:Number(t && t.score) || 0}; })};
+           explainer:text(m.explainer, 20), next:null,
+           teams:m.teams.slice(0, 4).map(function(t){
+             var players = t && Array.isArray(t.players) ? t.players.slice(0, MAX_PLAYERS).map(function(n){ return text(n, 20); }) : [];
+             return {name:text(t && t.name, 30), score:Number(t && t.score) || 0, players:players.filter(Boolean)};
+           })};
+  if (m.next && typeof m.next === 'object') s.next = {team:text(m.next.team, 30), player:text(m.next.player, 20)};
   if (m.card && Array.isArray(m.card.w)) s.card = {t:text(m.card.t, 60), w:m.card.w.slice(0, 5).map(function(w){ return text(w, 40); })};
   if (m.prompt && Array.isArray(m.prompt.buttons)){
     s.prompt = {id:m.prompt.id | 0, alarm:!!m.prompt.alarm, eyebrow:text(m.prompt.eyebrow, 40), title:text(m.prompt.title, 60),
@@ -1333,9 +1416,15 @@ function renderTable(){
   } else {
     var cur = s.teams[s.current] || {name:''};
     var round = 'Runde ' + s.round + ' von ' + s.rounds;
-    if (s.phase === 'play'){ playing = true; eyebrow = round; title = cur.name + ' erklärt'; }
-    else if (s.phase === 'hand'){ eyebrow = round; title = cur.name; text = 'ist gleich dran.'; }
-    else if (s.phase === 'sum'){ eyebrow = 'Zeit um'; title = cur.name; text = 'Die Runde ist vorbei.'; }
+    var after = s.next ? nextLabel(s.next) : '';
+    if (s.phase === 'play'){
+      playing = true;
+      eyebrow = s.explainer ? round + ' · ' + cur.name : round;
+      title = (s.explainer || cur.name) + ' erklärt';
+      text = after ? 'Danach: ' + after : '';
+    }
+    else if (s.phase === 'hand'){ eyebrow = round; title = cur.name; text = (s.explainer ? s.explainer + ' ' : '') + 'ist gleich dran.'; }
+    else if (s.phase === 'sum'){ eyebrow = 'Zeit um'; title = cur.name; text = 'Die Runde ist vorbei.' + (after ? ' Als Nächstes: ' + after + '.' : ''); }
     else if (s.phase === 'end'){
       var order = s.teams.slice().sort(function(a, b){ return b.score - a.score; });
       var tie = order.length > 1 && order[0].score === order[1].score;
@@ -1347,6 +1436,16 @@ function renderTable(){
   $('tb-eyebrow').textContent = eyebrow; $('tb-title').textContent = title;
   $('tb-text').textContent = text; $('tb-text').hidden = !text;
   renderChips('tb-scores', s ? s.teams : [], marked);
+  /* who plays in which team, while nobody needs the space for the buzzer */
+  var roster = $('tb-roster'); roster.textContent = '';
+  if (s && !playing) s.teams.forEach(function(t, i){
+    if (!t.players.length) return;
+    var row = el('p'), d = el('span', 'dot');
+    d.style.setProperty('--c', 'var(--t' + i + ')');
+    row.append(d, el('strong', null, t.name), el('span', null, t.players.join(', ')));
+    roster.append(row);
+  });
+  roster.hidden = !roster.children.length;
   $('tb-timer').hidden = !playing;
   var peek = playing && table.peek && !!s.card;
   $('tb-buzz').hidden = !playing || peek;

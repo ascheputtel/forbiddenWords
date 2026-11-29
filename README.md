@@ -15,6 +15,12 @@ Partyspiel für ein Handy, das reihum geht: Eine Person erklärt ihrem Team eine
 
 Die Überschriften-Schrift Barlow Condensed liegt für die App in `ios/VerboteneWoerter/Web/fonts/` (SIL Open Font License, siehe `OFL.txt` dort). Die Web-Seite lädt sie von Google Fonts.
 
+## Spielernamen
+
+In den Einstellungen lassen sich pro Team Namen eintragen (freiwillig, bis zu zwölf). Mit Namen zeigt die App, wer erklärt: Die Namen eines Teams wechseln sich in der Reihenfolge der Eingabe ab. Die Rückfragen nennen die Person beim Namen ("Hat Lena das gesagt?"). Das Tischgerät zeigt, wer erklärt und wer danach dran ist, und zwischen den Runden die Teams mit ihren Namen. Eine Wertung je Person gibt es nicht.
+
+Die Namen bleiben auf dem Gerät gespeichert und gehen sonst nur über die verschlüsselte Verbindung an das Tischgerät.
+
 ## iOS-App
 
 Am Mac `ios/VerboteneWoerter.xcodeproj` in Xcode öffnen, unter "Signing & Capabilities" das Team wählen, iPhone anschließen und starten. Beim ersten Mal in der App "Mikrofon testen" antippen und beide Erlaubnis-Fragen bestätigen.
