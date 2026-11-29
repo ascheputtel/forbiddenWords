@@ -145,9 +145,6 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   box-shadow:0 10px 0 var(--forbidden-deep),0 0 0 10px var(--surface),0 0 0 11px var(--line)}
 .buzzer:active:not(:disabled){transform:translateY(8px);box-shadow:0 2px 0 var(--forbidden-deep),0 0 0 10px var(--surface),0 0 0 11px var(--line)}
 .buzzer:disabled{opacity:.3;cursor:default}
-.tb-notice{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--ok);border-radius:14px;padding:10px 12px}
-.tb-notice p{font-weight:500;min-width:0;overflow-wrap:anywhere}
-.tb-notice .btn{flex:none;min-height:46px;font-size:.95rem;padding:0 12px}
 #tb-peek{touch-action:none}
 #app.wide .tnum{font-size:clamp(2.6rem,9vw,4.6rem)}
 
@@ -309,10 +306,6 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <div class="timer" id="tb-timer" hidden>
       <span class="tnum" id="tb-num">60</span>
       <div class="tbar"><i id="tb-fill"></i></div>
-    </div>
-    <div class="tb-notice" id="tb-notice" hidden>
-      <p>Als richtig gewertet: <strong id="tb-notice-word"></strong></p>
-      <button class="btn foul" id="tb-veto" type="button">Einspruch: selbst gesagt</button>
     </div>
     <div class="tb-stage">
       <button class="buzzer" id="tb-buzz" type="button" hidden>Verboten!</button>
@@ -687,15 +680,13 @@ var dlgOpen = false;
 var tick = null, lastS = -1;
 
 /* second device on the table (iOS app only) */
-var NOTICE_MS = 3000;
 var view = 'setup';                       // screen that is showing
 var isTable = false;                      // this device is the table device
 var link = {peers:[], problem:''};        // connected devices
 var levels = {game:[], table:[]};         // recent microphone levels of both devices
 var pending = null;                       // question that the table device has to answer
-var notice = null;                        // automatic "correct" that can still be objected to
 var seq = 0, lastBuzz = 0, calNote = '', levelShown = 0;
-var table = {state:null, at:0, promptId:0, noticeId:0, noticeUntil:0, mic:null, micNote:'', peek:false, buzzLock:0, tick:null};
+var table = {state:null, at:0, promptId:0, mic:null, micNote:'', peek:false, buzzLock:0, tick:null};
 
 /* inside the iOS app, speech recognition and sound are done natively */
 var bridge = (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.game) || null;
@@ -1063,10 +1054,10 @@ function endTurn(){
   $('btn-next').textContent = last ? 'Zum Ergebnis' : 'Weiter: ' + teamName((G.turn + 1) % cfg.teams);
   show('sum');
 }
-function nextTurn(){ notice = null; G.turn++; if (G.turn >= G.total) endGame(); else toHand(); }
+function nextTurn(){ G.turn++; if (G.turn >= G.total) endGame(); else toHand(); }
 function endGame(){
   if (tick){ clearInterval(tick); tick = null; }
-  G.running = false; micStop(); pending = null; notice = null;
+  G.running = false; micStop(); pending = null;
   if (wake){ try { wake.release(); } catch(e){} wake = null; }
   var order = G.scores.map(function(s, i){ return {i:i, s:s}; }).sort(function(a, b){ return b.s - a.s; });
   var tie = order.length > 1 && order[0].s === order[1].s;
@@ -1116,34 +1107,14 @@ function answerPending(id, index){
   if (!b) return;
   pending = null; closeDlg(); b.fn(); syncTable();
 }
-/* The app heard the word and counts it as guessed. The table device may object for a moment. */
-function autoCorrect(){
-  var n = {id:++seq, label:G.cur.t, entry:{t:G.cur.t, r:'ok'}, turn:G.turn, team:team(), until:performance.now() + NOTICE_MS};
-  score(1); G.log.push(n.entry); sfx.ok();
-  notice = n;
-  setTimeout(function(){ if (notice === n){ notice = null; syncTable(); } }, NOTICE_MS);
-  nextCard();
-}
-function objectTo(id){
-  if (!notice || notice.id !== id || !G || G.turn !== notice.turn) return;
-  var n = notice; notice = null;
-  G.scores[n.team] -= 2; G.delta -= 2;          // take the point back and one more as the penalty
-  n.entry.r = 'foul'; n.entry.word = n.label;
-  sfx.buzz();
-  if (view === 'play') renderScores('play-scores', team());
-  if (view === 'sum') renderSummary();
-  syncTable();
-}
 function checkSpeech(fresh, text){
   if (!G || !G.running || dlgOpen) return;
   var hit = L.findHit(G.trig, fresh, G.muted);
   if (!hit) return;
-  if (hasTable()){
-    var who = L.attribute(levels.game, levels.table, performance.now(), cfg.levelOffset || 0).who;
-    /* the team calls out guesses all the time, and those may contain forbidden words */
-    if (hit.kind === 'forbidden' && who === 'team'){ G.muted[hit.label] = Date.now() + 3000; markSkip(); return; }
-    if (hit.kind === 'target' && who !== 'explainer'){ autoCorrect(); return; }
-  }
+  /* with a table device, the louder microphone hints at who spoke */
+  var who = hasTable() ? L.attribute(levels.game, levels.table, performance.now(), cfg.levelOffset || 0).who : 'unknown';
+  /* the team calls out guesses all the time, and those may contain forbidden words */
+  if (hit.kind === 'forbidden' && who === 'team'){ G.muted[hit.label] = Date.now() + 3000; markSkip(); return; }
   pause();
   var said = String(text).trim().split(/\s+/).slice(-8).join(' ');
   var mute = function(){ G.muted[hit.label] = Date.now() + 6000; resume(); };
@@ -1159,7 +1130,9 @@ function checkSpeech(fresh, text){
       ]});
   } else {
     sfx.heard();
-    ask({eyebrow:'Begriff gehört', title:hit.label, said:said, text:'Wer hat es gesagt?',
+    /* never decided by the app: a point for the team or a foul of the person explaining */
+    var hint = who === 'team' ? 'Am Tisch war es lauter. ' : who === 'explainer' ? 'Am Spielgerät war es lauter. ' : '';
+    ask({eyebrow:'Begriff gehört', title:hit.label, said:said, text:hint + 'Wer hat es gesagt?',
       buttons:[
         {label:'Das Team: richtig geraten', cls:'ok', fn:function(){ correct(); resume(); }},
         {label:'Die Person, die erklärt', cls:'foul', fn:function(){ sfx.buzz(); foul(hit.label); resume(); }},
@@ -1203,7 +1176,7 @@ function onLocalLevel(db){
 }
 /* The game device sends its whole state every time, so a table device that joins late is up to date at once. */
 function tableState(){
-  var s = {t:'state', phase:view, teams:[], current:0, round:1, rounds:cfg.rounds, secs:cfg.secs, left:0, running:false, card:null, prompt:null, notice:null};
+  var s = {t:'state', phase:view, teams:[], current:0, round:1, rounds:cfg.rounds, secs:cfg.secs, left:0, running:false, card:null, prompt:null};
   for (var i = 0; i < cfg.teams; i++) s.teams.push({name:teamName(i), score:G ? G.scores[i] : 0});
   if (G){
     s.current = team(); s.round = Math.floor(G.turn / cfg.teams) + 1;
@@ -1215,7 +1188,6 @@ function tableState(){
     s.prompt = {id:pending.id, alarm:!!q.alarm, eyebrow:q.eyebrow || '', title:q.title, text:q.text || '', said:q.said || '',
                 buttons:q.buttons.map(function(b){ return {label:b.label, cls:b.cls || ''}; })};
   }
-  if (notice) s.notice = {id:notice.id, label:notice.label, ms:Math.max(0, notice.until - performance.now())};
   return s;
 }
 function syncTable(){ if (hasTable()) peerSend(tableState()); }
@@ -1239,7 +1211,6 @@ function onPeerMessage(msg){
     if (G && G.running && !dlgOpen && performance.now() - lastBuzz > 700){ lastBuzz = performance.now(); sfx.buzz(); foul(''); }
   }
   else if (msg.t === 'answer') answerPending(msg.id, msg.index);
-  else if (msg.t === 'objection') objectTo(msg.id);
 }
 
 /* settings box on the game device */
@@ -1298,7 +1269,7 @@ function cleanState(m){
   if (!Array.isArray(m.teams) || !m.teams.length) return null;
   var text = function(v, max){ return String(v == null ? '' : v).slice(0, max); };
   var s = {phase:text(m.phase, 10), current:m.current | 0, round:m.round | 0, rounds:m.rounds | 0, secs:Number(m.secs) || 60,
-           left:Number(m.left) || 0, running:!!m.running, card:null, prompt:null, notice:null,
+           left:Number(m.left) || 0, running:!!m.running, card:null, prompt:null,
            teams:m.teams.slice(0, 4).map(function(t){ return {name:text(t && t.name, 30), score:Number(t && t.score) || 0}; })};
   if (m.card && Array.isArray(m.card.w)) s.card = {t:text(m.card.t, 60), w:m.card.w.slice(0, 5).map(function(w){ return text(w, 40); })};
   if (m.prompt && Array.isArray(m.prompt.buttons)){
@@ -1309,7 +1280,6 @@ function cleanState(m){
                   return {label:text(b && b.label, 60), cls:BUTTON_CLS[cls] ? cls : ''};
                 })};
   }
-  if (m.notice) s.notice = {id:m.notice.id | 0, label:text(m.notice.label, 60), ms:Math.min(10000, Number(m.notice.ms) || 0)};
   return s;
 }
 function enterTable(){
@@ -1379,18 +1349,11 @@ function renderTable(){
     table.promptId = 0;
     if (dlgOpen) closeDlg(true);
   }
-  /* an automatic "correct" that may be objected to */
-  var n = s && s.notice;
-  if (n && n.id !== table.noticeId){
-    table.noticeId = n.id; table.noticeUntil = performance.now() + n.ms;
-    $('tb-notice-word').textContent = n.label;
-  }
   renderTableClock();
 }
 function renderTableClock(){
   if (!isTable) return;
   var s = tableLive(), now = performance.now();
-  $('tb-notice').hidden = !s || now >= table.noticeUntil;
   var playing = !!s && s.phase === 'play';
   $('tb-buzz').disabled = !playing || !s.running || !!s.prompt || now < table.buzzLock;
   if (!playing) return;
@@ -1430,10 +1393,6 @@ $('tb-leave').addEventListener('click', leaveTable);
 $('tb-buzz').addEventListener('click', function(){
   table.buzzLock = performance.now() + 800;
   sfx.buzz(); peerSend({t:'buzz'}); renderTableClock();
-});
-$('tb-veto').addEventListener('click', function(){
-  table.noticeUntil = 0;
-  sfx.buzz(); peerSend({t:'objection', id:table.noticeId}); renderTableClock();
 });
 (function(){
   var peek = $('tb-peek');

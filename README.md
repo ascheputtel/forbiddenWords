@@ -41,9 +41,9 @@ Beide Geräte messen zehnmal pro Sekunde die Lautstärke ihres Mikrofons. Das Ti
 | Gehört | lauter am Spielgerät | lauter am Tischgerät | unklar |
 | --- | --- | --- | --- |
 | verbotenes Wort | Rückfrage am Tischgerät | wird ignoriert, das Team hat geraten | Rückfrage am Tischgerät |
-| Begriff | Rückfrage am Tischgerät | zählt als richtig | zählt als richtig |
+| Begriff | Rückfrage am Tischgerät | Rückfrage am Tischgerät | Rückfrage am Tischgerät |
 
-Zählt ein Begriff automatisch als richtig, kann das Gegnerteam drei Sekunden lang am Tischgerät Einspruch einlegen. Dann wird der Punkt zurückgenommen und ein weiterer abgezogen.
+Beim Begriff entscheidet die App nie selbst. Das Tischgerät fragt jedes Mal: Punkt für das Team, Abzug für die erklärende Person oder Fehlalarm. Die Messung steht als Hinweis in der Frage ("Am Tisch war es lauter").
 
 Der Vergleich ist eine Schätzung. Er setzt voraus, dass die erklärende Person das Spielgerät deutlich näher hat als das Tischgerät. Die Schwellen stehen in `LEVEL` in `src/game.html` und sind am echten Tisch noch nicht erprobt.
 

@@ -160,27 +160,28 @@ async def main():
         check('guess with a forbidden word is ignored',
               await game.is_hidden('#dlg') and await table.is_hidden('#dlg') and 'Team Blau -2' in await score(), await score())
 
-        # --- target word from the team: counted, then objected to
+        # --- target word, loud on the table device: the table is asked, the team gets the point
         await game.evaluate("window.NativeBridge.onReset()")
         await game.evaluate("w => window.NativeBridge.onHeard('ist es ' + w, false)", target)
         await relay.pump()
-        check('guessed word counts at once', 'Team Blau -1' in await score() and await game.is_hidden('#dlg'), await score())
-        check('table offers the objection', target in await table.inner_text('#tb-notice'))
-        await shot(table, 'table-notice')
-        await table.click('#tb-veto')
+        check('nothing is counted before the answer', 'Team Blau -2' in await score(), await score())
+        asked = await table.inner_text('#dlg-box')
+        check('table is asked with the hint from the levels', target in asked and 'Am Tisch war es lauter' in asked, asked)
+        await shot(table, 'table-target')
+        await table.click('#dlg-box .btn:has-text("Das Team")')
         await relay.pump()
-        check('objection takes the point back and one more', 'Team Blau -3' in await score(), await score())
+        check('point for the team', 'Team Blau -1' in await score() and await game.is_hidden('#dlg'), await score())
 
-        # --- target word again, nobody objects
+        # --- the same again, but the table says the explainer said it
         await asyncio.sleep(0.2)
         target, words = await hints()
         await relay.levels(-44, -24, 600)
         await game.evaluate("window.NativeBridge.onReset()")
         await game.evaluate("w => window.NativeBridge.onHeard(w, false)", target)
         await relay.pump()
-        await asyncio.sleep(3.3)
+        await table.click('#dlg-box .btn:has-text("Die Person, die erklärt")')
         await relay.pump()
-        check('without objection the point stays', 'Team Blau -2' in await score() and await table.is_hidden('#tb-notice'), await score())
+        check('foul of the person explaining', 'Team Blau -2' in await score() and await table.is_hidden('#dlg'), await score())
 
         # --- target word, loud on the game device: the explainer may have said it
         await asyncio.sleep(1.7)
@@ -189,7 +190,7 @@ async def main():
         await game.evaluate("window.NativeBridge.onReset()")
         await game.evaluate("w => window.NativeBridge.onHeard('das heisst ' + w, false)", target)
         await relay.pump()
-        check('table is asked who said the word', 'Wer hat es gesagt' in await table.inner_text('#dlg-box'))
+        check('table is asked who said the word', 'Am Spielgerät war es lauter. Wer hat es gesagt' in await table.inner_text('#dlg-box'))
 
         # --- the connection drops while the question is open
         relay.hold = True
