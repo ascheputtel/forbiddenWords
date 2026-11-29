@@ -29,6 +29,8 @@ Die App zeigt das Spiel in einer Web-Ansicht. Spracherkennung, Töne und Vibrati
 
 ## Worterkennung
 
+Die Spracherkennung lässt sich ganz ausschalten: in den Einstellungen unter "Spracherkennung" und während einer Runde im Pause-Menü. Dann hört das Spielgerät nicht mit, und ein Tischgerät schaltet sein Mikrofon ebenfalls ab. Verstöße und richtig Geratenes meldet ihr dann mit den Knöpfen und dem Buzzer.
+
 1. **Sprache zu Text.** In der App über Apples Speech-Framework. Kann das iPhone Deutsch lokal, wird die Erkennung auf dem Gerät erzwungen und kein Ton verlässt das Handy. Sonst läuft sie über Apple-Server; der Mikrofon-Test zeigt an, welcher Fall gilt. Im Browser übernimmt die Spracherkennung des Browsers.
 2. **Text zu Treffer.** Läuft immer lokal in `src/game.html` (`GameLogic`). Deutsche Endungen werden abgeschnitten, damit "Geschenk" auch "Geschenke" trifft. Alltagswörter wie "zum Beispiel" lösen bei "Spiel" keinen Alarm aus.
 

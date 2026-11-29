@@ -45,6 +45,8 @@ class Relay:
         self.roles = {}
         self.linked = False
         self.hold = False       # keeps the connection down for a test step
+        self.meter = {}         # last microphone command of each device
+        self.listening = {}     # is speech recognition running on a device
 
     async def pump(self, rounds=4):
         for _ in range(rounds):
@@ -58,14 +60,18 @@ class Relay:
                         self.roles.pop(name, None)
                     elif cmd == 'peerSend' and self.linked:
                         await other.evaluate("m => window.NativeBridge.onPeerMessage('peer', m)", msg['data'])
-                    elif cmd == 'meter' and msg.get('on'):
-                        await page.evaluate("window.NativeBridge.onMeter(true, '')")
+                    elif cmd == 'meter':
+                        self.meter[name] = bool(msg.get('on'))
+                        if msg.get('on'):
+                            await page.evaluate("window.NativeBridge.onMeter(true, '')")
                     elif cmd == 'start':
+                        self.listening[name] = True
                         await page.evaluate("window.NativeBridge.onState('listening', 'Hört zu.')")
                     elif cmd == 'hints':
                         # the app starts a fresh transcript for every card
                         await page.evaluate("window.NativeBridge.onReset()")
                     elif cmd == 'stop':
+                        self.listening[name] = False
                         await page.evaluate("window.NativeBridge.onState('ready', '')")
             want = self.roles.get('game') == 'game' and self.roles.get('table') == 'table'
             if want != self.linked and not self.hold:
@@ -139,6 +145,16 @@ async def main():
         await relay.levels(-30, -36, 5000)
         check('calibration result', 'Abgleich: +6 dB' in await text(game, '#table-levels'), await text(game, '#table-levels'))
         await shot(game, 'game-settings')
+
+        # --- the general switch in the settings: no recognition, and the table microphone goes off too
+        await game.uncheck('#mic-on')
+        await asyncio.sleep(1.1)
+        await relay.pump()
+        check('switch off: table device stops measuring', relay.meter.get('table') is False and 'ausgeschaltet' in await text(table, '#tb-mic'), relay.meter)
+        await game.check('#mic-on')
+        await asyncio.sleep(1.1)
+        await relay.pump()
+        check('switch on: table device measures again', relay.meter.get('table') is True and 'misst hier nur die Lautstärke' in await text(table, '#tb-mic'), relay.meter)
 
         # --- a turn
         await game.click('#btn-start')
@@ -280,6 +296,22 @@ async def main():
         await relay.pump()
         after = int(re.search(r'Team Blau (-?\d+)', await score()).group(1))
         check('buzz with a correct guess gives a point and a new card', after == before + 1 and target != (await hints())[0], (before, after))
+
+        # --- the switch in the pause menu: off during a turn, the game goes on without recognition
+        target, words = await hints()
+        await game.click('#btn-pause')
+        await game.click('#dlg-box .btn:has-text("Spracherkennung ausschalten")')
+        await relay.pump()
+        check('pause menu switches recognition off', relay.listening.get('game') is False and await game.is_hidden('#mic-live'), relay.listening)
+        await asyncio.sleep(0.9)                # the buzzer is locked for a moment after the last press
+        check('and the turn goes on', await game.is_hidden('#dlg') and await table.is_enabled('#tb-buzz'))
+        await game.evaluate("w => window.NativeBridge.onHeard('das ist ' + w, false)", words[0])
+        await relay.pump()
+        check('a late result does not stop the game any more', await game.is_hidden('#dlg') and await table.is_hidden('#dlg'))
+        await game.click('#btn-pause')
+        await game.click('#dlg-box .btn:has-text("Spracherkennung einschalten")')
+        await relay.pump()
+        check('pause menu switches recognition on again', relay.listening.get('game') is True and await game.is_visible('#mic-live'))
 
         # --- end of the turn: the table shows who is up next, large
         await game.click('#btn-pause')

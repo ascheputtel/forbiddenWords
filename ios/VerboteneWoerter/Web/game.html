@@ -232,9 +232,9 @@ button.pchip{cursor:pointer}
     </div>
 
     <div class="group">
-      <h2>Mithören</h2>
+      <h2>Spracherkennung</h2>
       <div class="micbox">
-        <label class="switch" for="mic-on"><input type="checkbox" id="mic-on"><span>Mikrofon achtet auf verbotene Wörter</span></label>
+        <label class="switch" for="mic-on"><input type="checkbox" id="mic-on"><span>Mikrofon hört mit und meldet die Wörter der Karte</span></label>
         <p class="hint" id="mic-status">Mikrofon wird geprüft …</p>
         <button class="btn" id="mic-test" type="button">Mikrofon testen</button>
         <p class="heard" id="mic-heard" aria-live="polite"></p>
@@ -740,7 +740,7 @@ var link = {peers:[], problem:''};        // connected devices
 var levels = {game:[], table:[]};         // recent microphone levels of both devices
 var pending = null;                       // question that the table device has to answer
 var seq = 0, lastBuzz = 0, calNote = '', levelShown = 0;
-var table = {state:null, at:0, promptId:0, mic:null, micNote:'', peek:false, buzzLock:0, tick:null};
+var table = {state:null, at:0, promptId:0, mic:null, micNote:'', peek:false, buzzLock:0, tick:null, meter:false};
 
 /* inside the iOS app, speech recognition and sound are done natively */
 var bridge = (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.game) || null;
@@ -789,6 +789,7 @@ function micStop(){ if (mic.src && (mic.state === 'listening' || mic.state === '
 function markSkip(){ skipTok = inflight; }
 
 function heard(text, isFinal){
+  if (!cfg.mic) return;                   // switched off: a late result must not stop the game
   var toks = L.tokens(text);
   showHeard(text);
   var fresh = toks.slice(Math.min(skipTok, toks.length));
@@ -1258,12 +1259,19 @@ function checkSpeech(fresh, text){
 function pauseGame(){
   if (!G || !G.running || dlgOpen) return;
   pause();
+  var buttons = [{label:'Weiterspielen', cls:'team', fn:resume}];
+  if (mic.src && mic.state !== 'unavailable') buttons.push({
+    label:cfg.mic ? 'Spracherkennung ausschalten' : 'Spracherkennung einschalten',
+    fn:function(){
+      cfg.mic = !cfg.mic; saveCfg();
+      if (cfg.mic) micStart(); else micStop();
+      renderMic(); resume();
+    }});
   openDlg({eyebrow:'Pause', title:'Kurz angehalten', text:'Die Zeit steht.',
-    buttons:[
-      {label:'Weiterspielen', cls:'team', fn:resume},
+    buttons:buttons.concat([
       {label:'Runde beenden', fn:endTurn},
       {label:'Spiel beenden', cls:'quiet', fn:endGame}
-    ]});
+    ])});
 }
 
 /* ---------- second device: link, levels, state ---------- */
@@ -1291,7 +1299,7 @@ function onLocalLevel(db){
 }
 /* The game device sends its whole state every time, so a table device that joins late is up to date at once. */
 function tableState(){
-  var s = {t:'state', phase:view, teams:[], current:0, round:1, rounds:cfg.rounds, secs:cfg.secs, left:0, running:false, card:null, prompt:null, explainer:'', next:null};
+  var s = {t:'state', phase:view, teams:[], current:0, round:1, rounds:cfg.rounds, secs:cfg.secs, left:0, running:false, card:null, prompt:null, explainer:'', next:null, listen:!!cfg.mic};
   for (var i = 0; i < cfg.teams; i++) s.teams.push({name:teamName(i), score:G ? G.scores[i] : 0, players:playersOf(i)});
   if (G){
     s.current = team(); s.round = Math.floor(G.turn / cfg.teams) + 1;
@@ -1385,7 +1393,7 @@ function cleanState(m){
   if (!Array.isArray(m.teams) || !m.teams.length) return null;
   var text = function(v, max){ return String(v == null ? '' : v).slice(0, max); };
   var s = {phase:text(m.phase, 10), current:m.current | 0, round:m.round | 0, rounds:m.rounds | 0, secs:Number(m.secs) || 60,
-           left:Number(m.left) || 0, running:!!m.running, card:null, prompt:null,
+           left:Number(m.left) || 0, running:!!m.running, card:null, prompt:null, listen:m.listen !== false,
            explainer:text(m.explainer, 20), next:null,
            teams:m.teams.slice(0, 4).map(function(t){
              var players = t && Array.isArray(t.players) ? t.players.slice(0, MAX_PLAYERS).map(function(n){ return text(n, 20); }) : [];
@@ -1408,13 +1416,13 @@ function enterTable(){
   isTable = true; cfg.role = 'table'; saveCfg();
   micStop(); G = null; link.peers = []; link.problem = ''; table.state = null; table.mic = null;
   bridge.postMessage({cmd:'peerStart', role:'table'});
-  bridge.postMessage({cmd:'meter', on:true});
+  bridge.postMessage({cmd:'meter', on:true}); table.meter = true;
   show('table'); renderTable();
   if (!table.tick) table.tick = setInterval(renderTableClock, 100);
 }
 function leaveTable(){
   isTable = false; cfg.role = 'game'; saveCfg();
-  bridge.postMessage({cmd:'meter', on:false});
+  bridge.postMessage({cmd:'meter', on:false}); table.meter = false;
   clearInterval(table.tick); table.tick = null;
   table.state = null; table.promptId = 0; link.peers = [];
   if (dlgOpen) closeDlg(true);
@@ -1481,7 +1489,13 @@ function renderTable(){
     var ul = $('tb-list'); ul.textContent = '';
     s.card.w.forEach(function(w){ ul.append(el('li', null, w)); });
   }
-  $('tb-mic').textContent = table.mic === true ? 'Das Mikrofon misst hier nur die Lautstärke. Es nimmt nichts auf.'
+  var listen = !s || s.listen;
+  if (listen !== table.meter){                // follow the switch on the game device
+    table.meter = listen; if (!listen) table.mic = null;
+    bridge.postMessage({cmd:'meter', on:listen});
+  }
+  $('tb-mic').textContent = !listen ? 'Die Spracherkennung ist ausgeschaltet. Das Mikrofon ist hier aus.'
+    : table.mic === true ? 'Das Mikrofon misst hier nur die Lautstärke. Es nimmt nichts auf.'
     : table.mic === false ? (table.micNote ? table.micNote + ' ' : '') + 'Der Buzzer funktioniert trotzdem.' : '';
   /* a question from the game device */
   var p = s && s.prompt;
@@ -1510,7 +1524,7 @@ function renderTableClock(){
 function setPeek(on){ if (table.peek !== on){ table.peek = on; renderTable(); } }
 
 /* ---------- wiring ---------- */
-$('mic-on').addEventListener('change', function(e){ cfg.mic = e.target.checked; saveCfg(); if (!cfg.mic) micStop(); renderMic(); renderTableBox(); });
+$('mic-on').addEventListener('change', function(e){ cfg.mic = e.target.checked; saveCfg(); if (!cfg.mic) micStop(); renderMic(); renderTableBox(); syncTable(); });
 $('mic-test').addEventListener('click', function(){
   if (mic.state === 'listening' || mic.state === 'starting'){ micStop(); $('mic-heard').textContent = ''; }
   else { micStart(); unlockAudio(); }
