@@ -1197,8 +1197,20 @@ function openDlg(o){
 function ask(q){
   if (!hasTable()){ openDlg(q); return; }
   pending = {id:++seq, q:q};
-  openDlg({alarm:q.alarm, eyebrow:q.eyebrow, title:q.title, text:'Das Gegnerteam entscheidet am Tischgerät.', buttons:[]});
+  openDlg({alarm:q.alarm, eyebrow:q.eyebrow, title:q.title, text:q.wait || 'Das Gegnerteam entscheidet am Tischgerät.', buttons:[]});
   syncTable();
+}
+/* Somebody pressed the buzzer on the table device: the time stops and the table decides together
+   whether the buzz was justified. Nothing is deducted before that. */
+function buzzed(){
+  pause();
+  var name = explainerAt(G.turn);
+  ask({alarm:true, silent:true, eyebrow:'Buzzer', title:'Gebuzzert!', wait:'Die Zeit steht. Entscheidet gemeinsam am Tischgerät.',
+    text:(name ? 'Hat ' + name + ' etwas Verbotenes gesagt?' : 'War der Buzzer berechtigt?') + ' Entscheidet gemeinsam.',
+    buttons:[
+      {label:'Ja, 1 Punkt Abzug', fn:function(){ foul(''); resume(); }},
+      {label:'Nein, weiterspielen', cls:'alt', fn:resume}
+    ]});
 }
 function answerPending(id, index){
   if (!pending || pending.id !== id) return;
@@ -1286,7 +1298,7 @@ function tableState(){
   }
   if (pending){
     var q = pending.q;
-    s.prompt = {id:pending.id, alarm:!!q.alarm, eyebrow:q.eyebrow || '', title:q.title, text:q.text || '', said:q.said || '',
+    s.prompt = {id:pending.id, alarm:!!q.alarm, silent:!!q.silent, eyebrow:q.eyebrow || '', title:q.title, text:q.text || '', said:q.said || '',
                 buttons:q.buttons.map(function(b){ return {label:b.label, cls:b.cls || ''}; })};
   }
   return s;
@@ -1309,7 +1321,7 @@ function onPeerMessage(msg){
   if (msg.t === 'level'){ if (typeof msg.db === 'number' && isFinite(msg.db)) pushLevel(levels.table, msg.db); }
   else if (msg.t === 'hello') syncTable();
   else if (msg.t === 'buzz'){
-    if (G && G.running && !dlgOpen && performance.now() - lastBuzz > 700){ lastBuzz = performance.now(); sfx.buzz(); foul(''); }
+    if (G && G.running && !dlgOpen && performance.now() - lastBuzz > 700){ lastBuzz = performance.now(); sfx.buzz(); buzzed(); }
   }
   else if (msg.t === 'answer') answerPending(msg.id, msg.index);
 }
@@ -1379,7 +1391,7 @@ function cleanState(m){
   if (m.next && typeof m.next === 'object') s.next = {index:Math.max(0, Math.min(3, m.next.index | 0)), team:text(m.next.team, 30), player:text(m.next.player, 20)};
   if (m.card && Array.isArray(m.card.w)) s.card = {t:text(m.card.t, 60), w:m.card.w.slice(0, 5).map(function(w){ return text(w, 40); })};
   if (m.prompt && Array.isArray(m.prompt.buttons)){
-    s.prompt = {id:m.prompt.id | 0, alarm:!!m.prompt.alarm, eyebrow:text(m.prompt.eyebrow, 40), title:text(m.prompt.title, 60),
+    s.prompt = {id:m.prompt.id | 0, alarm:!!m.prompt.alarm, silent:!!m.prompt.silent, eyebrow:text(m.prompt.eyebrow, 40), title:text(m.prompt.title, 60),
                 text:text(m.prompt.text, 120), said:text(m.prompt.said, 120),
                 buttons:m.prompt.buttons.slice(0, 4).map(function(b){
                   var cls = text(b && b.cls, 10);
@@ -1472,7 +1484,7 @@ function renderTable(){
   var p = s && s.prompt;
   if (p && table.promptId !== p.id){
     table.promptId = p.id;
-    if (p.alarm) sfx.buzz(); else sfx.heard();
+    if (p.silent){ /* this device made the noise itself */ } else if (p.alarm) sfx.buzz(); else sfx.heard();
     openDlg({alarm:p.alarm, eyebrow:p.eyebrow, title:p.title, text:p.text, said:p.said,
       buttons:p.buttons.map(function(b, i){ return {label:b.label, cls:b.cls, fn:function(){ peerSend({t:'answer', id:p.id, index:i}); }}; })});
   } else if (!p && table.promptId){

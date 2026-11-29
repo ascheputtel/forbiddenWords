@@ -151,9 +151,27 @@ async def main():
         check('buzzer is enabled', await table.is_enabled('#tb-buzz'))
         await shot(table, 'table-play')
 
+        # --- buzzer: the time stops and the table decides whether the buzz was justified
+        target, words = await hints()
         await table.click('#tb-buzz')
         await relay.pump()
-        check('buzzer costs a point', 'Team Blau -1' in await score(), await score())
+        left = await text(game, '#t-num')
+        check('buzzer stops the game without a deduction', 'Team Blau 0' in await score() and 'Die Zeit steht' in await text(game, '#dlg-box'), await score())
+        asked = await text(table, '#dlg-box')
+        check('table asks for the decision by name', 'Gebuzzert' in asked and 'Hat Lena etwas Verbotenes gesagt?' in asked, asked)
+        await shot(table, 'table-buzzed')
+        await asyncio.sleep(1.2)
+        await relay.pump()
+        check('time stands still while the table decides', left == await text(game, '#t-num') and left == await text(table, '#tb-num'))
+        await table.click('#dlg-box .btn:has-text("Nein, weiterspielen")')
+        await relay.pump()
+        check('rejected buzz: no deduction, same card, game goes on',
+              'Team Blau 0' in await score() and target == (await hints())[0] and await game.is_hidden('#dlg') and await table.is_enabled('#tb-buzz'), await score())
+        await table.click('#tb-buzz')
+        await relay.pump()
+        await table.click('#dlg-box .btn:has-text("Ja, 1 Punkt Abzug")')
+        await relay.pump()
+        check('accepted buzz costs a point and brings a new card', 'Team Blau -1' in await score() and target != (await hints())[0], await score())
         check('table shows the new score', 'Team Blau -1' in (await text(table, '#tb-scores')).replace('\n', ' '))
         await asyncio.sleep(0.9)
 
