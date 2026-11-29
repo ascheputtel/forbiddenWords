@@ -140,7 +140,8 @@ async def main():
         await game.click('#btn-start')
         await relay.pump()
         check('game device names the explainer', 'Lena erklärt' in await text(game, '#hand-player') and 'Gib Lena das Handy' in await text(game, '#hand-text'))
-        check('table shows who is next', 'Lena ist gleich dran' in await text(table, '#tb-text'))
+        check('table shows who is next in the headline', 'Lena' in await text(table, '#tb-title') and 'gleich dran' in await text(table, '#tb-text'),
+              await text(table, '#scr-table'))
         await shot(game, 'game-hand')
         await game.click('#btn-go')
         await relay.pump()
@@ -238,12 +239,25 @@ async def main():
         left_table = int(await text(table, '#tb-num'))
         check('both devices show the same time', abs(left_game - left_table) <= 1, (left_game, left_table))
 
+        # --- end of the turn: the table shows who is up next, large
+        await game.click('#btn-pause')
+        await game.click('#dlg-box .btn:has-text("Runde beenden")')
+        await relay.pump()
+        check('after the turn the headline is the next player',
+              'Mia' in await text(table, '#tb-title') and 'Als Nächstes' in await text(table, '#tb-eyebrow') and 'Team Orange' in await text(table, '#tb-text'),
+              await text(table, '#scr-table'))
+        await shot(table, 'table-next')
+        await game.click('#btn-next')
+        await relay.pump()
+        check('at the handover the headline stays the next player',
+              'Mia' in await text(table, '#tb-title') and 'Team Orange' in await text(table, '#tb-eyebrow') and 'gleich dran' in await text(table, '#tb-text'))
+        await shot(table, 'table-handover')
+
         # --- leaving table mode
         await table.click('#tb-leave')
         await relay.pump()
         check('table device returns to the settings', await table.is_visible('#scr-setup'))
-        await game.click('#btn-pause')
-        await game.click('#dlg-box .btn:has-text("Spiel beenden")')
+        await game.click('#btn-quit')
         await game.click('#btn-setup')
         check('game device searches for a table device again', 'Suche Tischgerät' in await text(game, '#table-status'), await text(game, '#table-status'))
 

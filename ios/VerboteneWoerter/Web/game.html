@@ -170,6 +170,8 @@ button.pchip{cursor:pointer}
 .buzzer:disabled{opacity:.3;cursor:default}
 #tb-peek{touch-action:none}
 #app.wide .tnum{font-size:clamp(3rem,10vw,5rem)}
+#app.wide .bigname{font-size:clamp(3rem,11vw,5.5rem)}
+#app.wide #tb-text{font-size:clamp(1.1rem,3.2vw,1.6rem)}
 
 /* dialogs */
 .overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#160A2C,#3A1260);
@@ -945,7 +947,7 @@ function explainerAt(turn){
 }
 function nextUp(){
   if (!G || G.turn + 1 >= G.total) return null;
-  return {team:teamName((G.turn + 1) % cfg.teams), player:explainerAt(G.turn + 1)};
+  return {index:(G.turn + 1) % cfg.teams, team:teamName((G.turn + 1) % cfg.teams), player:explainerAt(G.turn + 1)};
 }
 function nextLabel(n){ return n.player ? n.player + ', ' + n.team : n.team; }
 /* the names of a team as a row of tags; `now` marks the one who explains */
@@ -1381,7 +1383,7 @@ function cleanState(m){
              var players = t && Array.isArray(t.players) ? t.players.slice(0, MAX_PLAYERS).map(function(n){ return text(n, 20); }) : [];
              return {name:text(t && t.name, 30), score:Number(t && t.score) || 0, players:players.filter(Boolean)};
            })};
-  if (m.next && typeof m.next === 'object') s.next = {team:text(m.next.team, 30), player:text(m.next.player, 20)};
+  if (m.next && typeof m.next === 'object') s.next = {index:Math.max(0, Math.min(3, m.next.index | 0)), team:text(m.next.team, 30), player:text(m.next.player, 20)};
   if (m.card && Array.isArray(m.card.w)) s.card = {t:text(m.card.t, 60), w:m.card.w.slice(0, 5).map(function(w){ return text(w, 40); })};
   if (m.prompt && Array.isArray(m.prompt.buttons)){
     s.prompt = {id:m.prompt.id | 0, alarm:!!m.prompt.alarm, eyebrow:text(m.prompt.eyebrow, 40), title:text(m.prompt.title, 60),
@@ -1414,7 +1416,7 @@ function tableLive(){ return link.peers.length ? table.state : null; }
 function renderTable(){
   if (!isTable) return;
   var s = tableLive();
-  var eyebrow = 'Tischgerät', title = '', text = '', playing = false;
+  var eyebrow = 'Tischgerät', title = '', text = '', playing = false, upNext = -1;
   if (!link.peers.length){
     title = 'Suche Spielgerät …';
     text = link.problem || 'Schalte auf dem Spielgerät in den Einstellungen „Zweites Gerät als Buzzer verwenden“ ein. Beide Geräte brauchen WLAN oder Bluetooth.';
@@ -1430,15 +1432,23 @@ function renderTable(){
       title = (s.explainer || cur.name) + ' erklärt';
       text = after ? 'Danach: ' + after : '';
     }
-    else if (s.phase === 'hand'){ eyebrow = round; title = cur.name; text = (s.explainer ? s.explainer + ' ' : '') + 'ist gleich dran.'; }
-    else if (s.phase === 'sum'){ eyebrow = 'Zeit um'; title = cur.name; text = 'Die Runde ist vorbei.' + (after ? ' Als Nächstes: ' + after + '.' : ''); }
+    /* between the turns the headline is whoever is up next, as large as the handheld shows it */
+    else if (s.phase === 'hand'){
+      eyebrow = s.explainer ? round + ' · ' + cur.name : round;
+      title = s.explainer || cur.name; text = 'ist gleich dran.';
+    }
+    else if (s.phase === 'sum' && s.next){
+      eyebrow = 'Zeit um · Als Nächstes'; title = s.next.player || s.next.team;
+      text = s.next.player ? s.next.team : ''; upNext = s.next.index;
+    }
+    else if (s.phase === 'sum'){ eyebrow = 'Zeit um'; title = cur.name; text = 'Die letzte Runde ist vorbei.'; }
     else if (s.phase === 'end'){
       var order = s.teams.slice().sort(function(a, b){ return b.score - a.score; });
       var tie = order.length > 1 && order[0].score === order[1].score;
       eyebrow = tie ? 'Endstand' : 'Gewonnen hat'; title = tie ? 'Unentschieden' : order[0].name;
     } else { title = 'Verbunden'; text = 'Das Spiel wird gerade eingestellt.'; }
   }
-  var marked = s && (s.phase === 'play' || s.phase === 'hand' || s.phase === 'sum') ? s.current : -1;
+  var marked = upNext >= 0 ? upNext : s && (s.phase === 'play' || s.phase === 'hand' || s.phase === 'sum') ? s.current : -1;
   setTeamColor(marked >= 0 && marked < 4 ? marked : 0);
   $('tb-eyebrow').textContent = eyebrow; $('tb-title').textContent = title;
   $('tb-text').textContent = text; $('tb-text').hidden = !text;
