@@ -107,7 +107,9 @@ button.pchip{cursor:pointer}
 .switch{display:flex;align-items:center;gap:10px;font-weight:600}
 .switch input{width:22px;height:22px;accent-color:var(--sun-mid);margin:0}
 .heard{min-height:1.4em;font-style:italic;color:var(--muted);overflow-wrap:anywhere}
-.sticky-start{position:sticky;bottom:0;display:flex;flex-direction:column;padding:18px 0 calc(env(safe-area-inset-bottom,0px) + 10px);background:linear-gradient(transparent,rgba(22,10,44,.94) 18px)}
+/* the start button floats over the list: no bar behind it, because a bar never matches the sky that stays put */
+.sticky-start{position:sticky;bottom:0;display:flex;flex-direction:column;padding:18px 0 calc(env(safe-area-inset-bottom,0px) + 10px);pointer-events:none}
+.sticky-start .btn{pointer-events:auto;box-shadow:0 10px 30px rgba(8,3,20,.75),0 0 26px rgba(255,61,139,.4)}
 
 /* scores */
 .scores{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
