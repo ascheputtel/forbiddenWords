@@ -49,3 +49,222 @@ Applaudissements|taper,mains,public,bravo,fin
 Opéra|chanter,scène,air,classique,voix|jye
 Ballet|danser,pointes,tutu,cygnes,chaussons
 Cassette|rembobiner,musique,crayon,bande,enregistrer|e
+Le Chat botté|bottes,meunier,parler,marquis,ogre
+Hansel et Gretel|pain d’épices,sorcière,forêt,miettes,four
+Raiponce|cheveux,tour,longs,tresse,descendre
+Le Roi Grenouille|balle,puits,baiser,princesse,or
+Pinocchio|nez,mentir,bois,marionnette,Geppetto
+Peter Pan|voler,grandir,Crochet,fée,pays imaginaire
+Les Habits neufs de l’empereur|nu,invisible,tissu,enfant,escrocs
+La Princesse au petit pois|matelas,sentir,sensible,nuit,lit
+Le Vilain Petit Canard|cygne,gris,moqué,Andersen,mare
+La Petite Sirène|Andersen,voix,jambes,prince,mer
+La Reine des neiges|Kay,Gerda,glace,miroir,Andersen
+Boucle d’or|ours,soupe,trois,chaises,lits
+Jack et le haricot magique|géant,vache,grimper,graines,nuages
+Les Trois Petits Cochons|loup,paille,bois,briques,souffler
+Peau d’Âne|robe,princesse,gâteau,bague,Perrault
+Le Corbeau et le Renard|fromage,flatter,arbre,La Fontaine,bec
+La Cigale et la Fourmi|chanter,été,hiver,La Fontaine,danser
+Le Lièvre et la Tortue|course,partir à point,lent,La Fontaine,gagner
+Le roi Arthur|Table ronde,épée,chevaliers,Merlin,rocher
+Dracula|vampire,Transylvanie,sang,comte,cercueil
+Frankenstein|monstre,boulons,savant,foudre,créer
+Robin des Bois|arc,flèches,riches,pauvres,forêt
+Sherlock Holmes|détective,Watson,pipe,Londres,loupe
+Arsène Lupin|gentleman,cambrioleur,monocle,chapeau,Leblanc
+Robinson Crusoé|île,naufrage,Vendredi,seul,échoué
+L’Île au trésor|pirates,carte,jambe de bois,perroquet,Silver
+Alice au pays des merveilles|lapin,terrier,chapelier,reine,chat
+Le Magicien d’Oz|Dorothy,épouvantail,lion,fer-blanc,route jaune
+Tom Sawyer|Mississippi,barrière,peindre,Huckleberry,aventure
+Moby Dick|baleine,blanche,capitaine,Achab,harpon|jye
+Roméo et Juliette|amour,Shakespeare,balcon,Vérone,poison
+Hamlet|Shakespeare,crâne,prince,Danemark,question|jye
+Les Misérables|Hugo,Jean Valjean,Cosette,Gavroche,Javert
+Quasimodo|bossu,Notre-Dame,cloches,Esmeralda,Hugo
+Le Comte de Monte-Cristo|Dumas,prison,vengeance,trésor,château d’If|jye
+Cyrano de Bergerac|nez,Roxane,poète,épée,Rostand|jye
+Vingt mille lieues sous les mers|Nemo,sous-marin,Verne,Nautilus,calmar
+Le Tour du monde en 80 jours|Phileas Fogg,pari,Verne,Passepartout,voyage
+Molière|théâtre,comédies,Avare,perruque,Louis XIV|jye
+Victor Hugo|écrivain,Misérables,poète,barbe,exil|jye
+Ulysse|Troie,voyage,Cyclope,sirènes,Ithaque|jye
+Hercule|fort,demi-dieu,travaux,Grèce,lion
+La Flûte enchantée|Mozart,opéra,Papageno,reine,nuit|jye
+Carmen|opéra,Bizet,Séville,toréador,habanera|jye
+Le Lac des cygnes|ballet,Tchaïkovski,oiseaux,blanc,tutu|jye
+Casse-Noisette|ballet,Noël,roi des souris,Tchaïkovski,soldat
+Pierre et le Loup|instruments,canard,grand-père,oiseau,Prokofiev
+Les Quatre Saisons|Vivaldi,violons,printemps,concerto,baroque|jye
+Le Boléro|Ravel,répétitif,tambour,orchestre,crescendo|jye
+Ode à la joie|Beethoven,Europe,hymne,neuvième,chœur|jye
+Mozart|compositeur,Salzbourg,classique,perruque,prodige|jye
+Beethoven|compositeur,sourd,classique,neuvième,symphonie|jye
+Film muet|son,noir et blanc,piano,ancien,Chaplin|jye
+Film en noir et blanc|couleur,ancien,gris,début,classique
+Superproduction|cinéma,succès,cher,millions,été|jye
+Film d’action|explosions,poursuite,héros,suspense,cascades
+Film d’amour|baiser,couple,romantique,pleurer,cœur
+Film d’animation|ordinateur,personnages,dessinés,enfants,voix
+Film catastrophe|volcan,séisme,sauvetage,naufrage,fuite|jye
+Film fantastique|dragons,sorciers,elfes,épée,magie
+Court-métrage|minutes,quelques,festival,petit,cinéma|jye
+Film policier|meurtre,commissaire,suspect,enquête,résoudre|jye
+Comédie|drôle,rire,blagues,humour,gags
+Western|cow-boy,chevaux,duel,saloon,shérif|jye
+Science-fiction|futur,vaisseau,espace,robots,extraterrestres|jye
+Fin heureuse|bien,terminer,film,sourire,baiser
+Rôle principal|acteur,premier,film,vedette,jouer|jye
+Scénario|film,écrire,scènes,dialogues,histoire|jye
+Grand écran|cinéma,immense,blanc,projecteur,toile
+Série télévisée|épisodes,regarder,saisons,semaine,suivre
+Coupure pub|télévision,pause,publicités,agaçant,attendre
+Service de streaming|abonnement,séries,en ligne,regarder,mensuel|jye
+Cinéma maison|canapé,projecteur,écran,salon,pop-corn
+Ciné-parc|voitures,écran,dehors,radio,Amérique|jye
+Cinéma en plein air|dehors,été,écran,couverture,soir
+Place de cinéma|entrée,siège,rangée,acheter,billet
+Salle de cinéma|sièges,sombre,écran,rangées,fauteuils
+Lunettes 3D|porter,cinéma,relief,verres,rouges
+Générique de fin|noms,musique,défiler,terminé,liste
+Générique de début|noms,titre,musique,commencer,ouverture
+Affiche de film|cinéma,mur,titre,publicité,image
+Scène|partie,film,tourner,clap,acte
+Clap|film,scène,prise,claquer,réalisateur
+Caméra|filmer,objectif,enregistrer,tourner,trépied
+Lieu de tournage|film,endroit,décor,équipe,extérieur
+Décor|fond,scène,théâtre,construit,peint
+Accessoire|objet,scène,théâtre,film,utiliser|jye
+Costume|déguiser,acteur,porter,rôle,habits
+Masque|visage,cacher,théâtre,carnaval,yeux
+Figurant|fond,film,texte,foule,debout|jye
+Second rôle|petit,acteur,film,important,principal
+Vedette de cinéma|célèbre,Hollywood,acteur,tapis rouge,autographe
+Tapis rouge|stars,Cannes,photographes,marcher,robes
+Avant-première|première,projection,cinéma,stars,soir
+Doublage|voix,langue,film,acteur,traduire|jye
+Bêtisier|erreurs,rire,ratés,tournage,fou rire|jye
+Effets spéciaux|ordinateur,explosion,trucage,film,faux
+Voyage dans le temps|passé,futur,machine,film,année
+Course-poursuite|voitures,vite,police,fuir,action
+Suspense final|tension,fin,épisode,attendre,ouvert|jye
+Retour en arrière|passé,film,souvenir,avant,montrer|jye
+Narrateur|voix,histoire,raconter,livre,conte
+Épisode pilote|premier,série,début,tester,saison|jye
+Dernier épisode|fin,série,adieu,saison,conclusion|jye
+Rediffusion télé|encore,télévision,ancien,repasser,été
+Feuilleton|quotidien,amour,drame,épisodes,sans fin|ye
+Émission de débat|invités,parler,animateur,plateau,télévision
+Émission de cuisine|recette,télévision,jury,chef,plat
+Bulletin météo|carte,soleil,pluie,télévision,demain
+Retransmission en direct|télévision,football,maintenant,caméra,live
+Programme télé|chaînes,magazine,horaires,regarder,soir
+Chaîne de télévision|programme,logo,zapper,studio,numéro
+Audience|téléspectateurs,nombre,télévision,mesurer,succès|ye
+Pièce radiophonique|écouter,histoire,voix,bruitages,théâtre
+Radio|écouter,station,musique,voiture,infos
+Hit-parade|place,chansons,populaires,classement,un
+Tube de l’été|vacances,chanson,plage,danser,radio
+Tube|chanson,succès,connu,radio,classement
+Album|chansons,artiste,disque,collection,pochette
+Reprise|chanson,chanter,autre,nouvelle,originale
+Paroles|texte,chanson,chanter,écrire,couplet
+Couplet|chanson,texte,partie,refrain,chanter
+Mélodie|air,chanson,fredonner,notes,oreille
+Rythme|tempo,taper,percussions,cadence,sentir
+Mesure|rythme,compter,notes,chef,quatre
+Partition|lire,lignes,clé,page,jouer
+Clé de sol|lignes,début,signe,arrondie,portée
+Gamme|monter,descendre,huit,do,travailler
+Accord|notes,ensemble,guitare,doigts,trois
+Basse|grave,cordes,groupe,quatre,gronder
+Guitare électrique|ampli,rock,cordes,fort,brancher
+Orgue|église,tuyaux,touches,pédales,immense
+Harpe|cordes,pincer,ange,grande,dorée
+Violoncelle|archet,grand,assis,grave,cordes
+Contrebasse|immense,grave,archet,debout,jazz
+Clarinette|souffler,bois,noire,clés,anche
+Flûte traversière|souffler,côté,argentée,orchestre,clés
+Flûte à bec|collège,souffler,trous,plastique,siffler
+Saxophone|jazz,souffler,doré,courbé,anche|jye
+Trombone à coulisse|glisser,souffler,cuivre,pousser,long
+Tuba de fanfare|gros,grave,cuivre,souffler,orchestre
+Cor|souffler,cuivre,rond,chasse,enroulé
+Cornemuse|Écosse,souffler,poche,tuyaux,Bretagne
+Harmonica|souffler,petit,blues,poche,lèvres
+Ukulélé|petit,cordes,Hawaï,gratter,quatre
+Xylophone|lames,taper,bois,baguettes,notes
+Tambourin|cymbalettes,secouer,rond,taper,main
+Maracas|secouer,graines,paire,rythme,latino
+Bongos|tambours,mains,deux,petits,Cuba
+Gong|taper,métal,rond,fort,disque
+Cymbales|fracas,métal,deux,claquer,batterie
+Castagnettes|Espagne,claquer,main,flamenco,bois
+Micro|chanter,parler,fort,scène,câble
+Ampli|fort,guitare,boîte,courant,câble
+Table de mixage|curseurs,son,DJ,boutons,studio
+Studio d’enregistrement|enregistrer,micro,chanson,cabine,curseurs
+Platine|aiguille,tourner,vinyle,disque,craquer
+Diapason|note,métal,taper,la,accorder|jye
+Métronome|mesure,tic-tac,tempo,travailler,balancier|jye
+Pupitre|partitions,poser,plier,orchestre,pages
+Baguette de chef|orchestre,bâton,diriger,agiter,main
+Chef d’orchestre|baguette,musiciens,bras,diriger,estrade
+Groupe de musique|musiciens,guitare,scène,chanteur,répéter
+Voix|chanter,parler,gorge,fort,son
+Soprano|aiguë,voix,chanteuse,opéra,chœur|jye
+Ténor|voix,chanteur,aigu,opéra,air|jye
+Duo|deux,chanter,ensemble,chanson,paire
+Solo|seul,jouer,guitare,concert,unique
+Boys band|garçons,chanter,danser,fans,crier|jye
+Girls band|filles,chanter,danser,fans,pop|jye
+Première partie|avant,concert,inconnu,attendre,chauffer|jye
+Musicien de rue|trottoir,chapeau,pièces,guitare,dehors
+Comptine|chanter,enfants,simple,souris verte,air
+Chanson populaire|ancienne,chanter,tradition,région,connue|jye
+Canon|chanter,décalé,groupes,Frère Jacques,suite
+Chant de Noël|chanter,sapin,Petit Papa,décembre,chorale
+DJ|platines,disques,musique,boîte,mixer
+Hip-hop|rap,danse,rythme,culture,breakdance|jye
+Rock|guitare,fort,groupe,batterie,énergie|jye
+Musique classique|Mozart,orchestre,violon,ancienne,Beethoven|jye
+Variété|radio,chanson,française,stars,télévision
+Jazz|saxophone,improviser,Nouvelle-Orléans,swing,trompette|jye
+Blues|triste,guitare,Amérique,musique,harmonica|ye
+Reggae|Jamaïque,Bob Marley,détendu,rythme,île|jye
+Techno|électronique,basses,boîte,rapide,danser|jye
+Heavy metal|fort,guitares,noir,dur,cheveux|jye
+Punk|crête,fort,guitare,rebelle,clous|jye
+Country|cow-boy,Amérique,guitare,Nashville,chapeau|jye
+Fanfare|trompettes,uniforme,défilé,cuivres,village
+Bal musette|accordéon,danser,guinguette,valse,populaire|ye
+Valse|danser,Vienne,trois temps,tourner,couple
+Tango|danser,Argentine,couple,rose,passion|jye
+Salsa|danser,Cuba,hanches,couple,sauce|jye
+Guitare imaginaire|invisible,jouer,rock,semblant,mains
+Chanter en chœur|chanson,paroles,fort,concert,refrain
+Fredonner|air,lèvres,doucement,bouche,fermée
+Siffler|lèvres,son,air,mélodie,souffler
+Volume|fort,doucement,bouton,musique,tourner
+Coulisses|derrière,scène,concert,artistes,accès|jye
+Tournée|concerts,villes,groupe,voyager,car|jye
+Clip|vidéo,chanson,regarder,chanteur,danser
+Billet de concert|entrée,cher,acheter,groupe,complet
+Place debout|concert,stade,moins cher,assis,fosse
+Produits dérivés|tee-shirt,écharpe,acheter,groupe,stand
+Séance de dédicaces|star,signer,queue,fans,photo
+Fan-club|membres,star,groupe,passionnés,rencontre
+Idole|modèle,star,admirer,affiche,fan
+Affiche|mur,image,star,chambre,accrocher
+Guignol|marionnettes,Lyon,gendarme,bâton,castelet
+Marionnette|fils,poupée,bois,bouger,théâtre
+Spectacle de magie|tours,lapin,chapeau,scène,étonner
+One-man-show|drôle,scène,blagues,rire,humoriste
+Mime|silencieux,gestes,visage,blanc,mur
+Souffleur|chuchoter,texte,théâtre,oublier,trou|ye
+Trac|nerveux,scène,jouer,peur,ventre
+Répétition générale|dernière,spectacle,théâtre,avant,costumes
+Audition|sélection,chanter,jury,rôle,essai|jye
+César|récompense,cinéma,français,cérémonie,acteur|jye
+Festival de Cannes|Palme d’or,tapis rouge,films,mai,Croisette|jye

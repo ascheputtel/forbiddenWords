@@ -45,3 +45,317 @@ Marée|mer,haute,basse,lune,plage
 Avalanche|neige,montagne,glisser,danger,ensevelir
 Réchauffement climatique|planète,chaud,glace,carbone,météo|jye
 Photosynthèse|plantes,lumière,feuilles,oxygène,vert|jye
+Tigre|rayures,félin,orange,jungle,Asie
+Zèbre|rayures,noir,blanc,cheval,Afrique
+Crocodile|dents,fleuve,reptile,mâchoire,larmes
+Tortue|carapace,lente,reptile,vieille,lièvre
+Méduse|mer,transparente,piquer,tentacules,gélatineuse
+Pieuvre|huit,bras,ventouses,mer,encre
+Étoile de mer|bras,cinq,plage,fond,branches
+Crabe|pinces,plage,côté,carapace,pincer
+Loup|hurler,meute,forêt,gris,Chaperon rouge
+Ours|brun,miel,hiberner,pattes,fourrure
+Ours polaire|blanc,Arctique,banquise,fourrure,phoque
+Kangourou|Australie,poche,sauter,bond,boxe
+Koala|Australie,eucalyptus,arbre,gris,dormir
+Panda|noir,blanc,bambou,Chine,ours
+Singe|banane,grimper,jungle,zoo,malin
+Gorille|singe,poitrine,taper,noir,jungle
+Chameau|désert,bosses,soif,sable,caravane
+Rhinocéros|corne,gris,Afrique,épais,charger
+Hippopotame|eau,Afrique,lourd,gueule,gris
+Perroquet|coloré,parler,oiseau,bec,répéter
+Aigle|oiseau,rapace,planer,serres,royal
+Cigogne|bébé,oiseau,pattes,Alsace,nid
+Cygne|blanc,oiseau,cou,gracieux,lac
+Canard|coin-coin,mare,oiseau,nager,pain
+Poule|œufs,ferme,caqueter,coq,plumes
+Chèvre|bêler,cornes,lait,barbiche,fromage
+Âne|gris,têtu,oreilles,braire,bonnet
+Hamster|roue,animal,joues,cage,rongeur
+Cochon d’Inde|animal,couiner,cage,rongeur,foin
+Poisson rouge|bocal,orange,nager,animal,mémoire
+Perruche|oiseau,cage,animal,chanter,plumes
+Souris|fromage,grise,couiner,piège,petite
+Rat|égout,queue,rongeur,gris,nuisible
+Taupe|aveugle,creuser,monticule,terre,pelouse
+Castor|barrage,dents,queue,bois,ronger
+Chevreuil|forêt,Bambi,timide,faon,brun
+Cerf|bois,forêt,brame,biche,chasse
+Sanglier|forêt,poils,défenses,cochon,glands
+Blaireau|rayures,terrier,noir,blanc,nocturne
+Guêpe|piquer,jaune,noir,pique-nique,été
+Fourmi|fourmilière,travailleuse,insecte,ramper,colonie
+Moustique|piquer,été,gratter,sang,bzz
+Mouche|bzz,insecte,agaçante,tapette,ailes
+Libellule|mare,ailes,insecte,reflets,eau
+Ver de terre|sol,long,humide,gigoter,appât
+Sauterelle|verte,sauter,pré,striduler,insecte
+Luciole|briller,nuit,insecte,été,lumière
+Scorpion|dard,venin,désert,pinces,signe
+Caméléon|couleur,changer,langue,reptile,camoufler
+Flamant rose|patte,oiseau,debout,Camargue,une
+Paon|queue,plumes,coloré,oiseau,fier
+Pic-vert|taper,arbre,oiseau,bec,toc
+Coucou|horloge,oiseau,nid,chant,œufs
+Mouette|mer,oiseau,crier,port,blanche
+Pigeon|ville,oiseau,gris,roucouler,place
+Corbeau|noir,oiseau,croasser,malin,fromage
+Phoque|mer,nageoires,poisson,banquise,otarie
+Morse|défenses,Arctique,graisse,moustaches,phoque|jye
+Lama|cracher,Andes,laine,Pérou,alpaga
+Paresseux|lent,suspendu,arbre,dormir,jungle
+Mouffette|odeur,noir,blanc,rayure,puer
+Raton laveur|masque,poubelles,rayures,queue,pattes
+Suricate|Afrique,debout,guetter,désert,groupe
+Loutre|eau,poisson,rivière,nager,fourrure|jye
+Hippocampe|mer,petit,poisson,queue,cheval
+Piranha|dents,poisson,Amazone,dangereux,mordre
+Poisson-clown|Nemo,orange,anémone,rayures,mer
+Mammouth|glaciaire,éléphant,poils,défenses,disparu
+Dragon|feu,cracher,ailes,conte,chevalier
+Licorne|corne,cheval,arc-en-ciel,magique,paillettes
+Rose|épines,rouge,fleur,amour,parfum
+Tournesol|jaune,graines,été,champ,soleil
+Tulipe|Hollande,printemps,fleur,bulbe,colorée
+Pissenlit|souffler,jaune,pré,mauvaise herbe,dent-de-lion
+Cactus|piquants,désert,eau,vert,piquer
+Palmier|noix de coco,plage,tropical,feuilles,vacances
+Sapin de Noël|décembre,aiguilles,vert,décorer,boules
+Mousse|verte,douce,forêt,humide,pierre
+Herbe|verte,pelouse,tondre,pré,brin
+Feuille|arbre,verte,automne,tomber,ramasser
+Racine|arbre,terre,eau,plante,souterrain
+Prairie|herbe,verte,fleurs,vaches,pique-nique
+Vallée|montagnes,rivière,creux,basse,entre
+Grotte|sombre,chauves-souris,roche,ours,entrée
+Mare|eau,grenouilles,canards,jardin,nénuphar
+Océan|mer,eau,Pacifique,Atlantique,immense
+Jungle|tropical,singes,lianes,verte,humide
+Glacier|glace,montagne,fondre,neige,froid
+Pluie|mouillé,nuages,gouttes,parapluie,temps
+Grêle|glace,grêlons,orage,ciel,tomber
+Tempête|vent,souffler,temps,arbres,rafales
+Tornade|tourbillon,vent,Amérique,entonnoir,tourner
+Éclair|tonnerre,flash,lumière,ciel,foudre
+Coucher de soleil|soir,rouge,ciel,horizon,romantique
+Étoile filante|vœu,ciel,nuit,tomber,comète
+Planète|Terre,Mars,soleil,espace,ronde
+Fusée|espace,décollage,astronaute,voler,lune
+Voie lactée|galaxie,étoiles,espace,nuit,bande|jye
+Trou noir|espace,gravité,avaler,lumière,sombre|jye
+Printemps|saison,fleurs,mars,doux,bourgeons
+Automne|saison,feuilles,colorées,octobre,tomber
+Hiver|saison,neige,froid,décembre,geler
+Ferme|animaux,vaches,tracteur,grange,fermier
+Aquarium|poissons,eau,verre,bac,plantes
+Nid|œufs,arbre,brindilles,éclore,oisillons
+Hibernation|hérisson,ours,froid,dormir,hiver
+Toile d’araignée|fils,mouche,collante,tisser,coin
+Têtard|grenouille,mare,queue,nager,œufs
+Chenille|papillon,ramper,feuilles,manger,cocon
+Poussin|jaune,poule,éclore,piou,Pâques
+Chiot|chien,jeune,mignon,maladroit,panier
+Poulain|cheval,jeune,jument,pattes,pré
+Animal de compagnie|chien,chat,maison,nourrir,caresser
+Prédateur|chasser,viande,dents,lion,dangereux
+Épouvantail|champ,paille,corbeaux,effrayer,chapeau
+Forêt tropicale|jungle,Amazonie,arbres,humide,équateur
+Marécage|boue,humide,marais,enfoncer,moustiques
+Pleine lune|ronde,nuit,loup-garou,claire,ciel
+Éclipse solaire|lune,sombre,lunettes,cachée,rare|jye
+Aurore boréale|nord,verte,ciel,Norvège,lueur|jye
+Stalactite de glace|hiver,gelée,toit,pointue,suspendue
+Flaque|pluie,eau,sauter,bottes,route
+Bonhomme de neige|carotte,hiver,boules,construire,charbon
+Flocon de neige|hiver,blanc,tomber,cristal,ciel
+Rosée|matin,gouttes,herbe,humide,tôt|jye
+Léopard|taches,félin,Afrique,arbre,rapide
+Guépard|rapide,félin,taches,Afrique,courir
+Lynx|oreilles,pinceaux,félin,forêt,œil|jye
+Hyène|rire,Afrique,charognard,meute,savane
+Élan|bois,Canada,immense,forêt,orignal
+Renne|père Noël,traîneau,bois,Rudolphe,nord
+Bison|buffle,prairie,Amérique,troupeau,poilu
+Antilope|Afrique,cornes,bondir,savane,rapide
+Bouquetin|cornes,Alpes,grimper,rochers,chamois
+Marmotte|siffler,Alpes,hiberner,dormir,terrier
+Lièvre|oreilles,bondir,champ,tortue,rapide
+Fouine|voiture,câbles,mordre,grenier,nuit|jye
+Otarie|phoque,ballon,cirque,rugir,nageoires
+Orque|épaulard,noir,blanc,tueuse,mer
+Raie|plate,mer,dard,planer,poisson
+Anguille|longue,poisson,glissante,électrique,serpent
+Saumon|rose,poisson,rivière,remonter,fumé
+Truite|poisson,ruisseau,points,pêcher,amandes
+Thon|boîte,mer,sandwich,sushi,rouge
+Poisson-globe|gonfler,poison,rond,piquants,Japon
+Corail|récif,mer,coloré,Australie,plongée
+Coquillage|plage,ramasser,mer,perle,écouter
+Homard|pinces,rouge,cher,mer,crustacé
+Crevette|rose,mer,décortiquer,cocktail,petite
+Oursin|piquants,mer,rond,marcher,pied
+Triton|mare,queue,amphibien,petit,salamandre
+Crapaud|pustules,grenouille,brun,mare,prince
+Lézard|queue,perdre,soleil,reptile,mur
+Gecko|mur,coller,pattes,reptile,tropical
+Cobra|capuchon,venin,Inde,dresser,serpent
+Orvet|serpent,lézard,pattes,inoffensif,lisse|jye
+Autruche|oiseau,courir,sable,tête,grand
+Colibri|minuscule,oiseau,vol,nectar,ailes
+Toucan|bec,coloré,forêt,oiseau,gros
+Pélican|bec,poche,poisson,oiseau,eau
+Grue|oiseau,pattes,grise,migratrice,chantier
+Héron|oiseau,étang,pattes,poisson,debout
+Oie|cacarder,foie,plumes,jars,blanche
+Dinde|Noël,marrons,oiseau,glouglou,volaille
+Coq|chanter,crête,matin,poules,cocorico
+Moineau|oiseau,petit,brun,ville,miettes
+Merle|noir,oiseau,bec,chanter,jardin
+Mésange|oiseau,boule,bleue,mangeoire,petite
+Rouge-gorge|oiseau,poitrine,orange,hiver,jardin
+Hirondelle|printemps,nid,migrer,bas,annoncer
+Pie|voleuse,brillant,noire,blanche,oiseau
+Corneille|noire,oiseau,croasser,champ,corbeau
+Faucon|rapace,rapide,piqué,chasse,gant
+Vautour|charogne,tourner,chauve,désert,rapace
+Canari|jaune,cage,chanter,animal,îles
+Bourdon|gros,bourdonner,poilu,fleur,abeille
+Frelon|guêpe,gros,piqûre,dangereux,nid
+Scarabée|insecte,carapace,noir,ramper,Égypte
+Bousier|boule,rouler,crotte,noir,insecte
+Mite|lumière,armoire,trous,nuit,papillon
+Puce|sauter,chien,gratter,minuscule,marché
+Poux|cheveux,gratter,école,peigne,lentes
+Tique|sang,mordre,forêt,maladie,retirer
+Cafard|cuisine,dégoûtant,ramper,nuisible,blues
+Grillon|chanter,été,soir,insecte,pré
+Mante religieuse|pattes,verte,mâle,manger,insecte|jye
+Mille-pattes|pattes,long,ramper,cent,chaussures
+Puceron|plante,coccinelle,sucer,vert,rosiers
+Mygale|poilue,grosse,terrarium,araignée,huit
+Sangsue|sucer,mare,ver,médecine,peau|jye
+Poney|petit,monter,crinière,enfants,club
+Taureau|cornes,rouge,Espagne,charger,vache
+Veau|vache,jeune,lait,étable,bébé
+Agneau|mouton,jeune,Pâques,laine,blanc
+Porcelet|cochon,jeune,rose,petit,couiner
+Teckel|court,pattes,long,chien,saucisse
+Caniche|boucles,chien,toilettage,malin,frisé
+Chien de berger|troupeau,moutons,ferme,siffler,garder
+Chien guide|voir,harnais,dressé,aider,accompagner
+Niche|jardin,toit,dormir,chien,bois
+Litière|chat,pelle,propre,appartement,odeur
+Arbre à chat|griffes,grimper,corde,salon,gratter
+Laisse|promener,collier,tirer,tenir,chien
+Muselière|chien,mordre,museau,dangereux,obligatoire
+Écurie|chevaux,paille,ferme,box,nettoyer
+Grange|foin,ferme,bois,portes,stocker
+Foin|sec,herbe,chevaux,rhume,botte
+Paille|jaune,tige,botte,écurie,boire
+Tracteur|fermier,champ,roues,remorque,vert
+Moissonneuse-batteuse|moisson,blé,champ,machine,été
+Champ|fermier,cultures,labourer,terre,blé
+Moisson|été,champ,blé,récolter,machine
+Vendanges|raisin,automne,vigne,cueillir,vin|jye
+Chêne|arbre,glands,vieux,bois,solide
+Bouleau|blanc,écorce,arbre,pollen,fin|jye
+Sapin|aiguilles,Noël,pommes de pin,vert,forêt
+Marron|brun,automne,bogue,ramasser,chaud
+Érable|feuille,Canada,sirop,arbre,hélicoptère
+Saule pleureur|branches,pendre,rivière,arbre,triste
+Bambou|panda,Asie,vite,pousser,canne
+Lierre|grimper,mur,vert,ramper,feuilles
+Fougère|feuilles,forêt,verte,ombre,préhistoire
+Ortie|piquer,peau,mauvaise herbe,soupe,toucher
+Chardon|piquant,violet,mauvaise herbe,Écosse,fleur
+Pâquerette|blanche,pelouse,petite,couronne,pétales
+Violette|violet,petite,parfum,printemps,Toulouse
+Muguet|premier mai,clochettes,blanc,bonheur,brin
+Coquelicot|rouge,champ,été,fragile,gentil
+Lavande|violette,parfum,Provence,mites,sachet
+Nénuphar|mare,feuille,flotter,grenouille,fleur
+Roseaux|rive,étang,tiges,hauts,marais
+Algue|verte,mer,gluante,plage,sushi
+Pomme de pin|écailles,forêt,ramasser,bricolage,écureuil
+Gland|chêne,chapeau,écureuil,automne,sanglier
+Sève|collante,arbre,écorce,sirop,couler
+Écorce|arbre,tronc,dehors,rugueuse,peau
+Branche|arbre,rameau,casser,assis,bois
+Bourgeon|printemps,fleur,ouvrir,rameau,petit
+Pollen|allergie,abeille,jaune,éternuer,fleur
+Graines|planter,terre,germer,petites,sachet
+Épines|rose,piquer,pointues,haie,griffer
+Mauvaises herbes|jardin,arracher,indésirables,massif,pousser
+Haie|jardin,tailler,clôture,verte,voisin
+Souche|abattu,assis,cernes,forêt,scie
+Colline|petite,montagne,rouler,monter,paysage
+Canyon|profond,roches,étroit,rivière,gorge
+Falaise|abrupte,mer,roches,bord,Étretat
+Côte|mer,terre,plage,rivage,vagues
+Dune|sable,désert,plage,vent,Pilat
+Oasis|désert,eau,palmiers,chameaux,mirage
+Savane|Afrique,herbe,lions,sèche,safari
+Tourbière|humide,tourbe,enfoncer,brume,marais|jye
+Source|eau,origine,rivière,jaillir,montagne
+Ruisseau|petit,eau,murmurer,couler,rivière
+Lac|eau,nager,rive,barque,calme
+Mer|sel,vagues,plage,bateaux,large
+Vague|mer,surfeur,eau,déferler,main
+Tsunami|vague géante,séisme,Japon,côte,catastrophe|jye
+Inondation|rivière,eau,sacs,cave,pluie
+Tourbillon|eau,tourner,aspirer,bonde,spirale
+Geyser|Islande,chaud,jet,eau,jaillir|jye
+Cratère|trou,volcan,lune,impact,rond
+Lave|volcan,chaude,liquide,rouge,roche
+Rocher|pierre,gros,grimper,dur,bloc
+Galet|petit,rond,lisse,plage,ricochet
+Sable|plage,grains,désert,château,fin
+Argile|terre,collante,brune,poterie,modeler
+Cristal|briller,transparent,pierre,pointes,neige
+Diamant|dur,cher,briller,bague,pierre précieuse
+Ambre|résine,jaune,insecte,bijou,fossile
+Fossile|pierre,dinosaure,ancien,empreinte,roche
+Nuage|ciel,blanc,pluie,coton,flotter
+Vent|souffler,air,tempête,cerf-volant,brise
+Tonnerre|éclair,bruit,orage,gronder,fort
+Bruine|fine,gouttes,légère,mouillé,gris
+Verglas|glisser,hiver,route,gelé,accident
+Gel|froid,gelé,hiver,moins,pare-brise
+Canicule|chaud,été,degrés,transpirer,jours
+Sécheresse|sec,pluie,récoltes,eau,craquelé
+Ouragan|tempête,Amérique,œil,prénom,destruction
+Crépuscule|soir,sombre,lumière,tombée,chauves-souris
+Horizon|ligne,ciel,mer,loin,soleil
+Été|chaud,vacances,soleil,plage,juillet
+Mars|rouge,planète,robot,chocolat,voisine
+Saturne|anneaux,planète,gaz,lunes,sixième
+Jupiter|géante,planète,gaz,tache,dieu|jye
+Comète|queue,ciel,glace,espace,Halley
+Météorite|impact,pierre,espace,cratère,dinosaures
+Constellation|ciel,figures,nuit,Grande Ourse,Orion
+Étoile polaire|nord,ciel,brillante,direction,Ourse|jye
+Orbite|tourner,planète,soleil,satellite,trajectoire|jye
+Satellite|espace,Terre,orbite,télévision,parabole
+Station spatiale|ISS,astronautes,orbite,flotter,Terre
+Galaxie|étoiles,Voie lactée,espace,spirale,milliards
+Big Bang|début,univers,explosion,milliards,théorie|jye
+Parc national|nature,protégé,garde,animaux,sauvage
+Incendie de forêt|flammes,été,sec,fumée,Canadair
+Migration|sud,hiver,voler,oiseaux,voyage
+Meute|loups,groupe,chef,chasser,ensemble
+Essaim|abeilles,insectes,groupe,nuée,ensemble
+Troupeau|vaches,moutons,groupe,berger,ensemble
+Territoire|zone,marquer,défendre,animal,espace
+Proie|chasser,manger,prédateur,attraper,victime
+Camouflage|cacher,couleur,invisible,caméléon,armée
+Fourrure|poils,douce,animal,chaude,caresser
+Plume|oiseau,légère,oreiller,voler,écrire
+Bec|oiseau,picorer,pointu,bouche,canard
+Griffe|pointue,chat,oiseau,griffer,patte
+Patte|chien,chat,pied,coussinet,empreinte
+Nageoire|poisson,nager,requin,dos,dorsale
+Trompe|éléphant,nez,longue,attraper,eau
+Branchies|poisson,respirer,eau,côté,oxygène
+Antennes|escargot,insecte,tête,sentir,télévision
+Cocon|chenille,papillon,soie,tisser,envelopper

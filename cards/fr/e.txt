@@ -47,3 +47,307 @@ Croissant|beurre,boulangerie,matin,feuilleté,viennoiserie
 Baguette|pain,boulangerie,longue,croûte,bras
 Raclette|fromage,fondu,pommes de terre,hiver,appareil
 Vin|raisin,rouge,blanc,bouteille,bouchon|ye
+Lasagnes|pâtes,couches,Italie,viande,four
+Hot-dog|saucisse,pain,moutarde,Amérique,ketchup
+Saucisse|porc,griller,barbecue,merguez,purée
+Gaufre|fer,pâte,carrés,sucre,Belgique
+Muesli|matin,lait,flocons,bol,noix
+Bretzel|nœud,sel,Alsace,torsadé,apéritif
+Yaourt|lait,pot,cuillère,fruits,nature
+Œufs brouillés|poêle,matin,remuer,jaune,toast
+Œuf au plat|poêle,jaune,matin,blanc,huile
+Ragoût|cocotte,viande,légumes,mijoter,hiver|jye
+Purée|pommes de terre,beurre,écraser,jambon,lisse
+Pâtes|Italie,bouillir,eau,sauce,formes
+Chou rouge|violet,légume,salade,hiver,cuit|jye
+Concombre|vert,salade,long,frais,rondelles
+Poivron|légume,rouge,vert,jaune,croquant
+Ail|gousse,odeur,vampire,fort,haleine
+Brocoli|vert,légume,bouquets,sain,arbre
+Épinards|verts,Popeye,fer,feuilles,sains
+Maïs|jaune,épi,grains,boîte,champ
+Petits pois|verts,ronds,cosse,carottes,boîte
+Citrouille|orange,Halloween,soupe,automne,sculpter
+Cerise|rouge,noyau,queue,arbre,clafoutis
+Orange|jus,vitamine,éplucher,fruit,couleur
+Pastèque|verte,rouge,pépins,été,juteuse
+Ananas|jaune,piquant,Hawaï,boîte,tropical
+Raisin|vin,vigne,vert,grappe,sec
+Noix de coco|palmier,dure,lait,brune,coque
+Framboise|rouge,baie,buisson,sucrée,tarte
+Kiwi|vert,Nouvelle-Zélande,poilu,brun,oiseau
+Mangue|jaune,tropicale,sucrée,noyau,exotique|jye
+Noix|casser,coquille,écureuil,dure,cerneau
+Cacahuète|beurre,coque,salée,apéritif,allergie
+Pâte à tartiner|pot,tartine,noisette,chocolat,couteau
+Ketchup|tomate,rouge,frites,bouteille,sauce
+Moutarde|jaune,forte,saucisse,pot,Dijon
+Mayonnaise|blanche,frites,sauce,œuf,tube
+Sel|assaisonner,blanc,mer,salière,poivre
+Poivre|épice,assaisonner,moulin,noir,éternuer
+Sucre|doux,blanc,morceau,café,dents
+Farine|blanche,gâteau,poudre,moulin,blé
+Pièce montée|choux,mariage,caramel,étages,fête
+Muffin|cuire,moule,myrtille,papier,gâteau
+Beignet|rond,frit,sucre,confiture,carnaval
+Pain d’épices|Noël,miel,Alsace,bonhomme,gâteau
+Crème anglaise|jaune,vanille,dessert,verser,île flottante
+Réglisse|noire,bonbon,rouleau,bâton,sucrée
+Nachos|maïs,fromage,cinéma,sauce,triangles
+Guimauve|blanche,moelleuse,feu de camp,sucrée,griller
+Chocolat chaud|cacao,lait,boire,hiver,tasse
+Jus de fruits|pomme,orange,brique,boire,verre
+Sirop|menthe,grenadine,eau,sucré,diluer
+Cola|brun,caféine,sucre,canette,bulles
+Thé glacé|froid,pêche,citron,sucré,bouteille
+Boisson énergisante|canette,caféine,réveiller,sucre,ailes|jye
+Smoothie|fruits,mixeur,sain,boire,épais
+Milk-shake|paille,fraise,gobelet,crémeux,vanille
+Gourde|boire,école,remplir,bouchon,sac
+Boîte à goûter|école,récré,couvercle,gâteaux,cartable
+Déjeuner|midi,repas,cantine,faim,pause
+Dîner|soir,repas,famille,table,nuit
+Dessert|sucré,fin,repas,fromage,gâteau
+Fondue|fromage,Savoie,pique,caquelon,tremper|jye
+Buffet|se servir,choix,hôtel,assiette,volonté|jye
+Restaurant|manger,serveur,carte,commander,table
+Menu|restaurant,commander,plats,prix,entrée
+Serveur|restaurant,servir,pourboire,commande,plateau
+Pourboire|serveur,restaurant,pièces,merci,supplément|jye
+Restauration rapide|vite,burger,frites,gras,emporter
+Friterie|frites,baraque,nord,cornet,sauce
+Boulangerie|pain,croissants,gâteaux,matin,four
+Glacier ambulant|camion,été,cornet,musique,plage
+Livre de cuisine|recettes,lire,ingrédients,photos,chef
+Plaque de cuisson|cuire,feu,casserole,chaude,cuisine
+Poêle|frire,feu,manche,huile,œufs
+Casserole|couvercle,feu,eau,pâtes,bouillir
+Cuillère|soupe,couverts,ronde,dessert,remuer
+Couteau|couper,tranchant,couverts,lame,fourchette
+Assiette|ronde,manger,porcelaine,plate,creuse
+Tasse|anse,café,boire,thé,soucoupe
+Serviette de table|bouche,essuyer,papier,plier,rond
+Végétarien|viande,légumes,animaux,sans,manger|jye
+Végan|animal,lait,viande,végétal,sans|jye
+Allergie|noix,réaction,boutons,rhume des foins,éternuer|jye
+Faim|ventre,gargouiller,manger,vide,creux
+Soif|boire,sec,eau,gorge,désert
+Tofu|soja,végétal,blanc,Asie,bloc|jye
+Ramen|Japon,nouilles,soupe,bouillon,bol|jye
+Burrito|Mexique,galette,haricots,rouler,tortilla|jye
+Falafel|pois chiches,boulettes,frit,pita,végétarien|jye
+Tiramisu|Italie,dessert,café,mascarpone,biscuits|jye
+Poisson pané|chapelure,colin,surgelé,bâtonnets,enfants
+Choux de Bruxelles|verts,petits,amers,légume,Belgique
+Chou-fleur|blanc,légume,bouquets,gratin,tête
+Radis|rouge,rond,piquant,beurre,croquer
+Betterave|violette,racine,tacher,légume,rouge|ye
+Courgette|verte,longue,légume,ratatouille,jardin|jye
+Aubergine|violette,légume,moussaka,brillante,ratatouille|ye
+Olive|verte,noire,huile,noyau,Méditerranée|jye
+Basilic|vert,herbe,pesto,tomate,Italie|jye
+Persil|vert,herbe,frisé,décorer,hacher|jye
+Cannelle|épice,brune,Noël,bâton,pomme
+Vanille|gousse,glace,crème,sucrée,arôme
+Crème fraîche|épaisse,blanche,pot,sauce,Normandie
+Levure|pâte,gonfler,cuire,pain,sachet|jye
+Pain|tranche,boulanger,croûte,mie,miche
+Crumble aux pommes|dessert,four,pâte,miettes,chaud
+Riz au lait|sucré,chaud,vanille,dessert,crémeux
+Compote|pommes,sucrée,purée,pot,dessert
+Galette de pommes de terre|râpée,frite,croustillante,poêle,rösti
+Vin chaud|Noël,rouge,épices,marché,cannelle|ye
+Bière|houblon,mousse,pression,bar,demi|ye
+Cocktail|ombrelle,mélanger,bar,paille,coloré|ye
+Eau du robinet|boire,gratuite,cuisine,carafe,claire
+Glaçon|froid,gelé,verre,boisson,tinter
+Pizza surgelée|four,congélateur,rapide,carton,chorizo
+Plat préparé|micro-ondes,rapide,barquette,réchauffer,industriel|jye
+Cantine|école,plateau,queue,midi,self
+Barre chocolatée|sucrée,goûter,emballage,encas,distributeur
+Œuf de Pâques|chocolat,chasse,cloches,jardin,printemps
+Gâteau d’anniversaire|bougies,souffler,vœu,fête,parts
+Omelette|œufs,poêle,garnie,plier,baveuse
+Boulette de viande|hachée,ronde,sauce,spaghettis,Suède
+Poulet rôti|four,dimanche,croustillant,frites,marché
+Nuggets de poulet|panés,frits,tremper,morceaux,enfants
+Saucisson|sec,tranches,apéritif,porc,couteau
+Jambon|cochon,tranche,sandwich,rose,beurre
+Lardons|cochon,poêle,quiche,petits,fumés
+Pâté|tartiner,pain,foie,entrée,terrine|ye
+Salade de pommes de terre|mayonnaise,froide,barbecue,cornichons,saladier
+Carottes râpées|orange,entrée,vinaigrette,cantine,crues
+Pommes de terre sautées|poêle,dorées,beurre,rondelles,croustillantes
+Gratin dauphinois|pommes de terre,crème,four,lait,Grenoble
+Quiche lorraine|lardons,œufs,pâte,crème,tarte
+Ratatouille|légumes,Provence,courgette,aubergine,tomate
+Bœuf bourguignon|viande,vin,carottes,mijoter,Bourgogne|jye
+Pot-au-feu|bœuf,légumes,bouillon,hiver,poireau|jye
+Cassoulet|haricots,saucisse,Toulouse,canard,plat|jye
+Choucroute|chou,saucisses,Alsace,lard,pommes de terre|jye
+Tartiflette|reblochon,pommes de terre,lardons,Savoie,hiver
+Croque-monsieur|jambon,fromage,pain de mie,grillé,béchamel
+Hachis parmentier|purée,viande,four,hachée,gratiné
+Blanquette de veau|sauce,blanche,riz,champignons,mijoter|jye
+Moules-frites|coquillages,nord,marmite,Belgique,braderie
+Steak-frites|viande,bistrot,saignant,pommes,brasserie
+Escargots|coquille,ail,persil,Bourgogne,beurre|jye
+Soupe à l’oignon|gratinée,fromage,croûtons,bol,hiver
+Soupe de tomates|rouge,brique,crème,basilic,bol
+Bouillon de poule|malade,vermicelles,rhume,bol,chaud
+Risotto|riz,Italie,remuer,crémeux,bouillon
+Paella|Espagne,riz,fruits de mer,poêle,jaune
+Raviolis|pâtes,farcis,Italie,carrés,boîte
+Pesto|basilic,vert,pâtes,pignons,pot
+Bolognaise|viande hachée,tomate,spaghettis,sauce,Italie
+Mozzarella|fromage,blanche,boule,pizza,Italie
+Parmesan|fromage,râper,dur,Italie,pâtes
+Feta|fromage,grec,salée,cubes,salade
+Camembert|fromage,Normandie,rond,boîte,coulant
+Roquefort|fromage,bleu,brebis,fort,Aveyron|jye
+Comté|fromage,Jura,meule,fruité,vache
+Fromage de chèvre|bûche,crottin,blanc,salade,chaud
+Fromage à tartiner|blanc,pain,doux,barquette,ail
+Houmous|pois chiches,tremper,pita,sésame,purée
+Couscous|semoule,Maghreb,légumes,merguez,bouillon
+Curry|Inde,épicé,riz,jaune,sauce
+Nem|frit,Vietnam,croustillant,menthe,entrée
+Wasabi|vert,piquant,sushi,Japon,pâte|jye
+Sauce soja|foncée,salée,Asie,sushi,bouteille
+Taco|Mexique,coque,viande,croquant,garni
+Guacamole|avocat,sauce,Mexique,vert,citron|jye
+Chili con carne|haricots,viande,épicé,Mexique,riz
+Bagel|trou,petit pain,New York,rond,garni
+Wrap|rouler,galette,garni,main,tortilla
+Pain complet|foncé,sain,graines,tranche,miche
+Pain de mie|tranches,carré,mou,toast,sachet
+Biscotte|sèche,matin,beurre,casser,croquante
+Pain perdu|rassis,œufs,lait,poêle,sucre
+Quatre-quarts|gâteau,beurre,Bretagne,moule,goûter
+Cheesecake|fromage,biscuit,crémeux,New York,dessert
+Tarte aux pommes|pâte,four,fruits,part,compote
+Tarte Tatin|pommes,caramel,renversée,sœurs,chaude
+Forêt-noire|cerises,chocolat,chantilly,Allemagne,gâteau|jye
+Brownie|chocolat,Amérique,fondant,carré,noix
+Cupcake|glaçage,petit,caissette,décoré,gâteau
+Profiterole|chou,glace,chocolat chaud,dessert,vanille|jye
+Éclair au chocolat|pâtisserie,long,chou,crème,glaçage
+Macaron|rond,coloré,amande,ganache,pâtisserie
+Madeleine|coquille,bosse,goûter,Proust,moelleuse
+Pain au chocolat|viennoiserie,barres,boulangerie,matin,chocolatine
+Chausson aux pommes|feuilleté,compote,boulangerie,goûter,demi-lune
+Galette des rois|fève,janvier,frangipane,couronne,Épiphanie
+Bûche de Noël|dessert,décembre,roulé,crème,réveillon
+Crème brûlée|caramel,croûte,vanille,dessert,chalumeau
+Mousse au chocolat|dessert,aérienne,œufs,cuillère,noire
+Île flottante|blancs,neige,crème anglaise,caramel,dessert
+Clafoutis|cerises,gâteau,four,Limousin,noyaux
+Far breton|pruneaux,Bretagne,gâteau,dense,four
+Sablé|biscuit,beurre,Bretagne,rond,friable
+Pâte d’amande|amandes,sucrée,colorée,fruits,modeler
+Caramel|sucre,brun,mou,beurre salé,coller
+Boîte de chocolats|cadeau,assortiment,fourrés,ruban,Noël
+Sucre d’orge|Noël,rouge,blanc,rayures,sucer
+Glace à l’eau|bâton,lécher,été,couler,gelée
+Gelée|trembler,fruits,moule,gélatine,anglais
+Salade de fruits|coupés,colorée,saladier,sains,mélangés
+Poire|fruit,arbre,verte,juteuse,forme
+Prune|fruit,violette,noyau,arbre,pruneau
+Abricot|orange,noyau,fruit,confiture,sec
+Clémentine|orange,éplucher,hiver,quartiers,Corse
+Pamplemousse|amer,rose,agrume,matin,moitié
+Citron vert|acide,cocktail,petit,agrume,tropical
+Grenade|graines,rouge,juteuse,couper,tacher|jye
+Figue|fruit,sucrée,Méditerranée,feuille,sèche|jye
+Datte|palmier,sucrée,sèche,brune,collante|jye
+Raisin sec|grappe,gâteau,ridé,petit,brun
+Cassis|noir,baie,sirop,buisson,kir
+Mûre|noire,ronces,buisson,été,cueillir
+Myrtille|bleue,petite,muffin,baie,tarte
+Rhubarbe|tiges,acide,rose,tarte,compote
+Melon|orange,sucré,jambon,pépins,Cavaillon
+Fruit de la passion|graines,acide,jus,tropical,violet|jye
+Asperge|verte,blanche,pointes,printemps,botte|jye
+Poireau|vert,blanc,soupe,vinaigrette,légume
+Céleri|branches,croquant,vert,soupe,rave
+Chou frisé|vert,feuilles,sain,hiver,légume|jye
+Patate douce|orange,frites,racine,légume,sucrée
+Gingembre|piquant,racine,infusion,biscuit,frais
+Piment|fort,rouge,brûler,Espelette,Mexique
+Haricots verts|cosses,longs,légume,beurre,équeuter
+Lentilles|légumes secs,petites,rondes,vertes,Puy|jye
+Pois chiches|houmous,falafel,ronds,légumes secs,boîte|jye
+Noisette|buisson,brune,casser,écureuil,chocolat
+Amande|fruit sec,effilée,lait,frangipane,gâteau
+Pistache|verte,coque,casser,glace,salée
+Sésame|graines,pain,huile,petit,ouvre-toi
+Ciboulette|verte,herbe,ciseler,oignon,fromage blanc|jye
+Menthe|fraîche,verte,thé,sirop,feuilles
+Origan|pizza,herbe,Italie,séché,saupoudrer|jye
+Romarin|aiguilles,herbe,agneau,Provence,brin|jye
+Herbes de Provence|thym,romarin,grillades,sud,séchées
+Noix de muscade|râper,épice,dure,brune,purée|jye
+Vinaigre|acide,salade,huile,bouteille,cornichons
+Huile d’olive|Italie,bouteille,salade,cuire,verte
+Margarine|beurre,végétale,tartiner,barquette,gras
+Sirop d’érable|Canada,crêpes,sucré,arbre,collant
+Sucre glace|blanc,fin,saupoudrer,gâteau,poudre
+Levure chimique|sachet,gâteau,gonfler,blanche,rose
+Chapelure|panure,œuf,dorée,poisson,croquant
+Eau gazeuse|bulles,bouteille,pétillante,plate,minérale
+Jus d’orange|matin,vitamine,presser,brique,verre
+Diabolo|limonade,sirop,menthe,bar,enfants
+Panaché|bière,limonade,mélange,été,terrasse|ye
+Cidre|pommes,Bretagne,bolée,crêpes,Normandie|ye
+Champagne|bulles,bouchon,cher,trinquer,fête|ye
+Expresso|petit,fort,Italie,tasse,serré|jye
+Cappuccino|mousse,Italie,chocolat,tasse,café|jye
+Café au lait|bol,matin,tremper,crème,grand|jye
+Café glacé|froid,été,verre,paille,glaçons|jye
+Grain de café|torréfier,brun,moudre,plante,caféine|jye
+Tisane|verveine,calme,plantes,sachet,soir
+Thé à la menthe|feuilles,Maroc,sucré,théière,verre
+Lait d’avoine|végétal,sans lactose,céréale,café,alternative|jye
+Boisson protéinée|salle de sport,poudre,muscles,secouer,shaker|jye
+Couverts|couteau,fourchette,cuillère,tiroir,manger
+Vaisselle|assiettes,tasses,laver,porcelaine,placard
+Bol|rond,salade,creux,céréales,soupe
+Verre à pied|vin,trinquer,tinter,fin,rouge|jye
+Cafetière|filtre,grains,matin,bouton,cuisine
+Mixeur|mixer,smoothie,lames,bruit,purée
+Friteuse|huile,frites,chaude,panier,croustillant
+Minuteur|minutes,sonner,cuire,œuf,temps
+Maniques|chaud,tenir,cuisine,four,mains
+Tablier|cuisine,cuisiner,nouer,sale,tissu
+Cuillère en bois|remuer,casserole,manche,soupe,spatule
+Spatule|retourner,crêpe,plate,poêle,manche
+Louche|servir,creuse,soupe,manche,marmite
+Économe|pommes de terre,éplucher,lame,carottes,fin
+Râpe|fromage,râper,trous,coupante,carottes
+Presse-ail|gousse,presser,écraser,trous,cuisine
+Salière|trous,table,assaisonner,poivrière,secouer
+Moulin à poivre|tourner,moudre,grains,assaisonner,serveur
+Corbeille à pain|table,tranches,osier,repas,restaurant
+Plateau|porter,cantine,serveur,plat,verres
+Garde-manger|nourriture,étagères,conserves,stocker,placard
+Congélateur|glace,froid,surgelés,petits pois,coffre
+Date de péremption|périmé,emballage,jour,mauvais,étiquette
+Surgelés|congélateur,supermarché,décongeler,froid,sachets
+Boîte de conserve|métal,conserver,ouvrir,haricots,stocker
+Entrée|début,menu,restaurant,petite,crudités
+Plat principal|menu,milieu,restaurant,résistance,viande
+Accompagnement|riz,frites,légumes,avec,à côté
+Rab|encore,assiette,faim,cantine,deuxième
+Drive|voiture,vitre,commander,burger,borne
+Réservation|table,restaurant,téléphone,heure,personnes
+Bonnes manières|se tenir,coudes,mâcher,poli,couverts
+Calories|compter,énergie,chiffre,brûler,régime|jye
+Vitamines|sain,fruits,lettres,comprimés,orange
+Régime|maigrir,moins,calories,sain,équilibré|jye
+Sans gluten|blé,céréale,intolérance,pain,éviter|jye
+Brunch|tard,matin,midi,dimanche,week-end|jye
+Fringale|soudaine,chocolat,appétit,envie,grignoter
+Plat préféré|meilleur,goût,envie,anniversaire,adorer
+Repas de Noël|dinde,bûche,famille,réveillon,décembre
+Apéritif|avant,cacahuètes,verre,amis,olives|ye
+Bistrot|comptoir,café,patron,quartier,ardoise|ye

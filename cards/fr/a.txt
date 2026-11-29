@@ -46,3 +46,314 @@ Loyer|appartement,payer,mois,propriétaire,logement|ye
 Cabine téléphonique|pièces,appeler,rue,combiné,autrefois|e
 Annuaire|numéros,téléphone,épais,noms,chercher|e
 Machine à écrire|touches,papier,ruban,taper,lettres|ye
+Permis de conduire|voiture,examen,code,auto-école,dix-huit|jye
+Noël|décembre,cadeaux,sapin,père,réveillon
+Argent de poche|parents,semaine,économiser,euros,tirelire
+Kebab|viande,pain,broche,sauce,frites
+Passage piéton|bandes,route,traverser,voitures,blanc
+Montagnes russes|parc,looping,vitesse,crier,manège
+Écouteurs|musique,oreilles,écouter,fil,casque
+Lunettes de soleil|yeux,été,sombre,verres,porter
+Sushi|Japon,riz,poisson,cru,baguettes
+Thé aux perles|billes,boisson,paille,tapioca,sucré
+Refuge animalier|chiens,chats,adopter,abandonné,recueillir
+Lave-vaisselle|assiettes,pastilles,cuisine,propre,remplir
+Four|cuisine,chaud,cuire,plaque,degrés
+Sèche-cheveux|sécher,chaud,souffler,salle de bain,coiffure
+Fer à repasser|linge,plat,chaud,plis,vapeur
+Ampoule|lampe,visser,lumière,idée,briller
+Lampe de poche|lumière,noir,pile,éclairer,main
+Allumette|feu,frotter,boîte,bois,flamme
+Briquet|flamme,gaz,bougie,clic,étincelle
+Couette|lit,dormir,chaud,housse,plumes
+Canapé|assis,salon,coussins,confortable,sofa
+Tapis|sol,doux,salon,volant,aspirateur
+Rideau|fenêtre,tissu,tirer,sombre,tringle
+Grenier|toit,cartons,poussière,combles,trappe
+Cave|sombre,sous-sol,frais,escalier,vin
+Garage|voiture,garer,porte,outils,maison
+Balcon|dehors,appartement,rambarde,plantes,étage
+Poignée de porte|ouvrir,pousser,main,tourner,entrée
+Baignoire|eau,allongé,mousse,bain,bouchon
+Douche|eau,laver,jet,shampooing,rideau
+Serviette de bain|sécher,mouillé,éponge,plage,salle de bain
+Savon|laver,mains,mousse,propre,glissant
+Dentifrice|tube,brosse,menthe,presser,blanc
+Papier toilette|rouleau,toilettes,doux,essuyer,feuilles
+Poubelle|déchets,jeter,couvercle,sac,vider
+Balai|balayer,sol,manche,sorcière,poils
+Marteau|clou,taper,outil,manche,frapper
+Tournevis|tourner,outil,vis,cruciforme,manche
+Scie|bois,couper,dents,outil,lame
+Perceuse|trou,mur,bruit,mèche,outil
+Échelle|barreaux,monter,grimper,haut,malheur
+Ciseaux|couper,papier,lames,pointu,bricolage
+Ruban adhésif|rouleau,coller,transparent,colis,scotch
+Trombone|papier,fil,attacher,tordre,bureau
+Montre|heure,poignet,aiguilles,porter,tic-tac
+Timbre|courrier,coller,enveloppe,collection,lettre
+Carte bancaire|payer,plastique,banque,puce,code|jye
+Ticket de caisse|magasin,prix,papier,preuve,courses
+Chariot|supermarché,pousser,jeton,roues,courses
+Jean|pantalon,bleu,toile,poches,jambes
+Sweat à capuche|pull,chaud,tête,cordon,poche
+Baskets|chaussures,pieds,sport,lacets,courir
+Bottes de pluie|flaques,caoutchouc,pieds,boue,imperméable
+Gants|mains,hiver,chaud,doigts,froid
+Écharpe|cou,hiver,chaud,enrouler,laine
+Bonnet|tête,hiver,chaud,laine,oreilles
+Imperméable|mouillé,capuche,pluie,porter,veste
+Maillot de bain|nager,plage,été,piscine,mouillé
+Pyjama|lit,nuit,porter,dormir,douillet
+Cravate|cou,costume,nœud,chemise,élégant
+Fermeture éclair|veste,fermer,dents,tirer,coincé
+Bouton|chemise,rond,trou,coudre,fermer
+Lunettes|yeux,voir,verres,nez,monture
+Appareil dentaire|dents,bagues,droit,orthodontiste,métal
+Pansement|plaie,coller,sang,genou,bobo
+Sirop pour la toux|malade,cuillère,rhume,sucré,médicament
+Hoquet|hic,respirer,peur,eau,arrêter
+Chair de poule|froid,poils,bras,peur,frisson
+Courbatures|sport,douleur,lendemain,jambes,muscles
+Taches de rousseur|visage,points,soleil,roux,nez
+Empreinte digitale|police,lignes,unique,doigt,déverrouiller
+Coude|bras,articulation,plier,cogner,genou
+Nombril|ventre,naissance,trou,cordon,milieu
+Cils|yeux,poils,mascara,battre,paupière
+Squelette|os,corps,Halloween,crâne,côtes
+Sortie de secours|vert,panneau,évacuer,incendie,porte
+Extincteur|rouge,flammes,mousse,pulvériser,mur
+Détecteur de fumée|biper,plafond,incendie,pile,alarme
+Trousse de secours|boîte,pansements,urgence,bandages,voiture
+Ambulance|sirène,urgence,hôpital,brancard,blessé
+Gyrophare|police,sirène,bleu,toit,clignoter
+Panne de courant|noir,bougies,électricité,fusible,lumière
+Météo|demain,pluie,soleil,télévision,degrés
+Saisons|printemps,été,automne,hiver,quatre
+Lever du soleil|matin,tôt,est,ciel,aube
+Minuit|douze,horloge,nuit,sombre,Cendrillon
+Changement d’heure|montre,avancer,reculer,été,hiver|jye
+Panneau solaire|soleil,électricité,toit,énergie,courant|jye
+Éolienne|électricité,tourner,pales,vent,haute
+Assemblée nationale|députés,Paris,politique,lois,hémicycle|jye
+Élection|voter,bulletin,urne,parti,isoloir|jye
+Impôts|État,argent,payer,déclaration,fisc|ye
+Bail|appartement,signer,propriétaire,caution,contrat|ye
+Intérêts|banque,argent,pour cent,épargne,crédit|ye
+Assurance|dégâts,cotisation,couvrir,sinistre,contrat|ye
+Retraite|âgé,argent,travail,pension,cotiser|ye
+Cassette vidéo|rembobiner,magnétoscope,film,bande,location|e
+Cadran téléphonique|tourner,doigt,trous,ancien,numéros|e
+Fax|papier,téléphone,envoyer,bureau,bip|e
+Franc|monnaie,ancien,euro,centimes,pièces|e
+Minitel|écran,téléphone,ancien,clavier,trois six quinze|e
+Rétroprojecteur|transparent,école,mur,feutre,lumière|ye
+Corde à linge|étendre,pinces,sécher,jardin,fil
+Pince à linge|étendre,fil,pincer,bois,sécher
+Panier à linge|vêtements,sale,porter,lessive,tas
+Cintre|suspendre,armoire,chemise,crochet,penderie
+Machine à coudre|tissu,fil,aiguille,pédale,point
+Épingle à nourrice|piquer,tissu,fermer,couche,métal
+Épingle|tête,piquer,coudre,pointue,pelote
+Couverture|chaud,canapé,laine,couvrir,plaid
+Matelas|lit,allongé,dormir,ressorts,moelleux
+Table de nuit|lit,lampe,réveil,à côté,tiroir
+Tiroir|tirer,commode,chaussettes,meuble,ranger
+Étagère|livres,mur,planche,ranger,poser
+Bureau|travail,devoirs,chaise,ordinateur,table
+Lampadaire|lumière,salon,abat-jour,pied,coin
+Interrupteur|mur,appuyer,lampe,noir,allumer
+Rallonge|prise,électricité,longue,enrouleur,brancher
+Radiateur|chaud,hiver,chauffage,tuyaux,thermostat
+Cheminée|feu,bûches,conduit,salon,père Noël
+Ventilateur|air,tourner,été,frais,pales
+Climatisation|frais,été,air,voiture,chaleur
+Rebord de fenêtre|pot,fleurs,vitre,assis,appui
+Volets|fenêtre,fermer,sombre,bois,matin
+Paillasson|porte,chaussures,essuyer,bienvenue,entrée
+Meuble à chaussures|entrée,bottes,paires,ranger,couloir
+Portemanteau|vestes,entrée,crochets,suspendre,couloir
+Serrure|clé,verrou,cambrioleur,porte,fermer
+Enveloppe|courrier,papier,cacheter,adresse,timbre
+Colis|carton,poste,envoyer,déballer,livreur
+Papier cadeau|emballer,coloré,ruban,anniversaire,rouleau
+Ballon de baudruche|gonfler,éclater,coloré,hélium,fête
+Confettis|colorés,lancer,carnaval,papier,petits
+Cierge magique|étincelles,gâteau,allumer,tenir,bâton
+Feu d’artifice|quatorze juillet,fusées,ciel,boum,couleurs
+Couronne de l’Avent|bougies,quatre,sapin,dimanche,décembre
+Arrosoir|eau,fleurs,jardin,pomme,plantes
+Tondeuse|herbe,jardin,couper,moteur,bruit
+Brouette|roue,jardin,pousser,terre,poignées
+Tuyau d’arrosage|eau,arroser,pelouse,long,enrouler
+Pelle|creuser,terre,sable,manche,trou
+Râteau|feuilles,jardin,dents,automne,ramasser
+Mètre ruban|mesurer,dérouler,centimètres,bricoleur,jaune
+Niveau à bulle|droit,horizontal,bricoleur,tableau,penché
+Vis|tourner,filetage,métal,cheville,serrer
+Clou|marteau,mur,pointu,doigt,tableau
+Pince|serrer,outil,pincer,fil,tirer
+Boîte à outils|marteau,clé,vis,réparer,caisse
+Colle forte|tube,rapide,doigts,coller,cassé
+Pinceau|peindre,couleur,poils,mur,artiste
+Papier peint|mur,coller,motif,rouleau,poser
+Lavette|essuyer,mouillé,propre,cuisine,essorer
+Serpillière|sol,mouillé,seau,propre,laver
+Liquide vaisselle|assiettes,mousse,évier,bouteille,graisse
+Éponge|eau,absorber,trous,vaisselle,jaune
+Bonde|eau,évier,bouché,tuyau,écoulement
+Robinet|tourner,goutte,évier,chaud,froid
+Lavabo|mains,salle de bain,robinet,miroir,dents
+Toilettes|chasse,assis,cuvette,petit coin,lunette
+Peigne|cheveux,dents,coiffer,brosse,raie
+Brosse à cheveux|démêler,nœuds,poils,queue de cheval,lisse
+Rasoir|barbe,lame,mousse,lisse,jambes
+Coupe-ongles|doigts,couper,petit,orteils,pince
+Déodorant|aisselles,spray,transpiration,odeur,bombe
+Parfum|odeur,flacon,vaporiser,cher,cou
+Rouge à lèvres|bouche,maquillage,couleur,bisou,tube
+Coton-tige|oreilles,nettoyer,blanc,bâtonnet,doux
+Mouchoir|nez,moucher,rhume,papier,pleurer
+Bouillotte|chaud,mal de ventre,caoutchouc,lit,eau
+Thermos|chaud,thé,café,voyage,bouchon
+Ouvre-boîte|conserve,métal,tourner,ouvrir,cuisine
+Tire-bouchon|bouteille,vin,tourner,ouvrir,liège|jye
+Rouleau à pâtisserie|pâte,étaler,gâteau,tarte,bois
+Fouet|battre,crème,œufs,fils,cuisine
+Passoire|trous,pâtes,égoutter,eau,farine
+Balance de cuisine|peser,grammes,gâteau,farine,ingrédients
+Planche à découper|couteau,bois,légumes,cuisine,trancher
+Papier d’aluminium|argenté,emballer,rouleau,brillant,sandwich
+Film alimentaire|transparent,couvrir,rouleau,coller,restes
+Bocal|couvercle,verre,confiture,conserver,vide
+Nappe|tissu,table,taches,carreaux,étendre
+Dessous de verre|table,tasse,rond,trace,carton
+Chaussettes|pieds,paire,trou,chaussures,dépareillées
+Slip|sous-vêtement,dessous,fesses,porter,caleçon
+Ceinture|pantalon,boucle,cuir,trous,serrer
+Bretelles|épaules,pantalon,pinces,élastique,tenir
+Lacets|chaussures,nouer,boucle,nœud,défaits
+Tongs|été,orteils,plage,chaussures,claquer
+Pantoufles|intérieur,pieds,chaud,chaussons,douillet
+Sac à main|épaule,bandoulière,cuir,porter,affaires
+Boucle d’oreille|bijou,trou,lobe,percer,pendant
+Collier|bijou,pendentif,or,cou,perles
+Alliance|mariage,doigt,or,marié,échanger|jye
+Peignoir|éponge,douche,ceinture,hôtel,douillet
+Lentilles de contact|yeux,voir,mettre,lunettes,souples|jye
+Appareil auditif|oreille,entendre,petit,pile,son
+Fauteuil roulant|assis,roues,pousser,marcher,rampe
+Béquilles|jambe,cassée,appui,sautiller,plâtre
+Plâtre|cassé,bras,dur,blanc,signer
+Piqûre|aiguille,médecin,vaccin,seringue,peur
+Comprimé|avaler,médicament,eau,mal de tête,boîte
+Spray nasal|rhume,vaporiser,bouché,dégager,nez
+Insolation|tête,chaleur,chapeau,vertige,été|jye
+Rhume|nez,couler,mouchoir,éternuer,malade
+Fièvre|température,chaud,malade,front,thermomètre
+Bleu|coup,peau,violet,mal,bosse
+Dent qui bouge|lait,souris,tirer,trou,enfant
+Dent de sagesse|fond,arracher,tard,mâchoire,opération|jye
+Battement de cœur|pouls,taper,poitrine,vite,sang
+Poumons|respirer,air,poitrine,oxygène,fumer
+Cerveau|penser,tête,gris,intelligent,nerfs
+Estomac|ventre,digérer,gargouiller,nourriture,acide
+Colonne vertébrale|dos,os,droit,disque,cou
+Ongle|couper,ronger,vernis,main,pousser
+Langue|bouche,goût,tirer,lécher,rose
+Sourcil|poils,front,épiler,lever,arc
+Ombre|soleil,sombre,lumière,suivre,silhouette
+Écho|montagne,crier,retour,son,répéter
+Reflet|miroir,vitre,eau,regarder,pareil
+Aimant|attirer,fer,frigo,pôles,métal
+Loupe|grossir,verre,détective,petit,manche
+Microscope|grossir,laboratoire,minuscule,cellules,lentille
+Jumelles|loin,regarder,oiseaux,grossir,deux
+Télescope|étoiles,regarder,espace,tube,grossir
+Thermomètre|température,degrés,mesurer,mercure,chaud
+Sablier|temps,couler,retourner,sable,minutes
+Chronomètre|temps,mesurer,secondes,sport,appuyer
+Cadran solaire|ombre,heure,jardin,tige,ancien
+Gravité|tomber,Terre,attirer,Newton,pomme
+Oxygène|respirer,air,gaz,arbres,poumons
+Électricité|courant,foudre,prise,tension,câble|jye
+Atome|petit,noyau,particule,centrale,physique|jye
+Vitesse de la lumière|rapide,Einstein,seconde,kilomètres,espace|jye
+Évolution|Darwin,singe,développer,espèces,millions|jye
+Préhistoire|grotte,mammouth,silex,autrefois,feu
+Moyen Âge|chevaliers,châteaux,rois,peste,autrefois
+Romains|empire,légion,latin,Gaulois,César
+Hiéroglyphes|Égypte,écriture,signes,images,pharaon
+Mur de Berlin|séparé,Allemagne,frontière,chute,quatre-vingt-neuf|jye
+Révolution française|Bastille,dix-sept cent,roi,guillotine,quatorze juillet|jye
+Premier pas sur la Lune|Apollo,Armstrong,soixante-neuf,fusée,astronaute|jye
+Imprimerie|Gutenberg,lettres,livres,Bible,invention|jye
+Alphabet|lettres,ABC,vingt-six,ordre,apprendre
+Langue étrangère|anglais,apprendre,vocabulaire,voyage,traduire
+Dictionnaire|chercher,définition,alphabétique,langue,épais
+Encyclopédie|chercher,savoir,volumes,alphabétique,connaissances
+Journal|lire,papier,nouvelles,quotidien,articles
+Mots croisés|cases,lettres,horizontal,vertical,définitions
+Sudoku|chiffres,cases,neuf,logique,Japon
+Pour cent|cent,part,réduction,signe,maths
+Fraction|numérateur,dénominateur,barre,diviser,moitié|jye
+Triangle|coins,côtés,forme,trois,géométrie
+Cercle|rond,forme,centre,rayon,compas
+Carré|quatre,coins,égaux,côtés,forme
+Infini|fin,nombre,couché,huit,toujours|jye
+Douzaine|douze,œufs,quantité,huîtres,nombre
+Kilomètre|distance,mille,mètres,loin,route
+Siècle|cent,ans,temps,long,histoire
+Week-end|samedi,dimanche,repos,grasse matinée,deux
+Jour férié|repos,école,fermé,calendrier,pont
+Hier|jour,avant,aujourd’hui,passé,demain
+Futur|tard,demain,années,venir,passé
+Pièce de monnaie|argent,ronde,métal,pile,face
+Billet de banque|papier,euros,argent,payer,portefeuille
+Relevé de compte|banque,argent,liste,opérations,mensuel|ye
+Réduction|moins cher,pour cent,offre,économiser,prix
+Bonne affaire|pas cher,offre,soldes,acheter,chance|jye
+Remboursement|rendre,ticket,magasin,argent,défectueux|jye
+Carte d’identité|photo,nom,montrer,âge,papiers
+Signature|nom,écrire,stylo,contrat,autographe
+Code postal|cinq,chiffres,adresse,ville,courrier
+Numéro de rue|adresse,porte,plaque,chiffres,maison
+Appel d’urgence|secours,composer,pompiers,accident,quinze
+Premiers secours|accident,bandage,sauver,formation,massage cardiaque|jye
+Panneau de signalisation|route,rouge,priorité,stop,règles
+Casque de vélo|tête,protéger,chute,sangle,rouler
+Amende|voiture,stationnement,pare-brise,payer,contravention|jye
+Manifestation|rue,pancartes,crier,opinion,foule|jye
+Démocratie|peuple,voter,majorité,liberté,élections|jye
+Loi|règle,État,interdit,juge,article|jye
+Union européenne|pays,Bruxelles,euro,étoiles,drapeau|jye
+Nations unies|pays,paix,New York,monde,organisation|ye
+Prix Nobel|Suède,récompense,science,paix,dynamite|jye
+Sac en plastique|courses,porter,déchet,supermarché,poignées
+Compost|jardin,déchets,terre,vers,pourrir
+Déchetterie|encombrants,vieux,jeter,trier,voiture|jye
+Voisinage|à côté,rue,habiter,maisons,quartier
+Déménagement|cartons,nouveau,camion,porter,meubles
+Colocation|partager,appartement,cuisine,étudiants,loyer|ye
+Sieste|dormir,fatigué,canapé,courte,après-midi
+Cauchemar|dormir,peur,mauvais,réveiller,rêve
+Somnambulisme|nuit,marcher,lit,endormi,bras|jye
+Ronflement|dormir,bruit,nez,fort,scier
+Bâillement|fatigué,bouche,contagieux,grand,ennui
+Éternuement|nez,à tes souhaits,atchoum,poivre,rhume
+Chatouilles|rire,pieds,doigts,aisselles,gigoter
+Rot|air,bouche,soda,impoli,bruit
+Clin d’œil|œil,paupière,rapide,complice,secret
+Croiser les doigts|chance,main,espérer,souhaiter,porter bonheur
+Poignée de main|saluer,bonjour,droite,serrer,poli
+Câlin|bras,serrer,consoler,tendresse,doudou
+Secret|dire,personne,savoir,chuchoter,garder
+Pieux mensonge|vérité,bobard,inoffensif,poli,petit|jye
+Ennui|long,bâiller,temps,attendre,rien
+Superstition|malheur,bonheur,chat noir,treize,échelle|jye
+Trèfle à quatre feuilles|chance,vert,pré,trouver,rare
+Fer à cheval|cheval,chance,porte,forgeron,métal
+Biscuit chinois|restaurant,papier,message,casser,prédiction
+Horoscope|signe,avenir,magazine,étoiles,prédiction|jye
+Signe astrologique|naissance,douze,lion,horoscope,balance|jye
+Capsule temporelle|enterrer,futur,souvenirs,ouvrir,années

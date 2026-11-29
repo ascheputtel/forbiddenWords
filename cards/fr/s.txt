@@ -49,3 +49,321 @@ Tricot|laine,aiguilles,mailles,écharpe,pull
 Brevet|collège,examen,troisième,diplôme,juin|jye
 Baccalauréat|lycée,examen,terminale,diplôme,mention|jye
 Stage|semaine,entreprise,troisième,observation,rapport|jye
+Heure de permanence|professeur,absent,collège,surveillant,étude|jye
+Skatepark|planche,rampe,figures,half-pipe,roulettes
+Interrogation surprise|note,écrire,réviser,feuille,silence
+Maths|calculs,nombres,matière,formules,équations
+Géographie|pays,cartes,matière,atlas,fleuves
+SVT|animaux,plantes,matière,cellules,corps
+Chimie|expériences,laboratoire,substances,formules,matière|jye
+Physique|forces,électricité,matière,expériences,formules|jye
+Arts plastiques|peindre,pinceau,matière,dessiner,créer
+Cours de musique|chanter,notes,matière,instruments,flûte
+Histoire|passé,matière,dates,rois,guerres
+Technologie|ordinateurs,matière,programmer,objets,atelier|jye
+EPS|gymnase,école,tenue,sport,cours
+Vocabulaire|anglais,apprendre,langue,liste,contrôle
+Gomme|effacer,crayon,erreur,frotter,blanche
+Crayon à papier|écrire,mine,tailler,gris,bois
+Stylo plume|encre,écrire,cartouche,plume,bleu
+Taille-crayon|crayon,tourner,pointe,copeaux,lame
+Règle|droite,mesurer,centimètres,trait,plastique
+Équerre|angle,mesurer,maths,transparente,triangle
+Compas|cercle,maths,pointe,tracer,mine
+Surligneur|jaune,souligner,fluo,texte,feutre
+Cahier|écrire,pages,lignes,carreaux,couverture
+Appel|professeur,noms,présent,absent,matin
+Salle de classe|tables,chaises,tableau,école,élèves
+Salle des professeurs|pause,café,enseignants,frapper,réunion
+Sonnerie|récré,sonner,fin,cours,cloche
+Gymnase|sport,matériel,tapis,école,intérieur
+Réunion parents-professeurs|enseignant,parler,notes,maman,papa
+Professeur principal|enseignant,classe,responsable,bulletin,vie de classe
+Directeur|chef,école,bureau,convoquer,principal
+École primaire|CP,CM2,petits,maîtresse,élémentaire
+Collège|sixième,troisième,brevet,ados,principal
+Lycée|seconde,terminale,bac,proviseur,ados
+Rentrée|septembre,fournitures,nouveau,classe,cartable
+Dictée|écrire,lire,fautes,orthographe,écouter
+Rédaction|écrire,français,texte,introduction,sujet
+Travail de groupe|ensemble,équipe,école,affiche,tâche
+Classe verte|école,nuits,campagne,activités,dortoirs
+Classe de neige|ski,montagne,école,hiver,séjour
+Bal de fin d’année|danser,robe,costume,lycée,fête|jye
+Redoublement|refaire,année,notes,classe,mauvaises
+Sécher les cours|absent,collège,cachette,manquer,école buissonnière|jye
+Copier|voisin,tricher,contrôle,regarder,pris
+Punition|écrire,professeur,bêtise,lignes,supplémentaire
+Mot d’excuse|malade,carnet,parents,signature,absent
+Téléphone interdit|école,rendre,portable,règle,confisquer
+Journée sans école|grève,fermé,neige,maison,repos
+Fête du sport|école,courses,été,parents,sac
+Coupe du monde|football,pays,trophée,tournoi,quatre ans
+Remplaçant|absent,malade,cours,école,nouveau
+Pause déjeuner|cantine,midi,libre,faim,heure
+Balade à vélo|pédaler,sortie,itinéraire,casque,route
+Jeu d’évasion|énigmes,enfermé,temps,sortir,équipe|jye
+Exposé|présenter,classe,diapositives,sujet,trac|jye
+Échange scolaire|étranger,famille d’accueil,langue,correspondant,voyage|jye
+Football|but,ballon,onze,terrain,pied
+Volley|filet,passe,manchette,plage,smash
+Badminton|volant,raquette,filet,gymnase,léger
+Hockey sur glace|palet,crosse,patins,but,patinoire
+Natation|eau,bassin,longueurs,crawl,nager
+Gymnastique|barres,poutre,roulade,salle,agrès
+Athlétisme|courir,sauter,lancer,stade,piste
+Saut en longueur|sable,élan,fosse,mètres,athlétisme
+Saut en hauteur|barre,tapis,dessus,dos,athlétisme
+Course de relais|témoin,passer,équipe,courir,piste
+Judo|ceinture,projeter,tatami,art martial,Japon
+Karaté|art martial,ceinture,Japon,tranchant,coup de pied
+Boxe|gants,ring,frapper,round,KO
+Équitation|selle,galop,casque,écurie,poney
+Golf|club,trou,green,balle,tee
+Ski|neige,piste,montagne,bâtons,hiver
+Snowboard|neige,planche,piste,hiver,côté
+Patin à glace|lames,patinoire,glisser,hiver,gelé
+Aviron|bateau,eau,rames,reculons,huit
+Escalade|mur,corde,prises,monter,baudrier
+Footing|courir,baskets,parc,endurance,lent
+Pompes|bras,sol,pousser,force,exercice
+Corde à sauter|sauter,cour,tourner,poignées,rythme
+Roulade|galipette,tapis,sol,tête,avant
+Poirier|mains,tête en bas,mur,jambes,équilibre
+Grand écart|jambes,étirer,sol,souple,écartées
+Coup d’envoi|arbitre,début,sifflet,match,centre
+Mi-temps|pause,vestiaire,quarante-cinq,football,citron
+Prolongation|égalité,trente,minutes,football,ajouter
+Tirs au but|décider,gardien,point,nerfs,cinq
+Coup franc|faute,mur,football,tirer,arbitre
+Carton jaune|avertissement,faute,arbitre,football,sortir
+Retourné acrobatique|football,air,arrière,but,ciseau|jye
+Coup du chapeau|trois,buts,joueur,football,match|jye
+Ligue 1|football,clubs,classement,champion,France
+Coupe|vainqueur,trophée,argent,soulever,finale
+Médaille|or,argent,bronze,cou,Jeux
+Remise des médailles|podium,hymne,place,vainqueurs,drapeau
+Record du monde|rapide,meilleur,battu,jamais,performance
+Maillot|tenue,numéro,équipe,club,dos
+Stade|football,foule,tribunes,pelouse,immense
+Ola|stade,se lever,bras,foule,vague
+Chant de supporters|stade,chanter,tribune,fort,club|jye
+Chat perché|courir,toucher,jeu,hauteur,attraper
+Élastique|sauter,jambes,cour,chevilles,jeu
+Chaises musicales|musique,s’asseoir,fête,courir,arrêt
+Téléphone sans fil|chuchoter,oreille,passer,file,message
+Chasse au trésor|indices,chercher,prix,équipes,carte
+Course en sac|sauter,kermesse,jambes,bondir,toile
+Course à l’œuf|équilibre,kermesse,tomber,courir,cuillère
+Un, deux, trois, soleil|mur,bouger,se retourner,avancer,immobile
+Marelle|craie,caillou,cloche-pied,cases,ciel
+Petits chevaux|dé,pions,écurie,couleurs,plateau
+Jeu de mémoire|cartes,retourner,retenir,paires,pareilles
+Bataille navale|touché,grille,coordonnées,couler,papier
+Morpion|grille,trois,ligne,papier,croix
+Bataille|cartes,pareilles,gagner,tas,forte
+Jeu de dames|pions,noirs,blancs,sauter,damier
+Jeu de cartes|cœur,pique,battre,as,paquet
+Belote|cartes,atout,quatre,valet,annonce|ye
+Tarot|cartes,atouts,petit,chien,excuse|ye
+Peluche|douce,ours,lit,doudou,câlin
+Yo-yo|ficelle,monter,descendre,doigt,tourner
+Bulles de savon|souffler,éclater,reflets,air,rondes
+Billes|verre,rouler,colorées,jouer,cour
+Grande roue|fête,nacelles,haut,tourner,vue
+Auto-tamponneuses|fête,cogner,conduire,voitures,étincelles
+Train fantôme|fête,peur,noir,sursaut,wagon
+Barbe à papa|fête,sucre,rose,bâton,collante
+Cirque|chapiteau,clown,piste,acrobates,trapèze
+Réveillon du Nouvel An|feux,minuit,décompte,champagne,décembre
+Fête nationale|quatorze juillet,feu d’artifice,défilé,bal,Bastille
+Chandeleur|crêpes,février,sauter,poêle,pièce
+Mardi gras|carnaval,déguisement,beignets,février,masque
+Poisson d’avril|blague,premier,dos,papier,coller
+Pâques|œufs,cloches,chasse,printemps,chocolat
+Calendrier de l’Avent|cases,décembre,chocolat,vingt-quatre,ouvrir
+Fête d’anniversaire|gâteau,cadeaux,jeux,invités,bougies
+Fête de la musique|juin,rue,concerts,gratuit,été
+Kermesse|école,stands,parents,lots,juin
+Bataille de polochons|plumes,taper,lit,rire,lancer
+Bricolage|ciseaux,colle,papier,créatif,fabriquer
+Photographie|appareil,images,clic,objectif,cadrer
+Journal intime|écrire,secret,cadenas,jour,cher
+Collection de timbres|album,courrier,loisir,rares,anciens|ye
+Train miniature|rails,petit,circuit,grenier,loisir|jye
+Baby-sitting|garder,enfants,argent de poche,soir,parents|jye
+Cours de danse|apprendre,valse,partenaire,rythme,leçons|jye
+Maison des jeunes|rencontrer,baby-foot,soir,ados,animateur|jye
+Latin|langue,Romains,morte,déclinaisons,ancien
+Anglais|langue,Londres,matière,hello,Manche
+Philosophie|penser,Socrate,questions,sens,terminale|jye
+Récré|sonnerie,cour,goûter,minutes,libre
+Photo de classe|photographe,sourire,rangs,année,groupe
+Car scolaire|bus,arrêt,matin,trajet,chauffeur
+Chemin de l’école|matin,traverser,cartable,pied,trajet
+Manuel scolaire|apprendre,pages,matière,prêter,couvrir
+Fiche d’exercices|photocopie,remplir,professeur,feuille,questions
+Agenda|noter,oublier,dates,devoirs,semaine
+Classeur|ranger,trous,feuilles,anneaux,intercalaires
+Perforatrice|papier,deux,ronds,confettis,classeur
+Agrafeuse|agrafes,attacher,papier,ensemble,appuyer
+Crayons de couleur|dessiner,couleurs,tailler,bois,boîte
+Feutre|dessiner,capuchon,couleur,sécher,pointe
+Aquarelle|pinceau,boîte,peinture,eau,palette
+Craie|tableau,blanche,écrire,poussière,grincer
+Cartouche d’encre|stylo,bleue,vide,changer,plume
+Sac de sport|short,affaires,oublier,baskets,vestiaire
+Surveillant|cour,regarder,récré,bagarres,pion
+Uniforme scolaire|pareil,vêtements,cravate,Angleterre,obligatoire
+Lever le doigt|main,bras,réponse,savoir,interroger
+Lecture à voix haute|livre,fort,classe,histoire,écouter
+Calcul mental|maths,nombres,rapide,tête,opérations
+Tables de multiplication|multiplier,apprendre,par cœur,maths,sept
+Cours particuliers|difficultés,notes,réviser,payer,soutien
+Note|vingt,zéro,bulletin,chiffre,moyenne
+Vacances de la Toussaint|novembre,octobre,semaines,école,automne
+Voyage scolaire|car,étranger,professeurs,Angleterre,classe|jye
+Journal du collège|écrire,articles,rédaction,imprimer,élèves
+Spectacle de fin d’année|scène,parents,chanter,juin,école
+Club théâtre|scène,jouer,pièce,midi,rôles
+Chorale de l’école|chanter,chansons,concert,voix,répéter
+Casier|clé,livres,couloir,ranger,métal
+Objets trouvés|perdu,boîte,manteau,récupérer,oublié
+Exercice incendie|entraînement,alarme,rang,dehors,appel
+Haut-parleur|voix,annonce,entendre,message,son
+Université|étudier,cours,diplôme,campus,amphi|jye
+Apprentissage|métier,entreprise,alternance,années,patron|jye
+Candidature|CV,poste,lettre,entretien,envoyer|jye
+CV|candidature,emplois,liste,expérience,parcours|jye
+Bourse d’études|argent,étudier,mérite,frais,aide|ye
+Water-polo|piscine,but,lancer,équipe,mouillé
+Hockey sur gazon|crosse,herbe,balle,courbe,but
+Football américain|casque,ovale,touchdown,quarterback,épaulettes
+Baseball|batte,Amérique,lancer,gant,base
+Squash|mur,raquette,balle,salle,rapide|jye
+Beach-volley|sable,filet,deux,été,manchette
+Mini-golf|parcours,club,trou,obstacle,vacances
+Billard|boules,queue,table,trous,craie
+Fléchettes|pointes,cible,lancer,bar,centre
+Baby-foot|barres,tourner,joueurs,balle,café
+Escrime|épée,masque,blanc,fente,duel
+Tir à l’arc|flèche,cible,corde,viser,centre
+Lutte|tapis,prise,combat,sol,plaquer
+Haltérophilie|barre,fort,soulever,disques,muscles
+Lancer du poids|lourd,métal,cercle,athlétisme,pousser
+Lancer du javelot|lance,athlétisme,élan,loin,pointe
+Lancer du disque|rond,tourner,athlétisme,Grèce,loin
+Course de haies|sauter,obstacle,courir,piste,athlétisme
+Sprint|cent,mètres,rapide,starting-blocks,courir
+Décathlon|dix,épreuves,athlétisme,jours,points|jye
+Triathlon|nager,vélo,courir,trois,endurance
+Tour de France|vélo,maillot jaune,étapes,juillet,cyclistes
+VTT|chemins,colline,pneus,suspension,forêt
+Rollers|roues,chaussures,patiner,protections,ligne
+Patins à roulettes|roues,quatre,patiner,disco,anciens
+Voile|vent,bateau,mât,eau,skipper
+Plongée|eau,bouteille,profond,palmes,poissons
+Ski nautique|bateau,tirer,corde,lac,skis
+Kitesurf|aile,vent,planche,mer,sauter|jye
+Paddle|planche,debout,pagaie,lac,équilibre|jye
+Natation synchronisée|eau,ensemble,musique,figures,pince-nez
+Plongeon|plongeoir,dix,mètres,salto,eau
+Ski de fond|skis,neige,plat,piste,endurance
+Biathlon|ski,tirer,carabine,hiver,pénalité
+Saut à ski|tremplin,voler,neige,loin,hiver
+Patinage artistique|glace,pirouette,programme,musique,gracieux
+Curling|balais,pierre,glace,frotter,glisser
+Bobsleigh|glace,piste,traîneau,rapide,quatre
+Randonnée|montagne,sac à dos,marcher,chaussures,sentiers
+Bloc|grimper,mur,sans,corde,tapis
+Parkour|sauter,ville,obstacles,murs,courir|jye
+Slackline|sangle,arbres,équilibre,parc,trembler
+Breakdance|danser,sol,tourner,tête,hip-hop
+Pilates|tapis,exercices,gainage,cours,étirer|ye
+Musculation|haltères,muscles,salle,soulever,fort|jye
+Abdos|ventre,muscles,allongé,relever,exercice
+Squat|jambes,descendre,monter,exercice,genoux
+Traction|barre,tirer,bras,menton,suspendu
+Jumping jack|sauter,bras,jambes,exercice,écarter
+Échauffement|sport,avant,étirer,muscles,trottiner
+Point de côté|courir,douleur,ventre,respirer,sport
+Sueur|chaud,mouillé,sport,front,odeur
+Club de sport|membre,entraînement,cotisation,équipe,licence
+Entraînement|répéter,sport,club,progresser,semaine
+Remplacement|banc,joueur,entrer,sortir,entraîneur
+Faute|règle,arbitre,tacle,injuste,sifflet
+Tête|football,front,sauter,centre,but
+Centre|football,aile,haut,surface,tête
+Dribble|ballon,adversaire,passer,pieds,feinte
+Célébration de but|joie,football,courir,marquer,bras
+Banc de touche|assis,remplaçants,côté,terrain,entraîneur
+Derby|rivaux,ville,football,voisins,match|jye
+Championnat d’Europe|pays,football,tournoi,continent,quatre
+Match à l’extérieur|déplacement,adversaire,stade,supporters,car
+Match nul|égalité,point,résultat,partout,score
+Finale|dernier,match,trophée,vainqueur,deux
+Fair-play|honnête,règles,sport,respect,serrer la main
+Dopage|interdit,produits,sport,contrôle,tricher|jye
+Podium|place,trois,médaille,monter,vainqueurs
+Pistolet de départ|coup,course,partez,début,pan
+Dernière ligne droite|course,fin,mètres,arrivée,sprint
+Bonnet de bain|tête,cheveux,piscine,caoutchouc,serré
+Plongeoir|piscine,ressort,eau,mètres,rebondir
+Toboggan|aire de jeux,glisser,lisse,échelle,descendre
+Balançoire|aire de jeux,pousser,haut,cordes,assis
+Balançoire à bascule|aire de jeux,monter,descendre,deux,planche
+Cage à écureuil|aire de jeux,barres,grimper,haut,enfants
+Bac à sable|pelle,seau,aire de jeux,creuser,pâtés
+Manège|tourner,fête,chevaux,tournis,pompon
+Château gonflable|sauter,gonfler,air,enfants,fête
+Accrobranche|arbres,baudrier,grimper,tyrolienne,parcours
+Toboggan aquatique|piscine,tube,rapide,mouillé,virages
+Lecture|livre,pages,yeux,histoire,roman
+Peinture|pinceau,couleur,tableau,papier,toile
+Dessin|crayon,papier,image,traits,croquis
+Poterie|argile,tour,modeler,vase,four
+Crochet|laine,aiguille,mailles,boucles,napperon
+Couture|aiguille,fil,tissu,machine,vêtements
+Pâtisserie|four,gâteau,pâte,farine,recette
+Jardinage|massif,plantes,terre,arroser,fleurs
+Collectionner|timbres,autocollants,album,échanger,loisir
+Tours de magie|cartes,baguette,chapeau,disparaître,abracadabra
+Jonglage|balles,lancer,air,trois,cirque
+Monocycle|roue,selle,équilibre,cirque,pédaler
+Cerceau|anneau,hanches,tourner,plastique,taille
+Raquettes de plage|balle,mer,sable,deux,taper
+Jeu de société|dé,pions,famille,table,pluie
+Soirée jeux|amis,cartes,dés,table,grignoter
+Dominos|pièces,points,tomber,rangée,poser
+Mikado|baguettes,trembler,tirer,bois,calme
+Pierre-feuille-ciseaux|main,poing,trois,gagner,décider
+Bras de fer|table,force,main,costaud,coude
+Course|rapide,premier,courir,arrivée,partez
+Jeu de la bouteille|cercle,pointer,vérité,gage,fête|jye
+Action ou vérité|question,défi,fête,gênant,choisir|jye
+Statues musicales|musique,figer,bouger,fête,éliminé
+Balade nocturne|noir,lampe,bois,groupe,frissons
+Colonie de vacances|été,moniteurs,enfants,semaines,activités
+Sortie|journée,voiture,famille,destination,pique-nique
+Promenade|marcher,dehors,lentement,parc,dimanche
+Bataille de boules de neige|hiver,lancer,froid,viser,toucher
+Igloo|neige,construire,glace,rond,Arctique
+Bombe à eau|ballon,lancer,mouillé,été,éclater
+Pistolet à eau|arroser,été,mouillé,plastique,viser
+Avion en papier|plier,lancer,feuille,voler,classe
+Origami|plier,papier,Japon,grue,figure
+Bracelet brésilien|fils,nœuds,poignet,tresser,vœu
+Autocollants|coller,collectionner,échanger,album,images
+Cartes à collectionner|échanger,football,album,paquet,rares
+Pâte gluante|visqueuse,malaxer,étirer,colle,verte
+Pâte à modeler|former,colorée,molle,enfants,figurines
+Toupie|tourner,pointe,jouet,vite,tomber
+Cabane dans les arbres|bois,branches,échelle,construire,cachette
+Cabane|couvertures,chaises,se cacher,construire,canapé
+Canif|plier,lame,tailler,suisse,rouge
+Marché de Noël|vin chaud,chalets,décembre,lumières,Alsace
+Fête des mères|mai,fleurs,maman,dimanche,collier de nouilles
+Boum|danser,musique,boule,lumières,copains
+Fête|célébrer,musique,invités,danser,invitation
+Soirée à thème|se déguiser,costume,célébrer,idée,invitation|jye
+Invitation|carton,fête,venir,date,anniversaire

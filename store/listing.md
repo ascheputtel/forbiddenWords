@@ -50,7 +50,7 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
   Un téléphone passe de main en main. Celui qui le tient fait deviner un mot à son équipe sans prononcer les cinq mots interdits de la carte. Les autres surveillent.
 
-  - 390 cartes dans huit thèmes
+  - 2 733 cartes dans huit thèmes
   - Tranches d’âge : seuls les mots connus de toute la table apparaissent, dès 8 ans
   - Un second iPhone ou iPad sur la table sert de buzzer
   - 2 à 4 équipes, avec des noms tirés au sort par l’appli

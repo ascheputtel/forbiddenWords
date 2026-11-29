@@ -49,3 +49,346 @@ Millionnaire|riche,argent,villa,loto,luxe
 Supporter|équipe,encourager,écharpe,stade,chanter
 Baby-sitter|enfants,garder,soir,parents,payé
 Propriétaire|loyer,appartement,locataire,caution,posséder|ye
+Boucher|viande,saucisses,étal,couteau,tablier
+Conducteur de train|rails,locomotive,cabine,signaux,gare
+Chauffeur de taxi|voiture,client,course,ville,compteur
+Éboueur|poubelles,ordures,camion,vider,matin
+Pharmacien|médicaments,ordonnance,comprimés,blouse,croix
+Danseur|musique,scène,ballet,bouger,pas de deux
+Artiste|tableaux,peindre,atelier,créatif,galerie
+Ingénieur|technique,machines,concevoir,diplôme,ponts|jye
+Menuisier|bois,meubles,scie,atelier,ébéniste
+Couvreur|tuiles,maison,échelle,toit,hauteur
+Ramoneur|noir,chance,suie,brosse,cheminée
+Caissier|supermarché,scanner,argent,caisse,bip
+Vendeur|magasin,clients,conseiller,caisse,boutique
+Gardien d’immeuble|loge,courrier,poubelles,escalier,concierge
+Patron|chef,entreprise,diriger,bureau,responsable
+Programmeur|code,ordinateur,logiciel,taper,développeur
+Chercheur|découvrir,laboratoire,expédition,étudier,science
+Inventeur|idée,brevet,construire,ampoule,créer
+Professeur d’université|faculté,cours,savant,étudiants,amphi|jye
+Éducateur de jeunes enfants|crèche,jouer,petits,groupe,soin
+Entraîneur|équipe,séance,sport,tactique,banc
+Pilote de course|Formule,rapide,voiture,casque,circuit
+Footballeur|but,club,ballon,maillot,professionnel
+Alpiniste|sommet,grimper,corde,haut,montagnes
+Plongeur|eau,bouteille,palmes,profond,oxygène
+Ambulancier|urgence,aider,gyrophare,brancard,blessé
+Soldat|armée,uniforme,guerre,marcher,combattre
+Capitaine|bateau,casquette,barre,mer,équipage
+Marin|bateau,pont,mer,ancre,rayures
+Chasseur|forêt,fusil,animaux,affût,tirer
+Garde forestier|forêt,arbres,animaux,vert,surveiller
+Apiculteur|abeilles,miel,ruche,voile,rayons
+Soigneur animalier|zoo,nourrir,enclos,animaux,nettoyer
+Acrobate|cirque,figures,corde,trapèze,souple
+Prince|château,couronne,fils du roi,cheval,conte
+Princesse|couronne,château,robe,prince,conte
+Cow-boy|cheval,chapeau,lasso,Far West,revolver
+Viking|drakkar,cornes,nord,casque,piller
+Ninja|noir,silencieux,Japon,combattant,étoile
+Samouraï|Japon,sabre,guerrier,armure,honneur|jye
+Gladiateur|Rome,arène,combattre,Colisée,glaive|jye
+Pharaon|Égypte,pyramide,roi,momie,Toutânkhamon
+Momie|Égypte,bandelettes,pharaon,tombeau,enroulée
+Fée|baguette,ailes,vœux,conte,paillettes
+Géant|conte,haricot,énorme,grand,ogre
+Loup-garou|pleine lune,transformer,hurler,poils,argent
+Robot|machine,métal,programmé,artificiel,bras
+Extraterrestre|ovni,vert,planète,espace,petit
+Sirène|queue,mer,nager,moitié,poisson
+Père Noël|cadeaux,barbe,rouge,traîneau,rennes
+Cloches de Pâques|œufs,Rome,voler,jardin,chocolat
+Petite souris|dent,oreiller,pièce,nuit,lait
+Marchand de sable|dormir,yeux,soir,poussière,nuit
+Tout-petit|couche,marcher,apprendre,crèche,quatre pattes
+Adulte|dix-huit,travailler,majeur,voter,responsabilité
+Retraité|pension,travail,petits-enfants,repos,voyages
+Grand-père|papy,petits-enfants,mamie,parents,famille
+Maman|mère,parent,enfant,femme,naissance
+Papa|père,parent,enfant,homme,famille
+Frère|fratrie,garçon,famille,sœur,aîné
+Sœur|fratrie,fille,famille,frère,cadette
+Cousin|oncle,tante,fils,parenté,famille
+Oncle|tante,frère,parents,parenté,neveu
+Tante|oncle,sœur,parents,parenté,nièce
+Ami|aimer,copain,confiance,ensemble,meilleur
+Ennemi|adversaire,détester,méchant,combat,rival|jye
+Invité|visite,inviter,fête,hôtel,venir
+Hôte|inviter,fête,maison,recevoir,accueillir|jye
+Camarade de classe|école,table,copain,apprendre,voisin
+Délégué de classe|élire,représenter,conseil,collège,voix
+Pitre|drôle,blagues,cours,déranger,rire
+Frimeur|se vanter,meilleur,regarder,montrer,crâner
+Monsieur je-sais-tout|malin,corriger,agaçant,leçon,raison
+Gros dormeur|matin,lit,tard,se lever,fatigué
+Lève-tôt|matin,réveillé,aube,réveil,coq|jye
+Couche-tard|nuit,réveillé,dormir,noir,minuit|jye
+Poule mouillée|peureux,peur,oser,courage,fuir
+Veinard|chance,gagner,loto,hasard,bonheur
+Gourmand|bonbons,chocolat,cachette,manger,sucre
+Rat de bibliothèque|livres,lire,pages,dévorer,lunettes
+Poisson dans l’eau|nager,barboter,piscine,mouillé,bain
+Pantouflard|intérieur,maison,canapé,télévision,sortir
+Farceur|blagues,drôle,rire,humour,tours
+Tête de mule|refuser,têtu,céder,bouder,insister
+Méchant|mal,film,vilain,héros,plan
+Cambrioleur|voler,entrer,nuit,butin,police
+Braqueur de banque|argent,cagoule,hold-up,coffre,arme
+Espion|secret,agent,observer,déguisé,mission
+Témoin|vu,tribunal,déposition,police,scène|jye
+Président|État,Élysée,élu,République,gouverner
+Premier ministre|gouvernement,Matignon,chef,nommé,ministres|jye
+Maire|commune,mairie,élu,écharpe,conseil
+Pape|Vatican,catholique,Rome,église,blanc|jye
+Célébrité|connu,star,télévision,autographe,magazines|jye
+Spectateur|regarder,public,stade,assis,applaudir
+Gagnant|premier,victoire,coupe,place,médaille
+Perdant|dernier,défaite,malchance,triste,adversaire
+Novice|apprendre,nouveau,premier,s’entraîner,commencer
+Professionnel|expert,payé,bon,métier,expérimenté
+Apprenti|formation,métier,apprendre,entreprise,alternance|ye
+Stagiaire|entreprise,semaines,apprendre,café,convention|jye
+Étudiant|université,apprendre,cours,semestre,fac|jye
+Enfant unique|frères,sœurs,seul,parents,un
+Belle-mère|père,conte,Cendrillon,épouser,nouvelle
+Parrain|baptême,cadeaux,église,filleul,marraine|jye
+Arrière-grand-mère|âgée,mamie,génération,famille,mère
+Correspondant|écrire,courrier,étranger,contact,adresse|ye
+Capitaine d’équipe|brassard,équipe,meneur,tirage,parler
+Arbitre de touche|drapeau,hors-jeu,ligne,football,côté|jye
+Speaker du stade|micro,but,noms,haut-parleur,fort|jye
+Commentateur|télévision,match,parler,football,expliquer|jye
+Animateur|émission,télévision,invités,micro,présenter|jye
+Présentateur du journal|informations,lire,studio,sérieux,vingt heures|jye
+Vidéaste|vidéos,chaîne,abonnés,caméra,internet
+Astronome|étoiles,télescope,espace,planètes,observer|jye
+Archéologue|fouiller,ancien,os,vestiges,pinceau|jye
+Bibliothécaire|livres,emprunter,silence,rayons,carte|jye
+Interprète|langues,traduire,comprendre,direct,conférence|jye
+Moniteur d’auto-école|voiture,permis,leçons,pédales,examen|jye
+Contrôleur aérien|tour,avions,radio,aéroport,guider|ye
+Huissier|dettes,saisir,porte,argent,justice|e
+Comptable|impôts,déclaration,chiffres,factures,bureau|e
+Agent immobilier|appartement,maison,vendre,commission,visite|e
+Chef de bord|train,billets,annonce,uniforme,sifflet|jye
+Videur|boîte,entrée,costaud,refuser,carte|ye
+Barman|boissons,mélanger,comptoir,cocktails,nuit|ye
+Chirurgien|opérer,bistouri,hôpital,masque,mains
+Pédiatre|enfants,docteur,vacciner,visite,carnet
+Opticien|lunettes,verres,vue,montures,magasin
+Sage-femme|naissance,bébé,aider,enceinte,accouchement
+Kinésithérapeute|massage,exercices,dos,blessure,étirer|jye
+Psychologue|sentiments,parler,esprit,thérapie,divan|jye
+Laborantin|laboratoire,échantillons,blouse,éprouvette,analyser|jye
+Médecin urgentiste|secours,gyrophare,vite,accident,hélicoptère
+Police judiciaire|enquêter,civil,meurtre,inspecteur,indices|jye
+Commissaire|crime,enquêter,meurtre,police,affaire
+Garde du corps|protéger,célébrité,lunettes noires,costaud,oreillette
+Douanier|frontière,contrôle,valise,aéroport,contrebande|jye
+Surveillant de prison|cellule,clés,détenus,garder,barreaux
+Procureur|accuser,tribunal,robe,crime,prouver|ye
+Notaire|contrat,authentifier,testament,maison,signature|e
+Personnalité politique|parti,élection,discours,Assemblée,gouverner
+Ministre|gouvernement,portefeuille,politique,conseil,ministère|jye
+Ambassadeur|étranger,pays,représenter,diplomate,ambassade|ye
+Diplomate|étranger,négocier,ambassade,poli,État|ye
+Fonctionnaire|État,administration,bureau,concours,service|jye
+Banquier|argent,costume,prêt,guichet,compte|jye
+Trader|actions,acheter,vendre,cours,Bourse|ye
+Entrepreneur|entreprise,créer,patron,risque,propre|jye
+Directeur général|diriger,entreprise,costume,décisions,réunion|jye
+Représentant|vendre,porte,mallette,sonner,produits|ye
+Pâtissier|gâteaux,crème,sucré,cuire,tartes
+Barista|café,machine,mousse,comptoir,dessin|jye
+Sommelier|vin,goûter,restaurant,conseiller,nez|ye
+Agent d’entretien|serpillière,bureau,seau,nettoyer,chiffon
+Groom|valise,uniforme,porter,pourboire,hôtel|jye
+Guide touristique|groupe,vacances,expliquer,parapluie,monuments
+Chauffeur routier|camion,autoroute,chargement,aire,longtemps
+Coursier|livrer,vite,colis,vélo,scooter
+Livreur de pizzas|apporter,boîte,scooter,sonner,pourboire
+Déménageur|cartons,porter,meubles,camion,escaliers
+Magasinier|étagères,colis,chariot,entrepôt,trier|jye
+Ouvrier d’usine|chaîne,machines,équipe,atelier,produire
+Soudeur|étincelles,masque,métal,chaud,assembler|jye
+Serrurier|clés,métal,portes,ouvrir,crocheter
+Forgeron|marteau,enclume,fer,feu,fer à cheval
+Bijoutier|bijoux,bagues,précieux,fin,vitrine
+Horloger|engrenages,loupe,réparer,tic-tac,temps
+Cordonnier|chaussures,semelle,réparer,cuir,talon
+Tailleur|coudre,tissu,mètre,aiguille,costume
+Carreleur|carreaux,salle de bain,sol,genoux,joints
+Vitrier|fenêtre,vitre,cassée,couper,poser
+Tailleur de pierre|pierre,burin,cathédrale,marteau,poussière|jye
+Carrossier|peinture,pistolet,masque,briller,garage|jye
+Laveur de vitres|verre,seau,raclette,échelle,propre
+Balayeur|balai,nettoyer,ville,vert,feuilles
+Égoutier|souterrain,eaux usées,plaque,odeur,bottes|jye
+Mineur|charbon,puits,casque,sombre,souterrain
+Bûcheron|arbres,hache,scie,forêt,carreaux
+Vigneron|vin,raisin,vignes,vendanges,cave|ye
+Berger|moutons,troupeau,chien,bâton,montagne
+Éducateur canin|ordres,friandises,assis,obéissance,laisse
+Moniteur d’équitation|cheval,leçons,manège,selle,longe
+Défenseur des animaux|sauver,bêtes,manifester,cruauté,aider
+Écologiste|nature,manifester,climat,sauver,recycler
+Biologiste marin|océan,poissons,recherche,plonger,corail|jye
+Biologiste|animaux,plantes,recherche,microscope,vie|jye
+Chimiste|laboratoire,substances,mélanger,éprouvette,formule|jye
+Physicien|formules,forces,recherche,Einstein,atomes|jye
+Mathématicien|nombres,calculer,formules,preuve,logique|jye
+Historien|passé,recherche,sources,histoire,archives|jye
+Géologue|roches,Terre,couches,volcans,marteau|jye
+Présentateur météo|prévisions,nuages,carte,températures,télévision
+Explorateur polaire|glace,expédition,Arctique,froid,traîneau
+Spéléologue|sombre,lampe,grimper,stalactites,explorer
+Explorateur|bateau,inconnu,carte,expédition,découvrir
+Pilote d’essai|avion,nouveau,dangereux,tester,cockpit|jye
+Gardien de phare|lumière,côte,seul,escaliers,bateaux
+Docker|conteneurs,grue,bateaux,charger,quai
+Sportif|s’entraîner,compétition,forme,médaille,piste
+Nageur|eau,ligne,crawl,bassin,bonnet
+Gymnaste|barres,poutre,salto,salle,souple
+Boxeur|ring,gants,frapper,round,chien
+Cavalier|cheval,selle,casque,galop,échecs
+Skieur|piste,neige,bâtons,descente,casque
+Surfeur|vague,planche,mer,plage,vent
+Skateur|planche,rampe,figures,roues,half-pipe
+Joueur d’échecs|plateau,réfléchir,roi,coups,mat
+Pêcheur|canne,poisson,lac,attendre,hameçon
+Jongleur|balles,lancer,cirque,quilles,air
+Funambule|équilibre,cirque,haut,perche,filet
+Cracheur de feu|flamme,cirque,bouche,dangereux,souffler
+Ventriloque|marionnette,lèvres,parler,scène,bouger
+Voyant|avenir,boule de cristal,cartes,voir,foire
+Artiste de rue|trottoir,chapeau,pièces,statue,jongler
+Sculpteur|pierre,statue,burin,art,figure
+Musicien|instrument,jouer,groupe,concert,notes
+Compositeur|musique,écrire,notes,opéra,mélodie
+Pianiste|piano,touches,concert,mains,queue
+Batteur|caisses,baguettes,groupe,rythme,cymbales
+Guitariste|cordes,groupe,solo,gratter,rock
+Chanteur d’opéra|air,scène,fort,voix,classique
+Danseur de ballet|pointes,tutu,scène,tourner,gracieux
+Chorégraphe|danse,mouvements,inventer,scène,répéter|jye
+Mannequin|défilé,photos,mode,poser,vêtements
+Styliste|vêtements,créer,défilé,tissu,collection|jye
+Maquilleur|maquiller,théâtre,film,perruque,visage|jye
+Scénariste|film,écrire,dialogues,scènes,histoire|jye
+Producteur|film,argent,musique,financer,studio|jye
+Comédien de doublage|voix,dessin animé,micro,studio,personnage|jye
+Animateur radio|station,micro,musique,matinale,voix
+Reporter|micro,sur place,raconter,caméra,télévision
+Rédacteur|textes,journal,écrire,vérifier,bureau|jye
+Libraire|boutique,romans,conseiller,vendre,lire
+Poète|poèmes,rimes,écrire,vers,Rimbaud
+Traducteur|langues,livres,texte,transposer,dictionnaire
+Illustrateur|dessiner,livres,images,jeunesse,crayon|jye
+Dessinateur de BD|bulles,personnages,cases,album,crayon
+Graphiste|logo,ordinateur,créer,affiche,créatif|jye
+Développeur de jeux|code,ordinateur,niveaux,studio,concevoir|jye
+Administrateur réseau|ordinateurs,mots de passe,droits,serveur,informatique|jye
+Blogueur|écrire,internet,articles,site,sujets|jye
+Beau-frère|frère,mariage,sœur,parenté,famille|jye
+Neveu|oncle,tante,fils,fratrie,parenté
+Nièce|oncle,tante,fille,fratrie,parenté
+Petit-fils|grands-parents,enfant,mamie,papy,génération
+Grands-parents|mamie,papy,petits-enfants,visite,parents
+Parents|maman,papa,enfants,élever,maison
+Frères et sœurs|fratrie,famille,dispute,partager,aîné
+Beau-père|mère,nouveau,homme,recomposée,famille
+Demi-frère|parent,commun,famille,fratrie,recomposée|jye
+Famille recomposée|beau,nouveau,ensemble,fratrie,parents|jye
+Enfant adopté|parents,accueilli,famille,naissance,foyer|jye
+Famille d’accueil|enfant,accueillir,temps,service social,foyer|jye
+Parent solo|un,enfant,sans,conjoint,seul|jye
+Couple marié|mariage,alliances,deux,mari,femme
+Mariée|mariage,robe,blanche,voile,bouquet
+Marié|mariage,costume,alliance,épouse,témoin
+Témoin de mariage|alliances,ami,discours,signer,mairie
+Fiancé|bague,demande,mariage,promis,couple|jye
+Veuve|mari,décédé,seule,deuil,noir|jye
+Personne âgée|pension,expérience,petits-enfants,retraite,sagesse
+Jeune|adolescent,puberté,collège,quatorze,génération
+Enfant|petit,jouer,jeune,parents,grandir
+Élève de CP|cartable,primaire,six,premier,lire
+Bachelier|lycée,examen,diplôme,terminale,résultats|jye
+Élève|école,apprendre,classe,devoirs,cartable
+Collègue|travail,ensemble,bureau,entreprise,équipe
+Salarié|entreprise,employé,patron,travailler,fiche de paie
+Client|acheter,magasin,roi,payer,servir
+Patient|malade,médecin,hôpital,soigner,salle d’attente
+Passager|avion,bateau,voyager,billet,siège
+Copilote|voiture,droite,à côté,carte,siège
+Piéton|marcher,trottoir,passage,feu,rue
+Cycliste|casque,pédaler,guidon,sonnette,selle
+Automobiliste|volant,permis,route,ceinture,bouchon
+Campeur|tente,caravane,emplacement,dehors,vacances
+Randonneur|sac à dos,montagne,chaussures,marcher,sentiers
+Locataire|appartement,payer,propriétaire,bail,mois|jye
+Colocataire|partager,appartement,cuisine,ensemble,loyer|jye
+Héritier|testament,argent,décès,recevoir,famille|jye
+Fondateur|entreprise,start-up,idée,début,premier|jye
+Génie|intelligent,doué,Einstein,exceptionnel,idées
+Enfant prodige|doué,jeune,Mozart,talent,tôt
+Expert|savoir,connaître,demander,pro,spécialiste
+Amateur|novice,loisir,expert,inexpérimenté,passion|jye
+Modèle|admirer,imiter,idole,bien,suivre
+Marginal|seul,groupe,différent,exclu,bord
+Solitaire|seul,groupe,retiré,loup,calme
+Meneur|groupe,chef,décider,devant,suivre
+Bagarreur|dispute,ennuis,chamailler,fort,toujours
+Médiateur|dispute,calmer,paix,deux,solution|jye
+Rapporteur|dire,maître,cafter,méchant,secret
+Tricheur aux cartes|tromper,jeu,injuste,manche,pris
+Rabat-joie|plaisir,participer,gâcher,humeur,bouder
+Pessimiste|mauvais,négatif,verre,à moitié vide,sombre|jye
+Optimiste|positif,verre,à moitié plein,bien,espoir|jye
+Perfectionniste|erreurs,exact,ordonné,fini,minutieux|jye
+Tête en l’air|désordre,chambre,oublier,distrait,chercher
+Rêveur|pensées,absent,fenêtre,nuages,imagination
+Pipelette|parler,sans arrêt,raconter,bouche,toujours
+Petit coquin|malin,enfant,bêtises,drôle,sage
+Maladroit|gauche,trébucher,lâcher,cassé,catastrophe
+Tire-au-flanc|travail,éviter,paresseux,excuses,se cacher
+Lambin|lent,temps,attendre,se dépêcher,retard
+Radin|argent,pas cher,promotions,avare,économiser
+Gourmet|cuisine,savourer,restaurant,goût,fin
+Glouton|manger,faim,beaucoup,rassasié,vite
+Globe-trotter|voyager,pays,sac à dos,route,monde
+Aventurier|danger,jungle,courageux,expédition,vivre
+Sauveteur|aide,accident,sauver,héros,courage
+Bénévole|gratuit,aider,association,temps libre,volontaire|jye
+Donateur|argent,donner,sang,association,aider
+Prix Nobel de la paix|récompense,Oslo,monde,médaille,lauréat|jye
+Champion olympique|or,médaille,Jeux,athlète,podium
+Champion du monde|titre,meilleur,coupe,tournoi,vainqueur
+Détenteur du record|meilleur,livre,rapide,battre,monde
+Légende|célèbre,histoire,inoubliable,star,mythe
+Elfe|oreilles pointues,forêt,arc,fantastique,immortel
+Lutin|petit,farceur,bonnet,forêt,père Noël
+Korrigan|Bretagne,petit,lande,danser,nuit|jye
+Centaure|cheval,moitié,arc,Grèce,légende|jye
+Cyclope|un,œil,géant,Ulysse,front|jye
+Yéti|neige,Himalaya,empreintes,poils,abominable
+Phénix|cendres,oiseau,feu,renaître,flammes
+Génie de la lampe|vœux,trois,bouteille,frotter,Aladin
+Ange|ailes,ciel,auréole,Noël,gardien
+Diable|enfer,cornes,rouge,mal,fourche
+Bouffon du roi|grelots,bonnet,blagues,Moyen Âge,cour
+Écuyer|chevalier,serviteur,jeune,cheval,armure
+Empereur|empire,couronne,Napoléon,Rome,manchot
+Tsar|Russie,souverain,autrefois,empereur,couronne|jye
+Légionnaire|Romains,soldat,casque,bouclier,marcher
+Cro-Magnon|préhistoire,grotte,peau,feu,mammouth
+Néandertal|préhistoire,premier homme,disparu,grotte,vallée|jye
+Gaulois|moustache,casque,Romains,village,druide
+Mousquetaire|épée,roi,cape,un pour tous,chapeau
+Moine|monastère,robe,prier,tonsure,silence
+Religieuse|couvent,voile,prier,sœur,habit
+Prêtre|église,sermon,messe,col,baptême
+Imam|mosquée,prière,islam,vendredi,prêcher|jye
+Rabbin|synagogue,judaïsme,prière,Torah,communauté|jye
+Enfant de chœur|église,bougies,aube,messe,aider|jye

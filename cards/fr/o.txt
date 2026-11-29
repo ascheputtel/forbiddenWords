@@ -49,3 +49,324 @@ Ascenseur|étages,bouton,monter,descendre,portes
 Parking|voitures,places,ticket,barrière,garer
 Chantier|pelleteuses,grue,casques,bruit,briques
 Cimetière|tombes,morts,silence,fleurs,Toussaint
+Lyon|Rhône,bouchons,Fourvière,traboules,lumières
+Toulouse|ville rose,sud-ouest,Garonne,avions,cassoulet
+Bordeaux|vin,Gironde,sud-ouest,port,cannelés
+Nice|Côte d’Azur,promenade,carnaval,mer,salade
+Strasbourg|Alsace,cathédrale,Europe,marché de Noël,cigognes
+Lille|nord,braderie,beffroi,Flandres,moules
+Nantes|Loire,Bretagne,éléphant,ouest,château
+Berlin|Allemagne,capitale,mur,porte,ours
+Amsterdam|Pays-Bas,canaux,vélos,tulipes,hollandais|jye
+Vienne|Autriche,capitale,valse,opéra,Danube|jye
+Tokyo|Japon,capitale,sushi,néons,immense|jye
+Hollywood|films,lettres,Los Angeles,stars,colline
+Las Vegas|casino,désert,jeux,Nevada,lumières|ye
+Madrid|Espagne,capitale,royal,centre,Real
+Barcelone|Espagne,Gaudí,Catalogne,plage,ramblas
+Lisbonne|Portugal,capitale,tramway,collines,Atlantique|jye
+Athènes|Grèce,Acropole,capitale,antique,dieux
+Istanbul|Bosphore,mosquée,bazar,deux continents,turque
+Moscou|Russie,Kremlin,capitale,place Rouge,bulbes|jye
+Prague|tchèque,pont,capitale,château,bière|jye
+Copenhague|Danemark,sirène,capitale,vélos,danois|jye
+Bruxelles|Belgique,Europe,frites,Manneken-Pis,Atomium
+Genève|Suisse,lac,jet d’eau,montres,Léman|jye
+Montréal|Québec,Canada,français,hiver,poutine|jye
+Dubaï|gratte-ciel,désert,Émirats,riche,luxe
+Pékin|Chine,capitale,Cité interdite,canard,Jeux olympiques
+Sydney|Australie,opéra,port,pont,kangourou
+Rio de Janeiro|Brésil,Pain de Sucre,carnaval,statue,Copacabana
+Le Caire|Égypte,pyramides,Nil,capitale,désert
+Washington|Amérique,capitale,président,Maison-Blanche,Capitole|jye
+Los Angeles|Californie,Hollywood,anges,plage,films
+San Francisco|pont,Californie,collines,Golden Gate,brouillard|jye
+France|Paris,baguette,hexagone,tricolore,coq
+Angleterre|Londres,thé,roi,football,Manche
+Écosse|kilt,cornemuse,Nessie,Highlands,tartan
+Irlande|verte,île,Dublin,trèfle,Guinness
+Allemagne|Berlin,saucisses,voitures,bière,Rhin
+Italie|pizza,botte,pâtes,Rome,Vespa
+Espagne|Madrid,soleil,flamenco,tapas,paella
+Autriche|Vienne,Alpes,ski,Mozart,valse
+Suisse|montagnes,chocolat,fromage,montres,neutre
+Belgique|Bruxelles,frites,chocolat,gaufres,plat pays
+Pays-Bas|Hollande,tulipes,moulins,Amsterdam,orange|jye
+Danemark|Copenhague,briques,Vikings,nord,sirène|jye
+Suède|Stockholm,meubles,élans,boulettes,nord
+Norvège|fjords,Oslo,nord,saumon,trolls
+Finlande|sauna,lacs,Helsinki,nord,rennes
+Islande|volcans,geysers,île,Reykjavik,nord
+Grèce|Athènes,îles,dieux,Olympie,feta
+Portugal|Lisbonne,Algarve,Atlantique,morue,football
+Pologne|Varsovie,est,Cracovie,Baltique,Chopin
+Croatie|vacances,Adriatique,côte,îles,Dubrovnik
+Russie|Moscou,immense,froid,Sibérie,Kremlin|jye
+Inde|curry,Taj Mahal,éléphants,Bollywood,Delhi|jye
+États-Unis|Amérique,États,Hollywood,statue de la Liberté,dollars
+Canada|érable,sirop,hockey,Québec,caribou|jye
+Brésil|Rio,samba,football,Amazonie,carnaval
+Mexique|tacos,Aztèques,cactus,Mayas,piment|jye
+Maroc|Marrakech,tajine,souk,Maghreb,thé|jye
+Tunisie|Tunis,plage,Maghreb,jasmin,Djerba|jye
+Sénégal|Dakar,Afrique,teranga,ouest,baobab|jye
+Thaïlande|Bangkok,plage,temples,Asie,vacances
+Afrique du Sud|Le Cap,safari,Nelson Mandela,Springboks,arc-en-ciel|jye
+Nouvelle-Zélande|kiwi,moutons,îles,rugby,haka
+Cuba|cigares,La Havane,île,Caraïbes,vieilles voitures|ye
+Argentine|tango,Buenos Aires,viande,Amérique du Sud,Messi|jye
+Pérou|Andes,Machu Picchu,lama,Incas,Lima|jye
+Corée du Sud|Séoul,K-pop,Asie,péninsule,kimchi|jye
+Vatican|pape,minuscule,Rome,Saint-Pierre,État|jye
+Monaco|rocher,riche,Formule,prince,casino|jye
+Luxembourg|petit,voisin,grand-duc,banques,Europe|jye
+Europe|continent,Union,pays,euro,drapeau
+Asie|continent,Chine,Japon,immense,riz
+Bretagne|crêpes,ouest,mer,biniou,menhirs
+Normandie|vaches,pommes,débarquement,camembert,falaises
+Provence|lavande,sud,cigales,soleil,mistral
+Alsace|cigognes,est,choucroute,colombages,Strasbourg
+Corse|île,Méditerranée,beauté,Ajaccio,maquis
+Côte d’Azur|sud,mer,Nice,Cannes,soleil
+Camargue|chevaux,flamants,taureaux,marais,delta|jye
+La Réunion|île,volcan,océan Indien,outre-mer,créole|jye
+Martinique|Antilles,île,outre-mer,plage,rhum|jye
+Mont Blanc|sommet,Alpes,haut,neige,stylo
+Alpes|montagnes,ski,Suisse,neige,sommets
+Pyrénées|montagnes,Espagne,frontière,sud,ours
+Seine|fleuve,Paris,ponts,péniches,couler
+Loire|fleuve,châteaux,long,sauvage,Nantes
+Rhône|fleuve,Lyon,sud,vallée,Méditerranée|jye
+Manche|mer,Angleterre,ferry,traverser,tunnel
+Danube|fleuve,Vienne,bleu,valse,Budapest|jye
+Nil|fleuve,Égypte,long,crocodiles,Afrique
+Sahara|désert,Afrique,sable,chaud,dromadaires
+Amazone|fleuve,forêt,Brésil,Amérique du Sud,jungle
+Everest|montagne,sommet,Himalaya,toit,grimper
+Méditerranée|mer,vacances,sud,chaude,bleue
+Atlantique|océan,Amérique,ouest,traverser,vagues
+Pacifique|océan,immense,Hawaï,calme,Asie
+Mer Morte|sel,flotter,Israël,basse,Jordanie|jye
+Caraïbes|îles,pirates,plage,palmiers,chaud
+Hawaï|île,hula,collier,surf,volcan
+Maldives|îles,vacances,bungalow,turquoise,lune de miel|jye
+Groenland|glace,île,immense,Danemark,froid
+Sibérie|froid,Russie,immense,neige,taïga|jye
+Himalaya|montagnes,hautes,Népal,Everest,neige
+Grand Canyon|gorge,Amérique,profond,rouge,Arizona
+Grande Barrière de corail|récif,Australie,plongée,immense,poissons|jye
+Triangle des Bermudes|disparaître,bateaux,avions,mystère,Atlantique|jye
+Pôle Sud|manchots,glace,froid,Antarctique,expédition
+Tour Eiffel|Paris,fer,haute,monument,Champ-de-Mars
+Arc de Triomphe|Paris,Champs-Élysées,Étoile,Napoléon,soldat inconnu
+Notre-Dame de Paris|cathédrale,incendie,gargouilles,flèche,île
+Château de Versailles|Louis XIV,galerie des Glaces,jardins,roi,soleil
+Mont-Saint-Michel|abbaye,marée,Normandie,baie,rocher
+Pont du Gard|romain,aqueduc,arches,sud,pierre|jye
+Sacré-Cœur|Montmartre,basilique,blanche,colline,Paris|jye
+Louvre|Paris,musée,Joconde,pyramide,verre
+Statue de la Liberté|New York,flambeau,Amérique,verte,couronne
+Pyramide|Égypte,pharaon,triangle,tombeau,désert
+Grande Muraille de Chine|longue,pierres,espace,construire,Pékin
+Colisée|Rome,gladiateurs,arène,antique,Italie|jye
+Porte de Brandebourg|Berlin,colonnes,chevaux,monument,Allemagne|jye
+Big Ben|Londres,horloge,cloche,tour,sonner
+Stonehenge|pierres,cercle,ancien,mystère,Angleterre|jye
+Chutes du Niagara|cascade,Canada,Amérique,immenses,bruit|jye
+Tour de Pise|Italie,penchée,tomber,photo,retenir
+Acropole|Athènes,temple,colonnes,Grèce,colline|jye
+Taj Mahal|Inde,blanc,tombeau,marbre,amour|jye
+Pont du Golden Gate|rouge,San Francisco,brouillard,suspendu,Amérique
+Basilique Saint-Pierre|Rome,pape,coupole,Vatican,église|jye
+Sagrada Família|Barcelone,Gaudí,église,inachevée,tours|ye
+Maison-Blanche|président,Washington,Amérique,habiter,ovale
+Port|bateaux,eau,grues,quai,pêcheurs
+Aire d’autoroute|pause,essence,toilettes,café,pique-nique
+Péage|autoroute,payer,barrière,ticket,badge
+Tramway|rails,ville,arrêt,cloche,électrique
+Train|rails,gare,locomotive,wagons,billets
+Bus|arrêt,chauffeur,ligne,monter,ticket
+Moto|deux-roues,casque,vite,cuir,moteur
+Trottinette|pousser,roues,guidon,enfants,pied
+Trottinette électrique|batterie,ville,louer,trottoir,appli|jye
+Camping-car|camping,rouler,dormir,vacances,cuisine
+Auberge de jeunesse|lits superposés,bon marché,dortoir,jeunes,dormir
+Gîte|louer,semaine,campagne,clés,famille
+Réception|hôtel,accueil,clés,arrivée,sonnette|jye
+Visa|entrée,passeport,autorisation,ambassade,tampon|ye
+Douane|frontière,contrôle,marchandises,aéroport,déclarer|ye
+Guide de voyage|monuments,conseils,vacances,lire,pages|jye
+Atlas|cartes,livre,pays,pages,école
+GPS|voiture,itinéraire,voix,tourner,destination
+Monument|touristes,visiter,célèbre,ville,photo
+Agence de voyages|vacances,réserver,catalogue,conseiller,vols|ye
+Mal du pays|manquer,maison,triste,nostalgie,pleurer
+Envie de voyager|partir,loin,monde,rêver,ailleurs|jye
+Coup de soleil|rouge,peau,brûlé,crème,peler
+Matelas gonflable|gonfler,flotter,piscine,allongé,pompe
+Brassards|bras,enfants,gonfler,apprendre,piscine
+Masque de plongée|eau,voir,tuba,yeux,mer
+Tuba|tube,respirer,plonger,eau,masque
+Transat|plage,soleil,plier,allongé,piscine
+Cabine de plage|mer,changer,bois,colorée,rangée
+Pêche à pied|crabes,marée basse,épuisette,rochers,seau
+Remonte-pente|montagne,monter,tire-fesses,hiver,piste
+Piste de ski|neige,montagne,descendre,hiver,noire
+Luge|descendre,neige,colline,hiver,glisser
+Visite guidée|car,touristes,monuments,guide,groupe|jye
+Église|prier,clocher,cloches,prêtre,messe
+Palais|roi,reine,luxueux,jardins,royal
+Ruine|cassé,ancien,château,murs,effondré|jye
+Mairie|maire,commune,mariage,drapeau,bâtiment
+Place du marché|ville,centre,étals,fontaine,pavés
+Rue piétonne|magasins,marcher,centre-ville,voitures,flâner
+Centre commercial|magasins,galerie,escalator,boutiques,parking
+Brocante|occasion,vendre,stand,ancien,chiner
+Aire de jeux|toboggan,balançoire,bac à sable,enfants,parc
+Parc|vert,ville,bancs,promener,pelouse
+Hôpital|médecins,malade,lits,opération,urgences
+Village|campagne,maisons,église,calme,petit
+Grande ville|habitants,immeubles,circulation,millions,bruit
+Gratte-ciel|étages,ascenseur,haut,ville,verre
+Parking souterrain|garer,voiture,barrière,sombre,sous-sol
+Kiosque à journaux|presse,magazines,rue,vendeur,quotidiens
+Laverie|linge,pièces,machines,séchoir,attendre|ye
+Fuseau horaire|heure,décalage,différence,monde,voyage|jye
+Équateur|milieu,Terre,ligne,chaud,hémisphère|jye
+Capitale|gouvernement,pays,Paris,principale,siège
+Département|numéro,région,préfecture,plaque,carte|jye
+Étranger|ailleurs,frontière,voyage,langue,vacances
+Tour du monde|année,pays,sac à dos,continents,globe|jye
+Enseigne lumineuse|néon,nuit,publicité,ville,clignoter|ye
+Billet de train|gare,acheter,contrôleur,composter,aller-retour
+Borne automatique|billet,gare,écran,acheter,imprimer
+Contrôleur|train,billet,vérifier,uniforme,amende
+Tapis à bagages|aéroport,valise,attendre,tourner,récupérer|jye
+Contrôle de sécurité|aéroport,scanner,ceinture,liquides,bip|jye
+Embarquement|avion,porte,carte,queue,appel|ye
+Côté hublot|avion,regarder,vue,siège,couloir
+Turbulences|avion,secouer,ceinture,air,peur|jye
+Ceinture de sécurité|voiture,attacher,clic,siège,obligatoire
+Siège auto|enfant,sécurité,arrière,sangles,bébé
+Banquette arrière|voiture,derrière,enfants,milieu,assis
+Coffre|voiture,arrière,bagages,ouvrir,charger
+Coffre de toit|voiture,barres,bagages,vacances,skis|jye
+Radar|vitesse,photo,amende,flash,route|jye
+Sens unique|direction,panneau,flèche,rouler,interdit
+Impasse|rue,demi-tour,panneau,fond,bouchée
+Déviation|travaux,panneau,jaune,itinéraire,autre
+Refuge|montagne,randonnée,dormir,bois,sommet
+Téléphérique|montagne,cabine,monter,câble,suspendu
+Bord de mer|plage,promenade,vagues,digue,flâner|jye
+Tour panoramique|haute,escaliers,regarder,loin,plateforme
+Musée en plein air|dehors,vieilles,maisons,autrefois,village|jye
+Jardin botanique|plantes,serre,fleurs,tropical,allées|jye
+Planétarium|étoiles,coupole,espace,sièges,projecteur|jye
+Auto-école|permis,apprendre,voiture,moniteur,code|jye
+Garagiste|réparer,mécanicien,pont,panne,pneus
+Lavage auto|rouleaux,mousse,propre,traverser,brosses
+Borne de recharge|électrique,voiture,câble,brancher,courant|jye
+Voiture électrique|batterie,silencieuse,recharger,prise,autonomie
+Décapotable|toit,ouvert,été,voiture,vent
+Camion|gros,chargement,routier,remorque,autoroute
+Camion-poubelle|ordures,vider,odeur,matin,éboueurs
+Camion de pompiers|rouge,échelle,sirène,lance,gyrophare
+Voiture de police|gyrophare,patrouille,sirène,poursuite,agents
+Pelleteuse|godet,chantier,creuser,jaune,terre
+Grue de chantier|haute,soulever,crochet,charges,immeuble
+Chariot élévateur|palettes,soulever,entrepôt,fourches,conduire
+Piste cyclable|vélo,voie,sécurité,route,peinte
+Trottoir|piétons,marcher,rue,bordure,côté
+Réverbère|lumière,nuit,poteau,éclairer,rue
+Plaque d’égout|ronde,rue,canalisation,métal,trou
+Passage à niveau|barrière,train,attendre,rails,feux
+Quai|attendre,train,bord,gare,voie
+Retard|train,attendre,minutes,annonce,grève
+Train de nuit|couchette,lit,compartiment,voyage,dormir|jye
+Train de marchandises|wagons,long,fret,locomotive,conteneurs
+Train à vapeur|fumée,charbon,ancien,rails,siffler
+Gondole|Venise,barque,canal,perche,rayures
+Radeau|troncs,rivière,flotter,construire,bois
+Pédalo|lac,pédales,cygne,louer,jambes
+Canot pneumatique|gonfler,caoutchouc,pagaie,eau,petit
+Barque|rames,lac,assis,tirer,bois
+Yacht|luxe,riche,mer,voiles,cher
+Porte-conteneurs|port,marchandises,immense,empiler,mer
+Péniche|fleuve,canal,lente,habiter,écluse
+Ancre|bateau,chaîne,fond,jeter,lourde
+Bouée de sauvetage|ronde,bateau,rouge,blanche,noyade
+Gilet de sauvetage|bateau,orange,sécurité,gonfler,porter
+Cockpit|pilote,avant,avion,instruments,commandes
+Piste d’atterrissage|aéroport,avion,se poser,lumières,longue
+Personnel de bord|boissons,sécurité,uniforme,couloir,servir
+Carte d’embarquement|vol,siège,porte,scanner,téléphone
+Bagage à main|avion,petit,cabine,coffre,emporter
+Escale|changer,vol,attendre,pause,correspondance|jye
+Parachute|sauter,avion,air,ouvrir,toile
+Planeur|moteur,silencieux,vent,planer,remorquer
+Dirigeable|zeppelin,cigare,lent,gaz,flotter|jye
+Drone|voler,caméra,télécommande,hélices,bourdonner
+Vaisseau spatial|espace,voler,astronautes,extraterrestres,futur
+Vacances|repos,partir,plage,congés,détente
+Voyage organisé|vol,hôtel,réserver,groupe,catalogue|ye
+Tout compris|hôtel,repas,boissons,bracelet,formule|jye
+Demi-pension|hôtel,petit-déjeuner,dîner,réserver,deux|ye
+Service en chambre|hôtel,commander,apporter,lit,plateau|jye
+Minibar|hôtel,frigo,cher,boissons,chambre|ye
+Club enfants|hôtel,vacances,jeux,animateurs,matin|jye
+Parasol|plage,ombre,ouvrir,sable,chaleur
+Serviette de plage|allongé,sable,grande,sécher,rayures
+Glacière|froid,boissons,plage,pains de glace,pique-nique
+Sac de voyage|remplir,poignées,vêtements,souple,porter
+Mal des transports|nausée,voiture,bateau,sachet,vomir
+Monnaie|argent,pays,euro,dollar,changer|jye
+Bureau de change|argent,échanger,taux,vacances,dollars|ye
+Hospitalité|invités,bienvenue,accueillir,chaleureux,étranger|jye
+Habitants|vivre,touristes,connaître,coin,locaux
+Routard|sac à dos,auberge,jeune,voyage,pas cher|jye
+Tente|arceaux,piquets,camping,dormir,toile
+Sac de couchage|camping,chaud,fermeture,tente,se glisser
+Tapis de sol|sol,allongé,tente,rouler,fin
+Réchaud|flamme,casserole,cuire,gaz,cartouche
+Chaussures de randonnée|montagne,crampons,solides,ampoules,lacets
+Sommet|montagne,haut,croix,but,vue
+Station de ski|pistes,remontées,neige,montagne,hiver
+Spa|détente,massage,hôtel,sauna,peignoir|jye
+Sauna|chaud,transpirer,bois,vapeur,Finlande
+Pharmacie|médicaments,ordonnance,comprimés,croix,verte
+Bureau de poste|lettres,colis,timbres,guichet,queue
+Banque|argent,compte,guichet,coffre,conseiller
+Commissariat|plainte,policiers,cellule,accueil,quartier
+Caserne de pompiers|perche,camions,portes,alarme,glisser
+Tribunal|juge,verdict,avocat,jury,salle
+Prison|cellule,barreaux,enfermé,détenus,gardien
+Crèche|jouer,bébés,petits,groupe,Noël
+Maison de retraite|personnes âgées,soins,habiter,chambres,résidents
+Cabinet médical|salle d’attente,malade,rendez-vous,docteur,consultation
+Salle d’attente|médecin,magazines,assis,appelé,chaises
+Magasin de bricolage|outils,bois,vis,peinture,week-end
+Magasin de meubles|lits,canapés,armoires,acheter,kit
+Grand magasin|étages,rayons,escalator,vêtements,vitrines
+Marché|étals,fruits,légumes,frais,dimanche
+Librairie|romans,lire,acheter,rayons,feuilleter
+Magasin de jouets|poupées,enfants,rayons,envie,cadeau
+Animalerie|croquettes,hamsters,cages,poissons,acheter
+Fleuriste|bouquet,roses,composer,parfum,boutique
+Théâtre|scène,comédiens,rideau,pièce,public
+Fontaine|eau,place,pièce,jeter,jaillir
+Statue|figure,pierre,bronze,debout,socle
+Vieille ville|colombages,ruelles,ancienne,pavés,centre
+Pavés|pierres,cahoter,ancien,rue,ronds|jye
+Maison à colombages|poutres,ancienne,bois,Alsace,Normandie
+Banlieue|périphérie,ville,immeubles,RER,trajet|jye
+Zone industrielle|usines,entrepôts,camions,périphérie,hangars|jye
+Usine|machines,produire,ouvriers,cheminée,chaîne
+Parc éolien|éoliennes,électricité,mer,tourner,énergie|jye
+Centrale électrique|électricité,énergie,tour,nucléaire,produire|jye
+Station d’épuration|eaux usées,nettoyer,bassins,odeur,tuyaux|jye
+Casse automobile|voitures,vieilles,presse,métal,épaves
+Égouts|eaux usées,tuyaux,souterrain,rats,bouche|jye
+Barrage|eau,mur,lac,électricité,retenir
+Écluse|bateau,canal,portes,monter,niveau|jye
+Digue|côte,vagues,protéger,inondation,béton
+Ponton|bois,lac,bateau,marcher,eau
