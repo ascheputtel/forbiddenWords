@@ -67,7 +67,7 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
   Un móvil pasa de mano en mano. Quien lo tiene explica una palabra a su equipo sin decir las cinco palabras prohibidas de la carta. Los demás vigilan.
 
-  - 390 cartas en ocho temas
+  - 2.750 cartas en ocho temas
   - Grupos de edad: solo salen palabras que conoce toda la mesa, desde 8 años
   - Un segundo iPhone o iPad sobre la mesa hace de pulsador
   - De 2 a 4 equipos, con nombres que sortea la app

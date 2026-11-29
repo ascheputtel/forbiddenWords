@@ -49,3 +49,333 @@ Aparcamiento|coches,plazas,tique,barrera,dejar
 Obra|excavadoras,grúa,cascos,ruido,ladrillos
 Cementerio|tumbas,muertos,silencio,flores,lápidas
 Chiringuito|playa,bebidas,verano,sombrilla,arena|jye
+Sevilla|Andalucía,Giralda,feria,Guadalquivir,flamenco
+Valencia|paella,Fallas,Mediterráneo,naranjas,Turia
+Bilbao|País Vasco,ría,Guggenheim,norte,Athletic
+Zaragoza|Aragón,Ebro,Pilar,basílica,maños
+Málaga|costa,sol,Andalucía,espetos,Picasso
+Santiago de Compostela|Galicia,catedral,peregrinos,camino,apóstol
+Toledo|espadas,Tajo,tres culturas,mazapán,Castilla
+San Sebastián|País Vasco,Concha,pinchos,playa,festival
+Córdoba|mezquita,Andalucía,patios,califato,salmorejo
+Salamanca|universidad,rana,plaza Mayor,Castilla,estudiantes|jye
+Berlín|Alemania,capital,muro,puerta,oso
+Ámsterdam|Países Bajos,canales,bicis,tulipanes,holandés|jye
+Viena|Austria,capital,vals,ópera,Danubio|jye
+Tokio|Japón,capital,sushi,neones,inmensa|jye
+Hollywood|películas,letras,Los Ángeles,estrellas,colina
+Las Vegas|casino,desierto,juego,Nevada,luces|ye
+Lisboa|Portugal,capital,tranvía,colinas,Atlántico|jye
+Atenas|Grecia,Acrópolis,capital,antigua,dioses
+Estambul|Bósforo,mezquita,bazar,dos continentes,turca
+Moscú|Rusia,Kremlin,capital,plaza Roja,cúpulas|jye
+Praga|checa,puente,capital,castillo,cerveza|jye
+Copenhague|Dinamarca,sirenita,capital,bicis,danés|jye
+Bruselas|Bélgica,Europa,patatas,Manneken Pis,Atomium
+Buenos Aires|Argentina,tango,capital,obelisco,porteños|jye
+Ciudad de México|capital,Zócalo,enorme,tacos,altura|jye
+La Habana|Cuba,malecón,coches antiguos,capital,Caribe|jye
+Dubái|rascacielos,desierto,Emiratos,rico,lujo
+Pekín|China,capital,Ciudad Prohibida,pato,olímpicos
+Sídney|Australia,ópera,puerto,puente,bahía
+Río de Janeiro|Brasil,Pan de Azúcar,carnaval,Cristo,Copacabana
+El Cairo|Egipto,pirámides,Nilo,capital,desierto
+Washington|América,capital,presidente,Casa Blanca,Capitolio|jye
+Los Ángeles|California,Hollywood,playa,películas,estrellas
+San Francisco|puente,California,cuestas,Golden Gate,niebla|jye
+España|Madrid,península,toro,roja,eñe
+Francia|París,baguete,torre Eiffel,Pirineos,cruasán
+Inglaterra|Londres,té,rey,fútbol,Canal
+Escocia|falda,gaita,Nessie,Highlands,cuadros
+Irlanda|verde,isla,Dublín,trébol,duendes
+Alemania|Berlín,salchichas,coches,cerveza,Rin
+Italia|pizza,bota,pasta,Roma,Vespa
+Portugal|Lisboa,Algarve,vecino,bacalao,fado
+Austria|Viena,Alpes,esquí,Mozart,vals
+Suiza|montañas,chocolate,queso,relojes,neutral
+Bélgica|Bruselas,patatas fritas,chocolate,gofres,cómics
+Países Bajos|Holanda,tulipanes,molinos,Ámsterdam,naranja|jye
+Dinamarca|Copenhague,vikingos,norte,sirenita,ladrillos|jye
+Suecia|Estocolmo,muebles,alces,albóndigas,norte
+Noruega|fiordos,Oslo,norte,salmón,troles
+Finlandia|sauna,lagos,Helsinki,norte,renos
+Islandia|volcanes,géiseres,isla,Reikiavik,norte
+Grecia|Atenas,islas,dioses,Olimpia,feta
+Polonia|Varsovia,este,Cracovia,Báltico,Chopin
+Croacia|vacaciones,Adriático,costa,islas,Dubrovnik
+Rusia|Moscú,inmensa,frío,Siberia,Kremlin|jye
+India|curri,Taj Mahal,elefantes,Bollywood,Delhi|jye
+Estados Unidos|América,estados,Hollywood,Estatua de la Libertad,dólares
+Canadá|arce,sirope,hockey,norte,Quebec|jye
+Brasil|Río,samba,fútbol,Amazonas,carnaval
+México|tacos,aztecas,cactus,mayas,mariachi|jye
+Argentina|tango,Buenos Aires,asado,mate,Patagonia|jye
+Perú|Andes,Machu Picchu,llama,incas,Lima|jye
+Colombia|Bogotá,café,cumbia,Caribe,esmeraldas|jye
+Cuba|puros,La Habana,isla,Caribe,son|ye
+Marruecos|Marrakech,tajín,zoco,Estrecho,té|jye
+Tailandia|Bangkok,playa,templos,Asia,vacaciones
+Sudáfrica|Ciudad del Cabo,safari,Nelson Mandela,rugby,arcoíris|jye
+Nueva Zelanda|kiwi,ovejas,islas,rugby,haka
+Corea del Sur|Seúl,K-pop,Asia,península,kimchi|jye
+Vaticano|papa,diminuto,Roma,San Pedro,Estado|jye
+Mónaco|pequeño,rico,Fórmula,príncipe,casino|jye
+Andorra|Pirineos,pequeño,esquí,compras,montañas|jye
+Europa|continente,Unión,países,euro,bandera
+Asia|continente,China,Japón,inmensa,arroz
+Andalucía|sur,flamenco,Sevilla,sol,olivos
+Cataluña|Barcelona,castells,Mediterráneo,sardana,Pirineos
+Galicia|lluvia,marisco,gaita,verde,noroeste
+País Vasco|Bilbao,euskera,pinchos,norte,txapela
+Asturias|sidra,fabada,verde,Picos de Europa,paraíso
+Islas Canarias|volcanes,plátanos,Teide,Atlántico,carnaval
+Mallorca|isla,Baleares,vacaciones,ensaimada,calas
+Ibiza|isla,fiesta,Baleares,discotecas,verano|jye
+La Mancha|molinos,Quijote,llanura,queso,Castilla
+Camino de Santiago|peregrinos,concha,caminar,Galicia,flecha amarilla
+Teide|volcán,Tenerife,pico,alto,Canarias
+Sierra Nevada|esquí,Granada,nieve,montañas,sur
+Pirineos|montañas,Francia,frontera,norte,esquí
+Picos de Europa|montañas,Asturias,Cantabria,norte,lagos|jye
+Ebro|río,Zaragoza,largo,delta,caudaloso
+Tajo|río,Toledo,largo,Lisboa,península|jye
+Guadalquivir|río,Sevilla,Andalucía,Córdoba,navegable|jye
+Estrecho de Gibraltar|África,mar,cruzar,ferri,peñón
+Doñana|parque,linces,marismas,Huelva,aves|jye
+Alpes|montañas,esquí,Suiza,nieve,picos
+Danubio|río,Viena,azul,vals,Budapest|jye
+Nilo|río,Egipto,largo,cocodrilos,África
+Sáhara|desierto,África,arena,calor,dromedarios
+Amazonas|río,selva,Brasil,Sudamérica,jungla
+Everest|montaña,cima,Himalaya,techo,escalar
+Mediterráneo|mar,vacaciones,cálido,azul,Levante
+Atlántico|océano,América,oeste,cruzar,olas
+Pacífico|océano,inmenso,Hawái,tranquilo,Asia
+Mar Muerto|sal,flotar,Israel,bajo,Jordania|jye
+Caribe|islas,piratas,playa,palmeras,cálido
+Hawái|isla,hula,collar,surf,volcán
+Maldivas|islas,vacaciones,cabaña,turquesa,luna de miel|jye
+Groenlandia|hielo,isla,inmensa,Dinamarca,frío
+Siberia|frío,Rusia,inmensa,nieve,taiga|jye
+Himalaya|montañas,altas,Nepal,Everest,nieve
+Gran Cañón|garganta,América,profundo,rojo,Arizona
+Gran Barrera de Coral|arrecife,Australia,buceo,inmensa,peces|jye
+Triángulo de las Bermudas|desaparecer,barcos,aviones,misterio,Atlántico|jye
+Polo Sur|pingüinos,hielo,frío,Antártida,expedición
+Alhambra|Granada,palacio,nazarí,leones,jardines
+Sagrada Familia|Barcelona,Gaudí,templo,inacabada,torres
+Museo del Prado|Madrid,cuadros,Velázquez,Goya,Meninas
+Acueducto de Segovia|romano,arcos,piedra,agua,Castilla
+Mezquita de Córdoba|arcos,columnas,rojo,blanco,califato|jye
+Catedral de Santiago|peregrinos,botafumeiro,Galicia,pórtico,Obradoiro
+Puerta del Sol|Madrid,reloj,uvas,kilómetro cero,oso
+Parque Güell|Barcelona,Gaudí,dragón,mosaico,banco
+Torre Eiffel|París,hierro,alta,Francia,monumento
+Estatua de la Libertad|Nueva York,antorcha,América,verde,corona
+Pirámide|Egipto,faraón,triángulo,tumba,desierto
+Gran Muralla China|larga,piedras,espacio,construir,Pekín
+Coliseo|Roma,gladiadores,arena,antiguo,Italia|jye
+Puerta de Brandeburgo|Berlín,columnas,caballos,monumento,Alemania|jye
+Big Ben|Londres,reloj,campana,torre,sonar
+Stonehenge|piedras,círculo,antiguo,misterio,Inglaterra|jye
+Cataratas del Niágara|cascada,Canadá,América,inmensas,ruido|jye
+Torre de Pisa|Italia,inclinada,caer,foto,sujetar
+Acrópolis|Atenas,templo,columnas,Grecia,colina|jye
+Taj Mahal|India,blanco,tumba,mármol,amor|jye
+Machu Picchu|Perú,incas,ruinas,Andes,montaña|jye
+Puente Golden Gate|rojo,San Francisco,niebla,colgante,América
+Louvre|París,museo,Gioconda,pirámide,cristal|jye
+Basílica de San Pedro|Roma,papa,cúpula,Vaticano,iglesia|jye
+Casa Blanca|presidente,Washington,América,vivir,oval
+Puerto|barcos,agua,grúas,muelle,pescadores
+Área de servicio|autopista,descanso,gasolina,baños,café
+Peaje|autopista,pagar,barrera,tique,cabina
+Tranvía|raíles,ciudad,parada,campana,eléctrico
+Tren|raíles,estación,locomotora,vagones,billetes
+AVE|alta velocidad,rápido,Madrid,Sevilla,morro|jye
+Autobús|parada,conductor,línea,subir,billete
+Moto|dos ruedas,casco,rápida,cuero,motor
+Patinete|empujar,ruedas,manillar,niños,pie
+Patinete eléctrico|batería,ciudad,alquilar,acera,aplicación|jye
+Autocaravana|camping,conducir,dormir,vacaciones,cocina
+Camping|tienda,caravana,vacaciones,duchas,parcela
+Albergue juvenil|literas,barato,dormitorio,jóvenes,dormir
+Casa rural|alquilar,pueblo,campo,chimenea,fin de semana
+Parador|hotel,castillo,histórico,lujo,Estado|ye
+Recepción|hotel,mostrador,llaves,llegada,timbre|jye
+Visado|entrada,pasaporte,permiso,embajada,sello|ye
+Aduana|frontera,control,mercancías,aeropuerto,declarar|ye
+Guía de viaje|monumentos,consejos,vacaciones,leer,páginas|jye
+Atlas|mapas,libro,países,páginas,colegio
+GPS|coche,ruta,voz,girar,destino
+Monumento|turistas,visitar,famoso,ciudad,foto
+Agencia de viajes|vacaciones,reservar,catálogo,aconsejar,vuelos|ye
+Morriña|echar de menos,casa,triste,Galicia,nostalgia
+Ganas de viajar|irse,lejos,mundo,soñar,maleta|jye
+Quemadura de sol|rojo,piel,ardor,crema,pelarse
+Colchoneta hinchable|inflar,flotar,piscina,tumbarse,bomba
+Manguitos|brazos,niños,inflar,aprender,piscina
+Gafas de bucear|agua,ver,tubo,ojos,mar
+Tubo de buceo|respirar,bucear,agua,gafas,boca
+Tumbona|playa,sol,plegar,tumbarse,piscina
+Sombrilla|playa,sombra,abrir,arena,calor
+Telesilla|montaña,subir,silla,invierno,pista
+Pista de esquí|nieve,montaña,bajar,invierno,negra
+Trineo|bajar,nieve,colina,invierno,deslizarse
+Visita guiada|autobús,turistas,monumentos,guía,grupo|jye
+Iglesia|rezar,campanario,campanas,cura,misa
+Palacio|rey,reina,lujoso,jardines,real
+Ruinas|roto,antiguo,castillo,muros,derrumbado|jye
+Ayuntamiento|alcalde,pueblo,boda,bandera,edificio
+Plaza Mayor|pueblo,centro,soportales,terrazas,fiestas
+Calle peatonal|tiendas,andar,centro,coches,pasear
+Centro comercial|tiendas,galería,escaleras,cine,aparcamiento
+Mercadillo|segunda mano,vender,puesto,antiguo,regatear
+Parque infantil|tobogán,columpio,arenero,niños,jugar
+Parque|verde,ciudad,bancos,pasear,césped
+Hospital|médicos,enfermo,camas,operación,urgencias
+Pueblo|campo,casas,iglesia,tranquilo,pequeño
+Gran ciudad|habitantes,edificios,tráfico,millones,ruido
+Rascacielos|pisos,ascensor,alto,ciudad,cristal
+Aparcamiento subterráneo|aparcar,coche,barrera,oscuro,sótano
+Quiosco|prensa,revistas,calle,chuches,periódicos
+Estanco|sellos,tabaco,letrero,loterías,sobres|ye
+Lavandería|ropa,monedas,máquinas,secadora,esperar|ye
+Huso horario|hora,desfase,diferencia,mundo,viaje|jye
+Ecuador|mitad,Tierra,línea,calor,hemisferio|jye
+Capital|gobierno,país,Madrid,principal,sede
+Comunidad autónoma|diecisiete,región,gobierno,mapa,provincias|jye
+Extranjero|fuera,frontera,viaje,idioma,vacaciones
+Vuelta al mundo|año,países,mochila,continentes,globo|jye
+Letrero luminoso|neón,noche,publicidad,ciudad,parpadear|ye
+Billete de tren|estación,comprar,revisor,ida,vuelta
+Máquina de billetes|estación,pantalla,comprar,imprimir,monedas
+Revisor|tren,billete,comprobar,uniforme,multa
+Cinta de equipajes|aeropuerto,maleta,esperar,girar,recoger|jye
+Control de seguridad|aeropuerto,escáner,cinturón,líquidos,pitido|jye
+Embarque|avión,puerta,tarjeta,cola,llamada|ye
+Asiento de ventanilla|avión,mirar,vistas,pasillo,ala
+Turbulencias|avión,sacudir,cinturón,aire,miedo|jye
+Cinturón de seguridad|coche,abrochar,clic,asiento,obligatorio
+Silla de coche|niño,seguridad,atrás,correas,bebé
+Asiento trasero|coche,detrás,niños,medio,sentarse
+Maletero|coche,atrás,equipaje,abrir,cargar
+Cofre de techo|coche,barras,equipaje,vacaciones,esquís|jye
+Radar|velocidad,foto,multa,flash,carretera|jye
+Sentido único|dirección,señal,flecha,circular,prohibido
+Callejón sin salida|calle,dar la vuelta,señal,fondo,cortada
+Desvío|obras,señal,amarilla,ruta,otra
+Refugio de montaña|senderismo,dormir,madera,cima,literas
+Teleférico|montaña,cabina,subir,cable,colgado
+Paseo marítimo|playa,pasear,olas,barandilla,terrazas|jye
+Mirador|alto,escaleras,mirar,lejos,vistas
+Museo al aire libre|fuera,antiguas,casas,pasado,pueblo|jye
+Jardín botánico|plantas,invernadero,flores,tropical,senderos|jye
+Planetario|estrellas,cúpula,espacio,butacas,proyector|jye
+Autoescuela|carné,aprender,coche,profesor,teórico|jye
+Taller mecánico|arreglar,mecánico,elevador,avería,ruedas
+Túnel de lavado|rodillos,espuma,limpio,atravesar,cepillos
+Punto de recarga|eléctrico,coche,cable,enchufar,corriente|jye
+Coche eléctrico|batería,silencioso,recargar,enchufe,autonomía
+Descapotable|techo,abierto,verano,coche,viento
+Camión|grande,carga,camionero,remolque,autopista
+Camión de la basura|residuos,vaciar,olor,noche,contenedores
+Camión de bomberos|rojo,escalera,sirena,manguera,luces
+Coche de policía|luces,patrulla,sirena,persecución,agentes
+Excavadora|pala,obra,cavar,amarilla,tierra
+Grúa de obra|alta,levantar,gancho,cargas,edificio
+Carretilla elevadora|palés,levantar,almacén,horquillas,conducir
+Carril bici|bicicleta,vía,seguridad,calle,pintado
+Acera|peatones,andar,calle,bordillo,lado
+Farola|luz,noche,poste,alumbrar,calle
+Tapa de alcantarilla|redonda,calle,tubería,metal,agujero
+Paso a nivel|barrera,tren,esperar,vías,luces
+Andén|esperar,tren,borde,estación,vía
+Retraso|tren,esperar,minutos,megafonía,tarde
+Tren nocturno|litera,cama,compartimento,viaje,dormir|jye
+Tren de mercancías|vagones,largo,carga,locomotora,contenedores
+Tren de vapor|humo,carbón,antiguo,raíles,pitar
+Góndola|Venecia,barca,canal,remo,rayas
+Balsa|troncos,río,flotar,construir,madera
+Hidropedal|lago,pedales,cisne,alquilar,piernas
+Bote hinchable|inflar,goma,remo,agua,pequeño
+Barca de remos|lago,sentado,remar,madera,Retiro
+Yate|lujo,rico,mar,puerto,caro
+Portacontenedores|puerto,mercancías,inmenso,apilar,mar
+Ancla|barco,cadena,fondo,echar,pesada
+Salvavidas|redondo,barco,rojo,blanco,ahogarse
+Chaleco salvavidas|barco,naranja,seguridad,inflar,llevar
+Cabina del piloto|delante,avión,instrumentos,mandos,comandante
+Pista de aterrizaje|aeropuerto,avión,tomar tierra,luces,larga
+Tripulación de cabina|bebidas,seguridad,uniforme,pasillo,servir
+Tarjeta de embarque|vuelo,asiento,puerta,escanear,móvil
+Equipaje de mano|avión,pequeño,cabina,compartimento,llevar
+Escala|cambiar,vuelo,esperar,pausa,conexión|jye
+Paracaídas|saltar,avión,aire,abrir,tela
+Planeador|motor,silencioso,viento,planear,remolcar
+Dirigible|zepelín,puro,lento,gas,flotar|jye
+Dron|volar,cámara,mando,hélices,zumbar
+Nave espacial|espacio,volar,astronautas,extraterrestres,futuro
+Vacaciones|descanso,irse,playa,libre,relax
+Viaje organizado|vuelo,hotel,reservar,grupo,catálogo|ye
+Todo incluido|hotel,comidas,bebidas,pulsera,pensión|jye
+Media pensión|hotel,desayuno,cena,reservar,dos|ye
+Servicio de habitaciones|hotel,pedir,traer,cama,bandeja|jye
+Minibar|hotel,nevera,caro,bebidas,habitación|ye
+Miniclub|hotel,vacaciones,juegos,animadores,mañana|jye
+Toalla de playa|tumbarse,arena,grande,secar,rayas
+Nevera portátil|frío,bebidas,playa,hielo,merendero
+Bolsa de viaje|llenar,asas,ropa,blanda,llevar
+Mareo|náuseas,coche,barco,bolsa,vomitar
+Divisa|dinero,país,euro,dólar,cambiar|jye
+Casa de cambio|dinero,cambiar,tipo,vacaciones,dólares|ye
+Hospitalidad|invitados,bienvenida,acoger,cálido,forastero|jye
+Lugareños|vivir,turistas,conocer,zona,pueblo
+Mochilero|mochila,albergue,joven,viaje,barato|jye
+Tienda de campaña|varillas,piquetas,camping,dormir,lona
+Saco de dormir|camping,calor,cremallera,tienda,meterse
+Esterilla|suelo,tumbarse,tienda,enrollar,fina
+Hornillo|llama,cazo,cocinar,gas,bombona
+Botas de montaña|sierra,suela,fuertes,ampollas,cordones
+Cima|montaña,alto,cruz,meta,vistas
+Estación de esquí|pistas,remontes,nieve,montaña,invierno
+Balneario|relax,masaje,hotel,sauna,aguas|jye
+Sauna|calor,sudar,madera,vapor,Finlandia
+Farmacia|medicinas,receta,pastillas,cruz,verde
+Oficina de correos|cartas,paquetes,sellos,ventanilla,cola
+Banco|dinero,cuenta,ventanilla,caja fuerte,sentarse
+Comisaría|denuncia,policías,calabozo,barrio,agentes
+Parque de bomberos|barra,camiones,puertas,alarma,deslizarse
+Juzgado|juez,sentencia,abogado,juicio,sala
+Cárcel|celda,barrotes,encerrado,presos,funcionario
+Guardería|jugar,bebés,pequeños,grupo,cuidar
+Residencia de mayores|personas mayores,cuidados,vivir,habitaciones,visitas
+Centro de salud|sala de espera,enfermo,cita,médico,consulta
+Sala de espera|médico,revistas,sentado,llamar,sillas
+Tienda de bricolaje|herramientas,madera,tornillos,pintura,fin de semana
+Tienda de muebles|camas,sofás,armarios,comprar,montar
+Grandes almacenes|plantas,secciones,escaleras,ropa,escaparates
+Mercado|puestos,fruta,verdura,fresco,pescado
+Librería|novelas,leer,comprar,estantes,hojear
+Juguetería|muñecas,niños,estantes,carta,regalo
+Tienda de animales|pienso,hámsteres,jaulas,peces,comprar
+Floristería|ramo,rosas,arreglo,olor,tienda
+Cafetería|café,terraza,sentarse,taza,camarero
+Teatro|escenario,actores,telón,obra,público
+Fuente|agua,plaza,moneda,lanzar,chorro
+Estatua|figura,piedra,bronce,de pie,pedestal
+Casco antiguo|callejuelas,viejo,adoquines,centro,murallas
+Adoquines|piedras,traqueteo,antiguo,calle,cuadrados|jye
+Afueras|periferia,ciudad,bloques,cercanías,trayecto|jye
+Polígono industrial|fábricas,naves,camiones,afueras,almacenes|jye
+Fábrica|máquinas,producir,obreros,chimenea,cadena
+Parque eólico|molinos,electricidad,viento,girar,energía|jye
+Central eléctrica|electricidad,energía,torre,nuclear,producir|jye
+Depuradora|aguas residuales,limpiar,balsas,olor,tuberías|jye
+Desguace|coches,viejos,prensa,metal,chatarra
+Alcantarillas|aguas residuales,tuberías,subterráneo,ratas,boca|jye
+Embalse|agua,presa,lago,electricidad,sequía
+Esclusa|barco,canal,compuertas,subir,nivel|jye
+Dique|costa,olas,proteger,puerto,hormigón
+Embarcadero|madera,lago,barco,andar,agua
+Granada|Alhambra,Andalucía,Sierra Nevada,tapas,Albaicín

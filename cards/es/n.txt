@@ -45,3 +45,312 @@ Marea|mar,alta,baja,luna,playa
 Alud|nieve,montaña,deslizar,peligro,sepultar
 Cambio climático|planeta,calor,hielo,carbono,tiempo|jye
 Fotosíntesis|plantas,luz,hojas,oxígeno,verde|jye
+Tigre|rayas,felino,naranja,selva,Asia
+Cebra|rayas,negro,blanco,caballo,África
+Cocodrilo|dientes,río,reptil,mandíbula,lágrimas
+Tortuga|caparazón,lenta,reptil,vieja,liebre
+Medusa|mar,transparente,picar,tentáculos,gelatina
+Pulpo|ocho,brazos,ventosas,mar,tinta
+Estrella de mar|brazos,cinco,playa,fondo,puntas
+Cangrejo|pinzas,playa,de lado,caparazón,pellizcar
+Lobo|aullar,manada,bosque,gris,Caperucita
+Oso|pardo,miel,hibernar,garras,pelo
+Oso polar|blanco,Ártico,hielo,pelaje,foca
+Koala|Australia,eucalipto,árbol,gris,dormir
+Oso panda|negro,blanco,bambú,China,ojeras
+Mono|plátano,trepar,selva,zoo,travieso
+Gorila|simio,pecho,golpear,negro,selva
+Camello|desierto,jorobas,sed,arena,caravana
+Rinoceronte|cuerno,gris,África,grueso,embestir
+Hipopótamo|agua,África,pesado,boca,gris
+Loro|colores,hablar,pájaro,pico,repetir
+Águila|ave,rapaz,planear,garras,real
+Cigüeña|bebé,ave,patas,campanario,nido
+Cisne|blanco,ave,cuello,elegante,lago
+Pato|cuac,estanque,ave,nadar,pan
+Gallina|huevos,granja,cacarear,gallo,plumas
+Cabra|balar,cuernos,leche,barba,queso
+Burro|gris,terco,orejas,rebuznar,Platero
+Hámster|rueda,mascota,mofletes,jaula,roedor
+Cobaya|mascota,chillar,jaula,roedor,heno
+Pez de colores|pecera,naranja,nadar,mascota,memoria
+Periquito|pájaro,jaula,mascota,cantar,plumas
+Ratón|queso,gris,chillar,trampa,pequeño
+Rata|alcantarilla,cola,roedor,gris,plaga
+Topo|ciego,cavar,montículo,tierra,césped
+Castor|presa,dientes,cola,madera,roer
+Corzo|bosque,Bambi,tímido,cría,marrón
+Ciervo|cuernos,bosque,berrea,cierva,caza
+Jabalí|bosque,pelos,colmillos,cerdo,bellotas
+Tejón|rayas,madriguera,negro,blanco,nocturno
+Avispa|picar,amarilla,negra,merienda,verano
+Hormiga|hormiguero,trabajadora,insecto,fila,colonia
+Mosquito|picar,verano,rascar,sangre,zumbido
+Mosca|zumbar,insecto,pesada,matamoscas,alas
+Libélula|charca,alas,insecto,reflejos,agua
+Lombriz|tierra,larga,húmeda,retorcerse,cebo
+Saltamontes|verde,saltar,prado,cantar,insecto
+Luciérnaga|brillar,noche,insecto,verano,luz
+Escorpión|aguijón,veneno,desierto,pinzas,signo
+Camaleón|color,cambiar,lengua,reptil,camuflarse
+Flamenco rosa|pata,ave,de pie,laguna,una
+Pavo real|cola,plumas,colores,ave,orgulloso
+Pájaro carpintero|picotear,árbol,ave,pico,toc
+Cuco|reloj,ave,nido,canto,huevos
+Gaviota|mar,ave,chillar,puerto,blanca
+Paloma|ciudad,ave,gris,arrullar,plaza
+Cuervo|negro,ave,graznar,listo,queso
+Foca|mar,aletas,pescado,hielo,bigotes
+Morsa|colmillos,Ártico,grasa,bigotes,foca|jye
+Llama|escupir,Andes,lana,Perú,alpaca
+Perezoso|lento,colgado,árbol,dormir,selva
+Mofeta|olor,negro,blanco,raya,apestar
+Mapache|antifaz,basura,rayas,cola,manos
+Suricato|África,de pie,vigilar,desierto,grupo
+Nutria|agua,pescado,río,nadar,pelaje|jye
+Caballito de mar|pequeño,pez,cola,hipocampo,fondo
+Piraña|dientes,pez,Amazonas,peligrosa,morder
+Pez payaso|Nemo,naranja,anémona,rayas,mar
+Mamut|glaciación,elefante,pelos,colmillos,extinguido
+Dragón|fuego,escupir,alas,cuento,caballero
+Unicornio|cuerno,caballo,arcoíris,mágico,purpurina
+Rosa|espinas,roja,flor,amor,perfume
+Girasol|amarillo,pipas,verano,campo,sol
+Tulipán|Holanda,primavera,flor,bulbo,colores
+Diente de león|soplar,amarillo,prado,mala hierba,pelusa
+Cactus|pinchos,desierto,agua,verde,pinchar
+Palmera|coco,playa,tropical,hojas,dátiles
+Árbol de Navidad|diciembre,agujas,verde,adornar,bolas
+Musgo|verde,suave,bosque,húmedo,piedra
+Hierba|verde,césped,cortar,prado,brizna
+Hoja|árbol,verde,otoño,caer,recoger
+Raíz|árbol,tierra,agua,planta,bajo
+Pradera|hierba,verde,flores,vacas,merendar
+Valle|montañas,río,hondo,bajo,entre
+Cueva|oscura,murciélagos,roca,oso,entrada
+Estanque|agua,ranas,patos,jardín,nenúfar
+Océano|mar,agua,Pacífico,Atlántico,inmenso
+Selva|tropical,monos,lianas,verde,húmeda
+Glaciar|hielo,montaña,derretir,nieve,frío
+Lluvia|mojado,nubes,gotas,paraguas,tiempo
+Granizo|hielo,piedras,tormenta,cielo,caer
+Temporal|viento,soplar,tiempo,árboles,rachas
+Tornado|remolino,viento,América,embudo,girar
+Rayo|trueno,destello,luz,cielo,caer
+Puesta de sol|tarde,rojo,cielo,horizonte,romántico
+Estrella fugaz|deseo,cielo,noche,caer,cometa
+Planeta|Tierra,Marte,sol,espacio,redondo
+Cohete|espacio,despegue,astronauta,volar,luna
+Vía Láctea|galaxia,estrellas,espacio,noche,banda|jye
+Agujero negro|espacio,gravedad,tragar,luz,oscuro|jye
+Primavera|estación,flores,marzo,templado,brotes
+Otoño|estación,hojas,colores,octubre,caer
+Invierno|estación,nieve,frío,diciembre,helar
+Granja|animales,vacas,tractor,establo,granjero
+Acuario|peces,agua,cristal,tanque,plantas
+Nido|huevos,árbol,ramitas,nacer,polluelos
+Hibernación|erizo,oso,frío,dormir,invierno
+Telaraña|hilos,mosca,pegajosa,tejer,rincón
+Renacuajo|rana,charca,cola,nadar,huevos
+Oruga|mariposa,arrastrarse,hojas,comer,capullo
+Pollito|amarillo,gallina,nacer,pío,Pascua
+Cachorro|perro,joven,mono,torpe,cesta
+Potro|caballo,joven,yegua,patas,prado
+Mascota|perro,gato,casa,alimentar,acariciar
+Depredador|cazar,carne,dientes,león,peligroso
+Espantapájaros|campo,paja,cuervos,asustar,sombrero
+Selva tropical|jungla,Amazonia,árboles,húmeda,ecuador
+Pantano|barro,húmedo,ciénaga,hundirse,mosquitos
+Luna llena|redonda,noche,hombre lobo,clara,cielo
+Eclipse solar|luna,oscuro,gafas,tapado,raro|jye
+Aurora boreal|norte,verde,cielo,Noruega,resplandor|jye
+Carámbano|invierno,helado,tejado,puntiagudo,colgar
+Charco|lluvia,agua,saltar,botas,calle
+Muñeco de nieve|zanahoria,invierno,bolas,construir,carbón
+Copo de nieve|invierno,blanco,caer,cristal,cielo
+Rocío|mañana,gotas,hierba,húmedo,temprano|jye
+Leopardo|manchas,felino,África,árbol,rápido
+Guepardo|rápido,felino,manchas,África,correr
+Lince ibérico|orejas,pinceles,felino,Doñana,peligro|jye
+Hiena|reír,África,carroñera,manada,sabana
+Alce|cuernos,Canadá,enorme,bosque,norte
+Reno|Papá Noel,trineo,cuernos,Rodolfo,norte
+Bisonte|búfalo,pradera,América,manada,Altamira
+Antílope|África,cuernos,saltar,sabana,rápido
+Cabra montesa|cuernos,sierra,trepar,rocas,picos
+Marmota|silbar,Alpes,hibernar,dormir,madriguera
+Liebre|orejas,saltar,campo,tortuga,rápida
+León marino|foca,pelota,circo,rugir,aletas
+Orca|ballena,negro,blanco,asesina,mar
+Raya|plana,mar,aguijón,planear,pez
+Anguila|larga,pez,resbaladiza,eléctrica,serpiente
+Salmón|rosa,pez,río,remontar,ahumado
+Trucha|pez,arroyo,puntos,pescar,Navarra
+Atún|lata,mar,bocadillo,sushi,rojo
+Pez globo|hincharse,veneno,redondo,pinchos,Japón
+Coral|arrecife,mar,colores,Australia,bucear
+Concha|playa,recoger,mar,perla,escuchar
+Bogavante|pinzas,rojo,caro,mar,marisco
+Gamba|rosa,mar,pelar,plancha,pequeña
+Erizo de mar|pinchos,mar,redondo,pisar,pie
+Tritón|charca,cola,anfibio,pequeño,salamandra
+Sapo|verrugas,rana,marrón,charca,príncipe
+Lagartija|cola,perder,sol,reptil,pared
+Salamanquesa|pared,pegarse,patas,reptil,verano
+Cobra|capucha,veneno,India,erguirse,serpiente
+Avestruz|ave,correr,arena,cabeza,grande
+Colibrí|diminuto,ave,vuelo,néctar,alas
+Tucán|pico,colores,selva,ave,grande
+Pelícano|pico,bolsa,pescado,ave,agua
+Grulla|ave,patas,gris,migratoria,obra
+Garza|ave,laguna,patas,pez,de pie
+Oca|graznar,juego,plumas,ganso,blanca
+Pavo|Navidad,relleno,ave,glugú,corral
+Gallo|cantar,cresta,mañana,gallinas,quiquiriquí
+Gorrión|pájaro,pequeño,marrón,ciudad,migas
+Mirlo|negro,pájaro,pico,cantar,jardín
+Petirrojo|pájaro,pecho,naranja,invierno,jardín
+Golondrina|primavera,nido,migrar,bajo,volver
+Urraca|ladrona,brillante,negra,blanca,ave
+Halcón|rapaz,rápido,picado,caza,guante
+Buitre|carroña,dar vueltas,calvo,sierra,rapaz
+Canario|amarillo,jaula,cantar,mascota,islas
+Abejorro|gordo,zumbar,peludo,flor,abeja
+Avispón|avispa,grande,picadura,peligroso,nido
+Escarabajo|insecto,caparazón,negro,arrastrarse,Egipto
+Escarabajo pelotero|bola,rodar,estiércol,negro,insecto
+Polilla|luz,armario,agujeros,noche,mariposa
+Pulga|saltar,perro,rascar,diminuta,circo
+Piojos|pelo,rascar,colegio,peine,liendres
+Garrapata|sangre,morder,bosque,enfermedad,quitar
+Cucaracha|cocina,asco,arrastrarse,plaga,canción
+Grillo|cantar,verano,noche,insecto,cri-cri
+Mantis religiosa|patas,verde,macho,comer,insecto|jye
+Ciempiés|patas,largo,arrastrarse,cien,zapatos
+Pulgón|planta,mariquita,chupar,verde,rosales
+Tarántula|peluda,grande,terrario,araña,ocho
+Sanguijuela|chupar,charca,gusano,medicina,piel|jye
+Poni|pequeño,montar,crin,niños,picadero
+Toro|cuernos,rojo,bravo,embestir,vaca
+Ternero|vaca,joven,leche,establo,bebé
+Cordero|oveja,joven,lana,blanco,balido
+Cochinillo|cerdo,joven,rosa,pequeño,Segovia
+Perro salchicha|corto,patas,largo,teckel,bajo
+Caniche|rizos,perro,peluquería,listo,lanudo
+Perro pastor|rebaño,ovejas,granja,silbar,guardar
+Perro guía|ver,arnés,adiestrado,ayudar,acompañar
+Caseta del perro|jardín,tejado,dormir,madera,cadena
+Arenero del gato|pala,limpio,piso,olor,arena
+Rascador|uñas,gato,trepar,cuerda,salón
+Correa|pasear,collar,tirar,sujetar,perro
+Bozal|perro,morder,hocico,peligroso,obligatorio
+Cuadra|caballos,paja,granja,box,limpiar
+Granero|heno,granja,madera,puertas,guardar
+Heno|seco,hierba,caballos,alergia,bala
+Paja|amarilla,tallo,bala,cuadra,sombrero
+Tractor|granjero,campo,ruedas,remolque,verde
+Cosechadora|cosecha,trigo,campo,máquina,verano
+Campo|agricultor,cultivos,arar,tierra,trigo
+Cosecha|verano,campo,trigo,recoger,máquina
+Vendimia|uvas,otoño,viña,recoger,vino|jye
+Encina|árbol,bellotas,dehesa,madera,cerdos
+Roble|árbol,bellotas,viejo,madera,fuerte
+Abedul|blanco,corteza,árbol,polen,fino|jye
+Abeto|agujas,Navidad,piñas,verde,bosque
+Castaña|marrón,otoño,erizo,asada,calentita
+Olivo|aceitunas,aceite,Jaén,árbol,Mediterráneo
+Almendro|flor,blanco,febrero,árbol,fruto seco
+Sauce llorón|ramas,colgar,río,árbol,triste
+Bambú|panda,Asia,rápido,crecer,caña
+Hiedra|trepar,pared,verde,enredadera,hojas
+Helecho|hojas,bosque,verde,sombra,prehistoria
+Ortiga|picar,piel,mala hierba,tocar,escozor
+Cardo|pincho,morado,mala hierba,Escocia,flor
+Margarita|blanca,césped,pequeña,pétalos,me quiere
+Violeta|morada,pequeña,perfume,primavera,caramelo
+Amapola|roja,campo,primavera,frágil,trigo
+Lavanda|morada,perfume,campos,polillas,saquito
+Clavel|rojo,flor,ojal,Andalucía,flamenca
+Nenúfar|estanque,hoja,flotar,rana,flor
+Juncos|orilla,estanque,tallos,altos,ribera
+Alga|verde,mar,viscosa,playa,sushi
+Piña de pino|escamas,bosque,recoger,piñones,ardilla
+Bellota|encina,capucha,ardilla,otoño,jamón
+Savia|pegajosa,árbol,corteza,jarabe,gotear
+Corteza|árbol,tronco,fuera,rugosa,piel
+Rama|árbol,ramita,romper,sentarse,madera
+Brote|primavera,flor,abrir,ramita,pequeño
+Polen|alergia,abeja,amarillo,estornudar,flor
+Semillas|plantar,tierra,germinar,pequeñas,sobre
+Espinas|rosa,pinchar,puntiagudas,zarza,arañar
+Malas hierbas|jardín,arrancar,indeseadas,huerto,crecer
+Seto|jardín,podar,valla,verde,vecino
+Tocón|talado,sentarse,anillos,bosque,sierra
+Colina|pequeña,montaña,rodar,subir,paisaje
+Cañón|profundo,rocas,estrecho,río,garganta
+Acantilado|abrupto,mar,rocas,borde,costa
+Costa|mar,tierra,playa,orilla,olas
+Duna|arena,desierto,playa,viento,montículo
+Oasis|desierto,agua,palmeras,camellos,espejismo
+Sabana|África,hierba,leones,seca,safari
+Dehesa|encinas,cerdos,Extremadura,pasto,toros|jye
+Manantial|agua,origen,río,brotar,montaña
+Arroyo|pequeño,agua,murmurar,fluir,riachuelo
+Lago|agua,nadar,orilla,barca,tranquilo
+Mar|sal,olas,playa,barcos,ancho
+Ola|mar,surfista,agua,romper,estadio
+Tsunami|ola gigante,terremoto,Japón,costa,catástrofe|jye
+Inundación|río,agua,sacos,sótano,lluvia
+Remolino|agua,girar,tragar,desagüe,espiral
+Géiser|Islandia,caliente,chorro,agua,brotar|jye
+Cráter|agujero,volcán,luna,impacto,redondo
+Lava|volcán,caliente,líquida,roja,roca
+Roca|piedra,grande,trepar,dura,bloque
+Guijarro|pequeño,redondo,liso,río,rebotar
+Arena|playa,granos,desierto,castillo,fina
+Arcilla|tierra,pegajosa,marrón,cerámica,modelar
+Cristal de roca|brillar,transparente,piedra,puntas,cuarzo
+Diamante|duro,caro,brillar,anillo,piedra preciosa
+Ámbar|resina,amarillo,insecto,joya,fósil
+Fósil|piedra,dinosaurio,antiguo,huella,roca
+Viento|soplar,aire,temporal,cometa,brisa
+Trueno|rayo,ruido,tormenta,retumbar,fuerte
+Llovizna|fina,gotas,ligera,mojado,gris
+Hielo en la carretera|resbalar,invierno,placa,helado,accidente
+Helada|frío,congelado,invierno,bajo cero,parabrisas
+Ola de calor|verano,grados,sudar,días,abanico
+Sequía|seco,lluvia,cosechas,agua,agrietado
+Huracán|temporal,América,ojo,nombre,destrucción
+Crepúsculo|tarde,oscuro,luz,anochecer,murciélagos
+Horizonte|línea,cielo,mar,lejos,sol
+Verano|calor,vacaciones,sol,playa,julio
+Marte|rojo,planeta,robot,chocolatina,vecino
+Saturno|anillos,planeta,gas,lunas,sexto
+Júpiter|gigante,planeta,gas,mancha,dios|jye
+Meteorito|impacto,piedra,espacio,cráter,dinosaurios
+Constelación|cielo,figuras,noche,Osa Mayor,Orión
+Estrella polar|norte,cielo,brillante,dirección,Osa|jye
+Órbita|girar,planeta,sol,satélite,trayectoria|jye
+Satélite|espacio,Tierra,órbita,televisión,parabólica
+Estación espacial|astronautas,órbita,flotar,Tierra,internacional
+Galaxia|estrellas,Vía Láctea,espacio,espiral,millones
+Big Bang|principio,universo,explosión,millones,teoría|jye
+Parque nacional|naturaleza,protegido,guarda,animales,Doñana
+Incendio forestal|llamas,verano,seco,humo,hidroavión
+Migración|sur,invierno,volar,aves,viaje
+Manada|lobos,grupo,jefe,cazar,juntos
+Enjambre|abejas,insectos,grupo,nube,juntos
+Rebaño|ovejas,vacas,grupo,pastor,juntos
+Territorio|zona,marcar,defender,animal,espacio
+Presa|cazar,comer,depredador,atrapar,víctima
+Camuflaje|esconder,color,invisible,camaleón,ejército
+Pelaje|pelos,suave,animal,caliente,acariciar
+Pluma|ave,ligera,almohada,volar,escribir
+Pico|ave,picotear,puntiagudo,boca,pato
+Garra|afilada,gato,ave,arañar,pata
+Pata|perro,gato,pie,almohadilla,huella
+Aleta|pez,nadar,tiburón,espalda,buzo
+Trompa|elefante,nariz,larga,agarrar,agua
+Branquias|pez,respirar,agua,lado,oxígeno
+Antenas|caracol,insecto,cabeza,sentir,televisión
+Capullo|oruga,mariposa,seda,tejer,envolver

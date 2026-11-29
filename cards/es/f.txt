@@ -49,3 +49,239 @@ Aplausos|palmas,manos,público,bravo,final
 Ballet|bailar,puntas,tutú,cisnes,zapatillas
 Casete|rebobinar,música,lápiz,cinta,grabar|e
 Villancico|Navidad,cantar,zambomba,pandereta,diciembre
+El gato con botas|molinero,hablar,marqués,ogro,calzado
+Hansel y Gretel|casita,bruja,bosque,migas,horno
+Rapunzel|pelo,torre,largo,trenza,bajar
+El rey rana|bola,pozo,beso,princesa,oro
+Pinocho|nariz,mentir,madera,marioneta,Geppetto
+Peter Pan|volar,crecer,Garfio,hada,Nunca Jamás
+El traje nuevo del emperador|desnudo,invisible,tela,niño,estafadores
+La princesa y el guisante|colchones,notar,delicada,noche,cama
+El patito feo|cisne,gris,burlas,Andersen,estanque
+La sirenita|Andersen,voz,piernas,príncipe,mar
+La reina de las nieves|Kay,Gerda,hielo,espejo,Andersen
+Ricitos de oro|osos,sopa,tres,sillas,camas
+Juan y las habichuelas mágicas|gigante,vaca,trepar,semillas,nubes
+Los tres cerditos|lobo,paja,madera,ladrillos,soplar
+El flautista de Hamelín|ratas,melodía,niños,seguir,pueblo
+Pulgarcito|pequeño,piedrecitas,ogro,botas,hermanos
+Los músicos de Bremen|burro,perro,gato,gallo,ladrones
+El soldadito de plomo|bailarina,una pierna,Andersen,juguete,fuego
+La ratita presumida|lazo,moneda,gato,casarse,barrer
+La cigarra y la hormiga|cantar,verano,invierno,fábula,trabajar
+La liebre y la tortuga|carrera,lenta,dormirse,fábula,ganar
+La zorra y el cuervo|queso,halagar,árbol,fábula,pico
+La lechera|cántaro,soñar,romperse,fábula,mercado
+El pastor mentiroso|lobo,ovejas,gritar,fábula,creer
+El rey Arturo|Mesa Redonda,espada,caballeros,Merlín,roca
+Drácula|vampiro,Transilvania,sangre,conde,ataúd
+Frankenstein|monstruo,tornillos,científico,rayo,crear
+Robin Hood|arco,flechas,ricos,pobres,bosque
+Sherlock Holmes|detective,Watson,pipa,Londres,lupa
+Robinson Crusoe|isla,naufragio,Viernes,solo,barco
+La isla del tesoro|piratas,mapa,pata de palo,loro,Silver
+Alicia en el país de las maravillas|conejo,madriguera,sombrerero,reina,gato
+El mago de Oz|Dorothy,espantapájaros,león,hojalata,baldosas amarillas
+Tom Sawyer|Misisipi,valla,pintar,Huckleberry,aventura
+Moby Dick|ballena,blanca,capitán,Ahab,arpón|jye
+Romeo y Julieta|amor,Shakespeare,balcón,Verona,veneno
+Hamlet|Shakespeare,calavera,príncipe,Dinamarca,ser|jye
+Los miserables|Hugo,Jean Valjean,Cosette,París,barricadas
+Quasimodo|campanas,Notre Dame,Esmeralda,Hugo,catedral
+El conde de Montecristo|Dumas,prisión,venganza,tesoro,fuga|jye
+Los tres mosqueteros|Dumas,D’Artagnan,espadas,todos para uno,Francia
+Cyrano de Bergerac|nariz,Roxana,poeta,espada,cartas|jye
+Veinte mil leguas de viaje submarino|Nemo,submarino,Verne,Nautilus,calamar
+La vuelta al mundo en ochenta días|Phileas Fogg,apuesta,Verne,Picaporte,viaje
+Sancho Panza|escudero,burro,Quijote,refranes,ínsula
+Lazarillo de Tormes|pícaro,Salamanca,hambre,amos,novela|jye
+Don Juan Tenorio|conquistador,Zorrilla,Sevilla,teatro,noviembre|ye
+El Cid|Campeador,Babieca,espada,Burgos,cantar|jye
+Cervantes|escritor,Quijote,novela,Siglo de Oro,Alcalá|jye
+Lope de Vega|teatro,Siglo de Oro,comedias,Fuenteovejuna,escritor|ye
+Ulises|Troya,viaje,cíclope,sirenas,Ítaca|jye
+Hércules|fuerte,semidiós,trabajos,Grecia,león
+La flauta mágica|Mozart,ópera,Papageno,reina,noche|jye
+Carmen|ópera,Bizet,Sevilla,cigarrera,habanera|jye
+El lago de los cisnes|ballet,Chaikovski,aves,blanco,tutú|jye
+El cascanueces|ballet,Navidad,rey de los ratones,Chaikovski,soldado
+Pedro y el lobo|instrumentos,pato,abuelo,pájaro,Prokófiev
+Las cuatro estaciones|Vivaldi,violines,primavera,concierto,barroco|jye
+Bolero|Ravel,repetitivo,tambor,orquesta,crescendo|jye
+Himno de la alegría|Beethoven,Europa,novena,coral,hermanos|jye
+Mozart|compositor,Salzburgo,clásico,peluca,prodigio|jye
+Beethoven|compositor,Bonn,clásico,novena,sinfonía|jye
+Cine mudo|sonido,blanco y negro,piano,antiguo,Chaplin|jye
+Película en blanco y negro|color,antigua,gris,principios,clásico
+Superproducción|cine,éxito,cara,millones,taquilla|jye
+Película de acción|explosiones,persecución,héroe,tensión,peleas
+Película romántica|beso,pareja,amor,llorar,corazón
+Película de animación|ordenador,personajes,dibujados,niños,voces
+Cine de catástrofes|volcán,terremoto,rescate,naufragio,huida|jye
+Película fantástica|dragones,magos,elfos,espada,magia
+Cortometraje|minutos,pocos,festival,breve,cine|jye
+Película policíaca|asesinato,comisario,sospechoso,investigación,resolver|jye
+Comedia|graciosa,reír,chistes,humor,gags
+Película del Oeste|vaquero,caballos,duelo,salón,sheriff|jye
+Ciencia ficción|futuro,nave,espacio,robots,extraterrestres|jye
+Final feliz|bien,acabar,película,sonrisa,beso
+Papel protagonista|actor,principal,película,estrella,interpretar|jye
+Guion|película,escribir,escenas,diálogos,historia|jye
+Gran pantalla|cine,enorme,blanca,proyector,sala
+Serie de televisión|capítulos,ver,temporadas,semana,seguir
+Pausa publicitaria|tele,anuncios,corte,pesada,esperar
+Servicio de streaming|suscripción,series,en línea,ver,mensual|jye
+Cine en casa|sofá,proyector,pantalla,salón,palomitas
+Autocine|coches,pantalla,fuera,radio,aparcar|jye
+Cine de verano|aire libre,noche,pantalla,sillas,fresco
+Entrada de cine|butaca,fila,comprar,taquilla,sesión
+Sala de cine|butacas,oscuro,pantalla,filas,asientos
+Gafas 3D|ponerse,cine,relieve,cristales,profundidad
+Títulos de crédito|nombres,música,pasar,final,lista
+Cabecera|serie,música,principio,nombres,canción
+Cartel de película|cine,pared,título,publicidad,imagen
+Escena|parte,película,rodar,claqueta,acto
+Claqueta|película,escena,toma,golpe,acción
+Cámara de cine|filmar,objetivo,grabar,rodar,trípode
+Lugar de rodaje|película,sitio,decorado,equipo,exteriores
+Decorado|fondo,escena,teatro,construido,pintado
+Atrezo|objeto,escena,teatro,película,usar|jye
+Vestuario de teatro|disfrazarse,actor,llevar,papel,ropa
+Careta|cara,tapar,teatro,carnaval,ojos
+Figurante|fondo,película,texto,multitud,de pie|jye
+Papel secundario|pequeño,actor,película,importante,principal
+Estrella de cine|famosa,Hollywood,actor,alfombra roja,autógrafo
+Alfombra roja|estrellas,gala,fotógrafos,caminar,vestidos
+Estreno|primera,proyección,cine,estrellas,noche
+Doblaje|voz,idioma,película,actor,traducir|jye
+Tomas falsas|errores,reír,fallos,rodaje,risa|jye
+Efectos especiales|ordenador,explosión,truco,película,falso
+Viaje en el tiempo|pasado,futuro,máquina,película,año
+Persecución|coches,deprisa,policía,huir,acción
+Final abierto|tensión,capítulo,esperar,continuará,intriga|jye
+Flashback|pasado,película,recuerdo,antes,mostrar|jye
+Narrador|voz,historia,contar,libro,cuento
+Episodio piloto|primero,serie,principio,probar,temporada|jye
+Último episodio|fin,serie,despedida,temporada,desenlace|jye
+Reposición|otra vez,tele,antiguo,repetir,verano
+Telenovela|capítulos,amor,drama,tarde,sin fin|ye
+Tertulia|invitados,hablar,presentador,plató,opinar
+Programa de cocina|receta,tele,jurado,chef,plato
+Parte meteorológico|mapa,sol,lluvia,tele,mañana
+Retransmisión en directo|tele,fútbol,ahora,cámara,vivo
+Programación de televisión|canales,revista,horarios,ver,noche
+Canal de televisión|programas,logo,zapear,estudio,número
+Audiencia|espectadores,cifra,tele,medir,éxito|ye
+Radioteatro|escuchar,historia,voces,efectos,ondas
+Radio|escuchar,emisora,música,coche,noticias
+Lista de éxitos|puesto,canciones,populares,ranking,uno
+Canción del verano|vacaciones,playa,bailar,radio,pegadiza
+Éxito musical|canción,triunfo,conocida,radio,número uno
+Álbum|canciones,artista,disco,colección,carátula
+Versión|canción,cantar,otro,nueva,original
+Letra de canción|texto,cantar,escribir,estrofa,rimas
+Estrofa|canción,texto,parte,estribillo,cantar
+Melodía|aire,canción,tararear,notas,oído
+Ritmo|tempo,palmas,percusión,cadencia,sentir
+Partitura|leer,líneas,clave,página,tocar
+Clave de sol|líneas,principio,signo,redonda,pentagrama
+Acorde|notas,juntas,guitarra,dedos,tres
+Bajo|grave,cuerdas,grupo,cuatro,eléctrico
+Guitarra eléctrica|amplificador,rock,cuerdas,fuerte,enchufar
+Órgano|iglesia,tubos,teclas,pedales,enorme
+Arpa|cuerdas,pulsar,ángel,grande,dorada
+Violonchelo|arco,grande,sentado,grave,cuerdas
+Contrabajo|enorme,grave,arco,de pie,jazz
+Clarinete|soplar,madera,negro,llaves,lengüeta
+Flauta travesera|soplar,de lado,plateada,orquesta,llaves
+Flauta dulce|colegio,soplar,agujeros,plástico,pitar
+Saxofón|jazz,soplar,dorado,curvo,lengüeta|jye
+Trombón|deslizar,soplar,metal,vara,largo
+Tuba|gorda,grave,metal,soplar,banda
+Gaita|Galicia,soplar,bolsa,tubos,Asturias
+Armónica|soplar,pequeña,blues,bolsillo,labios
+Ukelele|pequeño,cuerdas,Hawái,rasguear,cuatro
+Xilófono|láminas,golpear,madera,baquetas,notas
+Pandereta|sonajas,agitar,redonda,golpear,Navidad
+Zambomba|Navidad,frotar,palo,villancicos,ronco
+Maracas|agitar,semillas,par,ritmo,latino
+Bongos|tambores,manos,dos,pequeños,Cuba
+Gong|golpear,metal,redondo,fuerte,disco
+Platillos|estruendo,metal,dos,chocar,banda
+Cajón flamenco|sentado,golpear,madera,percusión,manos
+Acordeón|fuelle,teclas,estirar,botones,tango
+Micrófono|cantar,hablar,fuerte,escenario,cable
+Amplificador|fuerte,guitarra,caja,corriente,cable
+Mesa de mezclas|controles,sonido,DJ,botones,estudio
+Estudio de grabación|grabar,micrófono,canción,cabina,técnico
+Tocadiscos|aguja,girar,vinilo,disco,crujir
+Diapasón|nota,metal,golpear,la,afinar|jye
+Metrónomo|compás,tictac,tempo,practicar,péndulo|jye
+Atril|partituras,apoyar,plegar,orquesta,páginas
+Batuta|orquesta,palo,dirigir,agitar,mano
+Director de orquesta|batuta,músicos,brazos,dirigir,tarima
+Grupo de música|músicos,guitarra,escenario,cantante,ensayar
+Voz|cantar,hablar,garganta,fuerte,sonido
+Soprano|aguda,voz,cantante,ópera,coro|jye
+Tenor|voz,cantante,agudo,ópera,aria|jye
+Dúo|dos,cantar,juntos,canción,pareja
+Solo|único,tocar,guitarra,concierto,acompañamiento
+Boy band|chicos,cantar,bailar,fans,gritar|jye
+Girl band|chicas,cantar,bailar,fans,pop|jye
+Telonero|antes,concierto,desconocido,esperar,calentar|jye
+Músico callejero|acera,sombrero,monedas,guitarra,fuera
+Canción infantil|cantar,niños,sencilla,corro,pegadiza
+Canción popular|antigua,cantar,tradición,región,conocida|jye
+Canon|cantar,desfasado,grupos,Fray Santiago,seguido
+Tuna universitaria|estudiantes,capa,guitarras,serenata,cintas
+Zarzuela|teatro,cantada,Madrid,española,género|jye
+Flamenco|palmas,guitarra,Andalucía,taconeo,cante
+Sevillanas|feria,bailar,cuatro,Andalucía,volantes
+Jota|Aragón,bailar,saltar,tradicional,brazos
+Sardana|Cataluña,corro,bailar,manos,plaza
+Pasodoble|bailar,pareja,verbena,orquesta,España
+Copla|española,cantar,antigua,bata de cola,sentimiento|ye
+DJ|platos,discos,música,discoteca,mezclar
+Hip-hop|rap,baile,ritmo,cultura,breakdance|jye
+Rock|guitarra,fuerte,grupo,batería,energía|jye
+Música clásica|Mozart,orquesta,violín,antigua,Beethoven|jye
+Pop|radio,pegadizo,estrellas,listas,bailar
+Jazz|saxofón,improvisar,Nueva Orleans,swing,trompeta|jye
+Blues|triste,guitarra,América,música,armónica|ye
+Reggae|Jamaica,Bob Marley,relajado,ritmo,isla|jye
+Tecno|electrónica,graves,discoteca,rápido,bailar|jye
+Heavy metal|fuerte,guitarras,negro,duro,melenas|jye
+Punk|cresta,fuerte,guitarra,rebelde,tachuelas|jye
+Country|vaquero,América,guitarra,Nashville,sombrero|jye
+Banda de música|trompetas,uniforme,desfile,metales,pueblo
+Verbena|fiestas,bailar,orquesta,noche,farolillos
+Vals|bailar,Viena,tres tiempos,girar,pareja
+Tango|bailar,Argentina,pareja,rosa,pasión|jye
+Salsa|bailar,Cuba,caderas,pareja,mojar|jye
+Conga|fila,hombros,fiesta,bailar,boda
+Guitarra de aire|invisible,tocar,rock,fingir,manos
+Cantar a coro|canción,letra,fuerte,concierto,estribillo
+Tararear|melodía,labios,bajito,boca,cerrada
+Silbar|labios,sonido,aire,melodía,soplar
+Volumen|fuerte,bajo,botón,música,girar
+Entre bastidores|detrás,escenario,concierto,artistas,acceso|jye
+Gira|conciertos,ciudades,grupo,viajar,autobús|jye
+Videoclip|vídeo,canción,ver,cantante,bailar
+Entrada de concierto|cara,comprar,grupo,agotado,cola
+Entrada de pista|concierto,estadio,de pie,barata,sentado
+Merchandising|camiseta,bufanda,comprar,grupo,puesto
+Firma de discos|estrella,firmar,cola,fans,foto
+Club de fans|miembros,estrella,grupo,apasionados,encuentro
+Ídolo|modelo,estrella,admirar,póster,fan
+Póster|pared,imagen,estrella,habitación,colgar
+Títeres de cachiporra|muñecos,palo,golpes,guiñol,teatrillo
+Marioneta|hilos,muñeco,madera,mover,teatro
+Espectáculo de magia|trucos,conejo,chistera,escenario,asombrar
+Monólogo|gracioso,escenario,chistes,reír,humorista
+Mimo|silencio,gestos,cara,blanco,pared
+Apuntador|susurrar,texto,teatro,olvidar,concha|ye
+Miedo escénico|nervios,escenario,actuar,temblar,barriga
+Ensayo general|último,espectáculo,teatro,antes,vestuario
+Casting|selección,cantar,jurado,papel,prueba|jye
+Premios Goya|galardón,cine,español,gala,cabezón|jye
+Festival de San Sebastián|Concha de Oro,cine,septiembre,alfombra roja,Donostia|jye
