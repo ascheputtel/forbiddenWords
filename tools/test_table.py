@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Plays the game on two simulated devices (game device and table device) in a browser.
+
+The native parts (connection, microphone) are replaced by a small relay in this script, so
+this checks the game's own behaviour, not the iOS code. Needs Playwright.
+
+Run from anywhere:  python3 tools/test_table.py [screenshot-directory]
+"""
+import asyncio
+import pathlib
+import sys
+
+from playwright.async_api import async_playwright
+
+PAGE = pathlib.Path(__file__).resolve().parent.parent.joinpath('ios/VerboteneWoerter/Web/game.html').as_uri()
+SHOTS = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
+FAKE = ("window.__out=[];window.webkit={messageHandlers:{game:{postMessage:function(m){"
+        "window.__out.push(JSON.parse(JSON.stringify(m)))}}}};")
+failed = []
+
+
+def check(name, ok, detail=''):
+    print(('ok   ' if ok else 'FAIL ') + name + (' | ' + str(detail) if detail and not ok else ''))
+    if not ok:
+        failed.append(name)
+
+
+class Relay:
+    """Stands in for PeerLink.swift and SpeechListener.swift."""
+
+    def __init__(self, game, table):
+        self.pages = {'game': game, 'table': table}
+        self.roles = {}
+        self.linked = False
+        self.hold = False       # keeps the connection down for a test step
+
+    async def pump(self, rounds=4):
+        for _ in range(rounds):
+            for name, page in self.pages.items():
+                other = self.pages['table' if name == 'game' else 'game']
+                for msg in await page.evaluate("window.__out.splice(0)"):
+                    cmd = msg.get('cmd')
+                    if cmd == 'peerStart':
+                        self.roles[name] = msg['role']
+                    elif cmd == 'peerStop':
+                        self.roles.pop(name, None)
+                    elif cmd == 'peerSend' and self.linked:
+                        await other.evaluate("m => window.NativeBridge.onPeerMessage('peer', m)", msg['data'])
+                    elif cmd == 'meter' and msg.get('on'):
+                        await page.evaluate("window.NativeBridge.onMeter(true, '')")
+                    elif cmd == 'start':
+                        await page.evaluate("window.NativeBridge.onState('listening', 'Hört zu.')")
+                    elif cmd == 'stop':
+                        await page.evaluate("window.NativeBridge.onState('ready', '')")
+            want = self.roles.get('game') == 'game' and self.roles.get('table') == 'table'
+            if want != self.linked and not self.hold:
+                await self.link(want)
+
+    async def link(self, on):
+        self.linked = on
+        await self.pages['game'].evaluate("l => window.NativeBridge.onPeers(l)", [{'id': 't', 'name': 'iPad'}] if on else [])
+        await self.pages['table'].evaluate("l => window.NativeBridge.onPeers(l)", [{'id': 'g', 'name': 'iPhone'}] if on else [])
+
+    async def levels(self, game_db, table_db, ms):
+        """Both microphones report a level ten times per second."""
+        for _ in range(ms // 100):
+            await self.pages['game'].evaluate("d => window.NativeBridge.onLevel(d)", game_db)
+            await self.pages['table'].evaluate("d => window.NativeBridge.onLevel(d)", table_db)
+            await self.pump(1)
+            await asyncio.sleep(0.1)
+
+
+async def main():
+    async with async_playwright() as pw:
+        browser = await pw.chromium.launch()
+        errors = []
+        pages = []
+        for size in ({'width': 390, 'height': 844}, {'width': 820, 'height': 1180}):
+            ctx = await browser.new_context(viewport=size)       # separate storage per device
+            page = await ctx.new_page()
+            page.on('pageerror', lambda e: errors.append(str(e)))
+            await page.add_init_script(FAKE)
+            await page.goto(PAGE)
+            pages.append(page)
+        game, table = pages
+        relay = Relay(game, table)
+
+        async def shot(page, name):
+            if SHOTS:
+                await page.screenshot(path=str(SHOTS / (name + '.png')))
+
+        async def score():
+            return (await game.inner_text('#play-scores')).replace('\n', ' ')
+
+        async def hints():
+            await relay.pump()
+            return await game.evaluate("document.getElementById('target').textContent"), \
+                await game.evaluate("[...document.querySelectorAll('#forbidden-list li')].map(l => l.textContent)")
+
+        # --- connect
+        check('settings box is shown in the app', await game.is_visible('#grp-table'))
+        await game.check('#table-on')
+        await table.click('#table-be')
+        await relay.pump()
+        check('game device shows the connection', 'Verbunden mit: iPad' in await game.inner_text('#table-status'))
+        check('table device is connected', 'eingestellt' in await table.inner_text('#tb-text'), await table.inner_text('#scr-table'))
+        await shot(table, 'table-waiting')
+
+        # --- calibration: table microphone is 6 dB less sensitive
+        await game.click('#table-cal')
+        await relay.levels(-30, -36, 5000)
+        check('calibration result', 'Abgleich: +6 dB' in await game.inner_text('#table-levels'), await game.inner_text('#table-levels'))
+        await shot(game, 'game-settings')
+
+        # --- a turn
+        await game.click('#btn-start')
+        await relay.pump()
+        check('table shows who is next', 'gleich dran' in await table.inner_text('#tb-text'))
+        await game.click('#btn-go')
+        await relay.pump()
+        check('table shows the running turn', 'Team Blau erklärt' in await table.inner_text('#tb-title'))
+        check('buzzer is enabled', await table.is_enabled('#tb-buzz'))
+        await shot(table, 'table-play')
+
+        await table.click('#tb-buzz')
+        await relay.pump()
+        check('buzzer costs a point', 'Team Blau -1' in await score(), await score())
+        check('table shows the new score', 'Team Blau -1' in (await table.inner_text('#tb-scores')).replace('\n', ' '))
+        await asyncio.sleep(0.9)
+
+        # --- peek at the card
+        target, words = await hints()
+        box = await table.locator('#tb-peek').bounding_box()
+        await table.mouse.move(box['x'] + 20, box['y'] + 20)
+        await table.mouse.down()
+        check('card shows while the button is held', target in await table.inner_text('#tb-card'))
+        await shot(table, 'table-peek')
+        await table.mouse.up()
+        check('card is hidden again', await table.is_hidden('#tb-card'))
+
+        # --- forbidden word, loud on the game device: the table decides
+        await relay.levels(-28, -44, 800)
+        await game.evaluate("w => window.NativeBridge.onHeard('das ist so ein Ding mit ' + w, false)", words[0])
+        await relay.pump()
+        check('game device waits for the table', 'Tischgerät' in await game.inner_text('#dlg-box'))
+        check('game device has no buttons', await game.locator('#dlg-box .btn').count() == 0)
+        check('table asks the question', words[0] in await table.inner_text('#dlg-box'), await table.inner_text('#dlg-box'))
+        await shot(table, 'table-question')
+        await table.click('#dlg-box .btn:has-text("Ja, 1 Punkt Abzug")')
+        await relay.pump()
+        check('answer costs a point and closes both dialogs',
+              'Team Blau -2' in await score() and await game.is_hidden('#dlg') and await table.is_hidden('#dlg'), await score())
+
+        # --- forbidden word, loud on the table device: the team was guessing, nothing happens
+        await asyncio.sleep(1.7)
+        target, words = await hints()
+        await relay.levels(-44, -24, 800)
+        await game.evaluate("w => window.NativeBridge.onHeard('ist es vielleicht ' + w, false)", words[1])
+        await relay.pump()
+        check('guess with a forbidden word is ignored',
+              await game.is_hidden('#dlg') and await table.is_hidden('#dlg') and 'Team Blau -2' in await score(), await score())
+
+        # --- target word from the team: counted, then objected to
+        await game.evaluate("window.NativeBridge.onReset()")
+        await game.evaluate("w => window.NativeBridge.onHeard('ist es ' + w, false)", target)
+        await relay.pump()
+        check('guessed word counts at once', 'Team Blau -1' in await score() and await game.is_hidden('#dlg'), await score())
+        check('table offers the objection', target in await table.inner_text('#tb-notice'))
+        await shot(table, 'table-notice')
+        await table.click('#tb-veto')
+        await relay.pump()
+        check('objection takes the point back and one more', 'Team Blau -3' in await score(), await score())
+
+        # --- target word again, nobody objects
+        await asyncio.sleep(0.2)
+        target, words = await hints()
+        await relay.levels(-44, -24, 600)
+        await game.evaluate("window.NativeBridge.onReset()")
+        await game.evaluate("w => window.NativeBridge.onHeard(w, false)", target)
+        await relay.pump()
+        await asyncio.sleep(3.3)
+        await relay.pump()
+        check('without objection the point stays', 'Team Blau -2' in await score() and await table.is_hidden('#tb-notice'), await score())
+
+        # --- target word, loud on the game device: the explainer may have said it
+        await asyncio.sleep(1.7)
+        target, words = await hints()
+        await relay.levels(-26, -45, 800)
+        await game.evaluate("window.NativeBridge.onReset()")
+        await game.evaluate("w => window.NativeBridge.onHeard('das heisst ' + w, false)", target)
+        await relay.pump()
+        check('table is asked who said the word', 'Wer hat es gesagt' in await table.inner_text('#dlg-box'))
+
+        # --- the connection drops while the question is open
+        relay.hold = True
+        await relay.link(False)
+        await relay.pump()
+        check('game device takes over the question', await game.locator('#dlg-box .btn').count() == 3)
+        check('table device searches again and drops the question',
+              'Suche Spielgerät' in await table.inner_text('#tb-title') and await table.is_hidden('#dlg'))
+        await game.click('#dlg-box .btn:has-text("Niemand")')
+        relay.hold = False
+        await relay.pump()
+        check('table is back in the turn', 'erklärt' in await table.inner_text('#tb-title') and await table.is_hidden('#dlg'))
+
+        # --- timers agree
+        left_game = int(await game.inner_text('#t-num'))
+        left_table = int(await table.inner_text('#tb-num'))
+        check('both devices show the same time', abs(left_game - left_table) <= 1, (left_game, left_table))
+
+        # --- leaving table mode
+        await table.click('#tb-leave')
+        await relay.pump()
+        check('table device returns to the settings', await table.is_visible('#scr-setup'))
+        await game.click('#btn-pause')
+        await game.click('#dlg-box .btn:has-text("Spiel beenden")')
+        await game.click('#btn-setup')
+        check('game device searches for a table device again', 'Suche Tischgerät' in await game.inner_text('#table-status'), await game.inner_text('#table-status'))
+
+        check('no script errors', not errors, errors)
+        await browser.close()
+    print('failed:', len(failed))
+    sys.exit(1 if failed else 0)
+
+
+asyncio.run(main())

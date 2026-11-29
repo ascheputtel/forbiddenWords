@@ -17,7 +17,7 @@ Partyspiel für ein Handy, das reihum geht: Eine Person erklärt ihrem Team eine
 
 Am Mac `ios/VerboteneWoerter.xcodeproj` in Xcode öffnen, unter "Signing & Capabilities" das Team wählen, iPhone anschließen und starten. Beim ersten Mal in der App "Mikrofon testen" antippen und beide Erlaubnis-Fragen bestätigen.
 
-Die App zeigt das Spiel in einer Web-Ansicht. Spracherkennung, Töne und Vibration sind nativ (`SpeechListener.swift`), verbunden über `GameView.swift`.
+Die App zeigt das Spiel in einer Web-Ansicht. Spracherkennung, Töne und Vibration sind nativ (`SpeechListener.swift`), verbunden über `GameView.swift`. Die Verbindung zu einem zweiten Gerät liegt in `PeerLink.swift`.
 
 ## Worterkennung
 
@@ -25,6 +25,27 @@ Die App zeigt das Spiel in einer Web-Ansicht. Spracherkennung, Töne und Vibrati
 2. **Text zu Treffer.** Läuft immer lokal in `src/game.html` (`GameLogic`). Deutsche Endungen werden abgeschnitten, damit "Geschenk" auch "Geschenke" trifft. Alltagswörter wie "zum Beispiel" lösen bei "Spiel" keinen Alarm aus.
 
 Pro Karte startet die App die Erkennung neu und gibt ihr die Wörter der Karte als Hinweis mit. Wer gesprochen hat, kann das Mikrofon nicht unterscheiden. Deshalb fragt das Spiel bei jedem Treffer nach.
+
+## Tischgerät
+
+Ein zweites iPhone oder iPad liegt auf dem Tisch und dient als Buzzer. Es zeigt Zeit und Punktestand, das Gegnerteam meldet dort Verstöße und beantwortet die Rückfragen des Mikrofons. Die Karte erscheint nur, solange jemand den Knopf "Karte zeigen" gedrückt hält.
+
+Einrichten: Auf dem Spielgerät in den Einstellungen "Zweites Gerät als Buzzer verwenden" einschalten. Auf dem zweiten Gerät die App öffnen und "Dieses Gerät als Tischgerät verwenden" antippen. Danach einmal "Lautstärke abgleichen": beide Geräte nebeneinanderlegen und vier Sekunden sprechen. Das gleicht unterschiedlich empfindliche Mikrofone aus.
+
+Die Geräte verbinden sich direkt über MultipeerConnectivity (WLAN oder Bluetooth), verschlüsselt, ohne Internet und ohne Server. Jedes Gerät in der Nähe, das die App als Tischgerät startet, kann beitreten.
+
+### Wer hat es gesagt?
+
+Beide Geräte messen zehnmal pro Sekunde die Lautstärke ihres Mikrofons. Das Tischgerät nimmt dabei nichts auf und erkennt keine Sprache. Hört das Spielgerät ein Wort, vergleicht es die lautesten Momente der letzten anderthalb Sekunden (`GameLogic.attribute`):
+
+| Gehört | lauter am Spielgerät | lauter am Tischgerät | unklar |
+| --- | --- | --- | --- |
+| verbotenes Wort | Rückfrage am Tischgerät | wird ignoriert, das Team hat geraten | Rückfrage am Tischgerät |
+| Begriff | Rückfrage am Tischgerät | zählt als richtig | zählt als richtig |
+
+Zählt ein Begriff automatisch als richtig, kann das Gegnerteam drei Sekunden lang am Tischgerät Einspruch einlegen. Dann wird der Punkt zurückgenommen und ein weiterer abgezogen.
+
+Der Vergleich ist eine Schätzung. Er setzt voraus, dass die erklärende Person das Spielgerät deutlich näher hat als das Tischgerät. Die Schwellen stehen in `LEVEL` in `src/game.html` und sind am echten Tisch noch nicht erprobt.
 
 ## Entwickeln
 
@@ -34,6 +55,7 @@ Alle Befehle im Mac-Terminal im Repo-Ordner:
 python3 tools/build.py        # web/index.html und die App-Kopie neu erzeugen
 node tools/test_logic.js      # Worterkennung gegen Beispielsätze prüfen
 python3 tools/test_bridge.py  # Zusammenspiel Spiel/App simulieren (braucht Playwright)
+python3 tools/test_table.py   # Spielgerät und Tischgerät gegeneinander simulieren (braucht Playwright)
 python3 tools/make_assets.py  # Töne und App-Icon neu erzeugen (braucht Pillow)
 ```
 

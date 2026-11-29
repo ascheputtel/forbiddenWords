@@ -11,7 +11,7 @@
    the forbidden list below it, and the three answers in the thumb zone. */
 :root{
   --bg:#ECEEF6; --surface:#FFFFFF; --ink:#15172B; --muted:#5A5F7D; --line:#D3D7E6;
-  --forbidden:#D2195A; --ok:#0A8A5F; --on-solid:#FFFFFF;
+  --forbidden:#D2195A; --forbidden-deep:#9C1042; --ok:#0A8A5F; --on-solid:#FFFFFF;
   --t0:#2B45E4; --t1:#D95F00; --t2:#0A8590; --t3:#8A3BD1;
   --font-display:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;
   --font-body:system-ui,-apple-system,sans-serif;
@@ -20,13 +20,13 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0F1120; --surface:#1A1D31; --ink:#EEF0FA; --muted:#9CA1C2; --line:#2E3252;
-    --forbidden:#FF5C8D; --ok:#35C998; --on-solid:#0F1120;
+    --forbidden:#FF5C8D; --forbidden-deep:#B8305C; --ok:#35C998; --on-solid:#0F1120;
     --t0:#8094FF; --t1:#FF9B45; --t2:#3CC6D1; --t3:#B98CFF; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0F1120; --surface:#1A1D31; --ink:#EEF0FA; --muted:#9CA1C2; --line:#2E3252;
-  --forbidden:#FF5C8D; --ok:#35C998; --on-solid:#0F1120;
+  --forbidden:#FF5C8D; --forbidden-deep:#B8305C; --ok:#35C998; --on-solid:#0F1120;
   --t0:#8094FF; --t1:#FF9B45; --t2:#3CC6D1; --t3:#B98CFF; color-scheme:dark;
 }
 html{box-sizing:border-box;height:100%}
@@ -121,12 +121,12 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .band h2{font:800 var(--tsize,2.6rem)/1.02 var(--font-display);letter-spacing:-.015em;margin-top:6px;overflow-wrap:anywhere;text-wrap:balance}
 .nogo{flex:1;display:flex;flex-direction:column;padding:12px 18px 10px;min-height:0}
 .nogo .label{color:var(--forbidden)}
-#forbidden-list{list-style:none;margin:6px 0 0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
-#forbidden-list li{display:flex;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--line);font:600 1.45rem/1.15 var(--font-display);overflow-wrap:anywhere}
-#forbidden-list li:first-child{border-top:0}
-#forbidden-list li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:3px solid var(--forbidden);
+.nogo-list{list-style:none;margin:6px 0 0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.nogo-list li{display:flex;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--line);font:600 1.45rem/1.15 var(--font-display);overflow-wrap:anywhere}
+.nogo-list li:first-child{border-top:0}
+.nogo-list li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:3px solid var(--forbidden);
   background:linear-gradient(135deg,transparent 41%,var(--forbidden) 41% 59%,transparent 59%)}
-#forbidden-list li.hit{color:var(--forbidden)}
+.nogo-list li.hit{color:var(--forbidden)}
 .miclive{display:flex;align-items:center;gap:8px;min-height:30px;border:0;background:transparent;padding:0;text-align:left;color:var(--muted);font-size:.88rem;width:100%;cursor:pointer}
 .miclive .pulse{flex:none;width:10px;height:10px;border-radius:50%;background:var(--muted)}
 .miclive.live .pulse{background:var(--forbidden);animation:pulse 1.2s ease-in-out infinite}
@@ -134,6 +134,21 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @keyframes pulse{50%{opacity:.25}}
 .actions{display:grid;grid-template-columns:1fr 1.2fr 1.3fr;gap:8px;padding-bottom:2px}
 .actions .btn{min-height:68px;font-size:1.1rem;padding:0 6px}
+
+/* table device: scoreboard, timer and the buzzer for the opposing team */
+#app.wide{max-width:760px}
+.tb-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:12px 0}
+.tb-stage .card{flex:none;width:100%}
+.buzzer{width:min(72vw,44vh,520px);max-width:100%;aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;touch-action:manipulation;
+  background:var(--forbidden);color:var(--on-solid);font:800 clamp(1.7rem,8vw,3.4rem)/1 var(--font-display);letter-spacing:-.01em;
+  box-shadow:0 10px 0 var(--forbidden-deep),0 0 0 10px var(--surface),0 0 0 11px var(--line)}
+.buzzer:active:not(:disabled){transform:translateY(8px);box-shadow:0 2px 0 var(--forbidden-deep),0 0 0 10px var(--surface),0 0 0 11px var(--line)}
+.buzzer:disabled{opacity:.3;cursor:default}
+.tb-notice{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--ok);border-radius:14px;padding:10px 12px}
+.tb-notice p{font-weight:500;min-width:0;overflow-wrap:anywhere}
+.tb-notice .btn{flex:none;min-height:46px;font-size:.95rem;padding:0 12px}
+#tb-peek{touch-action:none}
+#app.wide .tnum{font-size:clamp(2.6rem,9vw,4.6rem)}
 
 /* dialogs */
 .overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:var(--bg);
@@ -147,7 +162,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .overlay.alarm .btn{background:var(--on-solid);color:var(--forbidden);border-color:var(--on-solid)}
 .overlay.alarm .btn.alt{background:transparent;color:var(--on-solid);border-color:var(--on-solid)}
 @media (prefers-reduced-motion: reduce){.miclive.live .pulse{animation:none}}
-@media (max-height:620px){#forbidden-list li{font-size:1.2rem;padding:4px 0}.band{padding:10px 16px 12px}.actions .btn{min-height:58px}.tnum{font-size:2.1rem}}
+@media (max-height:620px){.nogo-list li{font-size:1.2rem;padding:4px 0}.band{padding:10px 16px 12px}.actions .btn{min-height:58px}.tnum{font-size:2.1rem}}
 </style>
 </head>
 <body>
@@ -201,6 +216,17 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       </div>
     </div>
 
+    <div class="group" id="grp-table" hidden>
+      <h2>Tischgerät</h2>
+      <div class="micbox">
+        <label class="switch" for="table-on"><input type="checkbox" id="table-on"><span>Zweites Gerät als Buzzer verwenden</span></label>
+        <p class="hint" id="table-status"></p>
+        <p class="hint" id="table-levels" hidden></p>
+        <button class="btn" id="table-cal" type="button" hidden>Lautstärke abgleichen</button>
+        <button class="btn quiet" id="table-be" type="button">Dieses Gerät als Tischgerät verwenden</button>
+      </div>
+    </div>
+
     <div class="sticky-start">
       <button class="btn primary" id="btn-start" type="button">Spiel starten</button>
     </div>
@@ -235,7 +261,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       </div>
       <div class="nogo">
         <span class="label">Verboten</span>
-        <ul id="forbidden-list"></ul>
+        <ul id="forbidden-list" class="nogo-list"></ul>
       </div>
     </article>
     <button class="miclive" id="mic-live" type="button"><span class="pulse"></span><span id="mic-live-text"></span></button>
@@ -267,6 +293,35 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       <button class="btn primary" id="btn-again" type="button">Noch eine Partie</button>
       <button class="btn quiet" id="btn-setup" type="button">Einstellungen ändern</button>
     </div>
+  </section>
+
+  <section id="scr-table" class="screen" hidden>
+    <div class="playtop">
+      <div class="scores" id="tb-scores"></div>
+      <button class="btn quiet" id="tb-leave" type="button">Beenden</button>
+    </div>
+    <div class="stack">
+      <p class="eyebrow" id="tb-eyebrow">Tischgerät</p>
+      <h2 class="bigname" id="tb-title">Suche Spielgerät …</h2>
+      <p id="tb-text"></p>
+    </div>
+    <div class="timer" id="tb-timer" hidden>
+      <span class="tnum" id="tb-num">60</span>
+      <div class="tbar"><i id="tb-fill"></i></div>
+    </div>
+    <div class="tb-notice" id="tb-notice" hidden>
+      <p>Als richtig gewertet: <strong id="tb-notice-word"></strong></p>
+      <button class="btn foul" id="tb-veto" type="button">Einspruch: selbst gesagt</button>
+    </div>
+    <div class="tb-stage">
+      <button class="buzzer" id="tb-buzz" type="button" hidden>Verboten!</button>
+      <article class="card" id="tb-card" hidden>
+        <div class="band"><span class="label">Begriff</span><h2 id="tb-target"></h2></div>
+        <div class="nogo"><span class="label">Verboten</span><ul id="tb-list" class="nogo-list"></ul></div>
+      </article>
+    </div>
+    <button class="btn" id="tb-peek" type="button" hidden>Karte zeigen (gedrückt halten)</button>
+    <p class="hint" id="tb-mic"></p>
   </section>
 
   <div class="overlay" id="dlg" hidden><div class="dlgbox" id="dlg-box" role="alertdialog" aria-live="assertive"></div></div>
@@ -560,7 +615,43 @@ Sommerferien|Wochen,frei,Urlaub,Schule,Juli`
     }
     return null;
   }
-  return {CATS:CATS, CARDS:CARDS, norm:norm, tokens:tokens, foldU:foldU, stemOf:stemOf, patsFor:patsFor, triggersFor:triggersFor, findHit:findHit};
+
+  /* Two microphones tell who spoke. The game device is close to the person explaining,
+     the table device is close to the guessing team. Samples are {t: milliseconds, db: level}.
+     offset is the level difference (game - table) measured with both devices side by side. */
+  var LEVEL = {windowMs:1500, pairMs:160, top:5, minPairs:4, marginDb:3};
+  function pairLevels(game, table, from, to){
+    var pairs = [], j = 0;
+    for (var i = 0; i < game.length; i++){
+      var g = game[i];
+      if (g.t < from || g.t > to || !table.length) continue;
+      while (j + 1 < table.length && Math.abs(table[j + 1].t - g.t) <= Math.abs(table[j].t - g.t)) j++;
+      if (Math.abs(table[j].t - g.t) <= LEVEL.pairMs) pairs.push({game:g.db, table:table[j].db});
+    }
+    return pairs;
+  }
+  /* Looks at the loudest moments just before `now`: louder on the game device means the
+     person explaining, louder on the table device means the team. */
+  function attribute(game, table, now, offset){
+    var pairs = pairLevels(game, table, now - LEVEL.windowMs, now);
+    if (pairs.length < LEVEL.minPairs) return {who:'unknown', diff:null};
+    pairs.forEach(function(p){ p.table += offset; p.loud = Math.max(p.game, p.table); });
+    pairs.sort(function(a, b){ return b.loud - a.loud; });
+    var top = pairs.slice(0, Math.min(LEVEL.top, Math.ceil(pairs.length / 2)));
+    var diff = top.reduce(function(sum, p){ return sum + p.game - p.table; }, 0) / top.length;
+    return {who: diff >= LEVEL.marginDb ? 'explainer' : diff <= -LEVEL.marginDb ? 'team' : 'unclear', diff:diff};
+  }
+  /* Both devices side by side hear the same thing; what remains is the difference of the microphones. */
+  function calibrate(game, table, from, to){
+    var pairs = pairLevels(game, table, from, to);
+    if (pairs.length < 8) return null;
+    var peak = pairs.reduce(function(m, p){ return Math.max(m, p.game); }, -Infinity);
+    var voiced = pairs.filter(function(p){ return p.game >= peak - 15; });
+    var mean = voiced.reduce(function(sum, p){ return sum + p.game - p.table; }, 0) / voiced.length;
+    return Math.round(mean * 10) / 10;
+  }
+  return {CATS:CATS, CARDS:CARDS, norm:norm, tokens:tokens, foldU:foldU, stemOf:stemOf, patsFor:patsFor, triggersFor:triggersFor, findHit:findHit,
+          LEVEL:LEVEL, attribute:attribute, calibrate:calibrate};
 })();
 if (typeof module !== 'undefined') module.exports = GameLogic;
 </script>
@@ -578,7 +669,8 @@ var store = {
 };
 
 var TEAM_NAMES = ['Team Blau','Team Orange','Team Türkis','Team Lila'];
-var cfg = {teams:2, names:TEAM_NAMES.slice(), secs:60, rounds:4, words:5, skip:'free', cats:['a','i','f','s'], mic:true};
+var cfg = {teams:2, names:TEAM_NAMES.slice(), secs:60, rounds:4, words:5, skip:'free', cats:['a','i','f','s'], mic:true,
+           table:false, role:'game', levelOffset:0, calibrated:false};
 (function(){
   var saved = store.get('forbiddenWords.cfg', null);
   if (saved && typeof saved === 'object') Object.keys(cfg).forEach(function(k){ if (saved[k] != null) cfg[k] = saved[k]; });
@@ -592,6 +684,17 @@ var app = $('app');
 var G = null;          // running game
 var dlgOpen = false;
 var tick = null, lastS = -1;
+
+/* second device on the table (iOS app only) */
+var NOTICE_MS = 3000;
+var view = 'setup';                       // screen that is showing
+var isTable = false;                      // this device is the table device
+var link = {peers:[], problem:''};        // connected devices
+var levels = {game:[], table:[]};         // recent microphone levels of both devices
+var pending = null;                       // question that the table device has to answer
+var notice = null;                        // automatic "correct" that can still be objected to
+var seq = 0, lastBuzz = 0, calNote = '', levelShown = 0;
+var table = {state:null, at:0, promptId:0, noticeId:0, noticeUntil:0, mic:null, micNote:'', peek:false, buzzLock:0, tick:null};
 
 /* inside the iOS app, speech recognition and sound are done natively */
 var bridge = (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.game) || null;
@@ -716,9 +819,14 @@ function webSource(SR){
 
 function nativeSource(){
   window.NativeBridge = {
-    onState: function(state, note){ setMic(state, note); },
+    onState: function(state, note){ setMic(state, note); renderTableBox(); },
     onHeard: function(text, fin){ heard(text, !!fin); },
-    onReset: function(){ inflight = 0; skipTok = 0; }
+    onReset: function(){ inflight = 0; skipTok = 0; },
+    onLevel: function(db){ onLocalLevel(db); },
+    onMeter: function(running, note){ table.mic = !!running; table.micNote = String(note || ''); renderTable(); },
+    onPeers: function(list){ link.peers = Array.isArray(list) ? list : []; if (link.peers.length) link.problem = ''; onPeersChanged(); },
+    onPeerProblem: function(note){ link.problem = String(note || ''); renderTableBox(); renderTable(); },
+    onPeerMessage: function(id, msg){ if (msg && typeof msg === 'object') onPeerMessage(msg); }
   };
   return {
     start: function(){ setMic('starting'); bridge.postMessage({cmd:'start'}); },
@@ -824,25 +932,31 @@ function renderSetup(){
   seg('seg-rounds', 'rounds', [[3,'3'],[4,'4'],[5,'5'],[6,'6']], 'rounds');
   seg('seg-words', 'words', [[3,'3'],[4,'4'],[5,'5']], 'words');
   seg('seg-skip', 'skip', [['free','kostet nichts'],['cost','kostet 1 Punkt']], 'skip');
-  renderNames(); renderCats(); renderStart(); renderMic();
+  renderNames(); renderCats(); renderStart(); renderMic(); renderTableBox();
 }
 
 /* ---------- screens ---------- */
-var SCREENS = ['setup','hand','play','sum','end'];
+var SCREENS = ['setup','hand','play','sum','end','table'];
 function show(name){
+  view = name;
   SCREENS.forEach(function(s){ $('scr-' + s).hidden = s !== name; });
+  app.classList.toggle('wide', name === 'table');
   try { window.scrollTo(0, 0); } catch(e){}
+  syncTable();
 }
 function setTeamColor(i){ app.style.setProperty('--team', 'var(--t' + i + ')'); }
-function renderScores(hostId, current){
+function renderChips(hostId, teams, current){
   var host = $(hostId); host.textContent = '';
-  G.scores.forEach(function(sc, i){
+  teams.forEach(function(t, i){
     var c = el('span', 'chip' + (i === current ? ' on' : ''));
     c.style.setProperty('--c', 'var(--t' + i + ')');
     var d = el('span', 'dot');
-    c.append(d, el('span', 'nm', teamName(i)), el('span', null, String(sc)));
+    c.append(d, el('span', 'nm', t.name), el('span', null, String(t.score)));
     host.append(c);
   });
+}
+function renderScores(hostId, current){
+  renderChips(hostId, G.scores.map(function(sc, i){ return {name:teamName(i), score:sc}; }), current);
 }
 function team(){ return G.turn % cfg.teams; }
 
@@ -897,15 +1011,18 @@ function nextCard(){
   markSkip();
   /* the app restarts recognition per card and tells the recogniser which words to expect */
   if (bridge) bridge.postMessage({cmd:'hints', words:[G.cur.t].concat(G.cur.w.slice(0, cfg.words))});
+  syncTable();
 }
 function resume(){
   G.endAt = performance.now() + G.left; G.running = true;
   if (!tick) tick = setInterval(onTick, 100);
   onTick();
+  syncTable();
 }
 function pause(){
   if (!G || !G.running) return;
   G.left = Math.max(0, G.endAt - performance.now()); G.running = false;
+  syncTable();
 }
 function onTick(){
   if (!G || !G.running) return;
@@ -923,10 +1040,7 @@ function correct(){ score(1); G.log.push({t:G.cur.t, r:'ok'}); sfx.ok(); nextCar
 function skipCard(){ if (cfg.skip === 'cost') score(-1); G.log.push({t:G.cur.t, r:'skip'}); sfx.skip(); nextCard(); }
 function foul(word){ score(-1); G.log.push({t:G.cur.t, r:'foul', word:word}); nextCard(); }
 
-function endTurn(){
-  G.running = false; clearInterval(tick); tick = null;
-  if (dlgOpen){ dlgOpen = false; $('dlg').hidden = true; }
-  micStop(); sfx.end();
+function renderSummary(){
   var t = team();
   $('sum-title').textContent = teamName(t) + ' ' + (G.delta > 0 ? '+' : '') + G.delta;
   var ul = $('sum-list'); ul.textContent = '';
@@ -937,14 +1051,21 @@ function endTurn(){
     li.append(el('span', null, e.t), el('span', 'res', label)); ul.append(li);
   });
   renderScores('sum-scores', t);
+}
+function endTurn(){
+  G.running = false; clearInterval(tick); tick = null;
+  pending = null;
+  if (dlgOpen){ dlgOpen = false; $('dlg').hidden = true; }
+  micStop(); sfx.end();
+  renderSummary();
   var last = G.turn + 1 >= G.total;
   $('btn-next').textContent = last ? 'Zum Ergebnis' : 'Weiter: ' + teamName((G.turn + 1) % cfg.teams);
   show('sum');
 }
-function nextTurn(){ G.turn++; if (G.turn >= G.total) endGame(); else toHand(); }
+function nextTurn(){ notice = null; G.turn++; if (G.turn >= G.total) endGame(); else toHand(); }
 function endGame(){
   if (tick){ clearInterval(tick); tick = null; }
-  G.running = false; micStop();
+  G.running = false; micStop(); pending = null; notice = null;
   if (wake){ try { wake.release(); } catch(e){} wake = null; }
   var order = G.scores.map(function(s, i){ return {i:i, s:s}; }).sort(function(a, b){ return b.s - a.s; });
   var tie = order.length > 1 && order[0].s === order[1].s;
@@ -962,6 +1083,10 @@ function endGame(){
 }
 
 /* ---------- dialogs ---------- */
+function closeDlg(keepMic){
+  dlgOpen = false; $('dlg').hidden = true;
+  if (!isTable && !keepMic){ markSkip(); micStart(); }
+}
 function openDlg(o){
   dlgOpen = true;
   var box = $('dlg-box'); box.textContent = '';
@@ -972,31 +1097,68 @@ function openDlg(o){
   if (o.said) box.append(el('p', 'said', 'Gehört: „' + o.said + '“'));
   o.buttons.forEach(function(b){
     var btn = el('button', 'btn ' + (b.cls || ''), b.label); btn.type = 'button';
-    btn.addEventListener('click', function(){ dlgOpen = false; $('dlg').hidden = true; markSkip(); micStart(); b.fn(); });
+    btn.addEventListener('click', function(){ closeDlg(); b.fn(); });
     box.append(btn);
   });
   $('dlg').hidden = false;
+}
+/* With a table device the opposing team answers the question, not the person explaining. */
+function ask(q){
+  if (!hasTable()){ openDlg(q); return; }
+  pending = {id:++seq, q:q};
+  openDlg({alarm:q.alarm, eyebrow:q.eyebrow, title:q.title, text:'Das Gegnerteam entscheidet am Tischgerät.', buttons:[]});
+  syncTable();
+}
+function answerPending(id, index){
+  if (!pending || pending.id !== id) return;
+  var b = pending.q.buttons[index];
+  if (!b) return;
+  pending = null; closeDlg(); b.fn(); syncTable();
+}
+/* The app heard the word and counts it as guessed. The table device may object for a moment. */
+function autoCorrect(){
+  var n = {id:++seq, label:G.cur.t, entry:{t:G.cur.t, r:'ok'}, turn:G.turn, team:team(), until:performance.now() + NOTICE_MS};
+  score(1); G.log.push(n.entry); sfx.ok();
+  notice = n;
+  setTimeout(function(){ if (notice === n){ notice = null; syncTable(); } }, NOTICE_MS);
+  nextCard();
+}
+function objectTo(id){
+  if (!notice || notice.id !== id || !G || G.turn !== notice.turn) return;
+  var n = notice; notice = null;
+  G.scores[n.team] -= 2; G.delta -= 2;          // take the point back and one more as the penalty
+  n.entry.r = 'foul'; n.entry.word = n.label;
+  sfx.buzz();
+  if (view === 'play') renderScores('play-scores', team());
+  if (view === 'sum') renderSummary();
+  syncTable();
 }
 function checkSpeech(fresh, text){
   if (!G || !G.running || dlgOpen) return;
   var hit = L.findHit(G.trig, fresh, G.muted);
   if (!hit) return;
+  if (hasTable()){
+    var who = L.attribute(levels.game, levels.table, performance.now(), cfg.levelOffset || 0).who;
+    /* the team calls out guesses all the time, and those may contain forbidden words */
+    if (hit.kind === 'forbidden' && who === 'team'){ G.muted[hit.label] = Date.now() + 3000; markSkip(); return; }
+    if (hit.kind === 'target' && who !== 'explainer'){ autoCorrect(); return; }
+  }
   pause();
   var said = String(text).trim().split(/\s+/).slice(-8).join(' ');
   var mute = function(){ G.muted[hit.label] = Date.now() + 6000; resume(); };
+  var unmark = function(){ Array.prototype.forEach.call($('forbidden-list').children, function(li){ li.classList.remove('hit'); }); };
   if (hit.kind === 'forbidden'){
     sfx.buzz();
     Array.prototype.forEach.call($('forbidden-list').children, function(li){ li.classList.toggle('hit', li.textContent === hit.label); });
-    openDlg({alarm:true, eyebrow:'Verbotenes Wort', title:hit.label, said:said,
+    ask({alarm:true, eyebrow:'Verbotenes Wort', title:hit.label, said:said,
       text:'Hat die Person, die erklärt, das gesagt?',
       buttons:[
         {label:'Ja, 1 Punkt Abzug', fn:function(){ foul(hit.label); resume(); }},
-        {label:'Nein, Fehlalarm', cls:'alt', fn:function(){
-          Array.prototype.forEach.call($('forbidden-list').children, function(li){ li.classList.remove('hit'); }); mute(); }}
+        {label:'Nein, Fehlalarm', cls:'alt', fn:function(){ unmark(); mute(); }}
       ]});
   } else {
     sfx.heard();
-    openDlg({eyebrow:'Begriff gehört', title:hit.label, said:said, text:'Wer hat es gesagt?',
+    ask({eyebrow:'Begriff gehört', title:hit.label, said:said, text:'Wer hat es gesagt?',
       buttons:[
         {label:'Das Team: richtig geraten', cls:'ok', fn:function(){ correct(); resume(); }},
         {label:'Die Person, die erklärt', cls:'foul', fn:function(){ sfx.buzz(); foul(hit.label); resume(); }},
@@ -1015,8 +1177,231 @@ function pauseGame(){
     ]});
 }
 
+/* ---------- second device: link, levels, state ---------- */
+function peerSend(msg, lossy){ if (bridge && link.peers.length) bridge.postMessage({cmd:'peerSend', data:msg, reliable:!lossy}); }
+function hasTable(){ return !!bridge && !isTable && !!cfg.table && link.peers.length > 0; }
+function startLink(){
+  if (!bridge) return;
+  if (isTable) bridge.postMessage({cmd:'peerStart', role:'table'});
+  else if (cfg.table) bridge.postMessage({cmd:'peerStart', role:'game'});
+  else { bridge.postMessage({cmd:'peerStop'}); link.peers = []; link.problem = ''; onPeersChanged(); }
+}
+function pushLevel(list, db){
+  var now = performance.now();
+  list.push({t:now, db:db});
+  while (list.length && now - list[0].t > 8000) list.shift();
+}
+function lastLevel(list){
+  var s = list[list.length - 1];
+  return s && performance.now() - s.t < 1500 ? s.db : null;
+}
+function onLocalLevel(db){
+  if (typeof db !== 'number' || !isFinite(db)) return;
+  if (isTable){ peerSend({t:'level', db:db}, true); return; }
+  pushLevel(levels.game, db); renderLevels();
+}
+/* The game device sends its whole state every time, so a table device that joins late is up to date at once. */
+function tableState(){
+  var s = {t:'state', phase:view, teams:[], current:0, round:1, rounds:cfg.rounds, secs:cfg.secs, left:0, running:false, card:null, prompt:null, notice:null};
+  for (var i = 0; i < cfg.teams; i++) s.teams.push({name:teamName(i), score:G ? G.scores[i] : 0});
+  if (G){
+    s.current = team(); s.round = Math.floor(G.turn / cfg.teams) + 1;
+    s.running = G.running; s.left = G.running ? Math.max(0, G.endAt - performance.now()) : G.left;
+    if (view === 'play' && G.cur) s.card = {t:G.cur.t, w:G.cur.w.slice(0, cfg.words)};
+  }
+  if (pending){
+    var q = pending.q;
+    s.prompt = {id:pending.id, alarm:!!q.alarm, eyebrow:q.eyebrow || '', title:q.title, text:q.text || '', said:q.said || '',
+                buttons:q.buttons.map(function(b){ return {label:b.label, cls:b.cls || ''}; })};
+  }
+  if (notice) s.notice = {id:notice.id, label:notice.label, ms:Math.max(0, notice.until - performance.now())};
+  return s;
+}
+function syncTable(){ if (hasTable()) peerSend(tableState()); }
+function onPeersChanged(){
+  if (isTable){
+    if (link.peers.length) peerSend({t:'hello'}); else table.state = null;
+    renderTable(); return;
+  }
+  if (pending && !hasTable()){ var q = pending.q; pending = null; openDlg(q); }   // the table device is gone: decide here
+  renderTableBox(); syncTable();
+}
+function onPeerMessage(msg){
+  if (isTable){
+    if (msg.t === 'state'){ var st = cleanState(msg); if (st){ table.state = st; table.at = performance.now(); renderTable(); } }
+    return;
+  }
+  if (!cfg.table) return;
+  if (msg.t === 'level'){ if (typeof msg.db === 'number' && isFinite(msg.db)) pushLevel(levels.table, msg.db); }
+  else if (msg.t === 'hello') syncTable();
+  else if (msg.t === 'buzz'){
+    if (G && G.running && !dlgOpen && performance.now() - lastBuzz > 700){ lastBuzz = performance.now(); sfx.buzz(); foul(''); }
+  }
+  else if (msg.t === 'answer') answerPending(msg.id, msg.index);
+  else if (msg.t === 'objection') objectTo(msg.id);
+}
+
+/* settings box on the game device */
+function fmtDb(v){ return v == null ? 'keine Messung' : Math.round(v) + ' dB'; }
+function renderTableBox(){
+  var grp = $('grp-table');
+  grp.hidden = !bridge;
+  if (!bridge || isTable) return;
+  $('table-on').checked = !!cfg.table;
+  var names = link.peers.map(function(p){ return String(p && p.name || 'Gerät'); }).join(', ');
+  $('table-status').textContent =
+    !cfg.table ? 'Ein zweites iPhone oder iPad liegt auf dem Tisch und zeigt Zeit und Punktestand. Das Gegnerteam meldet dort Verstöße.'
+    : link.peers.length ? 'Verbunden mit: ' + names
+    : link.problem ? link.problem
+    : 'Suche Tischgerät … Öffne dort die App und tippe auf „Dieses Gerät als Tischgerät verwenden“.';
+  var cal = $('table-cal');
+  cal.hidden = !hasTable();
+  cal.disabled = !cfg.mic || !mic.src || mic.state === 'unavailable' || dlgOpen;
+  $('table-be').hidden = !!cfg.table;
+  levelShown = 0; renderLevels();
+}
+function renderLevels(){
+  var p = $('table-levels');
+  if (!hasTable() || view !== 'setup'){ p.hidden = true; return; }
+  var now = performance.now();
+  if (now - levelShown < 400) return;
+  levelShown = now;
+  var off = cfg.levelOffset || 0;
+  var txt = 'Lautstärke: hier ' + fmtDb(lastLevel(levels.game)) + ', Tischgerät ' + fmtDb(lastLevel(levels.table)) + '. ';
+  txt += cfg.calibrated ? 'Abgleich: ' + (off > 0 ? '+' : '') + String(off).replace('.', ',') + ' dB.' : 'Noch nicht abgeglichen.';
+  if (lastLevel(levels.game) == null) txt += ' Für die Messung hier „Mikrofon testen“ antippen.';
+  p.textContent = (calNote ? calNote + ' ' : '') + txt;
+  p.hidden = false;
+}
+function runCalibration(){
+  if (!hasTable() || dlgOpen) return;
+  var wasOn = mic.state === 'listening' || mic.state === 'starting';
+  var from = performance.now() + 700;
+  micStart();
+  openDlg({eyebrow:'Abgleich', title:'Bitte sprechen', buttons:[],
+    text:'Leg beide Geräte direkt nebeneinander und sprich vier Sekunden lang in normaler Lautstärke.'});
+  setTimeout(function(){
+    var value = L.calibrate(levels.game, levels.table, from, performance.now());
+    closeDlg(true);
+    if (!wasOn) micStop();
+    if (value == null) calNote = 'Der Abgleich hat nichts gemessen. Bitte noch einmal versuchen.';
+    else { calNote = ''; cfg.levelOffset = value; cfg.calibrated = true; saveCfg(); }
+    renderTableBox();
+  }, 4700);
+}
+
+/* ---------- table device ---------- */
+var BUTTON_CLS = {ok:1, foul:1, quiet:1, alt:1, team:1, primary:1};
+/* What arrives from the other device is data, never markup: every value is typed and cut to size. */
+function cleanState(m){
+  if (!Array.isArray(m.teams) || !m.teams.length) return null;
+  var text = function(v, max){ return String(v == null ? '' : v).slice(0, max); };
+  var s = {phase:text(m.phase, 10), current:m.current | 0, round:m.round | 0, rounds:m.rounds | 0, secs:Number(m.secs) || 60,
+           left:Number(m.left) || 0, running:!!m.running, card:null, prompt:null, notice:null,
+           teams:m.teams.slice(0, 4).map(function(t){ return {name:text(t && t.name, 30), score:Number(t && t.score) || 0}; })};
+  if (m.card && Array.isArray(m.card.w)) s.card = {t:text(m.card.t, 60), w:m.card.w.slice(0, 5).map(function(w){ return text(w, 40); })};
+  if (m.prompt && Array.isArray(m.prompt.buttons)){
+    s.prompt = {id:m.prompt.id | 0, alarm:!!m.prompt.alarm, eyebrow:text(m.prompt.eyebrow, 40), title:text(m.prompt.title, 60),
+                text:text(m.prompt.text, 120), said:text(m.prompt.said, 120),
+                buttons:m.prompt.buttons.slice(0, 4).map(function(b){
+                  var cls = text(b && b.cls, 10);
+                  return {label:text(b && b.label, 60), cls:BUTTON_CLS[cls] ? cls : ''};
+                })};
+  }
+  if (m.notice) s.notice = {id:m.notice.id | 0, label:text(m.notice.label, 60), ms:Math.min(10000, Number(m.notice.ms) || 0)};
+  return s;
+}
+function enterTable(){
+  if (!bridge) return;
+  isTable = true; cfg.role = 'table'; saveCfg();
+  micStop(); G = null; link.peers = []; link.problem = ''; table.state = null; table.mic = null;
+  bridge.postMessage({cmd:'peerStart', role:'table'});
+  bridge.postMessage({cmd:'meter', on:true});
+  show('table'); renderTable();
+  if (!table.tick) table.tick = setInterval(renderTableClock, 100);
+}
+function leaveTable(){
+  isTable = false; cfg.role = 'game'; saveCfg();
+  bridge.postMessage({cmd:'meter', on:false});
+  clearInterval(table.tick); table.tick = null;
+  table.state = null; table.promptId = 0; link.peers = [];
+  if (dlgOpen) closeDlg(true);
+  startLink(); setTeamColor(0); renderSetup(); show('setup');
+}
+function tableLive(){ return link.peers.length ? table.state : null; }
+function renderTable(){
+  if (!isTable) return;
+  var s = tableLive();
+  var eyebrow = 'Tischgerät', title = '', text = '', playing = false;
+  if (!link.peers.length){
+    title = 'Suche Spielgerät …';
+    text = link.problem || 'Schalte auf dem Spielgerät in den Einstellungen „Zweites Gerät als Buzzer verwenden“ ein. Beide Geräte brauchen WLAN oder Bluetooth.';
+  } else if (!s){
+    title = 'Verbunden'; text = 'Warte auf das Spielgerät …';
+  } else {
+    var cur = s.teams[s.current] || {name:''};
+    var round = 'Runde ' + s.round + ' von ' + s.rounds;
+    if (s.phase === 'play'){ playing = true; eyebrow = round; title = cur.name + ' erklärt'; }
+    else if (s.phase === 'hand'){ eyebrow = round; title = cur.name; text = 'ist gleich dran.'; }
+    else if (s.phase === 'sum'){ eyebrow = 'Zeit um'; title = cur.name; text = 'Die Runde ist vorbei.'; }
+    else if (s.phase === 'end'){
+      var order = s.teams.slice().sort(function(a, b){ return b.score - a.score; });
+      var tie = order.length > 1 && order[0].score === order[1].score;
+      eyebrow = tie ? 'Endstand' : 'Gewonnen hat'; title = tie ? 'Unentschieden' : order[0].name;
+    } else { title = 'Verbunden'; text = 'Das Spiel wird gerade eingestellt.'; }
+  }
+  var marked = s && (s.phase === 'play' || s.phase === 'hand' || s.phase === 'sum') ? s.current : -1;
+  setTeamColor(marked >= 0 && marked < 4 ? marked : 0);
+  $('tb-eyebrow').textContent = eyebrow; $('tb-title').textContent = title;
+  $('tb-text').textContent = text; $('tb-text').hidden = !text;
+  renderChips('tb-scores', s ? s.teams : [], marked);
+  $('tb-timer').hidden = !playing;
+  var peek = playing && table.peek && !!s.card;
+  $('tb-buzz').hidden = !playing || peek;
+  $('tb-peek').hidden = !playing || !s.card;
+  $('tb-card').hidden = !peek;
+  if (peek){
+    $('tb-target').textContent = s.card.t;
+    var ul = $('tb-list'); ul.textContent = '';
+    s.card.w.forEach(function(w){ ul.append(el('li', null, w)); });
+  }
+  $('tb-mic').textContent = table.mic === true ? 'Das Mikrofon misst hier nur die Lautstärke. Es nimmt nichts auf.'
+    : table.mic === false ? (table.micNote ? table.micNote + ' ' : '') + 'Der Buzzer funktioniert trotzdem.' : '';
+  /* a question from the game device */
+  var p = s && s.prompt;
+  if (p && table.promptId !== p.id){
+    table.promptId = p.id;
+    if (p.alarm) sfx.buzz(); else sfx.heard();
+    openDlg({alarm:p.alarm, eyebrow:p.eyebrow, title:p.title, text:p.text, said:p.said,
+      buttons:p.buttons.map(function(b, i){ return {label:b.label, cls:b.cls, fn:function(){ peerSend({t:'answer', id:p.id, index:i}); }}; })});
+  } else if (!p && table.promptId){
+    table.promptId = 0;
+    if (dlgOpen) closeDlg(true);
+  }
+  /* an automatic "correct" that may be objected to */
+  var n = s && s.notice;
+  if (n && n.id !== table.noticeId){
+    table.noticeId = n.id; table.noticeUntil = performance.now() + n.ms;
+    $('tb-notice-word').textContent = n.label;
+  }
+  renderTableClock();
+}
+function renderTableClock(){
+  if (!isTable) return;
+  var s = tableLive(), now = performance.now();
+  $('tb-notice').hidden = !s || now >= table.noticeUntil;
+  var playing = !!s && s.phase === 'play';
+  $('tb-buzz').disabled = !playing || !s.running || !!s.prompt || now < table.buzzLock;
+  if (!playing) return;
+  var left = s.running ? Math.max(0, s.left - (now - table.at)) : s.left;
+  var secs = Math.ceil(left / 1000), n = $('tb-num');
+  n.textContent = secs; n.classList.toggle('low', secs <= 10);
+  $('tb-fill').style.transform = 'scaleX(' + Math.max(0, Math.min(1, left / (s.secs * 1000))) + ')';
+}
+function setPeek(on){ if (table.peek !== on){ table.peek = on; renderTable(); } }
+
 /* ---------- wiring ---------- */
-$('mic-on').addEventListener('change', function(e){ cfg.mic = e.target.checked; saveCfg(); if (!cfg.mic) micStop(); renderMic(); });
+$('mic-on').addEventListener('change', function(e){ cfg.mic = e.target.checked; saveCfg(); if (!cfg.mic) micStop(); renderMic(); renderTableBox(); });
 $('mic-test').addEventListener('click', function(){
   if (mic.state === 'listening' || mic.state === 'starting'){ micStop(); $('mic-heard').textContent = ''; }
   else { micStart(); unlockAudio(); }
@@ -1037,8 +1422,29 @@ document.addEventListener('visibilitychange', function(){
   else pauseGame();
 });
 
+$('table-on').addEventListener('change', function(e){ cfg.table = e.target.checked; saveCfg(); startLink(); renderTableBox(); });
+$('table-cal').addEventListener('click', runCalibration);
+$('table-be').addEventListener('click', enterTable);
+$('tb-leave').addEventListener('click', leaveTable);
+$('tb-buzz').addEventListener('click', function(){
+  table.buzzLock = performance.now() + 800;
+  sfx.buzz(); peerSend({t:'buzz'}); renderTableClock();
+});
+$('tb-veto').addEventListener('click', function(){
+  table.noticeUntil = 0;
+  sfx.buzz(); peerSend({t:'objection', id:table.noticeId}); renderTableClock();
+});
+(function(){
+  var peek = $('tb-peek');
+  peek.addEventListener('pointerdown', function(e){ e.preventDefault(); setPeek(true); });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(name){ peek.addEventListener(name, function(){ setPeek(false); }); });
+  peek.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+})();
+
 renderSetup();
 initMic();
+if (bridge){ if (cfg.role === 'table') enterTable(); else startLink(); }
+setInterval(syncTable, 1000);
 })();
 </script>
 </body>

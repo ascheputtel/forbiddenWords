@@ -48,3 +48,26 @@ const common=`ich du er sie es wir ihr das der die und oder aber nicht kein kein
 const col={};
 L.CARDS.forEach(c=>[c.t,...c.w].forEach(p=>{ const pats=L.patsFor(p); common.forEach(w=>{ if(L.norm(w)===L.norm(p)) return; const h=L.findHit([{label:p,kind:'x',pats}],L.tokens(w)); if(h){ (col[p]=col[p]||new Set()).add(w); } }); }));
 console.log('collisions:'); Object.keys(col).sort().forEach(k=>console.log('  '+k+' <- '+[...col[k]].join(', ')));
+
+// who spoke: level comparison of the two devices
+const series = (from, to, db) => { const out = []; for (let t = from; t <= to; t += 100) out.push({t, db}); return out; };
+const levelCases = [
+  ['explainer talks, team silent',        series(0, 2000, -28), series(10, 2000, -40), 2000, 0, 'explainer'],
+  ['team shouts over quiet explainer',    series(0, 2000, -42), series(10, 2000, -27), 2000, 0, 'team'],
+  ['both about equal',                    series(0, 2000, -30), series(10, 2000, -31), 2000, 0, 'unclear'],
+  ['no samples from the table device',    series(0, 2000, -30), [],                    2000, 0, 'unknown'],
+  ['table samples too old',               series(0, 2000, -30), series(0, 300, -30),   2000, 0, 'unknown'],
+  ['offset turns a tie into explainer',   series(0, 2000, -30), series(10, 2000, -30), 2000, -6, 'explainer'],
+  ['shout at the end wins over earlier talk',
+     series(0, 2000, -30), series(10, 1400, -42).concat(series(1500, 2000, -18)), 2000, 0, 'team'],
+];
+let badLevels = 0;
+for (const [name, game, table, now, offset, exp] of levelCases){
+  const got = L.attribute(game, table, now, offset).who;
+  if (got !== exp){ badLevels++; console.log('FAIL', name, '| got', got, 'exp', exp); }
+}
+const cal = L.calibrate(series(0, 4000, -30), series(20, 4000, -36), 500, 4000);
+if (cal !== 6){ badLevels++; console.log('FAIL calibrate', cal); }
+if (L.calibrate(series(0, 4000, -30), [], 500, 4000) !== null){ badLevels++; console.log('FAIL calibrate without table'); }
+console.log('level cases', levelCases.length + 2, 'failed', badLevels);
+if (badLevels) process.exitCode = 1;

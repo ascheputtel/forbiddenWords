@@ -6,6 +6,9 @@ import UIKit
 /// Listens through the microphone and turns German speech into text with Apple's
 /// Speech framework. If the iPhone has the German model, recognition is forced to
 /// run on the device (`requiresOnDeviceRecognition`), so no audio leaves the phone.
+///
+/// While the microphone is on it also reports how loud it is. A table device uses
+/// only that part (`startMeter`): it measures the level and recognises nothing.
 final class SpeechListener {
     /// state: "starting" | "listening" | "ready" | "unavailable", plus a note shown to the players
     var onState: ((String, String) -> Void)?
@@ -13,8 +16,16 @@ final class SpeechListener {
     var onHeard: ((String, Bool) -> Void)?
     /// a new recognition task started, its transcript begins empty
     var onReset: (() -> Void)?
+    /// microphone level in dBFS, about ten times per second while the microphone is on
+    var onLevel: ((Double) -> Void)?
+    /// level-only mode: is it running, plus a note shown to the players
+    var onMeter: ((Bool, String) -> Void)?
 
+    /// speech recognition is running
     private(set) var isRunning = false
+    /// level-only mode is running
+    private var isMetering = false
+    private var engineRunning = false
 
     private let recognizer = SFSpeechRecognizer(locale: Locale(identifier: "de-DE"))
     private let engine = AVAudioEngine()
@@ -24,6 +35,11 @@ final class SpeechListener {
     private var generation = 0
     private var hints: [String] = []
     private var recentRestarts: [Date] = []
+
+    // Level measurement. Written by startEngine before the tap exists, then used only on the audio thread.
+    private var levelSum = 0.0
+    private var levelFrames = 0
+    private var levelInterval = 4800
 
     private var runsOnDevice: Bool {
         recognizer?.supportsOnDeviceRecognition ?? false
@@ -35,7 +51,7 @@ final class SpeechListener {
         try? session.setAllowHapticsAndSystemSoundsDuringRecording(true)
     }
 
-    // MARK: - Control
+    // MARK: - Speech recognition
 
     func start() {
         guard !isRunning else { return }
@@ -67,8 +83,9 @@ final class SpeechListener {
         }
         isRunning = false
         generation += 1
-        engine.stop()
-        engine.inputNode.removeTap(onBus: 0)
+        if !isMetering {
+            stopEngine()
+        }
         lock.lock()
         let oldRequest = request
         request = nil
@@ -88,6 +105,110 @@ final class SpeechListener {
         }
     }
 
+    // MARK: - Level only (table device)
+
+    func startMeter() {
+        guard !isMetering else {
+            onMeter?(true, "")
+            return
+        }
+        AVAudioSession.sharedInstance().requestRecordPermission { [weak self] granted in
+            DispatchQueue.main.async {
+                guard let self, !self.isMetering else { return }
+                guard granted else {
+                    self.onMeter?(false, "Das Mikrofon wurde nicht erlaubt.")
+                    return
+                }
+                if let problem = self.startEngine() {
+                    self.onMeter?(false, problem)
+                    return
+                }
+                self.isMetering = true
+                self.onMeter?(true, "")
+            }
+        }
+    }
+
+    func stopMeter() {
+        guard isMetering else { return }
+        isMetering = false
+        if !isRunning {
+            stopEngine()
+        }
+    }
+
+    // MARK: - Microphone
+
+    /// Starts the microphone. Returns a note for the players if that failed.
+    private func startEngine() -> String? {
+        if engineRunning {
+            return nil
+        }
+        do {
+            try AVAudioSession.sharedInstance().setActive(true)
+
+            let input = engine.inputNode
+            let format = input.outputFormat(forBus: 0)
+            guard format.sampleRate > 0, format.channelCount > 0 else {
+                return "Kein Mikrofon gefunden."
+            }
+            levelSum = 0
+            levelFrames = 0
+            levelInterval = max(1, Int(format.sampleRate / 10))
+
+            input.removeTap(onBus: 0)
+            input.installTap(onBus: 0, bufferSize: 1024, format: format) { [weak self] buffer, _ in
+                guard let self else { return }
+                self.lock.lock()
+                let current = self.request
+                self.lock.unlock()
+                current?.append(buffer)
+                self.measure(buffer)
+            }
+            engine.prepare()
+            try engine.start()
+        } catch {
+            engine.stop()
+            engine.inputNode.removeTap(onBus: 0)
+            return "Das Mikrofon konnte nicht gestartet werden."
+        }
+        engineRunning = true
+        return nil
+    }
+
+    private func stopEngine() {
+        guard engineRunning else { return }
+        engineRunning = false
+        engine.stop()
+        engine.inputNode.removeTap(onBus: 0)
+    }
+
+    /// Runs on the audio thread. Adds up the signal energy and reports the level
+    /// (root mean square, in decibels relative to full scale) about every 100 ms.
+    private func measure(_ buffer: AVAudioPCMBuffer) {
+        guard let samples = buffer.floatChannelData?[0] else { return }
+        let count = Int(buffer.frameLength)
+        guard count > 0 else { return }
+
+        var sum: Float = 0
+        for index in 0..<count {
+            let sample = samples[index]
+            sum += sample * sample
+        }
+        levelSum += Double(sum)
+        levelFrames += count
+        guard levelFrames >= levelInterval else { return }
+
+        let rms = (levelSum / Double(levelFrames)).squareRoot()
+        levelSum = 0
+        levelFrames = 0
+        guard rms.isFinite else { return }
+        let level = 20 * log10(max(rms, 0.000_01))
+        DispatchQueue.main.async { [weak self] in
+            self?.onLevel?(level)
+        }
+    }
+
     // MARK: - Recognition
 
     private func begin() {
@@ -96,29 +217,8 @@ final class SpeechListener {
             onState?("unavailable", "Die Spracherkennung für Deutsch ist gerade nicht verfügbar.")
             return
         }
-        do {
-            try AVAudioSession.sharedInstance().setActive(true)
-
-            let input = engine.inputNode
-            let format = input.outputFormat(forBus: 0)
-            guard format.sampleRate > 0, format.channelCount > 0 else {
-                onState?("unavailable", "Kein Mikrofon gefunden.")
-                return
-            }
-            input.removeTap(onBus: 0)
-            input.installTap(onBus: 0, bufferSize: 1024, format: format) { [weak self] buffer, _ in
-                guard let self else { return }
-                self.lock.lock()
-                let current = self.request
-                self.lock.unlock()
-                current?.append(buffer)
-            }
-            engine.prepare()
-            try engine.start()
-        } catch {
-            engine.stop()
-            engine.inputNode.removeTap(onBus: 0)
-            onState?("unavailable", "Das Mikrofon konnte nicht gestartet werden.")
+        if let problem = startEngine() {
+            onState?("unavailable", problem)
             return
         }
 
