@@ -175,6 +175,8 @@ button.pchip{cursor:pointer}
 .dlgbox{width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px}
 .dlgbox h2{font:italic 800 clamp(2.3rem,11.5vw,3.4rem)/.92 var(--font-display);text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
 .dlgbox p{font-size:1.05rem}
+.dlgtime{display:flex;align-items:baseline;gap:10px;font-weight:600}
+.dlgtime .tnum{font-size:3.4rem;min-width:0}
 .dlgbox .said{font-style:italic;opacity:.85;font-size:.95rem;overflow-wrap:anywhere}
 .overlay.alarm .btn{background:var(--ink);color:var(--forbidden-deep);border-color:var(--ink)}
 .overlay.alarm .btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
@@ -1180,10 +1182,22 @@ function closeDlg(keepMic){
   dlgOpen = false; $('dlg').hidden = true;
   if (!isTable && !keepMic){ markSkip(); micStart(); }
 }
+/* the time that is left while a turn is stopped, or null outside a turn */
+function pausedSeconds(){
+  if (isTable){ var s = tableLive(); return s && s.phase === 'play' ? Math.ceil(s.left / 1000) : null; }
+  return G && view === 'play' ? Math.ceil(G.left / 1000) : null;
+}
 function openDlg(o){
   dlgOpen = true;
   var box = $('dlg-box'); box.textContent = '';
   $('dlg').className = 'overlay' + (o.alarm ? ' alarm' : '');
+  /* the dialog covers the clock, so it shows the remaining time itself */
+  var secs = pausedSeconds();
+  if (secs != null){
+    var row = el('p', 'dlgtime');
+    row.append(el('span', 'tnum', String(secs)), el('span', null, secs === 1 ? 'Sekunde übrig' : 'Sekunden übrig'));
+    box.append(row);
+  }
   if (o.eyebrow) box.append(el('p', 'eyebrow', o.eyebrow));
   box.append(el('h2', null, o.title));
   if (o.text) box.append(el('p', null, o.text));

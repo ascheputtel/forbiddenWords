@@ -184,6 +184,8 @@ async def main():
         await asyncio.sleep(1.2)
         await relay.pump()
         check('time stands still while the table decides', left == await text(game, '#t-num') and left == await text(table, '#tb-num'))
+        shown = [re.search(r'(\d+)\s*Sekunden? übrig', await text(page, '#dlg-box')) for page in (game, table)]
+        check('both devices show the remaining time while stopped', all(m and m.group(1) == str(left) for m in shown), (left, await text(table, '#dlg-box')))
         await table.click('#dlg-box .btn:has-text("Nichts, weiterspielen")')
         await relay.pump()
         check('rejected buzz: no deduction, same card, game goes on',
