@@ -15,8 +15,8 @@ from playwright.async_api import async_playwright
 
 PAGE = pathlib.Path(__file__).resolve().parent.parent.joinpath('ios/VerboteneWoerter/Web/game.html').as_uri()
 SHOTS = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
-FAKE = ("window.__out=[];window.webkit={messageHandlers:{game:{postMessage:function(m){"
-        "window.__out.push(JSON.parse(JSON.stringify(m)))}}}};")
+FAKE = ("window.__out=[];window.__sfx=[];window.webkit={messageHandlers:{game:{postMessage:function(m){"
+        "if(m.cmd==='sfx')window.__sfx.push(m.name);window.__out.push(JSON.parse(JSON.stringify(m)))}}}};")
 failed = []
 
 
@@ -369,12 +369,34 @@ async def main():
               'Mia' in await text(table, '#tb-title') and 'Team Orange' in await text(table, '#tb-eyebrow') and 'gleich dran' in await text(table, '#tb-text'))
         await shot(table, 'table-handover')
 
+        # --- the end of the game: the winners are celebrated on both devices
+        blue = read((await text(game, '#hand-scores')))
+        winner, heroes = ('Team Blau', ['Lena', 'Tom']) if blue > 0 else ('Team Orange', ['Mia'])
+        await game.click('#btn-quit')
+        await relay.pump()
+        await asyncio.sleep(1.2)
+        await relay.pump()
+        won = await text(game, '#scr-end')
+        named = await text(game, '#end-heroes')
+        check('handheld celebrates the winning team by name',
+              winner in await text(game, '#end-title') and 'Weltgeschichte' in won and all(h in named for h in heroes), won)
+        check('confetti and rays run on the handheld', await game.is_visible('#confetti') and await game.is_visible('#rays') and await game.inner_text('#end-caption') != '')
+        check('the fanfare plays', await game.evaluate("window.__sfx.includes('win')"))
+        check('the others get a consolation', any(r in won for r in ('anwesend', 'teilgenommen', 'Dabei sein', 'nächstes Mal')), won)
+        named = await text(table, '#tb-heroes')
+        check('table device celebrates too',
+              winner in await text(table, '#tb-title') and await table.is_visible('#confetti') and all(h in named for h in heroes),
+              await text(table, '#scr-table'))
+        await shot(game, 'game-win')
+        await shot(table, 'table-win')
+        await game.click('#btn-setup')
+        await relay.pump()
+        check('the party ends with the game', await game.is_hidden('#confetti') and await table.is_hidden('#confetti') and await table.is_hidden('#tb-caption'))
+
         # --- leaving table mode
         await table.click('#tb-leave')
         await relay.pump()
         check('table device returns to the settings', await table.is_visible('#scr-setup'))
-        await game.click('#btn-quit')
-        await game.click('#btn-setup')
         check('game device searches for a table device again', 'Suche Tischgerät' in await text(game, '#table-status'), await text(game, '#table-status'))
 
 

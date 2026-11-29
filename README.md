@@ -36,6 +36,10 @@ Die Spracherkennung lässt sich ganz ausschalten: in den Einstellungen unter "Sp
 
 Pro Karte startet die App die Erkennung neu und gibt ihr die Wörter der Karte als Hinweis mit. Wer gesprochen hat, kann das Mikrofon nicht unterscheiden. Deshalb fragt das Spiel bei jedem Treffer nach.
 
+## Spielende
+
+Am Ende feiert die App das Siegerteam absichtlich maßlos: Konfetti, Strahlenkranz, Fanfare und für jede Person im Team ein Ehrentitel. Das Tischgerät feiert mit. Bei Gleichstand gibt es Konfetti ohne Sieger. Wer in den Systemeinstellungen "Bewegung reduzieren" eingeschaltet hat, sieht das Ergebnis ohne Animation.
+
 ## Wertung korrigieren
 
 Am Ende jeder Runde zeigt das Spielgerät alle Karten der Runde. Ein Tipp auf eine Karte ändert ihre Wertung: richtig geraten, Verstoß oder übersprungen. Der Punktestand passt sich sofort an, auch auf dem Tischgerät.

@@ -45,6 +45,8 @@ SOUNDS = {
     'heard': [(520, .1, 'triangle', .25, 0), (520, .1, 'triangle', .25, .16)],
     'tick': [(880, .05, 'square', .1, 0)],
     'end': [(220, .25, 'square', .3, 0), (165, .7, 'square', .3, .25)],
+    'win': [(523, .14, 'square', .2, 0), (659, .14, 'square', .2, .13), (784, .14, 'square', .2, .26), (1047, .5, 'square', .22, .39),
+            (784, .9, 'triangle', .2, .95), (1047, .9, 'triangle', .2, .95), (1319, .9, 'triangle', .2, .95)],
 }
 for name, tones in SOUNDS.items():
     with wave.open(str(APP / 'Web' / (name + '.wav')), 'wb') as out:

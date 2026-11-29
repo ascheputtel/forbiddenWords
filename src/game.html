@@ -208,11 +208,33 @@ button.pchip{cursor:pointer}
 .overlay.alarm .btn{background:var(--ink);color:var(--forbidden-deep);border-color:var(--ink)}
 .overlay.alarm .btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
 .overlay.alarm .btn.ok{background:var(--ok);color:var(--on-solid);border-color:var(--ok)}
-@media (prefers-reduced-motion: reduce){.miclive.live .pulse{animation:none}}
+/* victory */
+.screen{position:relative;z-index:1}
+#rays{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#rays::before{content:"";position:absolute;left:50%;top:36%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;
+  background:repeating-conic-gradient(from 0deg,rgba(255,210,63,.2) 0 7deg,transparent 7deg 14deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0,transparent 58%);mask-image:radial-gradient(circle,#000 0,transparent 58%);
+  animation:spin 26s linear infinite}
+#confetti{position:fixed;inset:0;z-index:15;width:100%;height:100%;pointer-events:none}
+.bigname.winner{font-size:clamp(3.2rem,17vw,6.5rem);transform:rotate(-3deg);padding:.1em 0;
+  animation:pop .9s cubic-bezier(.2,1.6,.4,1) both,glow 1.4s ease-in-out .9s infinite alternate}
+.caption{font-size:1.45rem;min-height:2.2em;color:var(--sun-top)}
+.heroes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.heroes li{font:italic 700 1.5rem/1.1 var(--font-display);text-transform:uppercase;overflow-wrap:anywhere;animation:rise .6s ease-out both}
+.heroes span{color:var(--sun-top)}
+#app.wide .heroes li{font-size:clamp(1.5rem,4vw,2.4rem)}
+#app.wide .caption{font-size:clamp(1.45rem,3.6vw,2.2rem)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{from{transform:scale(.2) rotate(-12deg);opacity:0}}
+@keyframes glow{to{text-shadow:0 0 40px var(--team),0 0 90px rgba(255,210,63,.75)}}
+@keyframes rise{from{transform:translateY(18px);opacity:0}}
+@media (prefers-reduced-motion: reduce){.miclive.live .pulse,#rays::before,.bigname.winner,.heroes li{animation:none}}
 @media (max-height:620px){.nogo-list li{font-size:1.3rem;padding:4px 0}.band{padding:10px 16px 12px}.actions .btn{min-height:58px}.tnum{font-size:2.4rem}.brand{min-height:120px}.brand::before{width:120px;height:120px}}
 </style>
 <!--/head-->
 <div id="app" lang="de">
+  <div id="rays" hidden></div>
+  <canvas id="confetti" hidden></canvas>
 
   <section id="scr-setup" class="screen">
     <header class="brand">
@@ -337,6 +359,8 @@ button.pchip{cursor:pointer}
     <div class="stack">
       <p class="eyebrow" id="end-eyebrow">Gewonnen hat</p>
       <h2 class="bigname" id="end-title">Team Blau</h2>
+      <ul class="heroes" id="end-heroes" hidden></ul>
+      <p class="who caption" id="end-caption" hidden></p>
     </div>
     <ul class="log" id="end-list"></ul>
     <div class="stack">
@@ -357,6 +381,8 @@ button.pchip{cursor:pointer}
       <p class="eyebrow" id="tb-eyebrow">Tischgerät</p>
       <h2 class="bigname" id="tb-title">Suche Spielgerät …</h2>
       <p id="tb-text"></p>
+      <ul class="heroes" id="tb-heroes" hidden></ul>
+      <p class="who caption" id="tb-caption" hidden></p>
       <div class="rosters" id="tb-roster" hidden></div>
     </div>
     <div class="timer" id="tb-timer" hidden>
@@ -769,7 +795,7 @@ var link = {peers:[], problem:''};        // connected devices
 var levels = {game:[], table:[]};         // recent microphone levels of both devices
 var pending = null;                       // question that the table device has to answer
 var seq = 0, lastBuzz = 0, calNote = '', levelShown = 0;
-var table = {state:null, at:0, promptId:0, mic:null, micNote:'', showCard:store.get('forbiddenWords.tableCard', true) !== false, buzzLock:0, tick:null, meter:false};
+var table = {state:null, at:0, promptId:0, mic:null, micNote:'', showCard:store.get('forbiddenWords.tableCard', true) !== false, buzzLock:0, tick:null, meter:false, party:''};
 
 /* inside the iOS app, speech recognition and sound are done natively */
 var bridge = (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.game) || null;
@@ -795,6 +821,7 @@ var webSfx = {
   buzz: function(){ tone(140,.55,'sawtooth',.35); tone(147,.55,'square',.2); if (navigator.vibrate) try { navigator.vibrate(300); } catch(e){} },
   heard:function(){ tone(520,.1,'triangle',.25); tone(520,.1,'triangle',.25,.16); },
   tick: function(){ tone(880,.05,'square',.1); },
+  win:  function(){ [523,659,784].forEach(function(f, i){ tone(f,.14,'square',.2,i * .13); }); tone(1047,.5,'square',.22,.39); [784,1047,1319].forEach(function(f){ tone(f,.9,'triangle',.2,.95); }); },
   end:  function(){ tone(220,.25,'square',.3); tone(165,.7,'square',.3,.25); if (navigator.vibrate) try { navigator.vibrate([200,80,400]); } catch(e){} }
 };
 var sfx = {};
@@ -1062,6 +1089,7 @@ function show(name){
   view = name;
   SCREENS.forEach(function(s){ $('scr-' + s).hidden = s !== name; });
   app.classList.toggle('wide', name === 'table');
+  if (name !== 'end' && name !== 'table') stopParty();
   try { window.scrollTo(0, 0); } catch(e){}
   syncTable();
 }
@@ -1205,18 +1233,96 @@ function endGame(){
   if (wake){ try { wake.release(); } catch(e){} wake = null; }
   var order = G.scores.map(function(s, i){ return {i:i, s:s}; }).sort(function(a, b){ return b.s - a.s; });
   var tie = order.length > 1 && order[0].s === order[1].s;
-  $('end-eyebrow').textContent = tie ? 'Endstand' : 'Gewonnen hat';
+  feast = G.turn > 0 || G.scores.some(Boolean);          // nothing to celebrate if nobody played
+  $('end-eyebrow').textContent = tie || !feast ? 'Endstand' : 'Sieg! Triumph! Weltgeschichte!';
   $('end-title').textContent = tie ? 'Unentschieden' : teamName(order[0].i);
+  $('end-title').classList.toggle('winner', feast && !tie);
   setTeamColor(order[0].i);
+  renderHeroes($('end-heroes'), feast && !tie ? playersOf(order[0].i) : []);
+  var remarks = shuffle(REMARKS.slice());
   var ul = $('end-list'); ul.textContent = '';
-  order.forEach(function(o){
+  order.forEach(function(o, k){
     var li = el('li'), nm = el('span');
     var d = el('span', 'dot'); d.style.setProperty('--c', 'var(--t' + o.i + ')'); d.style.display = 'inline-block'; d.style.marginRight = '8px';
     nm.append(d, document.createTextNode(teamName(o.i)));
-    if (playersOf(o.i).length) nm.append(el('small', null, playersOf(o.i).join(', ')));
+    var notes = playersOf(o.i).length ? [playersOf(o.i).join(', ')] : [];
+    if (feast && !tie && k > 0) notes.push(remarks[(k - 1) % remarks.length]);
+    if (notes.length) nm.append(el('small', null, notes.join(' · ')));
     li.append(nm, el('span', null, o.s + (Math.abs(o.s) === 1 ? ' Punkt' : ' Punkte'))); ul.append(li);
   });
   show('end');
+  $('end-caption').hidden = !feast;
+  if (feast){ sfx.win(); startParty($('end-caption'), tie ? TIE_CAPTIONS : CAPTIONS, !tie); }
+}
+
+/* ---------- the victory, celebrated far beyond what a card game deserves ---------- */
+var TITLES = ['Legende', 'Wortgewalt in Person', 'nicht aufzuhalten', 'ein Naturereignis', 'Stolz der Nation', 'kennt alle Wörter',
+              'Genie des Abends', 'Idol einer Generation', 'zu gut für dieses Spiel', 'hat nie gezweifelt', 'bekommt ein Denkmal', 'schreibt Geschichte'];
+var CAPTIONS = ['Ein Sieg für die Geschichtsbücher.', 'Die Wörter hatten nie eine Chance.', 'Historiker werden diesen Abend studieren.',
+                'Unbesiegt. Unerreicht. Unfassbar.', 'Man wird Straßen nach ihnen benennen.', 'Ein Triumph von epischem Ausmaß.'];
+var TIE_CAPTIONS = ['Alle haben gewonnen. Niemand ist zufrieden.', 'Ein Duell ohne Sieger. Gewonnen haben die Wörter.', 'Gleichstand. Die Welt hält den Atem an.'];
+var REMARKS = ['war ebenfalls anwesend', 'hat teilgenommen', 'Dabei sein ist alles', 'kommt nächstes Mal groß raus'];
+var CONFETTI = ['#FFD23F', '#FF8A3D', '#FF3D8B', '#38D6FF', '#A8F04C', '#C58CFF', '#FFF3E6'];
+var feast = false;                                       // the last game ended with something to celebrate
+var party = {timer:null, raf:0, on:false};
+function renderHeroes(host, names){
+  var titles = shuffle(TITLES.slice());
+  host.textContent = '';
+  names.forEach(function(name, k){
+    var li = el('li');
+    li.style.animationDelay = (0.9 + k * 0.35) + 's';
+    li.append(document.createTextNode(name + ' '), el('span', null, titles[k % titles.length]));
+    host.append(li);
+  });
+  host.hidden = !names.length;
+}
+function stopParty(){
+  if (!party.on) return;
+  party.on = false;
+  clearInterval(party.timer); cancelAnimationFrame(party.raf);
+  $('rays').hidden = true; $('confetti').hidden = true;
+}
+/* captions take turns under the name; with `big` the confetti comes in salvos first and rains on afterwards */
+function startParty(captionEl, captions, big){
+  stopParty();
+  party.on = true;
+  var lines = shuffle(captions.slice()), line = 0;
+  captionEl.textContent = lines[0];
+  party.timer = setInterval(function(){ line = (line + 1) % lines.length; captionEl.textContent = lines[line]; }, 2800);
+  $('rays').hidden = false;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var canvas = $('confetti'), ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  canvas.hidden = false;
+  var ratio = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0, parts = [];
+  var began = performance.now(), last = began, nextAt = 0;
+  function piece(x, y, vx, vy){
+    parts.push({x:x, y:y, vx:vx, vy:vy, w:6 + Math.random() * 8, h:4 + Math.random() * 6, turn:Math.random() * 6.28,
+                spin:(Math.random() - 0.5) * 0.4, color:CONFETTI[Math.floor(Math.random() * CONFETTI.length)], age:0});
+  }
+  function salvo(n, x, y){ for (var i = 0; i < n; i++) piece(x, y, (Math.random() - 0.5) * 15, -5 - Math.random() * 15); }
+  function rain(n){ for (var i = 0; i < n; i++) piece(Math.random() * W, -10, (Math.random() - 0.5) * 2, 1 + Math.random() * 2); }
+  function frame(now){
+    if (!party.on) return;
+    if (canvas.clientWidth !== W || canvas.clientHeight !== H){
+      W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * ratio; canvas.height = H * ratio;
+    }
+    var step = Math.min(40, now - last) / 16.7, time = now - began; last = now;
+    if (time >= nextAt && parts.length < 500){
+      if (big && time < 9000){ salvo(44, W * 0.12, H * 0.8); salvo(44, W * 0.88, H * 0.8); salvo(28, W / 2, H * 0.42); nextAt = time + 900; }
+      else { rain(big ? 10 : 6); nextAt = time + 450; }
+    }
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    parts = parts.filter(function(p){ return p.y < H + 30 && p.age < 700; });
+    parts.forEach(function(p){
+      p.vy += 0.3 * step; p.vx *= 0.99; p.x += p.vx * step; p.y += p.vy * step; p.turn += p.spin * step; p.age += step;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.turn); ctx.scale(1, Math.cos(p.age * 0.12));
+      ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+    });
+    party.raf = requestAnimationFrame(frame);
+  }
+  party.raf = requestAnimationFrame(frame);
 }
 
 /* ---------- dialogs ---------- */
@@ -1377,7 +1483,7 @@ function onLocalLevel(db){
 }
 /* The game device sends its whole state every time, so a table device that joins late is up to date at once. */
 function tableState(){
-  var s = {t:'state', phase:view, teams:[], current:0, round:1, rounds:cfg.rounds, secs:cfg.secs, left:0, running:false, card:null, prompt:null, explainer:'', next:null, listen:!!cfg.mic};
+  var s = {t:'state', phase:view, teams:[], current:0, round:1, rounds:cfg.rounds, secs:cfg.secs, left:0, running:false, card:null, prompt:null, explainer:'', next:null, listen:!!cfg.mic, feast:view === 'end' && feast};
   for (var i = 0; i < cfg.teams; i++) s.teams.push({name:teamName(i), score:G ? G.scores[i] : 0, players:playersOf(i)});
   if (G){
     s.current = team(); s.round = Math.floor(G.turn / cfg.teams) + 1;
@@ -1474,7 +1580,7 @@ function cleanState(m){
   if (!Array.isArray(m.teams) || !m.teams.length) return null;
   var text = function(v, max){ return String(v == null ? '' : v).slice(0, max); };
   var s = {phase:text(m.phase, 10), current:m.current | 0, round:m.round | 0, rounds:m.rounds | 0, secs:Number(m.secs) || 60,
-           left:Number(m.left) || 0, running:!!m.running, card:null, prompt:null, listen:m.listen !== false,
+           left:Number(m.left) || 0, running:!!m.running, card:null, prompt:null, listen:m.listen !== false, feast:!!m.feast,
            explainer:text(m.explainer, 20), next:null,
            teams:m.teams.slice(0, 4).map(function(t){
              var players = t && Array.isArray(t.players) ? t.players.slice(0, MAX_PLAYERS).map(function(n){ return text(n, 20); }) : [];
@@ -1505,7 +1611,8 @@ function leaveTable(){
   isTable = false; cfg.role = 'game'; saveCfg();
   bridge.postMessage({cmd:'meter', on:false}); table.meter = false;
   clearInterval(table.tick); table.tick = null;
-  table.state = null; table.promptId = 0; link.peers = [];
+  table.state = null; table.promptId = 0; table.party = ''; link.peers = [];
+  $('tb-title').classList.remove('winner'); $('tb-caption').hidden = true; $('tb-heroes').hidden = true; stopParty();
   if (dlgOpen) closeDlg(true);
   startLink(); setTeamColor(0); renderSetup(); show('setup');
 }
@@ -1513,7 +1620,7 @@ function tableLive(){ return link.peers.length ? table.state : null; }
 function renderTable(){
   if (!isTable) return;
   var s = tableLive();
-  var eyebrow = 'Tischgerät', title = '', text = '', playing = false, upNext = -1;
+  var eyebrow = 'Tischgerät', title = '', text = '', playing = false, upNext = -1, celebrate = '', heroes = [], winnerAt = -1;
   if (!link.peers.length){
     title = 'Suche Spielgerät …';
     text = link.problem || 'Schalte auf dem Spielgerät in den Einstellungen „Zweites Gerät als Buzzer verwenden“ ein. Beide Geräte brauchen WLAN oder Bluetooth.';
@@ -1542,11 +1649,21 @@ function renderTable(){
     else if (s.phase === 'end'){
       var order = s.teams.slice().sort(function(a, b){ return b.score - a.score; });
       var tie = order.length > 1 && order[0].score === order[1].score;
-      eyebrow = tie ? 'Endstand' : 'Gewonnen hat'; title = tie ? 'Unentschieden' : order[0].name;
+      eyebrow = tie || !s.feast ? 'Endstand' : 'Sieg! Triumph! Weltgeschichte!'; title = tie ? 'Unentschieden' : order[0].name;
+      if (s.feast){ celebrate = tie ? 'tie' : 'win'; heroes = tie ? [] : order[0].players; }
+      for (var w = 0; w < s.teams.length; w++) if (!tie && s.teams[w] === order[0]) winnerAt = w;
     } else { title = 'Verbunden'; text = 'Das Spiel wird gerade eingestellt.'; }
   }
-  var marked = upNext >= 0 ? upNext : s && (s.phase === 'play' || s.phase === 'hand' || s.phase === 'sum') ? s.current : -1;
+  var marked = winnerAt >= 0 ? winnerAt : upNext >= 0 ? upNext : s && (s.phase === 'play' || s.phase === 'hand' || s.phase === 'sum') ? s.current : -1;
   setTeamColor(marked >= 0 && marked < 4 ? marked : 0);
+  /* the end of the game is celebrated here as well */
+  $('tb-title').classList.toggle('winner', celebrate === 'win');
+  $('tb-caption').hidden = !celebrate;
+  if (celebrate !== table.party){
+    table.party = celebrate;
+    renderHeroes($('tb-heroes'), heroes);
+    if (celebrate) startParty($('tb-caption'), celebrate === 'tie' ? TIE_CAPTIONS : CAPTIONS, celebrate === 'win'); else stopParty();
+  }
   $('tb-eyebrow').textContent = eyebrow; $('tb-title').textContent = title;
   $('tb-text').textContent = text; $('tb-text').hidden = !text;
   renderChips('tb-scores', s ? s.teams : [], marked);

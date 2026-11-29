@@ -297,7 +297,7 @@ final class SoundBox {
     private let haptics = UINotificationFeedbackGenerator()
 
     init() {
-        for name in ["ok", "skip", "buzz", "heard", "tick", "end"] {
+        for name in ["ok", "skip", "buzz", "heard", "tick", "end", "win"] {
             guard
                 let url = Bundle.main.url(forResource: name, withExtension: "wav", subdirectory: "Web"),
                 let player = try? AVAudioPlayer(contentsOf: url)
@@ -315,7 +315,7 @@ final class SoundBox {
         switch name {
         case "buzz", "end":
             haptics.notificationOccurred(.error)
-        case "ok":
+        case "ok", "win":
             haptics.notificationOccurred(.success)
         default:
             break
