@@ -46,12 +46,10 @@ Die Geräte verbinden sich direkt über MultipeerConnectivity (WLAN oder Bluetoo
 
 Beide Geräte messen zehnmal pro Sekunde die Lautstärke ihres Mikrofons. Das Tischgerät nimmt dabei nichts auf und erkennt keine Sprache. Hört das Spielgerät ein Wort, vergleicht es die lautesten Momente der letzten anderthalb Sekunden (`GameLogic.attribute`):
 
-| Gehört | lauter am Spielgerät | lauter am Tischgerät | unklar |
-| --- | --- | --- | --- |
-| verbotenes Wort | Rückfrage am Tischgerät | wird ignoriert, das Team hat geraten | Rückfrage am Tischgerät |
-| Begriff | Rückfrage am Tischgerät | Rückfrage am Tischgerät | Rückfrage am Tischgerät |
+Die App entscheidet danach nie selbst. Das Ergebnis steht nur als Hinweis in der Frage ("Am Tisch war es lauter" oder "Am Spielgerät war es lauter").
 
-Beim Begriff entscheidet die App nie selbst. Das Tischgerät fragt jedes Mal: Punkt für das Team, Abzug für die erklärende Person oder Fehlalarm. Die Messung steht als Hinweis in der Frage ("Am Tisch war es lauter").
+- **Verbotenes Wort gehört:** Es passiert dasselbe wie bei einem Druck auf den Buzzer. Die Zeit bleibt stehen, der Alarm ertönt, und der Tisch entscheidet: ein Punkt Abzug oder weiterspielen.
+- **Begriff gehört:** Das Tischgerät fragt: Punkt für das Team, Abzug für die erklärende Person oder Fehlalarm.
 
 Der Vergleich ist eine Schätzung. Er setzt voraus, dass die erklärende Person das Spielgerät deutlich näher hat als das Tischgerät. Die Schwellen stehen in `LEVEL` in `src/game.html` und sind am echten Tisch noch nicht erprobt.
 

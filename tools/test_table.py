@@ -61,6 +61,9 @@ class Relay:
                         await page.evaluate("window.NativeBridge.onMeter(true, '')")
                     elif cmd == 'start':
                         await page.evaluate("window.NativeBridge.onState('listening', 'Hört zu.')")
+                    elif cmd == 'hints':
+                        # the app starts a fresh transcript for every card
+                        await page.evaluate("window.NativeBridge.onReset()")
                     elif cmd == 'stop':
                         await page.evaluate("window.NativeBridge.onState('ready', '')")
             want = self.roles.get('game') == 'game' and self.roles.get('table') == 'table'
@@ -199,14 +202,20 @@ async def main():
         check('answer costs a point and closes both dialogs',
               'Team Blau -2' in await score() and await game.is_hidden('#dlg') and await table.is_hidden('#dlg'), await score())
 
-        # --- forbidden word, loud on the table device: the team was guessing, nothing happens
+        # --- forbidden word, loud on the table device: still the same as a buzz, the levels are only a hint
         await asyncio.sleep(1.7)
         target, words = await hints()
         await relay.levels(-44, -24, 800)
         await game.evaluate("w => window.NativeBridge.onHeard('ist es vielleicht ' + w, false)", words[1])
         await relay.pump()
-        check('guess with a forbidden word is ignored',
-              await game.is_hidden('#dlg') and await table.is_hidden('#dlg') and 'Team Blau -2' in await score(), await score())
+        asked = await text(table, '#dlg-box')
+        check('forbidden word always stops the game and asks the table',
+              words[1] in asked and 'Am Tisch war es lauter' in asked and 'Die Zeit steht' in await text(game, '#dlg-box'), asked)
+        await table.click('#dlg-box .btn:has-text("Nein, weiterspielen")')
+        await relay.pump()
+        check('rejected word: no deduction, same card',
+              'Team Blau -2' in await score() and target == (await hints())[0] and await game.is_hidden('#dlg'), await score())
+        await relay.levels(-44, -24, 600)
 
         # --- target word, loud on the table device: the table is asked, the team gets the point
         await game.evaluate("window.NativeBridge.onReset()")

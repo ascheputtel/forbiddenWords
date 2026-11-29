@@ -1229,10 +1229,10 @@ function checkSpeech(fresh, text){
   if (!G || !G.running || dlgOpen) return;
   var hit = L.findHit(G.trig, fresh, G.muted);
   if (!hit) return;
-  /* with a table device, the louder microphone hints at who spoke */
+  /* With a table device, the louder microphone hints at who spoke. It is only a hint in the question:
+     the app never drops a heard word on its own. */
   var who = hasTable() ? L.attribute(levels.game, levels.table, performance.now(), cfg.levelOffset || 0).who : 'unknown';
-  /* the team calls out guesses all the time, and those may contain forbidden words */
-  if (hit.kind === 'forbidden' && who === 'team'){ G.muted[hit.label] = Date.now() + 3000; markSkip(); return; }
+  var hint = who === 'team' ? 'Am Tisch war es lauter. ' : who === 'explainer' ? 'Am Spielgerät war es lauter. ' : '';
   pause();
   var said = String(text).trim().split(/\s+/).slice(-8).join(' ');
   var name = explainerAt(G.turn);
@@ -1241,16 +1241,16 @@ function checkSpeech(fresh, text){
   if (hit.kind === 'forbidden'){
     sfx.buzz();
     Array.prototype.forEach.call($('forbidden-list').children, function(li){ li.classList.toggle('hit', li.textContent === hit.label); });
-    ask({alarm:true, eyebrow:'Verbotenes Wort', title:hit.label, said:said,
-      text:name ? 'Hat ' + name + ' das gesagt?' : 'Hat die Person, die erklärt, das gesagt?',
+    /* the same as a press on the buzzer: the time stands, the alarm sounds, the table decides */
+    ask({alarm:true, eyebrow:'Verbotenes Wort gehört', title:hit.label, said:said, wait:'Die Zeit steht. Entscheidet gemeinsam am Tischgerät.',
+      text:hint + (name ? 'Hat ' + name + ' das gesagt?' : 'Hat die Person, die erklärt, das gesagt?') + (hasTable() ? ' Entscheidet gemeinsam.' : ''),
       buttons:[
         {label:'Ja, 1 Punkt Abzug', fn:function(){ foul(hit.label); resume(); }},
-        {label:'Nein, Fehlalarm', cls:'alt', fn:function(){ unmark(); mute(); }}
+        {label:'Nein, weiterspielen', cls:'alt', fn:function(){ unmark(); mute(); }}
       ]});
   } else {
     sfx.heard();
     /* never decided by the app: a point for the team or a foul of the person explaining */
-    var hint = who === 'team' ? 'Am Tisch war es lauter. ' : who === 'explainer' ? 'Am Spielgerät war es lauter. ' : '';
     ask({eyebrow:'Begriff gehört', title:hit.label, said:said, text:hint + 'Wer hat es gesagt?',
       buttons:[
         {label:'Das Team: richtig geraten', cls:'ok', fn:function(){ correct(); resume(); }},
