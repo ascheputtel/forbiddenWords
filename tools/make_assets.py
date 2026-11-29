@@ -54,13 +54,19 @@ for name, tones in SOUNDS.items():
         out.setframerate(RATE)
         out.writeframes(b''.join(struct.pack('<h', int(x * 32000)) for x in render(tones)))
 
-# Icon: a censored document. Paper, three black bars and one line marked with the highlighter.
+# Icon: night violet ground, three rounded bars in the sunset gradient, the middle one struck out.
 SIZE = 1024
-PAPER, INK, MARK = (243, 240, 232), (11, 11, 11), (255, 230, 0)
-icon = Image.new('RGB', (SIZE, SIZE), PAPER)
-draw = ImageDraw.Draw(icon)
-left, bar = 150, 124
-for top, right, colour in ((170, 874, INK), (350, 700, INK), (530, 874, MARK), (710, 560, INK)):
-    draw.rectangle([left, top, right, top + bar], fill=colour)
-draw.rectangle([left, 530, 874, 530 + bar], outline=INK, width=14)
+NIGHT, STOPS = (22, 10, 44), [(255, 210, 63), (255, 138, 61), (255, 61, 139)]
+gradient = Image.new('RGB', (SIZE, SIZE))
+for x in range(SIZE):
+    f = x / (SIZE - 1) * 2
+    lo, hi, part = (STOPS[0], STOPS[1], f) if f < 1 else (STOPS[1], STOPS[2], f - 1)
+    ImageDraw.Draw(gradient).line([(x, 0), (x, SIZE)], fill=tuple(round(lo[i] + (hi[i] - lo[i]) * part) for i in range(3)))
+mask = Image.new('L', (SIZE, SIZE), 0)
+bars = ImageDraw.Draw(mask)
+for top, right in ((210, 874), (450, 700), (690, 560)):
+    bars.rounded_rectangle([150, top, right, top + 130], radius=65, fill=255)
+icon = Image.new('RGB', (SIZE, SIZE), NIGHT)
+icon.paste(gradient, (0, 0), mask)
+ImageDraw.Draw(icon).line([(110, 600), (760, 430)], fill=NIGHT, width=44)
 icon.save(APP / 'Assets.xcassets/AppIcon.appiconset/icon.png')

@@ -110,11 +110,15 @@ async def main():
         await game.fill('#name-1', 'Team Orange')
 
         # --- connect
+        await game.click('#tile-more')
         check('settings box is shown in the app', await game.is_visible('#grp-table'))
         await game.check('#table-on')
+        await table.click('#tile-more')
         await table.click('#table-be')
         await relay.pump()
         check('game device shows the connection', 'Verbunden mit: iPad' in await text(game, '#table-status'))
+        await game.click('#sheet-done')
+        check('the settings close again', await game.is_hidden('#sheet') and await game.is_visible('#btn-start'))
         check('table device is connected', 'eingestellt' in await text(table, '#tb-text'), await text(table, '#scr-table'))
 
         # --- player names: entered on the game device, listed on both
@@ -321,7 +325,7 @@ async def main():
         await table.click('#tb-leave')
         await relay.pump()
         check('table device returns to the settings', await table.is_visible('#scr-setup'))
-        check('game device searches for a table device again', 'Suche Tischgerät' in await text(game, '#table-status'), await text(game, '#table-status'))
+        check('game device searches for a table device again', 'Suche Tischgerät' in Text(await game.text_content('#table-status')), await game.text_content('#table-status'))
 
 
         # --- the players of a team take turns
@@ -360,15 +364,15 @@ async def main():
         check('teenagers, young adults and adults are preselected', await chosen('#ages') == 'ejy', await chosen('#ages'))
         await toggle('cat-f')
         await toggle('cat-s')
-        check('all themes: number of cards in play', 'Im Spiel: %d Karten' % stats['jye'] in await text(solo, '#pool-count'), await text(solo, '#pool-count'))
+        check('all themes: number of cards in play', 'Im Spiel: %d Karten' % stats['jye'] in Text(await solo.text_content('#pool-count')), Text(await solo.text_content('#pool-count')))
         if SHOTS:
             await solo.screenshot(path=str(SHOTS / 'setup-ages.png'), full_page=True)
         await toggle('age-k')
-        check('with children only the cards all four groups know', 'Im Spiel: %d Karten' % stats['kjye'] in await text(solo, '#pool-count')
-              and stats['kjye'] < stats['jye'], await text(solo, '#pool-count'))
+        check('with children only the cards all four groups know', 'Im Spiel: %d Karten' % stats['kjye'] in Text(await solo.text_content('#pool-count'))
+              and stats['kjye'] < stats['jye'], Text(await solo.text_content('#pool-count')))
         for group in 'kjy':
             await toggle('age-' + group)
-        check('adults only: more cards again', 'Im Spiel: %d Karten' % stats['e'] in await text(solo, '#pool-count') and stats['e'] > stats['jye'])
+        check('adults only: more cards again', 'Im Spiel: %d Karten' % stats['e'] in Text(await solo.text_content('#pool-count')) and stats['e'] > stats['jye'])
         await toggle('age-e')
         check('without an age group the game cannot start', await solo.is_disabled('#btn-start') and 'Altersgruppe' in await text(solo, '#btn-start'))
         await toggle('age-k')
@@ -384,8 +388,16 @@ async def main():
         drawn = []
         for _ in range(8):
             drawn.append(await solo.evaluate("document.getElementById('target').textContent"))
-            await solo.click('#btn-skip')
+            await solo.click('#btn-ok')
         memory = await solo.evaluate("JSON.parse(localStorage.getItem('forbiddenWords.used.de'))")
+        # --- a turn may pass on three cards, at no cost
+        before = (await text(solo, '#play-scores')).replace('\n', ' ')
+        check('three skips are offered', 'noch 3' in await text(solo, '#btn-skip') and await solo.is_enabled('#btn-skip'), await text(solo, '#btn-skip'))
+        for _ in range(3):
+            await solo.click('#btn-skip')
+        check('after three skips the button is off and nothing was deducted',
+              await solo.is_disabled('#btn-skip') and 'noch 0' in await text(solo, '#btn-skip') and before == (await text(solo, '#play-scores')).replace('\n', ' '), await text(solo, '#btn-skip'))
+        check('no question about the cost of a skip in the settings', await solo.locator('#seg-skip').count() == 0)
         check('cards nobody has seen come first', sorted(drawn[:3]) == sorted(plan['fresh']), drawn)
         check('then the cards that were played longest ago', all(t in plan['oldest'] for t in drawn[3:]), drawn)
         check('no card comes twice', len(set(drawn)) == len(drawn), drawn)
@@ -404,10 +416,10 @@ async def main():
             await toggle('lang-' + code)
             pool = await solo.evaluate("c => GameLogic.CARDS[c].length", code)
             names = await solo.evaluate("c => GameText[c].team_names", code)
-            page_text = await text(solo, '#scr-setup')
+            page_text = Text(await solo.text_content('#cats'))
             check('language ' + code + ': texts, themes, team names and its own cards',
                   start in await text(solo, '#btn-start') and theme in page_text and await solo.input_value('#name-0') in names
-                  and pool >= 280 and int(re.search(r'\d+', await text(solo, '#pool-count')).group()) >= 250, (await text(solo, '#btn-start'), pool))
+                  and pool >= 280 and int(re.search(r'\d+', Text(await solo.text_content('#pool-count'))).group()) >= 250, (await text(solo, '#btn-start'), pool))
             await solo.click('#btn-start')
             await solo.click('#btn-go')
             seen[code] = await solo.evaluate("document.getElementById('target').textContent")

@@ -6,225 +6,224 @@
 <style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>NoGo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<style>@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;src:url("fonts/BarlowCondensed-SemiBold.woff2") format("woff2")}@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;src:url("fonts/BarlowCondensed-ExtraBold.woff2") format("woff2")}@font-face{font-family:"Courier Prime";font-style:normal;font-weight:400;src:url("fonts/CourierPrime-Regular.woff2") format("woff2")}@font-face{font-family:"Courier Prime";font-style:normal;font-weight:700;src:url("fonts/CourierPrime-Bold.woff2") format("woff2")}</style>
+<style>@font-face{font-family:"Fredoka";font-style:normal;font-weight:500;src:url("fonts/Fredoka-Medium.woff2") format("woff2")}@font-face{font-family:"Fredoka";font-style:normal;font-weight:600;src:url("fonts/Fredoka-SemiBold.woff2") format("woff2")}@font-face{font-family:"Fredoka";font-style:normal;font-weight:700;src:url("fonts/Fredoka-Bold.woff2") format("woff2")}</style>
 <style>
-/* Look: a censored document. Paper, black ink, typewriter text, and one highlighter. The word to
-   explain is marked with the highlighter, the forbidden words sit in black bars, and whatever
-   starts something is yellow. Teams differ by shape, not by colour.
-   Layout: one phone-height screen. The card holds the word and the bars, the three answers are in the thumb zone. */
+/* Look: a warm evening. Night violet ground, one sunset gradient (yellow to orange to pink) for the
+   brand, the term and whatever starts something, round friendly type, big rounded shapes. Each team
+   has its own colour. Layout: the start is a board, not a form: teams and the start button are up
+   front, the settings sit behind four tiles. */
 :root{
-  color-scheme:light;
-  --paper:#F3F0E8; --sheet:#FFFFFF; --ink:#0B0B0B; --muted:#5F5A50; --line:#C9C3B5; --mark:#FFE600;
-  --font-display:"Barlow Condensed","DIN Condensed","Arial Narrow",sans-serif;
-  --font-body:"Courier Prime","Courier New",ui-monospace,monospace;
-  --hard:4px 4px 0 var(--ink);
+  color-scheme:dark;
+  --bg:#160A2C; --tile:#30185C; --ink:#FFF3E6; --dark:#1A0A2E; --muted:#C7B3E8; --paper:#FFF3E6; --pill:#EADCF5;
+  --foul:#FF2E7E; --foul-deep:#A80F52; --ok:#A8F04C;
+  --t0:#38D6FF; --t1:#FF9F3D; --t2:#2FE6C8; --t3:#C58CFF;
+  --sun:linear-gradient(100deg,#FFD23F,#FF8A3D 48%,#FF3D8B);
+  --font:"Fredoka","Arial Rounded MT Bold",system-ui,sans-serif;
 }
 html{box-sizing:border-box;height:100%}
 *,*::before,*::after{box-sizing:inherit}
-body{height:100%;margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:500;font-size:16px;line-height:1.35;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input{-webkit-user-select:text;user-select:text}
 #app{min-height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px}
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:14px}
 .screen{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;gap:16px;min-height:0}
 h1,h2,h3,p{margin:0}
 button,input{font:inherit;color:inherit}
 button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.eyebrow,.label{font:700 .76rem/1.2 var(--font-body);letter-spacing:.14em;text-transform:uppercase}
-.hint{color:var(--muted);font-size:.9rem}
+.eyebrow,.label{font-size:.95rem;font-weight:600}
+.eyebrow{color:var(--muted)}
+.hint{color:var(--muted);font-size:.95rem}
 
 /* buttons */
-.btn{border-radius:0;min-height:54px;min-width:0;padding:0 18px;cursor:pointer;background:var(--sheet);color:var(--ink);border:2px solid var(--ink);
-  font:800 1.35rem/1.05 var(--font-display);text-transform:uppercase;letter-spacing:.04em}
-.btn.primary,.btn.team,.btn.ok{background:var(--mark);box-shadow:var(--hard)}
-.btn.foul{background:var(--ink);color:var(--paper)}
-.btn.quiet{background:transparent;border-color:transparent;color:var(--muted);min-height:44px;font-size:1.1rem;text-decoration:underline;text-underline-offset:4px}
-.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
-.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:none}
+.btn{border:0;border-radius:26px;min-height:58px;min-width:0;padding:0 18px;cursor:pointer;background:var(--tile);color:var(--ink);font:700 1.3rem/1.1 var(--font)}
+.btn.primary,.btn.team{background:var(--sun);color:var(--dark);border-radius:999px;min-height:76px;font-size:2.1rem;box-shadow:0 8px 0 var(--foul-deep)}
+.btn.ok{background:var(--ok);color:var(--dark)}
+.btn.foul{background:var(--foul);color:var(--dark)}
+.btn.quiet{background:transparent;color:var(--ink);min-height:44px;font-size:1rem;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.btn:disabled{opacity:.5;cursor:default;font-size:1.2rem}
+.btn:active:not(:disabled){transform:translateY(3px)}
+.btn.primary:active:not(:disabled),.btn.team:active:not(:disabled){box-shadow:0 5px 0 var(--foul-deep)}
 
-/* setup */
-.brand{position:relative;padding:6px 0 4px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-/* lines of a document that somebody went over with a marker */
-.brand::before{content:"";position:absolute;right:0;top:8px;width:36%;height:74px;
-  background:linear-gradient(var(--ink) 0 0) 0 0/100% 12px,linear-gradient(var(--ink) 0 0) 100% 20px/62% 12px,
-             linear-gradient(var(--mark) 0 0) 0 40px/84% 12px,linear-gradient(var(--ink) 0 0) 100% 60px/46% 12px;background-repeat:no-repeat}
-.brand h1{font:800 clamp(3.4rem,19vw,4.6rem)/.86 var(--font-display);text-transform:uppercase;letter-spacing:.01em;background:var(--mark);padding:.06em .14em 0;margin-left:-.06em}
-.brand .sub{background:var(--ink);color:var(--paper);padding:3px 10px 1px;font:800 1.5rem/1.1 var(--font-display);text-transform:uppercase;letter-spacing:.06em}
-.brand .lede{max-width:36ch}
-.group{display:flex;flex-direction:column;gap:8px}
-.group h2{font:700 .76rem/1.2 var(--font-body);letter-spacing:.14em;text-transform:uppercase;padding-bottom:4px;border-bottom:2px solid var(--ink)}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:2px solid var(--ink);background:var(--sheet)}
-.seg label{position:relative;display:block;border-left:2px solid var(--ink)}
-.seg label:first-child{border-left:0}
-.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;padding:0 4px;
-  font:800 1.15rem/1.05 var(--font-display);text-transform:uppercase;letter-spacing:.03em}
-.seg.small span{font-size:1rem;letter-spacing:0}
-.seg input:checked+span{background:var(--ink);color:var(--paper)}
-.seg input:focus-visible+span{outline:3px solid var(--mark);outline-offset:-5px}
-.names{display:flex;flex-direction:column;gap:8px}
-.teambox{display:flex;flex-direction:column;gap:6px;min-width:0;background:var(--sheet);border:2px solid var(--ink);padding:2px 12px 4px}
-.teambox.drop{background:var(--mark)}
-.teamname{display:flex;align-items:center;gap:10px;min-width:0}
-.names input{flex:1;min-width:0;border:0;background:transparent;min-height:44px;font-size:1rem}
+/* start */
+#scr-setup{gap:14px}
+.brand{position:relative;margin:-14px -20px 0;padding:calc(env(safe-area-inset-top,0px) + 34px) 24px 30px;border-radius:0 0 44px 44px;background:var(--sun);color:var(--dark);display:flex;flex-direction:column;align-items:flex-start}
+.brand::before{content:"";position:absolute;right:26px;top:calc(env(safe-area-inset-top,0px) + 30px);width:64px;height:64px;border-radius:50%;background:var(--t0)}
+.brand::after{content:"";position:absolute;right:74px;top:calc(env(safe-area-inset-top,0px) + 76px);width:34px;height:34px;border-radius:10px;background:var(--ok);transform:rotate(18deg)}
+.brand h1{font-size:5.2rem;line-height:.9;font-weight:700;letter-spacing:-2px}
+.brand .sub{margin-top:10px;background:var(--bg);color:var(--ink);padding:6px 16px;border-radius:999px;font-size:1.25rem;font-weight:600}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:6px}
+.teambox{display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--dark);border-radius:26px;padding:14px 14px 10px;background:var(--t0);transform:rotate(-2deg)}
+.teambox:nth-child(even){transform:rotate(2deg)}
+.teambox[data-team="1"]{background:var(--t1)} .teambox[data-team="2"]{background:var(--t2)} .teambox[data-team="3"]{background:var(--t3)}
+.teambox::before{content:attr(data-label);font-size:.88rem;font-weight:600}
+.teambox.drop{outline:4px solid var(--ink);outline-offset:2px}
+.teamname{display:flex;min-width:0}
+.teamname .dot{display:none}
+.names input{flex:1;min-width:0;border:0;background:transparent;color:var(--dark);min-height:36px;font-size:1rem;font-weight:600}
+.names input::placeholder{color:var(--dark);opacity:.7}
 .names input:focus{outline:none}
-.teamname input{font:800 1.4rem/1 var(--font-display);text-transform:uppercase;letter-spacing:.03em}
+.teamname input{font-size:1.45rem;font-weight:700;line-height:1.05}
 .players{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
-.pchip{display:inline-flex;align-items:center;gap:4px;min-height:36px;max-width:100%;padding:0 10px;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font:700 .95rem/1.2 var(--font-body)}
+.pchip{display:inline-flex;align-items:center;gap:2px;min-height:32px;max-width:100%;padding:0 12px;border-radius:999px;background:var(--paper);color:var(--dark);font-size:.95rem;font-weight:600}
 .pchip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pchip.now{background:var(--mark)}
+.pchip.now{background:var(--sun)}
 /* in the settings a tag can be dragged: to another place in its team or into another team */
 .players.edit .pchip{touch-action:none;cursor:grab;padding-right:0}
-.pchip .x{border:0;background:transparent;width:34px;height:32px;font-size:1.2rem;line-height:1;cursor:pointer}
-.pchip.lifted{opacity:.3}
-.pchip.before{box-shadow:-5px 0 0 var(--mark),-7px 0 0 var(--ink)}
-.pchip.after{box-shadow:5px 0 0 var(--mark),7px 0 0 var(--ink)}
-.pchip.ghost{position:fixed;z-index:30;left:0;top:0;pointer-events:none;background:var(--mark);box-shadow:var(--hard);cursor:grabbing}
-.addplayer{display:flex;align-items:center;gap:8px;margin:0;border-top:2px dashed var(--line)}
-.addplayer button{flex:none;width:40px;height:34px;border:2px solid var(--ink);background:var(--sheet);font-size:1.3rem;line-height:1;cursor:pointer}
-.who{font:800 2rem/1 var(--font-display);text-transform:uppercase}
+.pchip .x{border:0;background:transparent;color:var(--dark);width:30px;height:32px;font-size:1.15rem;line-height:1;cursor:pointer}
+.pchip.lifted{opacity:.35}
+.pchip.before{box-shadow:-6px 0 0 var(--dark)}
+.pchip.after{box-shadow:6px 0 0 var(--dark)}
+.pchip.ghost{position:fixed;z-index:30;left:0;top:0;pointer-events:none;background:var(--sun);box-shadow:0 6px 0 var(--dark);cursor:grabbing}
+.addplayer{display:flex;align-items:center;gap:6px;margin:0;border-top:2px dashed var(--dark)}
+.addplayer button{flex:none;width:36px;height:32px;border-radius:999px;border:0;background:var(--dark);color:var(--paper);font-size:1.3rem;line-height:1;cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{border:0;border-radius:20px;background:var(--tile);color:var(--ink);padding:10px 14px;text-align:left;min-height:62px;font:600 .88rem/1.2 var(--font);cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.tile b{font-size:1.3rem;font-weight:700;line-height:1.1}
+.who{font-size:1.7rem;font-weight:700;line-height:1.1}
 .rosters{display:flex;flex-direction:column;gap:6px}
 .rosters p{display:flex;align-items:baseline;gap:8px;min-width:0;overflow-wrap:anywhere;font-size:1.1rem}
 .rosters .dot{align-self:center}
 .rosters span:last-child{color:var(--muted)}
-.log small{display:block;font-weight:400;font-size:.85rem;color:var(--muted)}
-/* teams differ by shape */
-.dot{flex:none;width:14px;height:14px;background:var(--ink);clip-path:circle(50%)}
-.dot[data-team="1"]{clip-path:inset(1px)}
-.dot[data-team="2"]{clip-path:polygon(50% 0,100% 100%,0 100%)}
-.dot[data-team="3"]{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.log small{display:block;font-weight:500;font-size:.88rem;opacity:.75}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--t0)}
+.dot[data-team="1"]{background:var(--t1)} .dot[data-team="2"]{background:var(--t2)} .dot[data-team="3"]{background:var(--t3)}
+.sticky-start{position:sticky;bottom:0;margin-top:auto;display:flex;flex-direction:column;padding:10px 0 calc(env(safe-area-inset-bottom,0px) + 14px);pointer-events:none}
+.sticky-start .btn{pointer-events:auto}
+
+/* the settings behind a tile */
+.group{display:flex;flex-direction:column;gap:8px}
+.group h2{font-size:1rem;font-weight:600;color:var(--muted)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;background:var(--tile);border-radius:18px}
+.seg label{position:relative;display:block}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:14px;text-align:center;padding:0 4px;font-size:1.15rem;font-weight:700;line-height:1.05}
+.seg.small span{font-size:.92rem;font-weight:600}
+.seg input:checked+span{background:var(--sun);color:var(--dark)}
+.seg input:focus-visible+span{outline:3px solid var(--ink);outline-offset:1px}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cats label{position:relative;display:block}
 .cats input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.cats span{display:flex;flex-direction:column;gap:2px;justify-content:center;min-height:58px;padding:8px 12px;border:2px dashed var(--line);color:var(--muted);font-weight:700;font-size:.92rem;line-height:1.2}
-.cats small{font-weight:400;font-size:.8rem}
-.cats input:checked+span{background:var(--sheet);color:var(--ink);border:2px solid var(--ink)}
+.cats span{display:flex;flex-direction:column;gap:2px;justify-content:center;min-height:60px;padding:8px 14px;border-radius:18px;border:2px dashed #553784;color:var(--muted);font-weight:600;font-size:1rem;line-height:1.2}
+.cats small{font-weight:500;font-size:.85rem}
+.cats input:checked+span{background:var(--tile);color:var(--ink);border:2px solid var(--ink)}
 .cats input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
-.optbox{background:var(--sheet);border:2px solid var(--ink);padding:12px;display:flex;flex-direction:column;gap:10px}
-.switch{display:flex;align-items:center;gap:10px;font-weight:700}
-.switch input{width:22px;height:22px;accent-color:var(--ink);margin:0}
-.sticky-start{position:sticky;bottom:0;display:flex;flex-direction:column;padding:18px 4px calc(env(safe-area-inset-bottom,0px) + 12px) 0;pointer-events:none}
-.sticky-start .btn{pointer-events:auto}
+.optbox{background:var(--tile);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.switch{display:flex;align-items:center;gap:10px;font-weight:600}
+.switch input{width:24px;height:24px;accent-color:#FF8A3D;margin:0}
+.overlay.sheet{align-items:flex-start;overflow:auto}
+.sheetbox{gap:18px;padding-bottom:12px}
 
 /* scores */
 .scores{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
-.chip{display:flex;align-items:center;gap:7px;padding:4px 10px;border:2px solid var(--ink);background:var(--sheet);font-weight:700;font-size:.9rem;min-width:0}
+.chip{display:flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;background:var(--tile);font-weight:600;font-size:.95rem;min-width:0}
 .chip .nm{max-width:13ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chip.on{background:var(--mark)}
-.scores.big .chip{font-size:1.05rem;padding:8px 14px}
+.chip.on{background:var(--paper);color:var(--dark)}
+.scores.big .chip{font-size:1.1rem;padding:9px 16px}
 .scores.big .chip .nm{max-width:16ch}
 
 /* handover + summary + end */
 .center{justify-content:center}
-.bigname{font:800 clamp(2.4rem,12vw,3.4rem)/.95 var(--font-display);text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
-.bigname span{background:var(--mark);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.02em .12em 0}
+.bigname{font-size:clamp(2.3rem,11.5vw,3.2rem);line-height:1;font-weight:700;overflow-wrap:anywhere;text-wrap:balance}
+.bigname span{background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stack{display:flex;flex-direction:column;gap:10px;align-items:stretch}
-.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;background:var(--sheet);border:2px solid var(--ink)}
-.log li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 14px;border-top:2px dashed var(--line);font-weight:700}
+.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;background:var(--paper);color:var(--dark);border-radius:26px;overflow:hidden}
+.log li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 16px;border-top:2px dashed var(--pill);font-weight:600}
 .log li:first-child{border-top:0}
 .log li.edit{padding:0}
-.logrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;padding:10px 14px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.logrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;padding:11px 16px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .logrow>span{min-width:0;overflow-wrap:anywhere}
-.log .res{font-size:.85rem;padding:1px 7px;text-align:right}
-.log .ok .res{background:var(--mark)}
-.log .foul .res{background:var(--ink);color:var(--paper)}
-.log .skip .res{color:var(--muted)}
-.log .empty{color:var(--muted);font-weight:400}
+.log .res{font-size:.88rem;padding:2px 10px;border-radius:999px;text-align:right;background:var(--pill)}
+.log .ok .res{background:var(--ok)}
+.log .foul .res{background:var(--foul)}
+.log .empty{font-weight:500}
 .grow{flex:1}
 
 /* play */
 .playtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.iconbtn{flex:none;width:44px;height:44px;border:2px solid var(--ink);background:var(--sheet);display:grid;place-items:center;cursor:pointer}
-.iconbtn i{display:block;width:14px;height:16px;border-left:5px solid var(--ink);border-right:5px solid var(--ink)}
-.timer{display:flex;align-items:center;gap:12px}
-.tnum{font:800 3rem/.9 var(--font-display);font-feature-settings:"tnum";min-width:2.2ch;padding:.04em .08em 0}
-.tnum.low{background:var(--ink);color:var(--mark)}
-.tbar{flex:1;height:12px;background:var(--line);overflow:hidden}
-.tbar i{display:block;height:100%;background:var(--ink);transform-origin:left center}
-.card{flex:1;display:flex;flex-direction:column;min-height:0;background:var(--sheet);border:3px solid var(--ink);box-shadow:var(--hard)}
-.band{padding:12px 16px 14px;border-bottom:3px solid var(--ink)}
-.band h2{font:800 var(--tsize,2.6rem)/1 var(--font-display);text-transform:uppercase;margin-top:6px;overflow-wrap:anywhere;text-wrap:balance}
-.band h2 span{background:var(--mark);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.02em .1em 0}
-.nogo{flex:1;display:flex;flex-direction:column;padding:12px 16px 12px;min-height:0}
-.nogo-list{list-style:none;margin:8px 0 0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:6px}
-/* each forbidden word in its own black bar */
-.nogo-list li{align-self:flex-start;max-width:100%;background:var(--ink);color:var(--paper);padding:5px 12px 3px;font:800 1.55rem/1.1 var(--font-display);text-transform:uppercase;letter-spacing:.04em;overflow-wrap:anywhere}
-.actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.3fr);gap:8px;padding:0 4px 4px 0}
-.actions .btn{min-height:68px;font-size:clamp(1.05rem,5.4vw,1.55rem);letter-spacing:.02em;padding:0 4px}
+.iconbtn{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--tile);display:grid;place-items:center;cursor:pointer}
+.iconbtn i{display:block;width:15px;height:16px;border-left:5px solid var(--ink);border-right:5px solid var(--ink);border-radius:2px}
+.timer{display:flex;align-items:center;gap:14px}
+.tnum{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;border:8px solid #FF3D8B;font-size:2.1rem;font-weight:700;font-feature-settings:"tnum"}
+.tnum.low{background:var(--foul);border-color:var(--paper);color:var(--dark)}
+.tbar{flex:1;height:12px;border-radius:6px;background:var(--tile);overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--sun);transform-origin:left center;border-radius:6px}
+.card{flex:1;display:flex;flex-direction:column;min-height:0;background:var(--paper);color:var(--dark);border-radius:34px;overflow:hidden;box-shadow:0 10px 0 var(--foul);transform:rotate(-1.5deg);margin:0 2px 10px}
+.band{background:var(--sun);padding:18px 24px 20px}
+.band h2{font-size:var(--tsize,2.6rem);line-height:1;font-weight:700;margin-top:2px;overflow-wrap:anywhere;text-wrap:balance}
+.nogo{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:16px 22px;min-height:0}
+.nogo .label{color:var(--foul-deep)}
+.nogo-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.nogo-list li{background:var(--pill);border-radius:999px;padding:7px 18px;font-size:1.6rem;font-weight:600;line-height:1.15;overflow-wrap:anywhere}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-bottom:4px}
+.actions .btn{min-height:76px;font-size:clamp(1rem,5vw,1.3rem);padding:0 4px}
+.actions .btn small{display:block;font-size:.8rem;font-weight:600}
 
 /* table device: scoreboard, timer and the buzzer for the opposing team */
 #app.wide{max-width:760px}
-.tb-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0;padding:12px 4px 12px 0}
+.tb-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:0;padding:12px 0}
 .tb-stage.withcard{justify-content:flex-start;align-items:stretch}
-.tb-stage.withcard .buzzer{flex:1;width:100%;min-height:110px;aspect-ratio:auto;border-radius:0}
-.tb-stage.withcard .band{padding:10px 16px 12px}
-.tb-stage.withcard .nogo{flex:none;padding:8px 16px 10px}
-.tb-stage.withcard .nogo-list{flex-direction:row;flex-wrap:wrap;justify-content:flex-start}
-.tb-stage.withcard .nogo-list li{font-size:clamp(1.25rem,3.6vw,2.2rem)}
-.tb-stage.withcard .card{order:-1}
+.tb-stage.withcard .buzzer{flex:1;width:100%;min-height:110px;aspect-ratio:auto;border-radius:34px}
+.tb-stage.withcard .card{order:-1;flex:none;transform:none;margin:0 0 10px}
+.tb-stage.withcard .nogo{flex:none}
+.tb-stage.withcard .nogo-list li{font-size:clamp(1.3rem,3.6vw,2.2rem)}
 .tb-foot{display:flex;gap:8px}
-.tb-foot .btn{flex:1;min-height:46px;padding:0 8px;font-size:1.05rem}
+.tb-foot .btn{flex:1;min-height:48px;padding:0 8px;font-size:1.05rem}
 /* a tablet lying sideways: card on the left, buzzer on the right */
 @media (orientation:landscape) and (min-width:900px){
   #app.wide{max-width:1100px}
   .tb-stage.withcard{flex-direction:row}
   .tb-stage.withcard .card,.tb-stage.withcard .buzzer{flex:1;width:auto;min-width:0}
-  .tb-stage.withcard .nogo-list{flex-direction:column}
 }
 /* a phone as the table device: less room above the card */
 @media (max-width:480px){
-  #app.wide .bigname{font-size:2.3rem}
-  #app.wide .tnum{font-size:2.4rem}
+  #app.wide .bigname{font-size:2.2rem}
   #scr-table{gap:10px}
   .tb-stage{padding-top:4px}
-  .tb-stage.withcard .nogo-list li{font-size:1.15rem}
+  .tb-stage.withcard .nogo-list li{font-size:1.15rem;padding:5px 14px}
 }
-.tb-stage .card{flex:none;width:100%}
-.buzzer{width:min(72vw,44vh,520px);max-width:100%;aspect-ratio:1;border-radius:50%;border:4px solid var(--ink);cursor:pointer;touch-action:manipulation;
-  background:var(--ink);color:var(--mark);font:800 clamp(2rem,10vw,4.2rem)/1 var(--font-display);text-transform:uppercase;letter-spacing:.04em;
-  box-shadow:0 0 0 8px var(--mark),0 0 0 12px var(--ink)}
-.buzzer:active:not(:disabled){background:var(--mark);color:var(--ink)}
-.buzzer:disabled{opacity:.25;cursor:default}
-.tb-stage.withcard .buzzer{box-shadow:var(--hard)}
+.tb-stage .card{width:100%}
+.buzzer{width:min(72vw,44vh,520px);max-width:100%;aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;touch-action:manipulation;
+  background:var(--foul);color:var(--dark);font:700 clamp(2rem,10vw,4rem)/1 var(--font);box-shadow:0 12px 0 var(--foul-deep)}
+.buzzer:active:not(:disabled){transform:translateY(8px);box-shadow:0 4px 0 var(--foul-deep)}
+.buzzer:disabled{opacity:.3;cursor:default}
 .tb-tools{display:flex;align-items:center;gap:6px;flex:none}
-#app.wide .tnum{font-size:clamp(3rem,10vw,5rem)}
-#app.wide .bigname{font-size:clamp(3rem,11vw,5.5rem)}
+#app.wide .bigname{font-size:clamp(2.8rem,10vw,5rem)}
 #app.wide #tb-text{font-size:clamp(1.1rem,3.2vw,1.6rem)}
 
 /* dialogs */
-.overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:var(--paper);
-  padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
-.overlay.alarm{background:var(--ink);color:var(--paper)}
+.overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:var(--bg);
+  padding:calc(env(safe-area-inset-top,0px) + 16px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(20px,env(safe-area-inset-left,0px))}
+.overlay.alarm{background:var(--foul);color:var(--dark)}
+.overlay.alarm .eyebrow{color:var(--dark)}
 .dlgbox{width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px}
-.dlgbox h2{font:800 clamp(2.3rem,11.5vw,3.4rem)/.95 var(--font-display);text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
-.overlay.alarm .dlgbox h2{color:var(--mark)}
-.dlgbox p{font-size:1.05rem}
-.dlgtime{display:flex;align-items:baseline;gap:10px;font-weight:700}
-.dlgtime .tnum{font-size:3.4rem;min-width:0;padding:0}
-.overlay.alarm .btn{background:var(--paper);color:var(--ink);border-color:var(--paper);box-shadow:none}
-.overlay.alarm .btn.alt{background:transparent;color:var(--paper)}
-.overlay.alarm .btn.ok{background:var(--mark);border-color:var(--mark)}
+.dlgbox h2{font-size:clamp(2.2rem,11vw,3.2rem);line-height:1;font-weight:700;overflow-wrap:anywhere;text-wrap:balance}
+.dlgbox p{font-size:1.1rem}
+.dlgtime{display:flex;align-items:center;gap:12px;font-weight:600}
+.dlgtime .tnum{border-color:currentColor}
+.overlay.alarm .btn{background:var(--dark);color:var(--paper)}
+.overlay.alarm .btn.alt{background:transparent;box-shadow:inset 0 0 0 3px var(--dark);color:var(--dark)}
+.overlay.alarm .btn.ok{background:var(--ok);color:var(--dark)}
 
 /* victory */
 #rays{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 #rays::before{content:"";position:absolute;left:50%;top:36%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;
-  background:repeating-conic-gradient(from 0deg,var(--mark) 0 7deg,transparent 7deg 14deg);
+  background:repeating-conic-gradient(from 0deg,rgba(255,210,63,.2) 0 7deg,transparent 7deg 14deg);
   -webkit-mask-image:radial-gradient(circle,#000 0,transparent 58%);mask-image:radial-gradient(circle,#000 0,transparent 58%);
-  opacity:.45;animation:spin 26s linear infinite}
+  animation:spin 26s linear infinite}
 #confetti{position:fixed;inset:0;z-index:15;width:100%;height:100%;pointer-events:none}
-.bigname.winner{font-size:clamp(3.2rem,17vw,6.5rem);transform:rotate(-3deg);padding:.1em 0;animation:pop .9s cubic-bezier(.2,1.6,.4,1) both}
-.bigname.winner span{background:var(--ink);color:var(--mark)}
-.caption{font-size:1.45rem;min-height:2.2em}
-.heroes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.heroes li{font:800 1.5rem/1.1 var(--font-display);text-transform:uppercase;overflow-wrap:anywhere;animation:rise .6s ease-out both}
-.heroes span{background:var(--ink);color:var(--paper);padding:.05em .3em 0}
-#app.wide .heroes li{font-size:clamp(1.5rem,4vw,2.4rem)}
-#app.wide .caption{font-size:clamp(1.45rem,3.6vw,2.2rem)}
+.bigname.winner{font-size:clamp(3rem,16vw,6rem);transform:rotate(-3deg);padding:.1em 0;animation:pop .9s cubic-bezier(.2,1.6,.4,1) both}
+.caption{font-size:1.4rem;min-height:2.2em;color:#FFD23F}
+.heroes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.heroes li{font-size:1.4rem;font-weight:700;line-height:1.15;overflow-wrap:anywhere;animation:rise .6s ease-out both}
+.heroes span{color:#FFD23F}
+#app.wide .heroes li{font-size:clamp(1.4rem,4vw,2.3rem)}
+#app.wide .caption{font-size:clamp(1.4rem,3.6vw,2.1rem)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pop{from{transform:scale(.2) rotate(-12deg);opacity:0}}
 @keyframes rise{from{transform:translateY(18px);opacity:0}}
 @media (prefers-reduced-motion: reduce){#rays::before,.bigname.winner,.heroes li{animation:none}}
-@media (max-height:620px){.nogo-list li{font-size:1.25rem}.band{padding:10px 16px 12px}.actions .btn{min-height:58px}.tnum{font-size:2.4rem}}
+@media (max-height:700px){.brand h1{font-size:4rem}.brand{padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:20px}.nogo-list li{font-size:1.3rem;padding:5px 14px}.band{padding:12px 20px 14px}.actions .btn{min-height:62px}.tnum{width:66px;height:66px;font-size:1.7rem;border-width:6px}}
 </style>
 </head>
 <body>
@@ -234,58 +233,56 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
   <section id="scr-setup" class="screen">
     <header class="brand">
-      <p class="eyebrow" data-t="eyebrow"></p>
       <h1 id="brand-name"></h1>
       <p class="sub" data-t="sub"></p>
-      <p class="lede" data-t="lede"></p>
     </header>
-
-    <div class="group">
-      <h2 data-t="lang"></h2>
-      <div class="seg small" id="seg-lang" role="radiogroup" data-t-aria="lang"></div>
+    <div class="names" id="team-names"></div>
+    <button class="btn quiet" id="btn-reroll" type="button" data-t="reroll"></button>
+    <div class="tiles">
+      <button class="tile" id="tile-time" type="button"><span data-t="tile_time"></span><b id="val-time"></b></button>
+      <button class="tile" id="tile-rounds" type="button"><span data-t="tile_rounds"></span><b id="val-rounds"></b></button>
+      <button class="tile" id="tile-ages" type="button"><span data-t="who"></span><b id="val-ages"></b></button>
+      <button class="tile" id="tile-themes" type="button"><span data-t="themes"></span><b id="val-themes"></b></button>
     </div>
-
-    <div class="group">
-      <h2 data-t="teams"></h2>
-      <div class="seg" id="seg-teams" role="radiogroup" data-t-aria="teams_count"></div>
-      <div class="names" id="team-names"></div>
-      <p class="hint" data-t="teams_hint"></p>
-      <button class="btn quiet" id="btn-reroll" type="button" data-t="reroll"></button>
+    <button class="btn quiet" id="tile-more" type="button" data-t="more"></button>
+    <div class="sticky-start">
+      <button class="btn primary" id="btn-start" type="button"></button>
     </div>
+  </section>
 
-    <div class="group">
+  <div class="overlay sheet" id="sheet" hidden><div class="dlgbox sheetbox">
+    <div class="group" data-sheet="time">
       <h2 data-t="secs"></h2>
       <div class="seg" id="seg-secs" role="radiogroup" data-t-aria="secs"></div>
     </div>
-
-    <div class="group">
+    <div class="group" data-sheet="rounds">
+      <h2 data-t="teams"></h2>
+      <div class="seg" id="seg-teams" role="radiogroup" data-t-aria="teams_count"></div>
+      <p class="hint" data-t="teams_hint"></p>
+    </div>
+    <div class="group" data-sheet="rounds">
       <h2 data-t="rounds"></h2>
       <div class="seg" id="seg-rounds" role="radiogroup" data-t-aria="rounds"></div>
     </div>
-
-    <div class="group">
-      <h2 data-t="words"></h2>
-      <div class="seg" id="seg-words" role="radiogroup" data-t-aria="words"></div>
-    </div>
-
-    <div class="group">
-      <h2 data-t="skip"></h2>
-      <div class="seg" id="seg-skip" role="radiogroup" data-t-aria="skip"></div>
-    </div>
-
-    <div class="group">
+    <div class="group" data-sheet="ages">
       <h2 data-t="who"></h2>
       <div class="cats" id="ages"></div>
       <p class="hint" data-t="who_hint"></p>
     </div>
-
-    <div class="group">
+    <div class="group" data-sheet="themes">
       <h2 data-t="themes"></h2>
       <div class="cats" id="cats"></div>
       <p class="hint" id="pool-count" aria-live="polite"></p>
     </div>
-
-    <div class="group" id="grp-table" hidden>
+    <div class="group" data-sheet="more">
+      <h2 data-t="lang"></h2>
+      <div class="seg small" id="seg-lang" role="radiogroup" data-t-aria="lang"></div>
+    </div>
+    <div class="group" data-sheet="more">
+      <h2 data-t="words"></h2>
+      <div class="seg" id="seg-words" role="radiogroup" data-t-aria="words"></div>
+    </div>
+    <div class="group" id="grp-table" data-sheet="more" hidden>
       <h2 data-t="table"></h2>
       <div class="optbox">
         <label class="switch" for="table-on"><input type="checkbox" id="table-on"><span data-t="table_on"></span></label>
@@ -293,11 +290,8 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
         <button class="btn quiet" id="table-be" type="button" data-t="table_be"></button>
       </div>
     </div>
-
-    <div class="sticky-start">
-      <button class="btn primary" id="btn-start" type="button"></button>
-    </div>
-  </section>
+    <button class="btn ok" id="sheet-done" type="button" data-t="done"></button>
+  </div></div>
 
   <section id="scr-hand" class="screen center" hidden>
     <div class="stack">
@@ -334,7 +328,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       </div>
     </article>
     <div class="actions">
-      <button class="btn" id="btn-skip" type="button" data-t="btn_skip"></button>
+      <button class="btn" id="btn-skip" type="button"></button>
       <button class="btn foul" id="btn-foul" type="button" data-t="btn_foul"></button>
       <button class="btn ok" id="btn-ok" type="button" data-t="btn_ok"></button>
     </div>
@@ -3400,8 +3394,8 @@ var GameText = {
     eyebrow:'Partyspiel', sub:'verbotene Wörter', lede:'Ein Handy geht reihum. Erklär den Begriff, ohne die verbotenen Wörter zu sagen.',
     lang:'Sprache', teams:'Teams', teams_count:'Anzahl Teams',
     teams_hint:'Namen sind freiwillig. Mit Namen zeigt die App, wer erklärt. Zieh einen Namen an eine andere Stelle oder in ein anderes Team.',
-    reroll:'Neue Teamnamen würfeln', team_n:'Name von Team {n}', add_player:'Name hinzufügen', player_for:'Spielername für Team {n}', remove:'{name} entfernen',
-    secs:'Zeit pro Runde', rounds:'Runden pro Team', words:'Verbotene Wörter pro Karte', skip:'Karte überspringen', skip_free:'kostet nichts', skip_cost:'kostet 1 Punkt',
+    reroll:'Neue Teamnamen würfeln', team_n:'Name von Team {n}', add_player:'Name hinzufügen', name_ph:'Name', player_for:'Spielername für Team {n}', remove:'{name} entfernen',
+    secs:'Zeit pro Runde', rounds:'Runden pro Team', words:'Verbotene Wörter pro Karte',
     who:'Wer spielt mit?', who_hint:'Es kommen nur Begriffe, die alle gewählten Altersgruppen kennen.',
     age_k:'Kinder', age_j:'Jugendliche', age_y:'Junge Erwachsene', age_e:'Erwachsene',
     range_k:'8 bis 11 Jahre', range_j:'12 bis 15 Jahre', range_y:'16 bis 25 Jahre', range_e:'ab 26 Jahre',
@@ -3416,7 +3410,7 @@ var GameText = {
     start:'Spiel starten', need_age:'Mindestens eine Altersgruppe wählen', need_cat:'Mindestens ein Thema wählen', no_cards:'Keine Karten für diese Auswahl',
     round:'Runde {n} von {of}', explains:'{name} erklärt', explains_team:'{name} erklärt · {team}',
     hand_named:'Gib {name} das Handy.', hand_any:'Gib das Handy der Person, die erklärt.', hand_rule:'Das eigene Team darf nicht aufs Display schauen.',
-    go:'Los, {n} Sekunden', quit:'Spiel beenden', pause:'Pause', forbidden:'Verboten', term:'Begriff', btn_skip:'Weiter', btn_foul:'Verboten!', btn_ok:'Richtig',
+    go:'Los, {n} Sekunden', quit:'Spiel beenden', pause:'Pause', forbidden:'Nicht sagen', term:'Begriff', tile_time:'Zeit', val_secs:'{n} Sekunden', tile_rounds:'Teams & Runden', val_rounds:'{t} Teams · {r} Runden', from_age:'ab {n} Jahren', all_themes:'alle {n}', some_themes:'{n} von {of}', more:'Sprache, Tischgerät und mehr', done:'Fertig', team_label:'Team {n}', btn_skip:'Weiter', skips_left:'noch {n}', btn_foul:'Verboten!', btn_ok:'Richtig',
     time_up:'Zeit um', time_up_who:'Zeit um · {name} hat erklärt', none_done:'Keine Karte geschafft.',
     res_ok:'erraten', res_skip:'übersprungen', res_foul:'Verstoß',
     sum_hint:'Stimmt etwas nicht? Tippe auf eine Karte, um die Wertung zu ändern.', next:'Weiter: {who}', to_result:'Zum Ergebnis',
@@ -3426,7 +3420,7 @@ var GameText = {
     buzz_wait:'Die Zeit steht. Entscheidet gemeinsam am Tischgerät.',
     foul_of:'Verstoß von {name}: 1 Punkt Abzug', foul_any:'Verstoß: 1 Punkt Abzug', guessed:'Richtig geraten: 1 Punkt', nothing:'Nichts, weiterspielen',
     paused:'Kurz angehalten', time_stands:'Die Zeit steht.', resume:'Weiterspielen', end_turn:'Runde beenden',
-    fix:'Wertung ändern', fix_text:'Was soll für diese Karte gelten?', fix_skip_free:'Übersprungen: kein Punkt', fix_skip_cost:'Übersprungen: 1 Punkt Abzug', fix_none:'Nichts ändern',
+    fix:'Wertung ändern', fix_text:'Was soll für diese Karte gelten?', fix_skip:'Übersprungen: kein Punkt', fix_none:'Nichts ändern',
     tb_search:'Suche Spielgerät …', tb_search_text:'Schalte auf dem Spielgerät in den Einstellungen „Zweites Gerät als Buzzer verwenden“ ein. Beide Geräte brauchen WLAN oder Bluetooth.',
     tb_linked:'Verbunden', tb_wait:'Warte auf das Spielgerät …', tb_setup:'Das Spiel wird gerade eingestellt.',
     then:'Danach: {who}', up_soon:'ist gleich dran.', up_next:'Zeit um · Als Nächstes', last_done:'Die letzte Runde ist vorbei.',
@@ -3445,8 +3439,8 @@ var GameText = {
     eyebrow:'Party game', sub:'forbidden Words', lede:'One phone goes round. Explain the word without saying the forbidden ones.',
     lang:'Language', teams:'Teams', teams_count:'Number of teams',
     teams_hint:'Names are optional. With names the app shows whose turn it is to explain. Drag a name to another spot or into another team.',
-    reroll:'Roll new team names', team_n:'Name of team {n}', add_player:'Add a name', player_for:'Player name for team {n}', remove:'Remove {name}',
-    secs:'Time per turn', rounds:'Rounds per team', words:'Forbidden words per card', skip:'Skipping a card', skip_free:'costs nothing', skip_cost:'costs 1 point',
+    reroll:'Roll new team names', team_n:'Name of team {n}', add_player:'Add a name', name_ph:'Name', player_for:'Player name for team {n}', remove:'Remove {name}',
+    secs:'Time per turn', rounds:'Rounds per team', words:'Forbidden words per card',
     who:'Who is playing?', who_hint:'Only words that every chosen age group knows come up.',
     age_k:'Children', age_j:'Teenagers', age_y:'Young adults', age_e:'Adults',
     range_k:'8 to 11 years', range_j:'12 to 15 years', range_y:'16 to 25 years', range_e:'26 and over',
@@ -3461,7 +3455,7 @@ var GameText = {
     start:'Start game', need_age:'Choose at least one age group', need_cat:'Choose at least one theme', no_cards:'No cards for this choice',
     round:'Round {n} of {of}', explains:'{name} explains', explains_team:'{name} explains · {team}',
     hand_named:'Hand the phone to {name}.', hand_any:'Hand the phone to the person who explains.', hand_rule:'Their own team must not look at the screen.',
-    go:'Go, {n} seconds', quit:'End game', pause:'Pause', forbidden:'Forbidden', term:'Word', btn_skip:'Skip', btn_foul:'Foul!', btn_ok:'Correct',
+    go:'Go, {n} seconds', quit:'End game', pause:'Pause', forbidden:'Don’t say', term:'Word', tile_time:'Time', val_secs:'{n} seconds', tile_rounds:'Teams & rounds', val_rounds:'{t} teams · {r} rounds', from_age:'from age {n}', all_themes:'all {n}', some_themes:'{n} of {of}', more:'Language, table device and more', done:'Done', team_label:'Team {n}', btn_skip:'Skip', skips_left:'{n} left', btn_foul:'Foul!', btn_ok:'Correct',
     time_up:'Time is up', time_up_who:'Time is up · {name} explained', none_done:'No card done.',
     res_ok:'guessed', res_skip:'skipped', res_foul:'foul',
     sum_hint:'Something wrong? Tap a card to change how it counts.', next:'Next: {who}', to_result:'To the result',
@@ -3471,7 +3465,7 @@ var GameText = {
     buzz_wait:'The clock is stopped. Decide together on the table device.',
     foul_of:'Foul by {name}: minus 1 point', foul_any:'Foul: minus 1 point', guessed:'Guessed right: 1 point', nothing:'Nothing, play on',
     paused:'Paused', time_stands:'The clock is stopped.', resume:'Play on', end_turn:'End turn',
-    fix:'Change the result', fix_text:'What should count for this card?', fix_skip_free:'Skipped: no point', fix_skip_cost:'Skipped: minus 1 point', fix_none:'Change nothing',
+    fix:'Change the result', fix_text:'What should count for this card?', fix_skip:'Skipped: no point', fix_none:'Change nothing',
     tb_search:'Looking for the game device …', tb_search_text:'On the game device, switch on “Use a second device as the buzzer” in the settings. Both devices need Wi-Fi or Bluetooth.',
     tb_linked:'Connected', tb_wait:'Waiting for the game device …', tb_setup:'The game is being set up.',
     then:'Then: {who}', up_soon:'is up next.', up_next:'Time is up · Next', last_done:'The last turn is over.',
@@ -3490,8 +3484,8 @@ var GameText = {
     eyebrow:'Jeu d’ambiance', sub:'Mots interdits', lede:'Un téléphone passe de main en main. Fais deviner le mot sans dire les mots interdits.',
     lang:'Langue', teams:'Équipes', teams_count:'Nombre d’équipes',
     teams_hint:'Les prénoms sont facultatifs. Avec des prénoms, l’appli indique qui explique. Fais glisser un prénom ailleurs ou dans une autre équipe.',
-    reroll:'Tirer de nouveaux noms', team_n:'Nom de l’équipe {n}', add_player:'Ajouter un prénom', player_for:'Prénom pour l’équipe {n}', remove:'Retirer {name}',
-    secs:'Temps par manche', rounds:'Manches par équipe', words:'Mots interdits par carte', skip:'Passer une carte', skip_free:'gratuit', skip_cost:'coûte 1 point',
+    reroll:'Tirer de nouveaux noms', team_n:'Nom de l’équipe {n}', add_player:'Ajouter un prénom', name_ph:'Prénom', player_for:'Prénom pour l’équipe {n}', remove:'Retirer {name}',
+    secs:'Temps par manche', rounds:'Manches par équipe', words:'Mots interdits par carte',
     who:'Qui joue ?', who_hint:'Seuls les mots connus de toutes les tranches d’âge choisies apparaissent.',
     age_k:'Enfants', age_j:'Ados', age_y:'Jeunes adultes', age_e:'Adultes',
     range_k:'8 à 11 ans', range_j:'12 à 15 ans', range_y:'16 à 25 ans', range_e:'26 ans et plus',
@@ -3506,7 +3500,7 @@ var GameText = {
     start:'Lancer la partie', need_age:'Choisis au moins une tranche d’âge', need_cat:'Choisis au moins un thème', no_cards:'Aucune carte pour ce choix',
     round:'Manche {n} sur {of}', explains:'{name} explique', explains_team:'{name} explique · {team}',
     hand_named:'Donne le téléphone à {name}.', hand_any:'Donne le téléphone à la personne qui explique.', hand_rule:'Son équipe ne doit pas regarder l’écran.',
-    go:'C’est parti, {n} secondes', quit:'Terminer la partie', pause:'Pause', forbidden:'Interdit', term:'Mot', btn_skip:'Passer', btn_foul:'Faute !', btn_ok:'Trouvé',
+    go:'C’est parti, {n} secondes', quit:'Terminer la partie', pause:'Pause', forbidden:'À ne pas dire', term:'Mot', tile_time:'Temps', val_secs:'{n} secondes', tile_rounds:'Équipes et manches', val_rounds:'{t} équipes · {r} manches', from_age:'dès {n} ans', all_themes:'les {n}', some_themes:'{n} sur {of}', more:'Langue, appareil de table et plus', done:'OK', team_label:'Équipe {n}', btn_skip:'Passer', skips_left:'encore {n}', btn_foul:'Faute !', btn_ok:'Trouvé',
     time_up:'Temps écoulé', time_up_who:'Temps écoulé · {name} a expliqué', none_done:'Aucune carte réussie.',
     res_ok:'trouvé', res_skip:'passé', res_foul:'faute',
     sum_hint:'Une erreur ? Touche une carte pour changer son résultat.', next:'Suite : {who}', to_result:'Voir le résultat',
@@ -3516,7 +3510,7 @@ var GameText = {
     buzz_wait:'Le temps est arrêté. Décidez ensemble sur l’appareil de table.',
     foul_of:'Faute de {name} : 1 point en moins', foul_any:'Faute : 1 point en moins', guessed:'Bien deviné : 1 point', nothing:'Rien, on continue',
     paused:'Petite pause', time_stands:'Le temps est arrêté.', resume:'Continuer', end_turn:'Terminer la manche',
-    fix:'Changer le résultat', fix_text:'Que doit compter cette carte ?', fix_skip_free:'Passée : aucun point', fix_skip_cost:'Passée : 1 point en moins', fix_none:'Ne rien changer',
+    fix:'Changer le résultat', fix_text:'Que doit compter cette carte ?', fix_skip:'Passée : aucun point', fix_none:'Ne rien changer',
     tb_search:'Recherche de l’appareil de jeu …', tb_search_text:'Sur l’appareil de jeu, active « Utiliser un second appareil comme buzzer » dans les réglages. Les deux appareils ont besoin du Wi-Fi ou du Bluetooth.',
     tb_linked:'Connecté', tb_wait:'En attente de l’appareil de jeu …', tb_setup:'La partie est en cours de réglage.',
     then:'Ensuite : {who}', up_soon:'c’est bientôt son tour.', up_next:'Temps écoulé · Au suivant', last_done:'La dernière manche est finie.',
@@ -3535,8 +3529,8 @@ var GameText = {
     eyebrow:'Juego de fiesta', sub:'Palabras prohibidas', lede:'Un móvil pasa de mano en mano. Explica la palabra sin decir las prohibidas.',
     lang:'Idioma', teams:'Equipos', teams_count:'Número de equipos',
     teams_hint:'Los nombres son opcionales. Con nombres, la app muestra a quién le toca explicar. Arrastra un nombre a otro sitio o a otro equipo.',
-    reroll:'Sortear nombres nuevos', team_n:'Nombre del equipo {n}', add_player:'Añadir un nombre', player_for:'Nombre para el equipo {n}', remove:'Quitar a {name}',
-    secs:'Tiempo por turno', rounds:'Rondas por equipo', words:'Palabras prohibidas por carta', skip:'Pasar una carta', skip_free:'no cuesta nada', skip_cost:'cuesta 1 punto',
+    reroll:'Sortear nombres nuevos', team_n:'Nombre del equipo {n}', add_player:'Añadir un nombre', name_ph:'Nombre', player_for:'Nombre para el equipo {n}', remove:'Quitar a {name}',
+    secs:'Tiempo por turno', rounds:'Rondas por equipo', words:'Palabras prohibidas por carta',
     who:'¿Quién juega?', who_hint:'Solo salen palabras que conocen todos los grupos de edad elegidos.',
     age_k:'Niños', age_j:'Adolescentes', age_y:'Jóvenes', age_e:'Adultos',
     range_k:'de 8 a 11 años', range_j:'de 12 a 15 años', range_y:'de 16 a 25 años', range_e:'desde 26 años',
@@ -3551,7 +3545,7 @@ var GameText = {
     start:'Empezar partida', need_age:'Elige al menos un grupo de edad', need_cat:'Elige al menos un tema', no_cards:'No hay cartas para esta selección',
     round:'Ronda {n} de {of}', explains:'{name} explica', explains_team:'{name} explica · {team}',
     hand_named:'Dale el móvil a {name}.', hand_any:'Dale el móvil a quien explica.', hand_rule:'Su equipo no puede mirar la pantalla.',
-    go:'Vamos, {n} segundos', quit:'Terminar partida', pause:'Pausa', forbidden:'Prohibido', term:'Palabra', btn_skip:'Pasar', btn_foul:'¡Falta!', btn_ok:'Acierto',
+    go:'Vamos, {n} segundos', quit:'Terminar partida', pause:'Pausa', forbidden:'No digas', term:'Palabra', tile_time:'Tiempo', val_secs:'{n} segundos', tile_rounds:'Equipos y rondas', val_rounds:'{t} equipos · {r} rondas', from_age:'desde {n} años', all_themes:'los {n}', some_themes:'{n} de {of}', more:'Idioma, dispositivo de mesa y más', done:'Listo', team_label:'Equipo {n}', btn_skip:'Pasar', skips_left:'quedan {n}', btn_foul:'¡Falta!', btn_ok:'Acierto',
     time_up:'Se acabó el tiempo', time_up_who:'Se acabó el tiempo · explicó {name}', none_done:'Ninguna carta conseguida.',
     res_ok:'acertada', res_skip:'pasada', res_foul:'falta',
     sum_hint:'¿Algo no cuadra? Toca una carta para cambiar su resultado.', next:'Sigue: {who}', to_result:'Ver el resultado',
@@ -3561,7 +3555,7 @@ var GameText = {
     buzz_wait:'El tiempo está parado. Decididlo juntos en el dispositivo de mesa.',
     foul_of:'Falta de {name}: 1 punto menos', foul_any:'Falta: 1 punto menos', guessed:'Bien adivinado: 1 punto', nothing:'Nada, seguimos',
     paused:'En pausa', time_stands:'El tiempo está parado.', resume:'Seguir jugando', end_turn:'Terminar turno',
-    fix:'Cambiar el resultado', fix_text:'¿Qué debe contar para esta carta?', fix_skip_free:'Pasada: sin punto', fix_skip_cost:'Pasada: 1 punto menos', fix_none:'No cambiar nada',
+    fix:'Cambiar el resultado', fix_text:'¿Qué debe contar para esta carta?', fix_skip:'Pasada: sin punto', fix_none:'No cambiar nada',
     tb_search:'Buscando el dispositivo de juego …', tb_search_text:'En el dispositivo de juego, activa «Usar un segundo dispositivo como pulsador» en los ajustes. Los dos necesitan wifi o Bluetooth.',
     tb_linked:'Conectado', tb_wait:'Esperando al dispositivo de juego …', tb_setup:'Se está configurando la partida.',
     then:'Después: {who}', up_soon:'le toca enseguida.', up_next:'Se acabó el tiempo · A continuación', last_done:'El último turno ha terminado.',
@@ -3580,8 +3574,8 @@ var GameText = {
     eyebrow:'Gioco di società', sub:'Parole proibite', lede:'Un telefono passa di mano in mano. Fai indovinare la parola senza dire quelle proibite.',
     lang:'Lingua', teams:'Squadre', teams_count:'Numero di squadre',
     teams_hint:'I nomi sono facoltativi. Con i nomi l’app mostra a chi tocca spiegare. Trascina un nome in un altro punto o in un’altra squadra.',
-    reroll:'Estrai nuovi nomi', team_n:'Nome della squadra {n}', add_player:'Aggiungi un nome', player_for:'Nome per la squadra {n}', remove:'Togli {name}',
-    secs:'Tempo per turno', rounds:'Giri per squadra', words:'Parole proibite per carta', skip:'Saltare una carta', skip_free:'non costa nulla', skip_cost:'costa 1 punto',
+    reroll:'Estrai nuovi nomi', team_n:'Nome della squadra {n}', add_player:'Aggiungi un nome', name_ph:'Nome', player_for:'Nome per la squadra {n}', remove:'Togli {name}',
+    secs:'Tempo per turno', rounds:'Giri per squadra', words:'Parole proibite per carta',
     who:'Chi gioca?', who_hint:'Escono solo parole che tutte le fasce d’età scelte conoscono.',
     age_k:'Bambini', age_j:'Ragazzi', age_y:'Giovani adulti', age_e:'Adulti',
     range_k:'da 8 a 11 anni', range_j:'da 12 a 15 anni', range_y:'da 16 a 25 anni', range_e:'dai 26 anni',
@@ -3596,7 +3590,7 @@ var GameText = {
     start:'Inizia la partita', need_age:'Scegli almeno una fascia d’età', need_cat:'Scegli almeno un tema', no_cards:'Nessuna carta per questa scelta',
     round:'Giro {n} di {of}', explains:'{name} spiega', explains_team:'{name} spiega · {team}',
     hand_named:'Dai il telefono a {name}.', hand_any:'Dai il telefono a chi spiega.', hand_rule:'La sua squadra non deve guardare lo schermo.',
-    go:'Via, {n} secondi', quit:'Termina la partita', pause:'Pausa', forbidden:'Proibito', term:'Parola', btn_skip:'Salta', btn_foul:'Errore!', btn_ok:'Giusto',
+    go:'Via, {n} secondi', quit:'Termina la partita', pause:'Pausa', forbidden:'Non dire', term:'Parola', tile_time:'Tempo', val_secs:'{n} secondi', tile_rounds:'Squadre e giri', val_rounds:'{t} squadre · {r} giri', from_age:'da {n} anni', all_themes:'tutti e {n}', some_themes:'{n} di {of}', more:'Lingua, dispositivo da tavolo e altro', done:'Fatto', team_label:'Squadra {n}', btn_skip:'Salta', skips_left:'ancora {n}', btn_foul:'Errore!', btn_ok:'Giusto',
     time_up:'Tempo scaduto', time_up_who:'Tempo scaduto · ha spiegato {name}', none_done:'Nessuna carta riuscita.',
     res_ok:'indovinata', res_skip:'saltata', res_foul:'errore',
     sum_hint:'Qualcosa non torna? Tocca una carta per cambiare il risultato.', next:'Tocca a: {who}', to_result:'Vai al risultato',
@@ -3606,7 +3600,7 @@ var GameText = {
     buzz_wait:'Il tempo è fermo. Decidete insieme sul dispositivo da tavolo.',
     foul_of:'Errore di {name}: 1 punto in meno', foul_any:'Errore: 1 punto in meno', guessed:'Indovinato: 1 punto', nothing:'Niente, si continua',
     paused:'In pausa', time_stands:'Il tempo è fermo.', resume:'Continua', end_turn:'Termina il turno',
-    fix:'Cambia il risultato', fix_text:'Che cosa deve valere per questa carta?', fix_skip_free:'Saltata: nessun punto', fix_skip_cost:'Saltata: 1 punto in meno', fix_none:'Non cambiare nulla',
+    fix:'Cambia il risultato', fix_text:'Che cosa deve valere per questa carta?', fix_skip:'Saltata: nessun punto', fix_none:'Non cambiare nulla',
     tb_search:'Cerco il dispositivo di gioco …', tb_search_text:'Sul dispositivo di gioco attiva «Usa un secondo dispositivo come pulsante» nelle impostazioni. Entrambi hanno bisogno di Wi-Fi o Bluetooth.',
     tb_linked:'Collegato', tb_wait:'In attesa del dispositivo di gioco …', tb_setup:'La partita è in preparazione.',
     then:'Poi: {who}', up_soon:'tocca tra poco.', up_next:'Tempo scaduto · Il prossimo', last_done:'L’ultimo turno è finito.',
@@ -3643,9 +3637,9 @@ function deviceLang(){
   for (var i = 0; i < list.length; i++){ var code = String(list[i]).slice(0, 2).toLowerCase(); if (T.LANGS[code]) return code; }
   return 'en';
 }
-var cfg = {lang:deviceLang(), teams:2, secs:60, rounds:4, words:5, skip:'free', cats:L.CATS.slice(), ages:['j','y','e'],
+var cfg = {lang:deviceLang(), teams:2, secs:60, rounds:4, words:5, cats:L.CATS.slice(), ages:['j','y','e'],
            table:false, role:'game', players:[[],[],[],[]]};
-var MAX_PLAYERS = 12;
+var MAX_PLAYERS = 12, MAX_SKIPS = 3;   /* a turn may pass on three cards, at no cost */
 (function(){
   var saved = store.get('forbiddenWords.cfg', null);
   if (saved && typeof saved === 'object') Object.keys(cfg).forEach(function(k){ if (saved[k] != null) cfg[k] = saved[k]; });
@@ -3843,14 +3837,17 @@ function renderNames(){
   for (var n = 0; n < cfg.teams; n++){
     (function(n){
       var box = el('div', 'teambox'), head = el('label', 'teamname'), i = el('input');
-      box.dataset.team = n;
+      box.dataset.team = n; box.dataset.label = t('team_label', {n:n + 1});
       i.type = 'text'; i.id = 'name-' + n; i.maxLength = 24; i.value = names[n];
       i.setAttribute('aria-label', t('team_n', {n:n + 1}));
-      i.addEventListener('input', function(){ names[n] = i.value; ownName[n] = true; });
+      /* a long name gets smaller letters instead of being cut off */
+      var fit = function(){ i.style.fontSize = i.value.length <= 10 ? '' : i.value.length <= 14 ? '1.15rem' : i.value.length <= 18 ? '.95rem' : '.8rem'; };
+      i.addEventListener('input', function(){ names[n] = i.value; ownName[n] = true; fit(); });
+      fit();
       head.append(mark(n), i);
       var list = el('div', 'players edit'); list.id = 'players-' + n;
       var form = el('form', 'addplayer'), add = el('input'), plus = el('button', null, '+');
-      add.type = 'text'; add.id = 'player-add-' + n; add.maxLength = 20; add.placeholder = t('add_player');
+      add.type = 'text'; add.id = 'player-add-' + n; add.maxLength = 20; add.placeholder = t('name_ph');
       add.autocomplete = 'off'; add.setAttribute('autocapitalize', 'words'); add.setAttribute('enterkeyhint', 'done');
       add.setAttribute('aria-label', t('player_for', {n:n + 1}));
       plus.type = 'submit'; plus.setAttribute('aria-label', t('add_player'));
@@ -3899,24 +3896,43 @@ function renderStart(){
   b.disabled = !pool;
   b.textContent = t(!cfg.ages.length ? 'need_age' : !cfg.cats.length ? 'need_cat' : pool ? 'start' : 'no_cards');
   $('pool-count').textContent = pool ? t('pool', {cards:tn('cards', pool)}) : '';
+  renderTiles();
 }
+/* the four tiles on the start screen say what is set; a tap opens the settings behind them */
+var AGE_FROM = {k:8, j:12, y:16, e:26};
+function renderTiles(){
+  $('val-time').textContent = t('val_secs', {n:cfg.secs});
+  $('val-rounds').textContent = t('val_rounds', {t:cfg.teams, r:cfg.rounds});
+  var upwards = cfg.ages.length && cfg.ages.join('') === L.AGES.slice(L.AGES.indexOf(cfg.ages[0])).join('');
+  $('val-ages').textContent = !cfg.ages.length ? '–' : upwards ? t('from_age', {n:AGE_FROM[cfg.ages[0]]})
+                            : cfg.ages.map(function(g){ return t('age_' + g); }).join(', ');
+  $('val-themes').textContent = cfg.cats.length === L.CATS.length ? t('all_themes', {n:L.CATS.length})
+                              : t('some_themes', {n:cfg.cats.length, of:L.CATS.length});
+}
+var sheetName = '';
+function openSheet(name){
+  sheetName = name;
+  Array.prototype.forEach.call(document.querySelectorAll('#sheet .group'), function(g){ g.hidden = g.dataset.sheet !== name; });
+  renderTableBox();
+  $('sheet').hidden = false; $('sheet').scrollTop = 0;
+}
+function closeSheet(){ sheetName = ''; $('sheet').hidden = true; }
 function renderSetup(){
   applyText();
   seg('seg-lang', 'lang', Object.keys(T.LANGS).map(function(code){ return [code, T.LANGS[code]]; }), 'lang', function(){
     LANG = cfg.lang; rollNames(false); renderSetup();
   });
-  seg('seg-teams', 'teams', [[2,'2'],[3,'3'],[4,'4']], 'teams', renderNames);
-  seg('seg-secs', 'secs', [[45,'45 s'],[60,'60 s'],[90,'90 s']], 'secs');
-  seg('seg-rounds', 'rounds', [[3,'3'],[4,'4'],[5,'5'],[6,'6']], 'rounds');
+  seg('seg-teams', 'teams', [[2,'2'],[3,'3'],[4,'4']], 'teams', function(){ renderNames(); renderTiles(); });
+  seg('seg-secs', 'secs', [[45,'45 s'],[60,'60 s'],[90,'90 s']], 'secs', renderTiles);
+  seg('seg-rounds', 'rounds', [[3,'3'],[4,'4'],[5,'5'],[6,'6']], 'rounds', renderTiles);
   seg('seg-words', 'words', [[3,'3'],[4,'4'],[5,'5']], 'words');
-  seg('seg-skip', 'skip', [['free',t('skip_free')],['cost',t('skip_cost')]], 'skip');
   renderNames(); renderAges(); renderCats(); renderStart(); renderTableBox();
 }
 
 /* ---------- screens ---------- */
 var SCREENS = ['setup','hand','play','sum','end','table'];
 function show(name){
-  view = name;
+  view = name; closeSheet();
   SCREENS.forEach(function(s){ $('scr-' + s).hidden = s !== name; });
   app.classList.toggle('wide', name === 'table');
   if (name !== 'end' && name !== 'table') stopParty();
@@ -3983,7 +3999,7 @@ function toHand(){
   show('hand');
 }
 function startTurn(){
-  G.log = []; G.delta = 0; G.left = cfg.secs * 1000; lastS = -1;
+  G.log = []; G.delta = 0; G.skips = 0; G.left = cfg.secs * 1000; lastS = -1;
   var who = explainerAt(G.turn);
   $('card-team').textContent = who ? t('explains_team', {name:who, team:teamName(team())}) : t('explains', {name:teamName(team())});
   show('play'); nextCard(); resume();
@@ -4000,6 +4016,9 @@ function nextCard(){
   var ul = $('forbidden-list'); ul.textContent = '';
   G.cur.w.slice(0, cfg.words).forEach(function(w){ ul.append(el('li', null, w)); });
   renderScores('play-scores', team());
+  var skip = $('btn-skip'), left = MAX_SKIPS - G.skips;
+  skip.textContent = ''; skip.append(t('btn_skip'), el('small', null, t('skips_left', {n:left})));
+  skip.disabled = left <= 0;
   syncTable();
 }
 function resume(){
@@ -4026,7 +4045,7 @@ function onTick(){
 }
 function score(d){ G.scores[team()] += d; G.delta += d; }
 function correct(){ score(1); G.log.push({t:G.cur.t, r:'ok'}); sfx.ok(); nextCard(); }
-function skipCard(){ if (cfg.skip === 'cost') score(-1); G.log.push({t:G.cur.t, r:'skip'}); sfx.skip(); nextCard(); }
+function skipCard(){ if (G.skips >= MAX_SKIPS) return; G.skips++; G.log.push({t:G.cur.t, r:'skip'}); sfx.skip(); nextCard(); }
 function foul(){ score(-1); G.log.push({t:G.cur.t, r:'foul'}); nextCard(); }
 
 function renderSummary(){
@@ -4083,7 +4102,7 @@ function endGame(){
 }
 
 /* ---------- the victory, celebrated far beyond what a card game deserves ---------- */
-var CONFETTI = ['#0B0B0B', '#FFE600', '#FFFFFF', '#0B0B0B', '#FFE600', '#8D877A'];
+var CONFETTI = ['#FFD23F', '#FF8A3D', '#FF3D8B', '#38D6FF', '#A8F04C', '#C58CFF', '#FFF3E6'];
 var feast = false;                                       // the last game ended with something to celebrate
 var party = {timer:null, raf:0, on:false};
 function renderHeroes(host, list){
@@ -4118,7 +4137,7 @@ function startParty(captionEl, captions, big){
   var ratio = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0, parts = [];
   var began = performance.now(), last = began, nextAt = 0;
   function piece(x, y, vx, vy){
-    parts.push({x:x, y:y, vx:vx, vy:vy, w:8 + Math.random() * 22, h:4 + Math.random() * 5, turn:Math.random() * 6.28,
+    parts.push({x:x, y:y, vx:vx, vy:vy, w:6 + Math.random() * 8, h:4 + Math.random() * 6, turn:Math.random() * 6.28,
                 spin:(Math.random() - 0.5) * 0.4, color:CONFETTI[Math.floor(Math.random() * CONFETTI.length)], age:0});
   }
   function salvo(n, x, y){ for (var i = 0; i < n; i++) piece(x, y, (Math.random() - 0.5) * 15, -5 - Math.random() * 15); }
@@ -4219,7 +4238,7 @@ function pauseGame(){
     ]});
 }
 /* At the end of a turn every decision can still be changed before the next team starts. */
-function entryValue(r){ return r === 'ok' ? 1 : r === 'foul' ? -1 : cfg.skip === 'cost' ? -1 : 0; }
+function entryValue(r){ return r === 'ok' ? 1 : r === 'foul' ? -1 : 0; }
 function correctEntry(e){
   var choose = function(r){
     return function(){
@@ -4233,7 +4252,7 @@ function correctEntry(e){
     buttons:[
       {label:t('guessed'), cls:'ok', fn:choose('ok')},
       {label:t('foul_any'), cls:'foul', fn:choose('foul')},
-      {label:t(cfg.skip === 'cost' ? 'fix_skip_cost' : 'fix_skip_free'), fn:choose('skip')},
+      {label:t('fix_skip'), fn:choose('skip')},
       {label:t('fix_none'), cls:'quiet', fn:function(){}}
     ]});
 }
@@ -4293,7 +4312,7 @@ function onPeerMessage(msg){
 /* settings box on the game device */
 function renderTableBox(){
   var grp = $('grp-table');
-  grp.hidden = !bridge;
+  grp.hidden = !bridge || sheetName !== 'more';
   if (!bridge || isTable) return;
   $('table-on').checked = !!cfg.table;
   var list = link.peers.map(function(p){ return String(p && p.name || t('device')); }).join(', ');
@@ -4443,6 +4462,8 @@ function renderTableClock(){
 
 /* ---------- wiring ---------- */
 $('btn-reroll').addEventListener('click', function(){ rollNames(true); renderNames(); });
+['time', 'rounds', 'ages', 'themes', 'more'].forEach(function(name){ $('tile-' + name).addEventListener('click', function(){ openSheet(name); }); });
+$('sheet-done').addEventListener('click', closeSheet);
 $('btn-start').addEventListener('click', function(){ unlockAudio(); newGame(); });
 $('btn-go').addEventListener('click', function(){ unlockAudio(); keepAwake(); startTurn(); });
 $('btn-quit').addEventListener('click', endGame);

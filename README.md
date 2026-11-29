@@ -17,11 +17,15 @@ Der Name folgt in allen Sprachen dem Schema "NoGo: verbotene Wörter" (Hauptwort
 | `store/listing.md` | Texte und Angaben für die Einreichung im App Store. |
 | `tools/` | Kartenprüfung, Build-Skript, Test, Erzeugung von Tönen und Icon. |
 
-Die Schriften Barlow Condensed und Courier Prime liegen für die App in `ios/VerboteneWoerter/Web/fonts/` (SIL Open Font License, Lizenztexte dort). Die Web-Seite lädt sie von Google Fonts.
+Die Schrift Fredoka liegt für die App in `ios/VerboteneWoerter/Web/fonts/` (SIL Open Font License, Lizenztext dort). Die Web-Seite lädt sie von Google Fonts.
 
-## Aussehen
+## Aussehen und Startseite
 
-Ein zensiertes Dokument: Papier, schwarze Tinte, Schreibmaschinenschrift und ein Textmarker. Der Begriff ist gelb markiert, jedes verbotene Wort steht in einem schwarzen Balken, und was etwas auslöst, ist gelb. Teams unterscheiden sich durch Formen (Kreis, Quadrat, Dreieck, Raute), nicht durch Farben.
+Ein warmer Abend: nachtviolett als Grund, ein Verlauf von Gelb über Orange nach Pink für Marke, Begriff und alles, was etwas startet, dazu die runde Schrift Fredoka und große runde Formen. Jedes Team hat eine eigene Farbe. Die Entwürfe dazu liegen auf der Design-Leinwand "NoGo: drei Entwürfe" (Variante "A Sonnenuntergang").
+
+Die Startseite ist ein Spielbrett, kein Formular: vorn stehen die Teams und der Startknopf. Die Einstellungen stecken hinter vier Feldern (Zeit, Teams & Runden, Wer spielt mit?, Themen) und dem Link "Sprache, Tischgerät und mehr".
+
+Eine Runde darf drei Karten überspringen ("Weiter"). Das kostet nichts, danach ist der Knopf für diese Runde aus.
 
 ## Sprachen
 

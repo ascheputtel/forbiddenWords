@@ -20,11 +20,8 @@ page = ('<!doctype html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n'
         '<style>' + RESET + '</style>\n' + head.strip() + '\n</head>\n<body>\n' + body.strip() + '\n</body>\n</html>\n')
 (ROOT / 'web/index.html').write_text(page, encoding='utf-8')
 
-# The app must work offline: both fonts are bundled (Web/fonts, SIL Open Font License), and there is no pinch zoom.
-FONTS = [('Barlow Condensed', 'BarlowCondensed-SemiBold', 600),
-         ('Barlow Condensed', 'BarlowCondensed-ExtraBold', 800),
-         ('Courier Prime', 'CourierPrime-Regular', 400),
-         ('Courier Prime', 'CourierPrime-Bold', 700)]
+# The app must work offline: the font is bundled (Web/fonts, SIL Open Font License), and there is no pinch zoom.
+FONTS = [('Fredoka', 'Fredoka-Medium', 500), ('Fredoka', 'Fredoka-SemiBold', 600), ('Fredoka', 'Fredoka-Bold', 700)]
 faces = ''.join('@font-face{font-family:"%s";font-style:normal;font-weight:%d;src:url("fonts/%s.woff2") format("woff2")}' % (family, weight, name)
                 for family, name, weight in FONTS)
 for _, name, _ in FONTS:
@@ -32,6 +29,6 @@ for _, name, _ in FONTS:
 app = re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com[^>]*>\n', lambda m: '<style>' + faces + '</style>\n', page)
 app = app.replace('width=device-width,initial-scale=1,viewport-fit=cover',
                   'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover')
-assert 'googleapis' not in app and 'fonts/BarlowCondensed' in app and 'fonts/CourierPrime' in app and 'user-scalable=no' in app
+assert 'googleapis' not in app and 'fonts/Fredoka-Bold' in app and 'user-scalable=no' in app
 (ROOT / 'ios/VerboteneWoerter/Web/game.html').write_text(app, encoding='utf-8')
 print('web/index.html', len(page), '| ios/VerboteneWoerter/Web/game.html', len(app))
