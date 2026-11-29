@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>verboteneWörter</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one phone-height screen. The card is a team-coloured band with the word,
+   the forbidden list below it, and the three answers in the thumb zone. */
+:root{
+  --bg:#ECEEF6; --surface:#FFFFFF; --ink:#15172B; --muted:#5A5F7D; --line:#D3D7E6;
+  --forbidden:#D2195A; --ok:#0A8A5F; --on-solid:#FFFFFF;
+  --t0:#2B45E4; --t1:#D95F00; --t2:#0A8590; --t3:#8A3BD1;
+  --font-display:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;
+  --font-body:system-ui,-apple-system,sans-serif;
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1120; --surface:#1A1D31; --ink:#EEF0FA; --muted:#9CA1C2; --line:#2E3252;
+    --forbidden:#FF5C8D; --ok:#35C998; --on-solid:#0F1120;
+    --t0:#8094FF; --t1:#FF9B45; --t2:#3CC6D1; --t3:#B98CFF; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1120; --surface:#1A1D31; --ink:#EEF0FA; --muted:#9CA1C2; --line:#2E3252;
+  --forbidden:#FF5C8D; --ok:#35C998; --on-solid:#0F1120;
+  --t0:#8094FF; --t1:#FF9B45; --t2:#3CC6D1; --t3:#B98CFF; color-scheme:dark;
+}
+html{box-sizing:border-box;height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input{-webkit-user-select:text;user-select:text}
+#app{--team:var(--t0);min-height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px}
+.screen{flex:1;display:flex;flex-direction:column;gap:16px;min-height:0}
+h1,h2,h3,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--team);outline-offset:2px}
+.eyebrow,.label{font:600 .72rem/1.2 var(--font-body);letter-spacing:.09em;text-transform:uppercase}
+.eyebrow{color:var(--muted)}
+.hint{color:var(--muted);font-size:.9rem}
+
+/* buttons */
+.btn{border:0;border-radius:14px;min-height:54px;padding:0 18px;font-weight:600;font-size:1.05rem;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.team{background:var(--team);color:var(--on-solid);border-color:var(--team)}
+.btn.ok{background:var(--ok);color:var(--on-solid);border-color:var(--ok)}
+.btn.foul{background:var(--forbidden);color:var(--on-solid);border-color:var(--forbidden)}
+.btn.quiet{background:transparent;border-color:transparent;color:var(--muted);min-height:44px;font-size:.95rem}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:active:not(:disabled){transform:translateY(1px)}
+
+/* setup */
+.brand{padding-top:6px;display:flex;flex-direction:column;gap:6px}
+.brand h1{font:800 3.3rem/.95 var(--font-display);letter-spacing:-.03em;align-self:flex-start;display:flex;flex-direction:column;align-items:flex-start}
+.brand h1 span{position:relative}
+.brand h1 span::after{content:"";position:absolute;left:-6px;right:-10px;top:54%;height:8px;background:var(--forbidden);transform:rotate(-4deg);border-radius:2px}
+.brand .lede{max-width:34ch;color:var(--muted)}
+.group{display:flex;flex-direction:column;gap:8px}
+.group h2{font:600 .72rem/1.2 var(--font-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;padding:3px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.seg label{position:relative;display:block}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:9px;font-weight:600;font-size:.95rem;text-align:center;padding:0 6px}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+span{outline:3px solid var(--team);outline-offset:1px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.names label{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-width:0}
+.names input{flex:1;min-width:0;border:0;background:transparent;min-height:46px;font-size:1rem;font-weight:500}
+.names input:focus{outline:none}
+.names label:focus-within{border-color:var(--ink)}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c,var(--team))}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cats label{position:relative;display:block}
+.cats input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.cats span{display:flex;flex-direction:column;gap:2px;justify-content:center;min-height:58px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:600;font-size:.95rem;line-height:1.2}
+.cats small{font-weight:400;font-size:.8rem}
+.cats input:checked+span{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.cats input:focus-visible+span{outline:3px solid var(--team);outline-offset:1px}
+.micbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.switch{display:flex;align-items:center;gap:10px;font-weight:600}
+.switch input{width:22px;height:22px;accent-color:var(--ink);margin:0}
+.heard{min-height:1.4em;font-style:italic;color:var(--muted);overflow-wrap:anywhere}
+.sticky-start{position:sticky;bottom:0;display:flex;flex-direction:column;padding:18px 0 calc(env(safe-area-inset-bottom,0px) + 10px);background:linear-gradient(transparent,var(--bg) 18px)}
+
+/* scores */
+.scores{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.chip{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:.9rem;font-feature-settings:"tnum";min-width:0}
+.chip .nm{max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.on{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.scores.big .chip{font-size:1.1rem;padding:8px 14px}
+.scores.big .chip .nm{max-width:14ch}
+
+/* handover + summary + end */
+.center{justify-content:center}
+.bigname{font:800 3rem/1 var(--font-display);letter-spacing:-.02em;color:var(--team);overflow-wrap:anywhere;text-wrap:balance}
+.stack{display:flex;flex-direction:column;gap:10px}
+.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.log li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-weight:600}
+.log li:first-child{border-top:0}
+.log .res{font-weight:500;font-size:.9rem;white-space:nowrap}
+.log .ok .res{color:var(--ok)} .log .foul .res{color:var(--forbidden)} .log .skip .res{color:var(--muted)}
+.log .empty{color:var(--muted);font-weight:400}
+.grow{flex:1}
+
+/* play */
+.playtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.iconbtn{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer}
+.iconbtn i{display:block;width:14px;height:16px;border-left:5px solid var(--ink);border-right:5px solid var(--ink)}
+.timer{display:flex;align-items:center;gap:12px}
+.tnum{font:800 2.6rem/1 var(--font-display);font-feature-settings:"tnum";min-width:2.2ch}
+.tnum.low{color:var(--forbidden)}
+.tbar{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--team);transform-origin:left center;border-radius:5px}
+.card{flex:1;display:flex;flex-direction:column;min-height:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.band{background:var(--team);color:var(--on-solid);padding:14px 18px 18px}
+.band h2{font:800 var(--tsize,2.6rem)/1.02 var(--font-display);letter-spacing:-.015em;margin-top:6px;overflow-wrap:anywhere;text-wrap:balance}
+.nogo{flex:1;display:flex;flex-direction:column;padding:12px 18px 10px;min-height:0}
+.nogo .label{color:var(--forbidden)}
+#forbidden-list{list-style:none;margin:6px 0 0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+#forbidden-list li{display:flex;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--line);font:600 1.45rem/1.15 var(--font-display);overflow-wrap:anywhere}
+#forbidden-list li:first-child{border-top:0}
+#forbidden-list li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:3px solid var(--forbidden);
+  background:linear-gradient(135deg,transparent 41%,var(--forbidden) 41% 59%,transparent 59%)}
+#forbidden-list li.hit{color:var(--forbidden)}
+.miclive{display:flex;align-items:center;gap:8px;min-height:30px;border:0;background:transparent;padding:0;text-align:left;color:var(--muted);font-size:.88rem;width:100%;cursor:pointer}
+.miclive .pulse{flex:none;width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.miclive.live .pulse{background:var(--forbidden);animation:pulse 1.2s ease-in-out infinite}
+.miclive span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+@keyframes pulse{50%{opacity:.25}}
+.actions{display:grid;grid-template-columns:1fr 1.2fr 1.3fr;gap:8px;padding-bottom:2px}
+.actions .btn{min-height:68px;font-size:1.1rem;padding:0 6px}
+
+/* dialogs */
+.overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:var(--bg);
+  padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
+.overlay.alarm{background:var(--forbidden);color:var(--on-solid)}
+.overlay.alarm .eyebrow{color:inherit;opacity:.85}
+.dlgbox{width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px}
+.dlgbox h2{font:800 3rem/1 var(--font-display);letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+.dlgbox p{font-size:1.05rem}
+.dlgbox .said{font-style:italic;opacity:.85;font-size:.95rem;overflow-wrap:anywhere}
+.overlay.alarm .btn{background:var(--on-solid);color:var(--forbidden);border-color:var(--on-solid)}
+.overlay.alarm .btn.alt{background:transparent;color:var(--on-solid);border-color:var(--on-solid)}
+@media (prefers-reduced-motion: reduce){.miclive.live .pulse{animation:none}}
+@media (max-height:620px){#forbidden-list li{font-size:1.2rem;padding:4px 0}.band{padding:10px 16px 12px}.actions .btn{min-height:58px}.tnum{font-size:2.1rem}}
+</style>
+</head>
+<body>
+<div id="app" lang="de">
+
+  <section id="scr-setup" class="screen">
+    <header class="brand">
+      <p class="eyebrow">Spieleabend</p>
+      <h1>verbotene<span>Wörter</span></h1>
+      <p class="lede">Ein Handy geht reihum. Erklär den Begriff, ohne die verbotenen Wörter zu sagen.</p>
+    </header>
+
+    <div class="group">
+      <h2>Teams</h2>
+      <div class="seg" id="seg-teams" role="radiogroup" aria-label="Anzahl Teams"></div>
+      <div class="names" id="team-names"></div>
+    </div>
+
+    <div class="group">
+      <h2>Zeit pro Runde</h2>
+      <div class="seg" id="seg-secs" role="radiogroup" aria-label="Zeit pro Runde"></div>
+    </div>
+
+    <div class="group">
+      <h2>Runden pro Team</h2>
+      <div class="seg" id="seg-rounds" role="radiogroup" aria-label="Runden pro Team"></div>
+    </div>
+
+    <div class="group">
+      <h2>Verbotene Wörter pro Karte</h2>
+      <div class="seg" id="seg-words" role="radiogroup" aria-label="Verbotene Wörter pro Karte"></div>
+    </div>
+
+    <div class="group">
+      <h2>Karte überspringen</h2>
+      <div class="seg" id="seg-skip" role="radiogroup" aria-label="Karte überspringen"></div>
+    </div>
+
+    <div class="group">
+      <h2>Themen</h2>
+      <div class="cats" id="cats"></div>
+    </div>
+
+    <div class="group">
+      <h2>Mithören</h2>
+      <div class="micbox">
+        <label class="switch" for="mic-on"><input type="checkbox" id="mic-on"><span>Mikrofon achtet auf verbotene Wörter</span></label>
+        <p class="hint" id="mic-status">Mikrofon wird geprüft …</p>
+        <button class="btn" id="mic-test" type="button">Mikrofon testen</button>
+        <p class="heard" id="mic-heard" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="sticky-start">
+      <button class="btn primary" id="btn-start" type="button">Spiel starten</button>
+    </div>
+  </section>
+
+  <section id="scr-hand" class="screen center" hidden>
+    <div class="stack">
+      <p class="eyebrow" id="hand-round">Runde 1 von 4</p>
+      <h2 class="bigname" id="hand-team">Team Blau</h2>
+      <p id="hand-text">Gib das Handy der Person, die erklärt. Das eigene Team darf nicht aufs Display schauen.</p>
+    </div>
+    <div class="scores big" id="hand-scores"></div>
+    <div class="stack">
+      <button class="btn team" id="btn-go" type="button">Los</button>
+      <button class="btn quiet" id="btn-quit" type="button">Spiel beenden</button>
+    </div>
+  </section>
+
+  <section id="scr-play" class="screen" hidden>
+    <div class="playtop">
+      <div class="scores" id="play-scores"></div>
+      <button class="iconbtn" id="btn-pause" type="button" aria-label="Pause"><i></i></button>
+    </div>
+    <div class="timer">
+      <span class="tnum" id="t-num">60</span>
+      <div class="tbar"><i id="t-fill"></i></div>
+    </div>
+    <article class="card">
+      <div class="band">
+        <span class="label" id="card-team">Erkläre</span>
+        <h2 id="target">Strand</h2>
+      </div>
+      <div class="nogo">
+        <span class="label">Verboten</span>
+        <ul id="forbidden-list"></ul>
+      </div>
+    </article>
+    <button class="miclive" id="mic-live" type="button"><span class="pulse"></span><span id="mic-live-text"></span></button>
+    <div class="actions">
+      <button class="btn" id="btn-skip" type="button">Weiter</button>
+      <button class="btn foul" id="btn-foul" type="button">Verboten!</button>
+      <button class="btn ok" id="btn-ok" type="button">Richtig</button>
+    </div>
+  </section>
+
+  <section id="scr-sum" class="screen" hidden>
+    <div class="stack">
+      <p class="eyebrow">Zeit um</p>
+      <h2 class="bigname" id="sum-title">Team Blau +3</h2>
+    </div>
+    <ul class="log" id="sum-list"></ul>
+    <div class="scores big" id="sum-scores"></div>
+    <div class="grow"></div>
+    <button class="btn primary" id="btn-next" type="button">Weiter</button>
+  </section>
+
+  <section id="scr-end" class="screen center" hidden>
+    <div class="stack">
+      <p class="eyebrow" id="end-eyebrow">Gewonnen hat</p>
+      <h2 class="bigname" id="end-title">Team Blau</h2>
+    </div>
+    <ul class="log" id="end-list"></ul>
+    <div class="stack">
+      <button class="btn primary" id="btn-again" type="button">Noch eine Partie</button>
+      <button class="btn quiet" id="btn-setup" type="button">Einstellungen ändern</button>
+    </div>
+  </section>
+
+  <div class="overlay" id="dlg" hidden><div class="dlgbox" id="dlg-box" role="alertdialog" aria-live="assertive"></div></div>
+</div>
+
+<script id="logic">
+/* Cards and word matching. No DOM in this block. */
+var GameLogic = (function(){
+  'use strict';
+  var CATS = {a:'Alltag & Wissen', i:'Internet & Gaming', f:'Film, Serien & Musik', s:'Schule, Sport & Freizeit'};
+  var RAW = {
+a:`Strand|Sand,Meer,Urlaub,Sonne,Muschel
+Kühlschrank|kalt,Küche,Milch,Gefrierfach,Lebensmittel
+Zahnarzt|Zahn,bohren,Karies,Praxis,Spange
+Regenbogen|Farben,Sonne,Himmel,bunt,Tropfen
+Führerschein|Auto,fahren,Prüfung,Fahrschule,achtzehn
+Pizza|Italien,Käse,Teig,Tomate,Ofen
+Flughafen|Flugzeug,fliegen,Koffer,Terminal,Pilot
+Wecker|aufstehen,klingeln,morgens,Uhr,schlafen
+Vulkan|Lava,Berg,Ausbruch,Asche,Feuer
+Supermarkt|einkaufen,Kasse,Lebensmittel,Einkaufswagen,Regal
+Dinosaurier|ausgestorben,Urzeit,Knochen,riesig,Fossil
+Geburtstag|Kuchen,Geschenk,feiern,Kerzen,Party
+Zahnbürste|putzen,Zahn,Zahnpasta,Bad,Borsten
+Fahrrad|Pedale,Lenker,Helm,Kette,treten
+Weihnachten|Dezember,Geschenk,Tannenbaum,Heiligabend,Christkind
+Mond|Nacht,Himmel,Krater,Astronaut,Planet
+Taschengeld|Eltern,Monat,sparen,Euro,bekommen
+Döner|Fleisch,Brot,türkisch,Spieß,Soße
+Gewitter|Blitz,Donner,Regen,Sturm,Wolken
+Pinguin|Vogel,Südpol,schwarz,Eis,watscheln
+Rolltreppe|Stufen,Kaufhaus,hoch,stehen,Aufzug
+Schlüssel|Tür,aufschließen,Schloss,verlieren,öffnen
+Regenschirm|nass,Wetter,aufspannen,Tropfen,trocken
+Zebrastreifen|Straße,überqueren,Fußgänger,Auto,Verkehr
+Bibliothek|Buch,ausleihen,lesen,leise,Regal
+Mikrowelle|warm,Küche,Gerät,aufwärmen,Teller
+Kaugummi|kauen,Blase,Minze,kleben,Mund
+Nordpol|Eis,kalt,Arktis,Eisbär,Weihnachtsmann
+Feuerwehr|löschen,Brand,rot,Schlauch,Sirene
+Schokolade|süß,Kakao,braun,Tafel,Milch
+Achterbahn|Freizeitpark,Looping,schnell,Kirmes,schreien
+Kopfhörer|Musik,Ohr,hören,Kabel,Bluetooth
+Sonnenbrille|Augen,Sommer,dunkel,Glas,tragen
+Koffer|Reise,packen,Urlaub,Gepäck,Flughafen
+Waschmaschine|Kleidung,sauber,Trommel,schleudern,Wäsche
+Briefkasten|Post,gelb,einwerfen,Haus,Postbote
+Ampel|rot,grün,Verkehr,Kreuzung,warten
+Kompass|Norden,Richtung,Nadel,Karte,Wandern
+Erdbeben|wackeln,Platten,Katastrophe,zittern,Boden
+Popcorn|Kino,Mais,süß,salzig,knallen
+Tankstelle|Benzin,Auto,Sprit,Diesel,Zapfsäule
+Hängematte|liegen,Baum,schaukeln,Garten,entspannen
+Lagerfeuer|Holz,brennen,Marshmallow,Camping,Flammen
+Sushi|Japan,Reis,Fisch,roh,Stäbchen
+Pfand|Flasche,zurückgeben,Automat,Cent,Dose
+Steckdose|Strom,Stecker,Wand,laden,Kabel
+Bubble Tea|Perlen,Getränk,Strohhalm,Tapioka,süß
+Tierheim|Hund,Katze,adoptieren,herrenlos,abgeben`,
+i:`Influencer|Follower,Instagram,Werbung,berühmt,posten
+Selfie|Foto,selbst,Handy,Kamera,Gesicht
+WLAN|Internet,Router,Passwort,kabellos,Verbindung
+Emoji|Smiley,Gesicht,Nachricht,gelb,Symbol
+Streamer|Twitch,live,zocken,Zuschauer,Chat
+Hashtag|Raute,Zeichen,Thema,Post,Doppelkreuz
+Akku|leer,laden,Batterie,Prozent,Handy
+Podcast|hören,Folge,reden,Spotify,Audio
+Meme|lustig,Bild,Internet,teilen,Witz
+Passwort|geheim,Login,Sicherheit,eingeben,vergessen
+Controller|Konsole,Knopf,spielen,PlayStation,Joystick
+Speedrun|schnell,Zeit,durchspielen,Rekord,Spiel
+Lootbox|kaufen,Zufall,Kiste,Skin,Glücksspiel
+Minecraft|Block,bauen,Creeper,Würfel,Pixel
+Fortnite|Battle Royale,bauen,Tanz,Skin,Insel
+Screenshot|Bildschirm,Foto,festhalten,Tasten,speichern
+Algorithmus|vorschlagen,Feed,Computer,berechnen,Regeln
+Fake News|falsch,Nachrichten,Lüge,verbreiten,Internet
+Sprachnachricht|WhatsApp,reden,aufnehmen,Mikrofon,hören
+Gruppenchat|WhatsApp,Klasse,Nachrichten,Mitglieder,schreiben
+Autokorrektur|Tippfehler,Tastatur,schreiben,Wort,ändern
+Ladekabel|Akku,Strom,Stecker,Handy,USB
+Livestream|Echtzeit,übertragen,Zuschauer,Video,Twitch
+Abonnent|Kanal,YouTube,folgen,Glocke,Zahl
+Lag|ruckeln,Verbindung,Ping,langsam,hängen
+Avatar|Figur,Profil,Spielfigur,erstellen,Aussehen
+Bildschirmzeit|Stunden,Handy,Limit,Eltern,Nutzung
+Tutorial|erklären,Anleitung,Video,lernen,Schritt
+Künstliche Intelligenz|Computer,ChatGPT,lernen,Roboter,schlau
+Filter|Gesicht,Foto,verändern,Snapchat,Hundeohren
+Flugmodus|Handy,ausschalten,Flugzeug,Empfang,Netz
+Virtual Reality|Brille,Welt,aufsetzen,3D,digital
+Endgegner|Boss,Level,besiegen,letzter,schwer
+Cheater|schummeln,betrügen,Hack,unfair,Spiel
+Highscore|Punkte,Rekord,Bestenliste,Spiel,Tabelle
+Nintendo Switch|Konsole,Mario,Japan,tragbar,Zelda
+QR-Code|scannen,Quadrat,schwarz,Kamera,Muster
+Suchmaschine|Google,finden,Internet,eingeben,Ergebnis
+Spam|Werbung,nervig,Mail,unerwünscht,Müll
+Hacker|Computer,eindringen,Passwort,stehlen,Code
+Story|Instagram,Stunden,posten,verschwinden,anschauen
+Like|Herz,Daumen,gefällt,Post,drücken
+Clickbait|Titel,Thumbnail,übertrieben,klicken,locken
+Tablet|iPad,Bildschirm,groß,tippen,Touchscreen
+Smartwatch|Uhr,Handgelenk,Schritte,Apple,Armband
+Update|neu,Version,installieren,aktualisieren,Software
+Cloud|speichern,Daten,online,Wolke,Server
+E-Sport|Turnier,Profi,zocken,Wettkampf,Preisgeld`,
+f:`Harry Potter|Zauberer,Hogwarts,Narbe,Brille,Voldemort
+Spider-Man|Spinne,Netz,Marvel,klettern,Superheld
+Kino|Film,Leinwand,Popcorn,Saal,Ticket
+Konzert|Bühne,live,Band,Musik,Ticket
+Schlagzeug|Trommel,Sticks,Rhythmus,Band,Becken
+Zombie|untot,Gehirn,Apokalypse,beißen,Horror
+Titanic|Schiff,Eisberg,untergehen,Film,Ozean
+Star Wars|Lichtschwert,Darth Vader,Jedi,Weltraum,Galaxie
+Netflix|Streaming,Serie,Abo,schauen,Filme
+Rapper|Hip-Hop,Reim,Beat,Sprechgesang,Mikrofon
+Musical|singen,tanzen,Bühne,Theater,Show
+Trailer|Vorschau,Film,kurz,Kino,Werbung
+Staffel|Serie,Folge,Teil,nächste,Season
+Spoiler|verraten,Schluss,Handlung,Überraschung,Film
+Karaoke|singen,Text,Mikrofon,Bildschirm,Party
+Gitarre|Saiten,zupfen,Instrument,Akustik,Rock
+Superheld|Kraft,retten,Umhang,Marvel,Bösewicht
+Anime|Japan,Zeichentrick,Manga,Augen,Serie
+Disney|Micky Maus,Prinzessin,Zeichentrick,Schloss,Freizeitpark
+Shrek|Oger,grün,Esel,Sumpf,Fiona
+Die Eiskönigin|Elsa,Anna,Olaf,Disney,Winter
+Der König der Löwen|Simba,Afrika,Disney,Mufasa,Savanne
+Minions|gelb,Banane,klein,Brille,Schurke
+Batman|Fledermaus,Gotham,Joker,Robin,schwarz
+Playlist|Lied,Spotify,Liste,zusammenstellen,Musik
+Ohrwurm|Lied,Kopf,Melodie,summen,hängen
+Regisseur|Film,drehen,Kamera,Anweisung,Chef
+Stuntman|gefährlich,Double,Schauspieler,springen,Action
+Oscar|Preis,Hollywood,gold,Verleihung,Schauspieler
+Horrorfilm|gruselig,Angst,Monster,erschrecken,Blut
+Untertitel|lesen,Text,unten,Sprache,Übersetzung
+DJ|auflegen,Platten,Musik,Club,mixen
+Refrain|Lied,wiederholen,Strophe,Teil,singen
+Chor|singen,Gruppe,Kirche,gemeinsam,Lied
+Festival|Musik,Zelt,Bühne,Sommer,draußen
+Vampir|Blut,Zahn,Dracula,Sarg,Knoblauch
+James Bond|Agent,Spion,Geheimdienst,Martini,null
+Pirat|Schiff,Schatz,Augenklappe,Meer,Säbel
+Fluch der Karibik|Piraten,Jack Sparrow,Schiff,Kapitän,Perle
+Die Simpsons|gelb,Homer,Bart,Springfield,Zeichentrick
+SpongeBob|Schwamm,Ananas,Patrick,Meer,gelb
+Pokémon|Pikachu,sammeln,Ball,Karten,Monster
+Jurassic Park|Dinosaurier,Insel,klonen,ausbrechen,Zaun
+Der Herr der Ringe|Frodo,Hobbit,Gandalf,Mittelerde,Schmuck
+Die Tribute von Panem|Katniss,Bogen,Arena,Distrikt,Hunger
+Barbie|Puppe,pink,Mattel,blond,Spielzeug
+Soundtrack|Filmmusik,Lied,Album,Hintergrund,Komponist
+Autogramm|Unterschrift,Promi,Stift,Karte,berühmt
+Schallplatte|Vinyl,Nadel,schwarz,drehen,Plattenspieler
+Castingshow|Jury,singen,Talent,Fernsehen,Gewinner`,
+s:`Klassenfahrt|Ausflug,Schule,Jugendherberge,Bus,Lehrer
+Elfmeter|Fußball,Tor,Punkt,Foul,schießen
+Freistunde|Ausfall,Lehrer,Schule,Pause,krank
+Skatepark|Board,Rampe,Tricks,Halfpipe,rollen
+Hausaufgaben|Schule,nachmittags,erledigen,Lehrer,vergessen
+Zeugnis|Noten,Halbjahr,Schule,Sommerferien,Fächer
+Klassenarbeit|Test,Note,schreiben,lernen,Prüfung
+Spickzettel|schummeln,Test,klein,abschreiben,heimlich
+Pausenhof|Schule,draußen,Klingel,spielen,Brot
+Tafel|Kreide,schreiben,Lehrer,wischen,grün
+Taschenrechner|Mathe,rechnen,Zahlen,Tasten,Gerät
+Vokabeln|Englisch,lernen,Wort,Sprache,Test
+Sportunterricht|Turnhalle,Schule,umziehen,bewegen,Stunde
+Schwimmbad|Wasser,Becken,Rutsche,baden,Chlor
+Abseits|Fußball,Regel,Schiedsrichter,Linie,Stürmer
+Marathon|laufen,Kilometer,Ausdauer,Strecke,42
+Olympia|Spiele,Medaille,Fackel,Sportler,Jahre
+Basketball|Korb,dribbeln,NBA,werfen,orange
+Torwart|Tor,Handschuhe,Fußball,Kasten,Keeper
+Schiedsrichter|Pfeife,Regeln,Karte,Spiel,entscheiden
+Fitnessstudio|Gewichte,trainieren,Muskeln,Geräte,Mitglied
+Trampolin|springen,hüpfen,Netz,Garten,hoch
+Zelten|Camping,Schlafsack,draußen,Heringe,übernachten
+Freibad|Sommer,schwimmen,Pommes,Sprungturm,draußen
+Schulranzen|Buch,Tasche,tragen,Rucksack,Hefte
+Mannschaft|Team,Spieler,zusammen,Trikot,Verein
+Eigentor|Fußball,falsch,schießen,peinlich,Versehen
+Kletterhalle|Wand,Seil,hoch,bouldern,Gurt
+Skateboard|Rollen,Brett,Tricks,fahren,Ollie
+Nachsitzen|Strafe,Schule,länger,bleiben,Lehrer
+Referat|Vortrag,Klasse,präsentieren,Thema,Plakat
+Schüleraustausch|Ausland,Gastfamilie,Sprache,Partnerschule,Reise
+Abitur|Abschluss,Gymnasium,Prüfung,Oberstufe,Reife
+Hitzefrei|Sommer,warm,Schule,Hause,Temperatur
+Weltmeisterschaft|Fußball,Länder,Pokal,Turnier,gewinnen
+Tischtennis|Schläger,Platte,Ball,Netz,Ping-Pong
+Schach|König,Brett,Figuren,matt,Dame
+Yoga|Matte,dehnen,Entspannung,Übungen,Indien
+Surfen|Wellen,Brett,Meer,stehen,Wind
+Bowling|Kugel,Pins,Bahn,Strike,werfen
+Übernachtungsparty|schlafen,Freunde,Pyjama,Nacht,Schlafsack
+Vertretungsstunde|Lehrer,krank,Ersatz,Schule,Ausfall
+Praktikum|Betrieb,arbeiten,Schule,Wochen,Beruf
+Mittagspause|Kantine,Mensa,Uhr,frei,Hunger
+Bundesjugendspiele|Sport,Urkunde,laufen,werfen,Schule
+Rote Karte|Platzverweis,Foul,Schiedsrichter,Fußball,raus
+Fahrradtour|radeln,Ausflug,Strecke,Helm,treten
+Escape Room|Rätsel,eingesperrt,Zeit,entkommen,Team
+Freizeitpark|Achterbahn,Karussell,Eintritt,Attraktion,Schlange
+Sommerferien|Wochen,frei,Urlaub,Schule,Juli`
+  };
+  var CARDS = [];
+  Object.keys(RAW).forEach(function(c){
+    RAW[c].trim().split('\n').forEach(function(line){
+      var p = line.split('|');
+      CARDS.push({t:p[0].trim(), w:p[1].split(',').map(function(x){return x.trim();}), c:c});
+    });
+  });
+
+  /* everyday words that only look like a hit: "zum Beispiel" is not "Spiel" */
+  var IGNORE = {beispiel:1,beispiele:1,beispielsweise:1,beschreiben:1,beschreibe:1,beschreibt:1,'ungefähr':1,zwischen:1,inzwischen:1,dazwischen:1,begriff:1,begriffe:1,antwort:1,antworten:1,warst:1,stark:1,hundert:1,sechs:1};
+  var STOP = {der:1,die:1,das:1,und:1,von:1,des:1,dem:1,den:1,ein:1,eine:1,the:1,of:1};
+  var ACC = {'é':'e','è':'e','ê':'e','á':'a','à':'a','â':'a','ó':'o','ô':'o','ú':'u','û':'u','í':'i','î':'i','ç':'c','ñ':'n'};
+
+  /* lower case, ß→ss, accents off, umlauts kept, everything else becomes a space */
+  function norm(s){
+    return String(s).toLowerCase().replace(/ß/g,'ss').replace(/[éèêáàâóôúûíîçñ]/g,function(ch){return ACC[ch];})
+      .replace(/[^a-z0-9äöü]+/g,' ').trim();
+  }
+  function foldU(s){ return s.replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u'); }
+  function tokens(s){ var n = norm(s); return n ? n.split(' ') : []; }
+
+  /* Cut a German ending so that "Geschenke" also catches "Geschenk" and "geschenkt". */
+  var SUF = [['innen',5],['ern',5],['en',4],['er',5],['es',5],['em',5],['e',4],['n',4],['s',4]];
+  function stemOf(w){
+    for (var i=0;i<SUF.length;i++){
+      var suf = SUF[i][0], min = SUF[i][1];
+      if (w.length > suf.length && w.slice(-suf.length) === suf){
+        var before = w.charAt(w.length - suf.length - 1);
+        if (suf === 'n' && before !== 'l' && before !== 'r') continue;   /* klingeln, feiern; not braun, klein */
+        if (suf === 's' && (before === 's' || before === 'i')) continue; /* Tricks; not Preis, gross */
+        if (w.length - suf.length >= min) return w.slice(0, -suf.length);
+        if (suf === 'en') return w;
+      }
+    }
+    return w;
+  }
+  function mk(w){
+    var st = stemOf(w), ex = [];
+    if (st === w && w.length >= 5 && /[en]$/.test(w)) ex.push(w.slice(0,-1));
+    return {stem:st, raw:/[äöü]/.test(w), ex:ex};
+  }
+  function patsFor(phrase){
+    var words = tokens(phrase), multi = words.length > 1, pats = [];
+    words.forEach(function(w){
+      if (STOP[w]) return;
+      if (multi && w.length < 4) return;
+      pats.push(mk(w));
+    });
+    if (multi){
+      var j = words.filter(function(w){return !STOP[w];}).join('');
+      if (j.length >= 5) pats.push({joined:j, raw:/[äöü]/.test(j)});
+    }
+    return pats;
+  }
+  function patHit(p, rawT, folT){
+    var T = p.raw ? rawT : folT;
+    if (p.joined) return T.join('').indexOf(p.joined) >= 0;
+    var s = p.stem, i;
+    for (i=0;i<T.length;i++){
+      var t = T[i];
+      if (p.ex.indexOf(t) >= 0) return true;
+      if (s.length <= 2){ if (t === s) return true; }
+      else if (s.length === 3){ if (t.indexOf(s) === 0) return true; }
+      else if (s.length === 4){ if (t.indexOf(s) === 0 || t.slice(-4) === s) return true; }
+      else if (t.indexOf(s) >= 0) return true;
+    }
+    /* recognisers like to split German compounds: "Kühl Schrank" */
+    return s.length >= 6 && T.join('').indexOf(s) >= 0;
+  }
+  function triggersFor(card, nWords){
+    var list = card.w.slice(0, nWords).map(function(w){ return {label:w, kind:'forbidden', pats:patsFor(w)}; });
+    list.push({label:card.t, kind:'target', pats:patsFor(card.t)});
+    return list;
+  }
+  /* rawT: tokens from norm(); returns the first trigger heard, forbidden words before the target */
+  function findHit(trigs, rawT, muted){
+    rawT = rawT.filter(function(t){ return !IGNORE[t]; });
+    var folT = rawT.map(foldU);
+    for (var i=0;i<trigs.length;i++){
+      var tr = trigs[i];
+      if (muted && muted[tr.label] > Date.now()) continue;
+      for (var k=0;k<tr.pats.length;k++) if (patHit(tr.pats[k], rawT, folT)) return tr;
+    }
+    return null;
+  }
+  return {CATS:CATS, CARDS:CARDS, norm:norm, tokens:tokens, foldU:foldU, stemOf:stemOf, patsFor:patsFor, triggersFor:triggersFor, findHit:findHit};
+})();
+if (typeof module !== 'undefined') module.exports = GameLogic;
+</script>
+
+<script>
+(function(){
+'use strict';
+var L = GameLogic;
+var $ = function(id){ return document.getElementById(id); };
+function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+var store = {
+  get: function(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+
+var TEAM_NAMES = ['Team Blau','Team Orange','Team Türkis','Team Lila'];
+var cfg = {teams:2, names:TEAM_NAMES.slice(), secs:60, rounds:4, words:5, skip:'free', cats:['a','i','f','s'], mic:true};
+(function(){
+  var saved = store.get('forbiddenWords.cfg', null);
+  if (saved && typeof saved === 'object') Object.keys(cfg).forEach(function(k){ if (saved[k] != null) cfg[k] = saved[k]; });
+  if (!Array.isArray(cfg.names) || cfg.names.length !== 4) cfg.names = TEAM_NAMES.slice();
+  if (!Array.isArray(cfg.cats)) cfg.cats = ['a','i','f','s'];
+})();
+function saveCfg(){ store.set('forbiddenWords.cfg', cfg); }
+function teamName(i){ return (cfg.names[i] || '').trim() || TEAM_NAMES[i]; }
+
+var app = $('app');
+var G = null;          // running game
+var dlgOpen = false;
+var tick = null, lastS = -1;
+
+/* inside the iOS app, speech recognition and sound are done natively */
+var bridge = (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.game) || null;
+
+/* ---------- sound ---------- */
+var ac = null;
+function unlockAudio(){
+  if (bridge) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch(e){}
+}
+function tone(freq, dur, type, vol, when){
+  if (!ac) return;
+  try {
+    var t0 = ac.currentTime + (when || 0), o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+    o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + dur + 0.03);
+  } catch(e){}
+}
+var webSfx = {
+  ok:   function(){ tone(660,.12,'sine',.25); tone(990,.2,'sine',.25,.1); },
+  skip: function(){ tone(330,.1,'triangle',.2); },
+  buzz: function(){ tone(140,.55,'sawtooth',.35); tone(147,.55,'square',.2); if (navigator.vibrate) try { navigator.vibrate(300); } catch(e){} },
+  heard:function(){ tone(520,.1,'triangle',.25); tone(520,.1,'triangle',.25,.16); },
+  tick: function(){ tone(880,.05,'square',.1); },
+  end:  function(){ tone(220,.25,'square',.3); tone(165,.7,'square',.3,.25); if (navigator.vibrate) try { navigator.vibrate([200,80,400]); } catch(e){} }
+};
+var sfx = {};
+Object.keys(webSfx).forEach(function(k){
+  sfx[k] = function(){ if (bridge) bridge.postMessage({cmd:'sfx', name:k}); else webSfx[k](); };
+});
+var wake = null;
+function keepAwake(){ try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function(w){ wake = w; }, function(){}); } catch(e){} }
+
+/* ---------- microphone ---------- */
+var mic = {src:null, state:'init', note:''};
+var inflight = 0, skipTok = 0;
+
+function setMic(state, note){ mic.state = state; mic.note = note || ''; renderMic(); }
+function micStart(){
+  if (!cfg.mic || !mic.src) return;
+  if (mic.state === 'unavailable' || mic.state === 'listening' || mic.state === 'starting') return;
+  mic.src.start();
+}
+function micStop(){ if (mic.src && (mic.state === 'listening' || mic.state === 'starting')) mic.src.stop(); }
+function markSkip(){ skipTok = inflight; }
+
+function heard(text, isFinal){
+  var toks = L.tokens(text);
+  showHeard(text);
+  var fresh = toks.slice(Math.min(skipTok, toks.length));
+  if (isFinal){ skipTok = Math.max(0, skipTok - toks.length); inflight = 0; }
+  else inflight = toks.length;
+  if (fresh.length) checkSpeech(fresh, text);
+}
+
+function claudeSource(d){
+  var lang = true;
+  d.onPartial(function(e){ if (e && e.text) heard(e.text, false); });
+  d.onFinal(function(e){ if (e && e.text) heard(e.text, true); });
+  d.onState(function(e){
+    if (e.state === 'listening') setMic('listening');
+    else if (e.state === 'starting') setMic('starting');
+    else if (e.state === 'idle'){
+      if (e.reason === 'not_granted') setMic('unavailable', 'Das Mikrofon wurde nicht erlaubt.');
+      else if (e.reason === 'unavailable' && !lang) setMic('unavailable');
+      else setMic('ready', e.reason === 'viewer_stopped' || e.reason === 'hidden' ? 'Mikrofon pausiert. Antippen zum Fortsetzen.' : '');
+    }
+  });
+  return {
+    start: function(){
+      d.start(lang ? {language:'de'} : undefined).catch(function(err){
+        if (err && err.code === 'unavailable' && lang){ lang = false; setMic('ready', 'Start fehlgeschlagen. Bitte noch einmal antippen.'); }
+      });
+    },
+    stop: function(){ d.stop().catch(function(){}); }
+  };
+}
+
+function webSource(SR){
+  var rec = null, want = false, ever = false, ends = [];
+  function begin(){
+    if (rec) return;
+    var r;
+    try { r = new SR(); } catch(e){ setMic('unavailable'); return; }
+    r.lang = 'de-DE'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+    r.onstart = function(){ ever = true; setMic('listening'); };
+    r.onresult = function(e){
+      var interim = '';
+      for (var i = e.resultIndex; i < e.results.length; i++){
+        var res = e.results[i], t = res[0] ? res[0].transcript : '';
+        if (res.isFinal) heard(t, true); else interim += ' ' + t;
+      }
+      if (interim.trim()) heard(interim, false);
+    };
+    r.onerror = function(e){
+      var c = e.error;
+      if (c === 'not-allowed' || c === 'service-not-allowed' || c === 'audio-capture'){
+        want = false;
+        if (ever) setMic('ready', 'Mikrofon pausiert. Antippen zum Fortsetzen.');
+        else setMic('unavailable', c === 'audio-capture' ? 'Kein Mikrofon gefunden.' : 'Das Mikrofon ist in dieser Ansicht nicht erlaubt.');
+      } else if (c === 'language-not-supported'){
+        want = false; setMic('unavailable', 'Die Spracherkennung dieses Browsers kann kein Deutsch.');
+      }
+    };
+    r.onend = function(){
+      rec = null;
+      if (!want){ if (mic.state === 'listening' || mic.state === 'starting') setMic('ready'); return; }
+      var now = Date.now();
+      ends = ends.filter(function(t){ return now - t < 8000; }); ends.push(now);
+      if (ends.length > 6){ want = false; setMic('ready', 'Die Spracherkennung bricht ab. Antippen zum Neustart.'); return; }
+      setTimeout(function(){ if (want) begin(); }, 300);
+    };
+    rec = r; setMic('starting');
+    try { r.start(); } catch(e){ rec = null; setMic('ready'); }
+  }
+  return {
+    start: function(){ want = true; ends = []; begin(); },
+    stop: function(){ want = false; if (rec){ try { rec.stop(); } catch(e){} } else setMic('ready'); }
+  };
+}
+
+function nativeSource(){
+  window.NativeBridge = {
+    onState: function(state, note){ setMic(state, note); },
+    onHeard: function(text, fin){ heard(text, !!fin); },
+    onReset: function(){ inflight = 0; skipTok = 0; }
+  };
+  return {
+    start: function(){ setMic('starting'); bridge.postMessage({cmd:'start'}); },
+    stop: function(){ bridge.postMessage({cmd:'stop'}); }
+  };
+}
+
+function initMic(){
+  if (bridge){ mic.src = nativeSource(); setMic('ready'); return; }
+  var done = function(d){
+    if (d) mic.src = claudeSource(d);
+    else {
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SR) mic.src = webSource(SR);
+    }
+    setMic(mic.src ? 'ready' : 'unavailable');
+  };
+  try {
+    if (window.claude && window.claude.use) window.claude.use('dictation').then(done, function(){ done(null); });
+    else done(null);
+  } catch(e){ done(null); }
+}
+
+function showHeard(text){
+  var words = String(text).trim().split(/\s+/).slice(-7).join(' ');
+  $('mic-heard').textContent = words ? '„' + words + '“' : '';
+  if (mic.state === 'listening') $('mic-live-text').textContent = words ? 'Hört mit: ' + words : 'Mikrofon hört mit';
+}
+
+function renderMic(){
+  var st = $('mic-status'), test = $('mic-test'), live = $('mic-live'), lt = $('mic-live-text');
+  var none = 'Hier gibt es kein Mikrofon. Das Spiel läuft trotzdem: Verstöße meldet ihr mit dem Knopf „Verboten!“.';
+  var txt = {
+    init: 'Mikrofon wird geprüft …',
+    ready: 'Bereit. Beim ersten Start fragt das Handy einmal nach der Erlaubnis.',
+    starting: 'Mikrofon startet …',
+    listening: 'Hört zu. Sag etwas zum Testen.',
+    unavailable: none
+  }[mic.state];
+  if (mic.note) txt = mic.state === 'unavailable' ? mic.note + ' ' + none.slice(none.indexOf('Das Spiel')) : mic.note;
+  st.textContent = txt;
+  $('mic-on').checked = !!cfg.mic;
+  $('mic-on').disabled = mic.state === 'unavailable';
+  test.disabled = !cfg.mic || !mic.src || mic.state === 'unavailable' || mic.state === 'init';
+  test.textContent = (mic.state === 'listening' || mic.state === 'starting') ? 'Test beenden' : 'Mikrofon testen';
+  live.hidden = !cfg.mic;
+  live.classList.toggle('live', mic.state === 'listening');
+  lt.textContent = {
+    init: 'Mikrofon wird geprüft …',
+    ready: mic.note || 'Mikrofon aus. Antippen zum Einschalten.',
+    starting: 'Mikrofon startet …',
+    listening: 'Mikrofon hört mit',
+    unavailable: 'Kein Mikrofon. Knopf „Verboten!“ benutzen.'
+  }[mic.state];
+}
+
+/* ---------- setup ---------- */
+function seg(hostId, name, opts, key, after){
+  var host = $(hostId); host.textContent = '';
+  opts.forEach(function(o){
+    var l = el('label'), i = el('input');
+    i.type = 'radio'; i.name = name; i.id = name + '-' + o[0]; i.value = o[0];
+    i.checked = String(cfg[key]) === String(o[0]);
+    i.addEventListener('change', function(){ cfg[key] = o[0]; saveCfg(); if (after) after(); });
+    l.append(i, el('span', null, o[1])); host.append(l);
+  });
+}
+function renderNames(){
+  var host = $('team-names'); host.textContent = '';
+  for (var n = 0; n < cfg.teams; n++){
+    (function(n){
+      var l = el('label'), d = el('span', 'dot'), i = el('input');
+      d.style.setProperty('--c', 'var(--t' + n + ')');
+      i.type = 'text'; i.id = 'name-' + n; i.maxLength = 18; i.value = cfg.names[n] || ''; i.placeholder = TEAM_NAMES[n];
+      i.setAttribute('aria-label', 'Name von Team ' + (n + 1));
+      i.addEventListener('input', function(){ cfg.names[n] = i.value; saveCfg(); });
+      l.append(d, i); host.append(l);
+    })(n);
+  }
+}
+function renderCats(){
+  var host = $('cats'); host.textContent = '';
+  Object.keys(L.CATS).forEach(function(c){
+    var l = el('label'), i = el('input'), s = el('span');
+    var count = L.CARDS.filter(function(k){ return k.c === c; }).length;
+    i.type = 'checkbox'; i.id = 'cat-' + c; i.checked = cfg.cats.indexOf(c) >= 0;
+    i.addEventListener('change', function(){
+      cfg.cats = Object.keys(L.CATS).filter(function(k){ return $('cat-' + k).checked; });
+      saveCfg(); renderStart();
+    });
+    s.append(document.createTextNode(L.CATS[c]), el('small', null, count + ' Karten'));
+    l.append(i, s); host.append(l);
+  });
+}
+function renderStart(){
+  var b = $('btn-start');
+  b.disabled = !cfg.cats.length;
+  b.textContent = cfg.cats.length ? 'Spiel starten' : 'Mindestens ein Thema wählen';
+}
+function renderSetup(){
+  seg('seg-teams', 'teams', [[2,'2'],[3,'3'],[4,'4']], 'teams', renderNames);
+  seg('seg-secs', 'secs', [[45,'45 s'],[60,'60 s'],[90,'90 s']], 'secs');
+  seg('seg-rounds', 'rounds', [[3,'3'],[4,'4'],[5,'5'],[6,'6']], 'rounds');
+  seg('seg-words', 'words', [[3,'3'],[4,'4'],[5,'5']], 'words');
+  seg('seg-skip', 'skip', [['free','kostet nichts'],['cost','kostet 1 Punkt']], 'skip');
+  renderNames(); renderCats(); renderStart(); renderMic();
+}
+
+/* ---------- screens ---------- */
+var SCREENS = ['setup','hand','play','sum','end'];
+function show(name){
+  SCREENS.forEach(function(s){ $('scr-' + s).hidden = s !== name; });
+  try { window.scrollTo(0, 0); } catch(e){}
+}
+function setTeamColor(i){ app.style.setProperty('--team', 'var(--t' + i + ')'); }
+function renderScores(hostId, current){
+  var host = $(hostId); host.textContent = '';
+  G.scores.forEach(function(sc, i){
+    var c = el('span', 'chip' + (i === current ? ' on' : ''));
+    c.style.setProperty('--c', 'var(--t' + i + ')');
+    var d = el('span', 'dot');
+    c.append(d, el('span', 'nm', teamName(i)), el('span', null, String(sc)));
+    host.append(c);
+  });
+}
+function team(){ return G.turn % cfg.teams; }
+
+/* ---------- deck ---------- */
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function inCats(c){ return cfg.cats.indexOf(c.c) >= 0; }
+function buildDeck(){
+  var used = store.get('forbiddenWords.used', []); if (!Array.isArray(used)) used = [];
+  var pool = L.CARDS.filter(function(c){ return inCats(c) && used.indexOf(c.t) < 0; });
+  if (pool.length < 10){
+    used = used.filter(function(t){ return !L.CARDS.some(function(c){ return c.t === t && inCats(c); }); });
+    store.set('forbiddenWords.used', used);
+    pool = L.CARDS.filter(inCats);
+  }
+  G.deck = shuffle(pool);
+}
+function draw(){
+  if (!G.deck.length) buildDeck();
+  var c = G.deck.pop();
+  var used = store.get('forbiddenWords.used', []); if (!Array.isArray(used)) used = [];
+  used.push(c.t); store.set('forbiddenWords.used', used);
+  return c;
+}
+
+/* ---------- game ---------- */
+function newGame(){
+  G = {scores:[], turn:0, total:cfg.teams * cfg.rounds, deck:[], cur:null, trig:[], muted:{}, log:[], delta:0, left:0, endAt:0, running:false};
+  for (var i = 0; i < cfg.teams; i++) G.scores.push(0);
+  buildDeck(); keepAwake(); toHand();
+}
+function toHand(){
+  var t = team(); setTeamColor(t);
+  $('hand-round').textContent = 'Runde ' + (Math.floor(G.turn / cfg.teams) + 1) + ' von ' + cfg.rounds;
+  $('hand-team').textContent = teamName(t);
+  $('btn-go').textContent = 'Los, ' + cfg.secs + ' Sekunden';
+  renderScores('hand-scores', t);
+  show('hand');
+}
+function startTurn(){
+  G.log = []; G.delta = 0; G.left = cfg.secs * 1000; lastS = -1;
+  $('card-team').textContent = teamName(team()) + ' erklärt';
+  show('play'); nextCard(); resume();
+}
+function nextCard(){
+  G.cur = draw(); G.trig = L.triggersFor(G.cur, cfg.words); G.muted = {};
+  var h = $('target'); h.textContent = G.cur.t;
+  var longest = G.cur.t.split(/[\s-]+/).reduce(function(m, w){ return Math.max(m, w.length); }, 0);
+  h.style.setProperty('--tsize', longest <= 7 ? '3.1rem' : longest <= 10 ? '2.6rem' : longest <= 13 ? '2.1rem' : longest <= 16 ? '1.75rem' : '1.5rem');
+  var ul = $('forbidden-list'); ul.textContent = '';
+  G.cur.w.slice(0, cfg.words).forEach(function(w){ ul.append(el('li', null, w)); });
+  renderScores('play-scores', team());
+  markSkip();
+  /* the app restarts recognition per card and tells the recogniser which words to expect */
+  if (bridge) bridge.postMessage({cmd:'hints', words:[G.cur.t].concat(G.cur.w.slice(0, cfg.words))});
+}
+function resume(){
+  G.endAt = performance.now() + G.left; G.running = true;
+  if (!tick) tick = setInterval(onTick, 100);
+  onTick();
+}
+function pause(){
+  if (!G || !G.running) return;
+  G.left = Math.max(0, G.endAt - performance.now()); G.running = false;
+}
+function onTick(){
+  if (!G || !G.running) return;
+  var left = G.endAt - performance.now();
+  if (left <= 0){ endTurn(); return; }
+  var s = Math.ceil(left / 1000);
+  if (s !== lastS){
+    lastS = s; var n = $('t-num'); n.textContent = s; n.classList.toggle('low', s <= 10);
+    if (s <= 5) sfx.tick();
+  }
+  $('t-fill').style.transform = 'scaleX(' + Math.max(0, left / (cfg.secs * 1000)) + ')';
+}
+function score(d){ G.scores[team()] += d; G.delta += d; }
+function correct(){ score(1); G.log.push({t:G.cur.t, r:'ok'}); sfx.ok(); nextCard(); }
+function skipCard(){ if (cfg.skip === 'cost') score(-1); G.log.push({t:G.cur.t, r:'skip'}); sfx.skip(); nextCard(); }
+function foul(word){ score(-1); G.log.push({t:G.cur.t, r:'foul', word:word}); nextCard(); }
+
+function endTurn(){
+  G.running = false; clearInterval(tick); tick = null;
+  if (dlgOpen){ dlgOpen = false; $('dlg').hidden = true; }
+  micStop(); sfx.end();
+  var t = team();
+  $('sum-title').textContent = teamName(t) + ' ' + (G.delta > 0 ? '+' : '') + G.delta;
+  var ul = $('sum-list'); ul.textContent = '';
+  if (!G.log.length) ul.append(el('li', 'empty', 'Keine Karte geschafft.'));
+  G.log.forEach(function(e){
+    var li = el('li', e.r), label = {ok:'erraten', skip:'übersprungen', foul:'verbotenes Wort'}[e.r];
+    if (e.r === 'foul' && e.word) label = 'verboten: ' + e.word;
+    li.append(el('span', null, e.t), el('span', 'res', label)); ul.append(li);
+  });
+  renderScores('sum-scores', t);
+  var last = G.turn + 1 >= G.total;
+  $('btn-next').textContent = last ? 'Zum Ergebnis' : 'Weiter: ' + teamName((G.turn + 1) % cfg.teams);
+  show('sum');
+}
+function nextTurn(){ G.turn++; if (G.turn >= G.total) endGame(); else toHand(); }
+function endGame(){
+  if (tick){ clearInterval(tick); tick = null; }
+  G.running = false; micStop();
+  if (wake){ try { wake.release(); } catch(e){} wake = null; }
+  var order = G.scores.map(function(s, i){ return {i:i, s:s}; }).sort(function(a, b){ return b.s - a.s; });
+  var tie = order.length > 1 && order[0].s === order[1].s;
+  $('end-eyebrow').textContent = tie ? 'Endstand' : 'Gewonnen hat';
+  $('end-title').textContent = tie ? 'Unentschieden' : teamName(order[0].i);
+  setTeamColor(order[0].i);
+  var ul = $('end-list'); ul.textContent = '';
+  order.forEach(function(o){
+    var li = el('li'), nm = el('span');
+    var d = el('span', 'dot'); d.style.setProperty('--c', 'var(--t' + o.i + ')'); d.style.display = 'inline-block'; d.style.marginRight = '8px';
+    nm.append(d, document.createTextNode(teamName(o.i)));
+    li.append(nm, el('span', null, o.s + (Math.abs(o.s) === 1 ? ' Punkt' : ' Punkte'))); ul.append(li);
+  });
+  show('end');
+}
+
+/* ---------- dialogs ---------- */
+function openDlg(o){
+  dlgOpen = true;
+  var box = $('dlg-box'); box.textContent = '';
+  $('dlg').className = 'overlay' + (o.alarm ? ' alarm' : '');
+  if (o.eyebrow) box.append(el('p', 'eyebrow', o.eyebrow));
+  box.append(el('h2', null, o.title));
+  if (o.text) box.append(el('p', null, o.text));
+  if (o.said) box.append(el('p', 'said', 'Gehört: „' + o.said + '“'));
+  o.buttons.forEach(function(b){
+    var btn = el('button', 'btn ' + (b.cls || ''), b.label); btn.type = 'button';
+    btn.addEventListener('click', function(){ dlgOpen = false; $('dlg').hidden = true; markSkip(); micStart(); b.fn(); });
+    box.append(btn);
+  });
+  $('dlg').hidden = false;
+}
+function checkSpeech(fresh, text){
+  if (!G || !G.running || dlgOpen) return;
+  var hit = L.findHit(G.trig, fresh, G.muted);
+  if (!hit) return;
+  pause();
+  var said = String(text).trim().split(/\s+/).slice(-8).join(' ');
+  var mute = function(){ G.muted[hit.label] = Date.now() + 6000; resume(); };
+  if (hit.kind === 'forbidden'){
+    sfx.buzz();
+    Array.prototype.forEach.call($('forbidden-list').children, function(li){ li.classList.toggle('hit', li.textContent === hit.label); });
+    openDlg({alarm:true, eyebrow:'Verbotenes Wort', title:hit.label, said:said,
+      text:'Hat die Person, die erklärt, das gesagt?',
+      buttons:[
+        {label:'Ja, 1 Punkt Abzug', fn:function(){ foul(hit.label); resume(); }},
+        {label:'Nein, Fehlalarm', cls:'alt', fn:function(){
+          Array.prototype.forEach.call($('forbidden-list').children, function(li){ li.classList.remove('hit'); }); mute(); }}
+      ]});
+  } else {
+    sfx.heard();
+    openDlg({eyebrow:'Begriff gehört', title:hit.label, said:said, text:'Wer hat es gesagt?',
+      buttons:[
+        {label:'Das Team: richtig geraten', cls:'ok', fn:function(){ correct(); resume(); }},
+        {label:'Die Person, die erklärt', cls:'foul', fn:function(){ sfx.buzz(); foul(hit.label); resume(); }},
+        {label:'Niemand, Fehlalarm', cls:'quiet', fn:mute}
+      ]});
+  }
+}
+function pauseGame(){
+  if (!G || !G.running || dlgOpen) return;
+  pause();
+  openDlg({eyebrow:'Pause', title:'Kurz angehalten', text:'Die Zeit steht.',
+    buttons:[
+      {label:'Weiterspielen', cls:'team', fn:resume},
+      {label:'Runde beenden', fn:endTurn},
+      {label:'Spiel beenden', cls:'quiet', fn:endGame}
+    ]});
+}
+
+/* ---------- wiring ---------- */
+$('mic-on').addEventListener('change', function(e){ cfg.mic = e.target.checked; saveCfg(); if (!cfg.mic) micStop(); renderMic(); });
+$('mic-test').addEventListener('click', function(){
+  if (mic.state === 'listening' || mic.state === 'starting'){ micStop(); $('mic-heard').textContent = ''; }
+  else { micStart(); unlockAudio(); }
+});
+$('btn-start').addEventListener('click', function(){ unlockAudio(); newGame(); });
+$('btn-go').addEventListener('click', function(){ micStart(); unlockAudio(); keepAwake(); startTurn(); });
+$('btn-quit').addEventListener('click', endGame);
+$('btn-ok').addEventListener('click', function(){ micStart(); if (G && G.running) correct(); });
+$('btn-skip').addEventListener('click', function(){ micStart(); if (G && G.running) skipCard(); });
+$('btn-foul').addEventListener('click', function(){ micStart(); if (G && G.running){ sfx.buzz(); foul(''); } });
+$('btn-pause').addEventListener('click', pauseGame);
+$('mic-live').addEventListener('click', micStart);
+$('btn-next').addEventListener('click', nextTurn);
+$('btn-again').addEventListener('click', function(){ unlockAudio(); newGame(); });
+$('btn-setup').addEventListener('click', function(){ G = null; setTeamColor(0); renderSetup(); show('setup'); });
+document.addEventListener('visibilitychange', function(){
+  if (document.visibilityState === 'visible'){ if (G) keepAwake(); }
+  else pauseGame();
+});
+
+renderSetup();
+initMic();
+})();
+</script>
+</body>
+</html>

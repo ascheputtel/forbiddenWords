@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+node_modules/
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/

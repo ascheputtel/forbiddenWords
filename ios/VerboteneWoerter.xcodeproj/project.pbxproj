@@ -1,0 +1,262 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		7A0000000000000000000A01 /* ForbiddenWordsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000B01 /* ForbiddenWordsApp.swift */; };
+		7A0000000000000000000A02 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000B02 /* GameView.swift */; };
+		7A0000000000000000000A03 /* SpeechListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000B03 /* SpeechListener.swift */; };
+		7A0000000000000000000A04 /* Web in Resources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000B04 /* Web */; };
+		7A0000000000000000000A05 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000B05 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		7A0000000000000000000B00 /* VerboteneWoerter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VerboteneWoerter.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7A0000000000000000000B01 /* ForbiddenWordsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForbiddenWordsApp.swift; sourceTree = "<group>"; };
+		7A0000000000000000000B02 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
+		7A0000000000000000000B03 /* SpeechListener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechListener.swift; sourceTree = "<group>"; };
+		7A0000000000000000000B04 /* Web */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Web; sourceTree = "<group>"; };
+		7A0000000000000000000B05 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7A0000000000000000000C00 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		7A0000000000000000000D00 = {
+			isa = PBXGroup;
+			children = (
+				7A0000000000000000000D01 /* VerboteneWoerter */,
+				7A0000000000000000000D02 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7A0000000000000000000D01 /* VerboteneWoerter */ = {
+			isa = PBXGroup;
+			children = (
+				7A0000000000000000000B01 /* ForbiddenWordsApp.swift */,
+				7A0000000000000000000B02 /* GameView.swift */,
+				7A0000000000000000000B03 /* SpeechListener.swift */,
+				7A0000000000000000000B04 /* Web */,
+				7A0000000000000000000B05 /* Assets.xcassets */,
+			);
+			path = VerboteneWoerter;
+			sourceTree = "<group>";
+		};
+		7A0000000000000000000D02 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7A0000000000000000000B00 /* VerboteneWoerter.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7A0000000000000000000E00 /* VerboteneWoerter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7A0000000000000000000F01 /* Build configuration list for PBXNativeTarget "VerboteneWoerter" */;
+			buildPhases = (
+				7A0000000000000000000C01 /* Sources */,
+				7A0000000000000000000C00 /* Frameworks */,
+				7A0000000000000000000C02 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VerboteneWoerter;
+			productName = VerboteneWoerter;
+			productReference = 7A0000000000000000000B00 /* VerboteneWoerter.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7A0000000000000000000100 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					7A0000000000000000000E00 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 7A0000000000000000000F00 /* Build configuration list for PBXProject "VerboteneWoerter" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = de;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				de,
+				en,
+				Base,
+			);
+			mainGroup = 7A0000000000000000000D00;
+			productRefGroup = 7A0000000000000000000D02 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7A0000000000000000000E00 /* VerboteneWoerter */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7A0000000000000000000C02 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7A0000000000000000000A04 /* Web in Resources */,
+				7A0000000000000000000A05 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7A0000000000000000000C01 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7A0000000000000000000A01 /* ForbiddenWordsApp.swift in Sources */,
+				7A0000000000000000000A02 /* GameView.swift in Sources */,
+				7A0000000000000000000A03 /* SpeechListener.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		7A0000000000000000001000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		7A0000000000000000001001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		7A0000000000000000001002 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "verboteneWörter";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Das Mikrofon hört beim Erklären mit und meldet verbotene Wörter.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Die Spracherkennung wandelt das Gesagte in Text um, damit verbotene Wörter erkannt werden.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.foxley.verbotenewoerter;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7A0000000000000000001003 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "verboteneWörter";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Das Mikrofon hört beim Erklären mit und meldet verbotene Wörter.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Die Spracherkennung wandelt das Gesagte in Text um, damit verbotene Wörter erkannt werden.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.foxley.verbotenewoerter;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7A0000000000000000000F00 /* Build configuration list for PBXProject "VerboteneWoerter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A0000000000000000001000 /* Debug */,
+				7A0000000000000000001001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7A0000000000000000000F01 /* Build configuration list for PBXNativeTarget "VerboteneWoerter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A0000000000000000001002 /* Debug */,
+				7A0000000000000000001003 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 7A0000000000000000000100 /* Project object */;
+}
