@@ -125,6 +125,11 @@ button.pchip{cursor:pointer}
 .log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .log li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-weight:600}
 .log li:first-child{border-top:0}
+.log li.edit{padding:0}
+.logrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;padding:10px 14px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.logrow>span{min-width:0;overflow-wrap:anywhere}
+.logrow .res{white-space:normal;text-align:right}
+.logrow .res::after{content:"  ›";color:var(--muted)}
 .log .res{font-weight:500;font-size:.9rem;white-space:nowrap}
 .log .ok .res{color:var(--ok)} .log .foul .res{color:var(--forbidden)} .log .skip .res{color:var(--muted)}
 .log .empty{color:var(--muted);font-weight:400}
@@ -169,6 +174,7 @@ button.pchip{cursor:pointer}
 .buzzer:active:not(:disabled){transform:translateY(8px);box-shadow:0 2px 0 var(--forbidden-deep),0 0 0 10px rgba(255,255,255,.08),0 0 40px rgba(255,46,126,.6)}
 .buzzer:disabled{opacity:.3;cursor:default}
 #tb-peek{touch-action:none}
+.tb-tools{display:flex;align-items:center;gap:6px;flex:none}
 #app.wide .tnum{font-size:clamp(3rem,10vw,5rem)}
 #app.wide .bigname{font-size:clamp(3rem,11vw,5.5rem)}
 #app.wide #tb-text{font-size:clamp(1.1rem,3.2vw,1.6rem)}
@@ -307,6 +313,7 @@ button.pchip{cursor:pointer}
       <h2 class="bigname" id="sum-title">Team Blau +3</h2>
     </div>
     <ul class="log" id="sum-list"></ul>
+    <p class="hint" id="sum-hint" hidden>Stimmt etwas nicht? Tippe auf eine Karte, um die Wertung zu ändern.</p>
     <div class="scores big" id="sum-scores"></div>
     <div class="grow"></div>
     <button class="btn primary" id="btn-next" type="button">Weiter</button>
@@ -327,7 +334,10 @@ button.pchip{cursor:pointer}
   <section id="scr-table" class="screen" hidden>
     <div class="playtop">
       <div class="scores" id="tb-scores"></div>
-      <button class="btn quiet" id="tb-leave" type="button">Beenden</button>
+      <div class="tb-tools">
+        <button class="iconbtn" id="tb-pause" type="button" aria-label="Pause" hidden><i></i></button>
+        <button class="btn quiet" id="tb-leave" type="button">Beenden</button>
+      </div>
     </div>
     <div class="stack">
       <p class="eyebrow" id="tb-eyebrow">Tischgerät</p>
@@ -347,6 +357,7 @@ button.pchip{cursor:pointer}
       </article>
     </div>
     <button class="btn" id="tb-peek" type="button" hidden>Karte zeigen (gedrückt halten)</button>
+    <button class="btn" id="tb-listen" type="button" hidden>Spracherkennung ausschalten</button>
     <p class="hint" id="tb-mic"></p>
   </section>
 
@@ -1147,10 +1158,14 @@ function renderSummary(){
   var ul = $('sum-list'); ul.textContent = '';
   if (!G.log.length) ul.append(el('li', 'empty', 'Keine Karte geschafft.'));
   G.log.forEach(function(e){
-    var li = el('li', e.r), label = {ok:'erraten', skip:'übersprungen', foul:'verbotenes Wort'}[e.r];
-    if (e.r === 'foul' && e.word) label = 'verboten: ' + e.word;
-    li.append(el('span', null, e.t), el('span', 'res', label)); ul.append(li);
+    var li = el('li', e.r + ' edit'), row = el('button', 'logrow'), label = {ok:'erraten', skip:'übersprungen', foul:'Verstoß'}[e.r];
+    if (e.r === 'foul' && e.word) label = e.word === e.t ? 'selbst gesagt' : 'verboten: ' + e.word;
+    row.type = 'button';
+    row.append(el('span', null, e.t), el('span', 'res', label));
+    row.addEventListener('click', function(){ if (!dlgOpen) correctEntry(e); });
+    li.append(row); ul.append(li);
   });
+  $('sum-hint').hidden = !G.log.length;
   renderScores('sum-scores', t);
 }
 function endTurn(){
@@ -1211,7 +1226,7 @@ function openDlg(o){
   if (o.said) box.append(el('p', 'said', 'Gehört: „' + o.said + '“'));
   o.buttons.forEach(function(b){
     var btn = el('button', 'btn ' + (b.cls || ''), b.label); btn.type = 'button';
-    btn.addEventListener('click', function(){ closeDlg(); b.fn(); });
+    btn.addEventListener('click', function(){ closeDlg(o.keepMic); b.fn(); });
     box.append(btn);
   });
   $('dlg').hidden = false;
@@ -1220,7 +1235,13 @@ function openDlg(o){
 function ask(q){
   if (!hasTable()){ openDlg(q); return; }
   pending = {id:++seq, q:q};
-  openDlg({alarm:q.alarm, eyebrow:q.eyebrow, title:q.title, text:q.wait || 'Das Gegnerteam entscheidet am Tischgerät.', buttons:[]});
+  if (q.both){
+    /* a menu that either device may answer, like the pause menu */
+    openDlg({alarm:q.alarm, eyebrow:q.eyebrow, title:q.title, text:q.text,
+      buttons:q.buttons.map(function(b){ return {label:b.label, cls:b.cls, fn:function(){ pending = null; b.fn(); syncTable(); }}; })});
+  } else {
+    openDlg({alarm:q.alarm, eyebrow:q.eyebrow, title:q.title, text:q.wait || 'Das Gegnerteam entscheidet am Tischgerät.', buttons:[]});
+  }
   syncTable();
 }
 /* Somebody pressed the buzzer on the table device: the time stops and the table decides together
@@ -1270,22 +1291,45 @@ function checkSpeech(fresh, text){
       buttons:verdicts({guessFirst:true, foul:function(){ sfx.buzz(); foul(hit.label); resume(); }, nothing:mute})});
   }
 }
+/* the general switch for speech recognition, from the settings, the pause menu or the table device */
+function setListening(on){
+  cfg.mic = !!on; saveCfg();
+  if (!cfg.mic) micStop(); else if (G && view === 'play') micStart();
+  renderMic(); renderTableBox(); syncTable();
+}
+/* With a table device the pause menu shows on both devices and either may continue.
+   Ending the turn or the game stays with the handheld. */
 function pauseGame(){
   if (!G || !G.running || dlgOpen) return;
   pause();
   var buttons = [{label:'Weiterspielen', cls:'team', fn:resume}];
   if (mic.src && mic.state !== 'unavailable') buttons.push({
     label:cfg.mic ? 'Spracherkennung ausschalten' : 'Spracherkennung einschalten',
-    fn:function(){
-      cfg.mic = !cfg.mic; saveCfg();
-      if (cfg.mic) micStart(); else micStop();
-      renderMic(); resume();
-    }});
-  openDlg({eyebrow:'Pause', title:'Kurz angehalten', text:'Die Zeit steht.',
+    fn:function(){ setListening(!cfg.mic); resume(); }});
+  ask({eyebrow:'Pause', title:'Kurz angehalten', text:'Die Zeit steht.', both:true, silent:true,
     buttons:buttons.concat([
-      {label:'Runde beenden', fn:endTurn},
-      {label:'Spiel beenden', cls:'quiet', fn:endGame}
+      {label:'Runde beenden', local:true, fn:endTurn},
+      {label:'Spiel beenden', cls:'quiet', local:true, fn:endGame}
     ])});
+}
+/* At the end of a turn every decision can still be changed before the next team starts. */
+function entryValue(r){ return r === 'ok' ? 1 : r === 'foul' ? -1 : cfg.skip === 'cost' ? -1 : 0; }
+function correctEntry(e){
+  var choose = function(r){
+    return function(){
+      var diff = entryValue(r) - entryValue(e.r);
+      G.scores[team()] += diff; G.delta += diff;
+      e.r = r; if (r !== 'foul') delete e.word;
+      renderSummary(); syncTable();
+    };
+  };
+  openDlg({eyebrow:'Wertung ändern', title:e.t, text:'Was soll für diese Karte gelten?', keepMic:true,
+    buttons:[
+      {label:'Richtig geraten: 1 Punkt', cls:'ok', fn:choose('ok')},
+      {label:'Verstoß: 1 Punkt Abzug', cls:'foul', fn:choose('foul')},
+      {label:cfg.skip === 'cost' ? 'Übersprungen: 1 Punkt Abzug' : 'Übersprungen: kein Punkt', fn:choose('skip')},
+      {label:'Nichts ändern', cls:'quiet', fn:function(){}}
+    ]});
 }
 
 /* ---------- second device: link, levels, state ---------- */
@@ -1324,7 +1368,8 @@ function tableState(){
   if (pending){
     var q = pending.q;
     s.prompt = {id:pending.id, alarm:!!q.alarm, silent:!!q.silent, eyebrow:q.eyebrow || '', title:q.title, text:q.text || '', said:q.said || '',
-                buttons:q.buttons.map(function(b){ return {label:b.label, cls:b.cls || ''}; })};
+                buttons:q.buttons.map(function(b, i){ return {label:b.label, cls:b.cls || '', index:i, local:!!b.local}; })
+                                 .filter(function(b){ return !b.local; })};
   }
   return s;
 }
@@ -1349,6 +1394,8 @@ function onPeerMessage(msg){
     if (G && G.running && !dlgOpen && performance.now() - lastBuzz > 700){ lastBuzz = performance.now(); sfx.buzz(); buzzed(); }
   }
   else if (msg.t === 'answer') answerPending(msg.id, msg.index);
+  else if (msg.t === 'pause') pauseGame();
+  else if (msg.t === 'listen') setListening(!!msg.on);
 }
 
 /* settings box on the game device */
@@ -1418,9 +1465,9 @@ function cleanState(m){
   if (m.prompt && Array.isArray(m.prompt.buttons)){
     s.prompt = {id:m.prompt.id | 0, alarm:!!m.prompt.alarm, silent:!!m.prompt.silent, eyebrow:text(m.prompt.eyebrow, 40), title:text(m.prompt.title, 60),
                 text:text(m.prompt.text, 120), said:text(m.prompt.said, 120),
-                buttons:m.prompt.buttons.slice(0, 4).map(function(b){
+                buttons:m.prompt.buttons.slice(0, 4).map(function(b, i){
                   var cls = text(b && b.cls, 10);
-                  return {label:text(b && b.label, 60), cls:BUTTON_CLS[cls] ? cls : ''};
+                  return {label:text(b && b.label, 60), cls:BUTTON_CLS[cls] ? cls : '', index:b && typeof b.index === 'number' ? b.index | 0 : i};
                 })};
   }
   return s;
@@ -1497,6 +1544,9 @@ function renderTable(){
   var peek = playing && table.peek && !!s.card;
   $('tb-buzz').hidden = !playing || peek;
   $('tb-peek').hidden = !playing || !s.card;
+  $('tb-pause').hidden = !playing;
+  $('tb-listen').hidden = !s;
+  if (s) $('tb-listen').textContent = s.listen ? 'Spracherkennung ausschalten' : 'Spracherkennung einschalten';
   $('tb-card').hidden = !peek;
   if (peek){
     $('tb-target').textContent = s.card.t;
@@ -1517,7 +1567,7 @@ function renderTable(){
     table.promptId = p.id;
     if (p.silent){ /* this device made the noise itself */ } else if (p.alarm) sfx.buzz(); else sfx.heard();
     openDlg({alarm:p.alarm, eyebrow:p.eyebrow, title:p.title, text:p.text, said:p.said,
-      buttons:p.buttons.map(function(b, i){ return {label:b.label, cls:b.cls, fn:function(){ peerSend({t:'answer', id:p.id, index:i}); }}; })});
+      buttons:p.buttons.map(function(b){ return {label:b.label, cls:b.cls, fn:function(){ peerSend({t:'answer', id:p.id, index:b.index}); }}; })});
   } else if (!p && table.promptId){
     table.promptId = 0;
     if (dlgOpen) closeDlg(true);
@@ -1529,6 +1579,7 @@ function renderTableClock(){
   var s = tableLive(), now = performance.now();
   var playing = !!s && s.phase === 'play';
   $('tb-buzz').disabled = !playing || !s.running || !!s.prompt || now < table.buzzLock;
+  $('tb-pause').disabled = !playing || !s.running || !!s.prompt;
   if (!playing) return;
   var left = s.running ? Math.max(0, s.left - (now - table.at)) : s.left;
   var secs = Math.ceil(left / 1000), n = $('tb-num');
@@ -1538,7 +1589,7 @@ function renderTableClock(){
 function setPeek(on){ if (table.peek !== on){ table.peek = on; renderTable(); } }
 
 /* ---------- wiring ---------- */
-$('mic-on').addEventListener('change', function(e){ cfg.mic = e.target.checked; saveCfg(); if (!cfg.mic) micStop(); renderMic(); renderTableBox(); syncTable(); });
+$('mic-on').addEventListener('change', function(e){ setListening(e.target.checked); });
 $('mic-test').addEventListener('click', function(){
   if (mic.state === 'listening' || mic.state === 'starting'){ micStop(); $('mic-heard').textContent = ''; }
   else { micStart(); unlockAudio(); }
@@ -1563,6 +1614,8 @@ $('table-on').addEventListener('change', function(e){ cfg.table = e.target.check
 $('table-cal').addEventListener('click', runCalibration);
 $('table-be').addEventListener('click', enterTable);
 $('tb-leave').addEventListener('click', leaveTable);
+$('tb-pause').addEventListener('click', function(){ peerSend({t:'pause'}); });
+$('tb-listen').addEventListener('click', function(){ var s = tableLive(); if (s) peerSend({t:'listen', on:!s.listen}); });
 $('tb-buzz').addEventListener('click', function(){
   table.buzzLock = performance.now() + 800;
   sfx.buzz(); peerSend({t:'buzz'}); renderTableClock();

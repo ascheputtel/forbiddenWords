@@ -171,6 +171,32 @@ async def main():
         check('buzzer is enabled', await table.is_enabled('#tb-buzz'))
         await shot(table, 'table-play')
 
+        # --- pause from the table device: both devices show the pause menu, either may continue
+        await table.click('#tb-pause')
+        await relay.pump()
+        menu = await text(table, '#dlg-box')
+        check('table pause stops the game on both devices',
+              await game.is_visible('#dlg') and await table.is_visible('#dlg') and 'Kurz angehalten' in await text(game, '#dlg-box') and 'Kurz angehalten' in menu and 'Sekunden übrig' in menu, menu)
+        check('table menu continues and switches recognition, ending stays with the handheld',
+              'Weiterspielen' in menu and 'Spracherkennung ausschalten' in menu and 'beenden' not in menu and 'Spiel beenden' in await text(game, '#dlg-box'), menu)
+        await table.click('#dlg-box .btn:has-text("Weiterspielen")')
+        await relay.pump()
+        check('table continues the game', await game.is_hidden('#dlg') and await table.is_hidden('#dlg') and await table.is_enabled('#tb-buzz'))
+        await game.click('#btn-pause')
+        await relay.pump()
+        check('pause on the handheld shows on the table too', await table.is_visible('#dlg') and 'Kurz angehalten' in await text(table, '#dlg-box'))
+        await game.click('#dlg-box .btn:has-text("Weiterspielen")')
+        await relay.pump()
+        check('continuing on the handheld closes the menu on the table', await table.is_hidden('#dlg') and await game.is_hidden('#dlg'))
+
+        # --- the recognition switch on the table device
+        await table.click('#tb-listen')
+        await relay.pump()
+        check('table switches recognition off', relay.listening.get('game') is False and 'einschalten' in await text(table, '#tb-listen'), relay.listening)
+        await table.click('#tb-listen')
+        await relay.pump()
+        check('table switches recognition on again', relay.listening.get('game') is True and 'ausschalten' in await text(table, '#tb-listen'), relay.listening)
+
         # --- buzzer: the time stops and the table decides whether the buzz was justified
         target, words = await hints()
         await table.click('#tb-buzz')
@@ -319,6 +345,18 @@ async def main():
         await game.click('#btn-pause')
         await game.click('#dlg-box .btn:has-text("Runde beenden")')
         await relay.pump()
+        # --- before the next team starts, a decision of the turn can be corrected
+        read = lambda t: int(re.search(r'Team Blau (-?\d+)', t.replace('\n', ' ')).group(1))
+        before = read(await text(game, '#sum-scores'))
+        check('summary invites corrections', 'Wertung zu ändern' in await text(game, '#sum-hint'))
+        await game.click('#sum-list li.foul .logrow >> nth=0')
+        check('correction asks what should count', 'Wertung ändern' in await text(game, '#dlg-box') and 'Nichts ändern' in await text(game, '#dlg-box'))
+        await game.click('#dlg-box .btn:has-text("Richtig geraten")')
+        await relay.pump()
+        after = read(await text(game, '#sum-scores'))
+        check('a foul corrected to a correct guess is worth two points', after == before + 2 and f'{after:+d}' in await text(game, '#sum-title'), (before, after, await text(game, '#sum-title')))
+        check('table shows the corrected score', read(await text(table, '#tb-scores')) == after)
+        await shot(game, 'game-summary')
         check('after the turn the headline is the next player',
               'Mia' in await text(table, '#tb-title') and 'Als Nächstes' in await text(table, '#tb-eyebrow') and 'Team Orange' in await text(table, '#tb-text'),
               await text(table, '#scr-table'))
