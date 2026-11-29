@@ -27,6 +27,12 @@ Die Startseite ist ein Spielbrett, kein Formular: vorn stehen die Teams und der 
 
 Eine Runde darf drei Karten überspringen ("Weiter"). Das kostet nichts, danach ist der Knopf für diese Runde aus.
 
+## Einführung und Spielregeln
+
+Beim ersten Start zeigt die App, worum es geht: eine Beispielkarte ("Pizza") mit einem Beispielsatz, danach sechs Regeln. Ob die Einführung schon gezeigt wurde, steht im lokalen Speicher unter `forbiddenWords.intro`; das Tischgerät zeigt sie nicht. Die Regeln lassen sich jederzeit über "Spielregeln" auf der Startseite öffnen. Die Texte stehen wie alle anderen in `GameText` (`intro_*`, `rule_1` bis `rule_6`), die Anzeige baut `showInfo()`.
+
+Jedes Thema hat in der Themenauswahl eine kleine Strichzeichnung. Die Pfade stehen in `ICONS` in `src/game.html`, gezeichnet auf 24 × 24.
+
 ## Sprachen
 
 Die App startet in der Sprache des Geräts, sonst auf Englisch. In den Einstellungen lässt sie sich umstellen. Mit der Sprache wechseln Texte, Themen, Teamnamen und Karten. Ein Tischgerät zeigt die Sprache des Spielgeräts.

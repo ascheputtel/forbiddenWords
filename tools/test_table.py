@@ -15,7 +15,7 @@ from playwright.async_api import async_playwright
 
 PAGE = pathlib.Path(__file__).resolve().parent.parent.joinpath('ios/VerboteneWoerter/Web/game.html').as_uri()
 SHOTS = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
-FAKE = ("window.__out=[];window.__sfx=[];window.webkit={messageHandlers:{game:{postMessage:function(m){"
+FAKE = ("try{localStorage.setItem('forbiddenWords.intro','true')}catch(e){}window.__out=[];window.__sfx=[];window.webkit={messageHandlers:{game:{postMessage:function(m){"
         "if(m.cmd==='sfx')window.__sfx.push(m.name);window.__out.push(JSON.parse(JSON.stringify(m)))}}}};")
 failed = []
 
@@ -433,6 +433,25 @@ async def main():
         french = await ctx.new_page()
         french.on('pageerror', lambda e: errors.append(str(e)))
         await french.goto(PAGE)
+        # --- first start: the introduction with an example card, then the rules; afterwards only on request
+        check('first start shows the introduction in the language of the device',
+              await french.is_visible('#info') and 'Comment ça marche' in await text(french, '#info-box') and 'Pizza' in await text(french, '#info-box'), await text(french, '#info-box'))
+        if SHOTS:
+            await french.screenshot(path=str(SHOTS / 'intro-fr.png'))
+        await french.click('#info-box .btn')
+        check('then the six rules', await french.locator('#info-box .rules li').count() == 6 and 'trois cartes' in await text(french, '#info-box'), await text(french, '#info-box'))
+        await french.click('#info-box .btn')
+        check('and the start screen', await french.is_hidden('#info') and await french.is_visible('#btn-start'))
+        await french.reload()
+        check('the introduction comes only once', await french.is_hidden('#info'))
+        await french.click('#btn-rules')
+        check('the rules can be opened from the start screen', await french.is_visible('#info') and 'Règles du jeu' in await text(french, '#info-box'))
+        await french.click('#info-box .btn')
+        await french.click('#tile-themes')
+        check('every theme has a drawing', await french.locator('#cats svg').count() == 8)
+        if SHOTS:
+            await french.screenshot(path=str(SHOTS / 'themes-fr.png'))
+        await french.click('#sheet-done')
         check('a French device starts in French', 'Lancer la partie' in await text(french, '#btn-start') and await french.is_checked('#lang-fr'))
         if SHOTS:
             await french.screenshot(path=str(SHOTS / 'setup-fr.png'), full_page=True)
