@@ -19,6 +19,17 @@ FAKE = ("window.__out=[];window.webkit={messageHandlers:{game:{postMessage:funct
 failed = []
 
 
+class Text(str):
+    """Page text, compared without regard to case because CSS sets headings in capitals."""
+
+    def __contains__(self, needle):
+        return str.__contains__(self.casefold(), str(needle).casefold())
+
+
+async def text(page, selector):
+    return Text(await page.inner_text(selector))
+
+
 def check(name, ok, detail=''):
     print(('ok   ' if ok else 'FAIL ') + name + (' | ' + str(detail) if detail and not ok else ''))
     if not ok:
@@ -90,7 +101,7 @@ async def main():
                 await page.screenshot(path=str(SHOTS / (name + '.png')))
 
         async def score():
-            return (await game.inner_text('#play-scores')).replace('\n', ' ')
+            return (await text(game, '#play-scores')).replace('\n', ' ')
 
         async def hints():
             await relay.pump()
@@ -102,30 +113,30 @@ async def main():
         await game.check('#table-on')
         await table.click('#table-be')
         await relay.pump()
-        check('game device shows the connection', 'Verbunden mit: iPad' in await game.inner_text('#table-status'))
-        check('table device is connected', 'eingestellt' in await table.inner_text('#tb-text'), await table.inner_text('#scr-table'))
+        check('game device shows the connection', 'Verbunden mit: iPad' in await text(game, '#table-status'))
+        check('table device is connected', 'eingestellt' in await text(table, '#tb-text'), await text(table, '#scr-table'))
         await shot(table, 'table-waiting')
 
         # --- calibration: table microphone is 6 dB less sensitive
         await game.click('#table-cal')
         await relay.levels(-30, -36, 5000)
-        check('calibration result', 'Abgleich: +6 dB' in await game.inner_text('#table-levels'), await game.inner_text('#table-levels'))
+        check('calibration result', 'Abgleich: +6 dB' in await text(game, '#table-levels'), await text(game, '#table-levels'))
         await shot(game, 'game-settings')
 
         # --- a turn
         await game.click('#btn-start')
         await relay.pump()
-        check('table shows who is next', 'gleich dran' in await table.inner_text('#tb-text'))
+        check('table shows who is next', 'gleich dran' in await text(table, '#tb-text'))
         await game.click('#btn-go')
         await relay.pump()
-        check('table shows the running turn', 'Team Blau erklärt' in await table.inner_text('#tb-title'))
+        check('table shows the running turn', 'Team Blau erklärt' in await text(table, '#tb-title'))
         check('buzzer is enabled', await table.is_enabled('#tb-buzz'))
         await shot(table, 'table-play')
 
         await table.click('#tb-buzz')
         await relay.pump()
         check('buzzer costs a point', 'Team Blau -1' in await score(), await score())
-        check('table shows the new score', 'Team Blau -1' in (await table.inner_text('#tb-scores')).replace('\n', ' '))
+        check('table shows the new score', 'Team Blau -1' in (await text(table, '#tb-scores')).replace('\n', ' '))
         await asyncio.sleep(0.9)
 
         # --- peek at the card
@@ -133,7 +144,7 @@ async def main():
         box = await table.locator('#tb-peek').bounding_box()
         await table.mouse.move(box['x'] + 20, box['y'] + 20)
         await table.mouse.down()
-        check('card shows while the button is held', target in await table.inner_text('#tb-card'))
+        check('card shows while the button is held', target in await text(table, '#tb-card'))
         await shot(table, 'table-peek')
         await table.mouse.up()
         check('card is hidden again', await table.is_hidden('#tb-card'))
@@ -142,9 +153,9 @@ async def main():
         await relay.levels(-28, -44, 800)
         await game.evaluate("w => window.NativeBridge.onHeard('das ist so ein Ding mit ' + w, false)", words[0])
         await relay.pump()
-        check('game device waits for the table', 'Tischgerät' in await game.inner_text('#dlg-box'))
+        check('game device waits for the table', 'Tischgerät' in await text(game, '#dlg-box'))
         check('game device has no buttons', await game.locator('#dlg-box .btn').count() == 0)
-        check('table asks the question', words[0] in await table.inner_text('#dlg-box'), await table.inner_text('#dlg-box'))
+        check('table asks the question', words[0] in await text(table, '#dlg-box'), await text(table, '#dlg-box'))
         await shot(table, 'table-question')
         await table.click('#dlg-box .btn:has-text("Ja, 1 Punkt Abzug")')
         await relay.pump()
@@ -165,7 +176,7 @@ async def main():
         await game.evaluate("w => window.NativeBridge.onHeard('ist es ' + w, false)", target)
         await relay.pump()
         check('nothing is counted before the answer', 'Team Blau -2' in await score(), await score())
-        asked = await table.inner_text('#dlg-box')
+        asked = await text(table, '#dlg-box')
         check('table is asked with the hint from the levels', target in asked and 'Am Tisch war es lauter' in asked, asked)
         await shot(table, 'table-target')
         await table.click('#dlg-box .btn:has-text("Das Team")')
@@ -190,7 +201,7 @@ async def main():
         await game.evaluate("window.NativeBridge.onReset()")
         await game.evaluate("w => window.NativeBridge.onHeard('das heisst ' + w, false)", target)
         await relay.pump()
-        check('table is asked who said the word', 'Am Spielgerät war es lauter. Wer hat es gesagt' in await table.inner_text('#dlg-box'))
+        check('table is asked who said the word', 'Am Spielgerät war es lauter. Wer hat es gesagt' in await text(table, '#dlg-box'))
 
         # --- the connection drops while the question is open
         relay.hold = True
@@ -198,15 +209,15 @@ async def main():
         await relay.pump()
         check('game device takes over the question', await game.locator('#dlg-box .btn').count() == 3)
         check('table device searches again and drops the question',
-              'Suche Spielgerät' in await table.inner_text('#tb-title') and await table.is_hidden('#dlg'))
+              'Suche Spielgerät' in await text(table, '#tb-title') and await table.is_hidden('#dlg'))
         await game.click('#dlg-box .btn:has-text("Niemand")')
         relay.hold = False
         await relay.pump()
-        check('table is back in the turn', 'erklärt' in await table.inner_text('#tb-title') and await table.is_hidden('#dlg'))
+        check('table is back in the turn', 'erklärt' in await text(table, '#tb-title') and await table.is_hidden('#dlg'))
 
         # --- timers agree
-        left_game = int(await game.inner_text('#t-num'))
-        left_table = int(await table.inner_text('#tb-num'))
+        left_game = int(await text(game, '#t-num'))
+        left_table = int(await text(table, '#tb-num'))
         check('both devices show the same time', abs(left_game - left_table) <= 1, (left_game, left_table))
 
         # --- leaving table mode
@@ -216,7 +227,7 @@ async def main():
         await game.click('#btn-pause')
         await game.click('#dlg-box .btn:has-text("Spiel beenden")')
         await game.click('#btn-setup')
-        check('game device searches for a table device again', 'Suche Tischgerät' in await game.inner_text('#table-status'), await game.inner_text('#table-status'))
+        check('game device searches for a table device again', 'Suche Tischgerät' in await text(game, '#table-status'), await text(game, '#table-status'))
 
         check('no script errors', not errors, errors)
         await browser.close()

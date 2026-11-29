@@ -13,6 +13,8 @@ Partyspiel für ein Handy, das reihum geht: Eine Person erklärt ihrem Team eine
 | `ios/` | Xcode-Projekt der iOS-App. `ios/VerboteneWoerter/Web/game.html` ist erzeugt. |
 | `tools/` | Build-Skript, Tests, Erzeugung von Tönen und Icon. |
 
+Die Überschriften-Schrift Barlow Condensed liegt für die App in `ios/VerboteneWoerter/Web/fonts/` (SIL Open Font License, siehe `OFL.txt` dort). Die Web-Seite lädt sie von Google Fonts.
+
 ## iOS-App
 
 Am Mac `ios/VerboteneWoerter.xcodeproj` in Xcode öffnen, unter "Signing & Capabilities" das Team wählen, iPhone anschließen und starten. Beim ersten Mal in der App "Mikrofon testen" antippen und beide Erlaubnis-Fragen bestätigen.

@@ -6,6 +6,7 @@ struct ForbiddenWordsApp: App {
         WindowGroup {
             GameView()
                 .ignoresSafeArea()
+                .preferredColorScheme(.dark)   // the page has one dark look, so the status bar is light
         }
     }
 }

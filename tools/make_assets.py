@@ -55,7 +55,17 @@ for name, tones in SOUNDS.items():
 
 # Icon: a prohibition sign, drawn at 4x and scaled down.
 SIZE = 4096
-icon = Image.new('RGB', (SIZE, SIZE), '#D2195A')
+# Ground: the sky of the app, from night violet down to the glow on the horizon.
+STOPS = [(0.0, (22, 10, 44)), (0.45, (74, 22, 104)), (0.78, (255, 61, 139)), (1.0, (255, 138, 61))]
+column = Image.new('RGB', (1, SIZE))
+for y in range(SIZE):
+    pos = y / (SIZE - 1)
+    for (start, low), (end, high) in zip(STOPS, STOPS[1:]):
+        if start <= pos <= end:
+            part = (pos - start) / (end - start)
+            column.putpixel((0, y), tuple(round(a + (b - a) * part) for a, b in zip(low, high)))
+            break
+icon = column.resize((SIZE, SIZE))
 draw = ImageDraw.Draw(icon)
 centre, radius, stroke = SIZE // 2, int(SIZE * 0.30), int(SIZE * 0.085)
 draw.ellipse([centre - radius, centre - radius, centre + radius, centre + radius], outline='white', width=stroke)

@@ -13,11 +13,8 @@ struct GameView: UIViewRepresentable {
         let config = WKWebViewConfiguration()
         config.userContentController.add(context.coordinator, name: "game")
 
-        let pageBackground = UIColor { traits in
-            traits.userInterfaceStyle == .dark
-                ? UIColor(red: 15 / 255, green: 17 / 255, blue: 32 / 255, alpha: 1)
-                : UIColor(red: 236 / 255, green: 238 / 255, blue: 246 / 255, alpha: 1)
-        }
+        // the night violet of the page (--bg in Web/game.html)
+        let pageBackground = UIColor(red: 22 / 255, green: 10 / 255, blue: 44 / 255, alpha: 1)
 
         let web = WKWebView(frame: .zero, configuration: config)
         web.isOpaque = false

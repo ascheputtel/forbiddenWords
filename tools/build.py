@@ -20,14 +20,20 @@ page = ('<!doctype html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n'
         '<style>' + RESET + '</style>\n' + head.strip() + '\n</head>\n<body>\n' + body.strip() + '\n</body>\n</html>\n')
 (ROOT / 'web/index.html').write_text(page, encoding='utf-8')
 
-# The app must work offline: system fonts instead of Google Fonts, and no pinch zoom.
-app = re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com[^>]*>\n', '', page)
-app = app.replace('--font-display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;',
-                  '--font-display:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;')
-app = app.replace('--font-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;',
-                  '--font-body:system-ui,-apple-system,sans-serif;')
+# The app must work offline: the headline font is bundled (Web/fonts, SIL Open Font License),
+# the text font is one that ships with iOS, and there is no pinch zoom.
+FONTS = [('BarlowCondensed-SemiBold', 'normal', 600),
+         ('BarlowCondensed-BoldItalic', 'italic', 700),
+         ('BarlowCondensed-ExtraBoldItalic', 'italic', 800)]
+faces = ''.join('@font-face{font-family:"Barlow Condensed";font-style:%s;font-weight:%d;'
+                'src:url("fonts/%s.ttf") format("truetype")}' % (style, weight, name) for name, style, weight in FONTS)
+for name, _, _ in FONTS:
+    assert (ROOT / 'ios/VerboteneWoerter/Web/fonts' / (name + '.ttf')).exists(), name
+app = re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com[^>]*>\n', lambda m: '<style>' + faces + '</style>\n', page)
+app = app.replace('--font-body:"Barlow","Avenir Next",system-ui,-apple-system,sans-serif;',
+                  '--font-body:"Avenir Next",system-ui,-apple-system,sans-serif;')
 app = app.replace('width=device-width,initial-scale=1,viewport-fit=cover',
                   'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover')
-assert 'googleapis' not in app and 'ui-rounded' in app and 'user-scalable=no' in app
+assert 'googleapis' not in app and '"Barlow"' not in app and 'fonts/BarlowCondensed' in app and 'user-scalable=no' in app
 (ROOT / 'ios/VerboteneWoerter/Web/game.html').write_text(app, encoding='utf-8')
 print('web/index.html', len(page), '| ios/VerboteneWoerter/Web/game.html', len(app))
