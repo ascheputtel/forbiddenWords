@@ -16,7 +16,7 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
   Ein Handy geht reihum. Wer dran ist, erklärt seinem Team einen Begriff und darf dabei die fünf verbotenen Wörter auf der Karte nicht sagen. Die anderen passen auf.
 
-  - 1.391 Karten in acht Themen
+  - 1.606 Karten in acht Themen
   - Altersgruppen: Es kommen nur Begriffe, die alle am Tisch kennen, ab 8 Jahren
   - Zweites iPhone oder iPad als Buzzer auf dem Tisch
   - 2 bis 4 Teams, mit Namen, die die App selbst würfelt
