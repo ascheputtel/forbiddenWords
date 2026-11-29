@@ -251,7 +251,7 @@ Untersetzer|Glas,Topf,heiß,Tisch,Bierdeckel
 Socken|Füße,Paar,Loch,Schuhe,stricken
 Unterhose|drunter,Wäsche,Po,anziehen,Slip
 Gürtel|Hose,Schnalle,Leder,Löcher,eng
-Hosenträger|Schultern,rutschen,Clips,elastisch,Opa
+Hosenträger|Schultern,rutschen,Clips,elastisch,Knöpfe
 Schnürsenkel|Schuhe,binden,Schleife,Knoten,offen
 Flip-Flops|Sommer,Zehen,Strand,Schuhe,klatschen
 Hausschuhe|drinnen,Füße,warm,Pantoffeln,gemütlich
@@ -358,7 +358,7 @@ Altpapier|Zeitung,Karton,Tonne,blau,sammeln
 Sperrmüll|Möbel,alt,Straße,abholen,groß|jye
 Nachbarschaft|nebenan,Straße,wohnen,Häuser,kennen
 Umzug|Kartons,Wohnung,neu,schleppen,Möbel
-Wohngemeinschaft|WG,teilen,Mitbewohner,Küche,Studenten|ye
+Wohngemeinschaft|WG,teilen,Mitbewohner,Küche,Studium|ye
 Hausordnung|Regeln,Treppenhaus,Ruhe,Mieter,Aushang|ye
 Mittagsschlaf|Nickerchen,müde,Sofa,kurz,Kinder
 Albtraum|schlafen,Angst,böse,aufwachen,Nacht

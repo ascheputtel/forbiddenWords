@@ -208,7 +208,7 @@ Spätzle|Schwaben,Teig,Käse,schaben,Eier
 Maultaschen|Schwaben,gefüllt,Teig,Brühe,Fleisch
 Linsensuppe|Eintopf,braun,Würstchen,Hülsenfrüchte,Essig
 Tomatensuppe|rot,Dose,Sahne,Basilikum,Reis
-Hühnersuppe|krank,Brühe,Nudeln,Erkältung,Oma
+Hühnersuppe|krank,Brühe,Nudeln,Erkältung,Topf
 Kürbissuppe|orange,Herbst,Ingwer,Kerne,Hokkaido
 Risotto|Reis,Italien,rühren,cremig,Parmesan
 Paella|Spanien,Reis,Meeresfrüchte,Pfanne,gelb
@@ -224,7 +224,7 @@ Camembert|Käse,Frankreich,Schimmel,weich,rund
 Frischkäse|streichen,weiß,Bagel,cremig,Kräuter
 Tzatziki|Gurke,Knoblauch,Joghurt,Griechenland,Dip
 Gyros|Griechenland,Fleisch,Spieß,Pita,Zwiebeln
-Hummus|Kichererbsen,Dip,Sesam,orientalisch,Püree
+Hummus|Kichererbsen,Dip,Sesam,Nahost,Püree
 Couscous|Grieß,Nordafrika,Körner,Salat,quellen
 Curry|Indien,scharf,gelb,Reis,Gewürz
 Frühlingsrolle|China,frittiert,Gemüse,knusprig,Vorspeise
@@ -270,7 +270,7 @@ Grapefruit|bitter,rosa,Zitrusfrucht,Frühstück,halbieren
 Limette|grün,sauer,Cocktail,Zitrone,klein
 Granatapfel|Kerne,rot,saftig,aufschneiden,Flecken
 Feige|Frucht,süß,Mittelmeer,Blatt,getrocknet
-Dattel|Palme,süß,getrocknet,braun,Orient
+Dattel|Palme,süß,getrocknet,braun,Oase
 Rosine|getrocknet,Traube,Studentenfutter,Kuchen,schrumpelig
 Johannisbeere|rot,Strauch,sauer,klein,Rispe
 Brombeere|schwarz,Dornen,Strauch,Sommer,Hecke
@@ -368,7 +368,7 @@ Drive-in|Auto,Fenster,bestellen,Burger,Schalter
 Reservierung|Tisch,Restaurant,anrufen,Uhrzeit,Personen
 Tischmanieren|benehmen,Ellenbogen,schmatzen,höflich,Besteck
 Schmatzen|Geräusch,Mund,offen,unhöflich,kauen
-Kalorien|zählen,dick,Energie,Zahl,abnehmen|jye
+Kalorien|zählen,Nährwert,Energie,Zahl,abnehmen|jye
 Vitamine|gesund,Obst,Buchstaben,Tabletten,Zitrone
 Diät|abnehmen,weniger,Kalorien,dünn,verzichten|jye
 Glutenfrei|Weizen,Getreide,Unverträglichkeit,Brot,ohne|jye

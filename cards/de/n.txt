@@ -177,7 +177,7 @@ Gepard|schnellste,Raubkatze,Flecken,Afrika,rennen
 Luchs|Pinselohren,Raubkatze,Wald,scheu,Augen
 Hyäne|lachen,Afrika,Aas,Rudel,Savanne
 Elch|Geweih,Schweden,Schaufeln,Wald,riesig
-Rentier|Weihnachtsmann,Schlitten,Geweih,Lappland,Rudolph
+Rentier|Weihnachtsmann,Schlitten,Geweih,Finnland,Rudolph
 Bison|Büffel,Prärie,Amerika,Herde,zottelig
 Antilope|Afrika,Hörner,springen,Savanne,schnell
 Steinbock|Hörner,Alpen,klettern,Felsen,Sternzeichen
@@ -204,7 +204,7 @@ Salamander|Feuer,gelb,schwarz,Lurch,feucht
 Kröte|Warzen,Frosch,braun,Teich,wandern
 Eidechse|Schwanz,abwerfen,Sonne,Reptil,Mauer
 Gecko|Wand,kleben,Füße,Reptil,Tropen
-Kobra|Brillenschlange,giftig,Indien,aufrichten,Flöte
+Kobra|Brillenschlange,giftig,Indien,aufrichten,Haube
 Blindschleiche|Schlange,Eidechse,Beine,harmlos,glatt
 Strauß|Vogel,rennen,Sand,Kopf,größter
 Kolibri|winzig,Vogel,schwirren,Nektar,Flügelschlag

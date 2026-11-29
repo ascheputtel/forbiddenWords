@@ -161,7 +161,7 @@ Profi|Experte,Geld,gut,Beruf,erfahren
 Azubi|Ausbildung,Lehre,lernen,Betrieb,Berufsschule|ye
 Praktikant|Betrieb,Wochen,lernen,Kaffee,Schüler|jye
 Student|Universität,lernen,Vorlesung,Semester,WG|jye
-Einzelkind|Geschwister,allein,Eltern,verwöhnt,Familie
+Einzelkind|Geschwister,allein,Eltern,einziges,Familie
 Stiefmutter|Vater,Märchen,Aschenputtel,heiraten,Patchwork
 Patenonkel|Taufe,Geschenke,verwandt,Pate,Kirche|jye
 Urgroßmutter|alt,Oma,Generation,Familie,Mutter
