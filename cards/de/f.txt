@@ -170,3 +170,189 @@ Elvis|Rock,King,Tolle,Memphis,Hüftschwung|e
 ABBA|Schweden,Waterloo,Mamma Mia,Siebziger,Dancing Queen|ye
 Taylor Swift|Sängerin,Amerika,blond,Tour,Alben|jy
 Eurovision Song Contest|Länder,Punkte,singen,Wettbewerb,Europa|jye
+Der gestiefelte Kater|Stiefel,Müller,sprechen,Katze,König
+Die Bremer Stadtmusikanten|Esel,Hund,Katze,Hahn,Räuber
+Der Wolf und die sieben Geißlein|Kreide,Uhrenkasten,Mutter,Pfote,Bauch
+Rumpelstilzchen|Stroh,Gold,Name,spinnen,raten
+Frau Holle|Betten,Schnee,schütteln,Pech,Gold
+Hans im Glück|Goldklumpen,tauschen,Gans,Stein,zufrieden
+Das tapfere Schneiderlein|sieben,Streich,Fliegen,Riese,Gürtel
+Tischlein deck dich|Esel,Knüppel,Sack,Gold,Essen
+Der Hase und der Igel|Wettlauf,Acker,doppelt,schlau,Rennen
+Des Kaisers neue Kleider|nackt,unsichtbar,Stoff,Kind,Betrüger
+Die Prinzessin auf der Erbse|Matratzen,spüren,empfindlich,Nacht,Bett
+Das hässliche Entlein|Schwan,grau,ausgelacht,Andersen,Teich
+Die kleine Meerjungfrau|Andersen,Stimme,Beine,Prinz,Kopenhagen
+Die Schneekönigin|Kay,Gerda,Eis,Spiegel,Andersen
+Max und Moritz|Streiche,Busch,sieben,Witwe,Hühner
+Till Eulenspiegel|Narr,Streiche,Spiegel,Eule,Mittelalter
+Baron Münchhausen|Lügen,Kanonenkugel,Zopf,Sumpf,reiten
+Robin Hood|Pfeil,Bogen,Reiche,Arme,Wald
+König Artus|Tafelrunde,Schwert,Ritter,Merlin,Stein
+Dracula|Vampir,Transsilvanien,Blut,Graf,Sarg
+Frankenstein|Monster,Schrauben,Wissenschaftler,Blitz,erschaffen
+Sherlock Holmes|Detektiv,Watson,Pfeife,London,Lupe
+Robinson Crusoe|Insel,Schiffbruch,Freitag,einsam,gestrandet
+Die Schatzinsel|Piraten,Karte,Holzbein,Papagei,Silver
+Alice im Wunderland|Kaninchen,Loch,Hutmacher,Königin,Grinsekatze
+Der Zauberer von Oz|Dorothy,Vogelscheuche,Löwe,Blechmann,Ziegelsteinweg|jye
+Tom Sawyer|Mississippi,Zaun,streichen,Huckleberry,Abenteuer
+Moby Dick|Wal,weiß,Kapitän,Ahab,Harpune|jye
+Die drei Musketiere|Degen,einer,Frankreich,d'Artagnan,König
+Romeo und Julia|Liebe,Shakespeare,Balkon,Verona,Gift
+Hamlet|Shakespeare,Schädel,Prinz,Dänemark,Frage|jye
+Faust|Goethe,Teufel,Pakt,Gretchen,Mephisto|jye
+Odysseus|Troja,Irrfahrt,Zyklop,Sirenen,Ithaka|jye
+Herkules|stark,Halbgott,Aufgaben,Griechenland,Löwe
+Die Zauberflöte|Mozart,Oper,Papageno,Königin,Nacht|jye
+Schwanensee|Ballett,Tschaikowski,Vögel,weiß,Tutu|jye
+Der Nussknacker|Ballett,Weihnachten,Mäusekönig,Tschaikowski,Holzfigur
+Peter und der Wolf|Instrumente,Ente,Großvater,Musikmärchen,Vogel
+Die Vier Jahreszeiten|Vivaldi,Geigen,Frühling,Konzert,Barock|jye
+Ode an die Freude|Beethoven,Europa,Hymne,Neunte,Schiller|jye
+Stummfilm|Ton,schwarz-weiß,Klavier,früher,Chaplin|jye
+Schwarz-Weiß-Film|Farbe,alt,grau,früher,Klassiker
+Blockbuster|Kino,erfolgreich,teuer,Millionen,Sommer|jye
+Actionfilm|Explosionen,Verfolgungsjagd,Helden,spannend,Stunts
+Liebesfilm|Kuss,Romantik,Paar,weinen,Herz
+Animationsfilm|Computer,Figuren,gezeichnet,Kinder,Trick
+Katastrophenfilm|Vulkan,Erdbeben,Rettung,Untergang,Flucht|jye
+Fantasyfilm|Drachen,Zauberer,Elfen,Schwert,Magie
+Kurzfilm|Minuten,wenige,Festival,klein,Kino|jye
+Heimkino|Sofa,Beamer,Leinwand,Zuhause,Popcorn
+Autokino|Parkplatz,Leinwand,Wagen,Radio,draußen|jye
+Freilichtkino|draußen,Sommer,Leinwand,Decke,Abend
+Kinokarte|Eintritt,Platz,Reihe,kaufen,abreißen
+Kinosaal|Sitze,dunkel,Leinwand,Reihen,Vorhang
+3D-Brille|aufsetzen,Kino,räumlich,Gläser,rot
+Abspann|Ende,Namen,Musik,laufen,Schluss
+Vorspann|Anfang,Namen,Titel,Musik,Beginn
+Filmplakat|Poster,Kino,Wand,Titel,Werbung
+Szene|Abschnitt,Film,drehen,Klappe,spielen
+Klappe|Film,Szene,Take,schlagen,Regisseur
+Kamera|filmen,Linse,Aufnahme,Objektiv,Stativ
+Drehort|Film,Ort,Kulisse,Team,dort
+Kulisse|Hintergrund,Bühne,Theater,gebaut,Wände
+Requisite|Gegenstand,Bühne,Theater,Film,benutzen|jye
+Kostüm|verkleiden,Schauspieler,anziehen,Karneval,Rolle
+Maske|Gesicht,schminken,verstecken,Theater,Karneval
+Statist|Hintergrund,Film,Text,herumstehen,Menge|jye
+Nebenrolle|klein,Schauspieler,Film,wichtig,Haupt
+Filmstar|berühmt,Hollywood,Schauspieler,roter Teppich,Autogramm
+Roter Teppich|Stars,Premiere,Fotografen,laufen,Kleider
+Premiere|erste,Aufführung,Kino,Stars,Abend
+Synchronstimme|deutsch,sprechen,Film,Schauspieler,übersetzen|jye
+Outtakes|Pannen,lachen,Fehler,Abspann,Dreh|jye
+Spezialeffekte|Computer,Explosion,Trick,Film,unecht
+Zeitreise|Vergangenheit,Zukunft,Maschine,Film,Jahr
+Verfolgungsjagd|Autos,schnell,Polizei,flüchten,Action
+Cliffhanger|spannend,Ende,Folge,warten,offen|jye
+Rückblende|Vergangenheit,Film,erinnern,früher,zeigen|jye
+Erzähler|Stimme,Geschichte,vorlesen,Buch,Märchen
+Pilotfolge|erste,Serie,Anfang,testen,Staffel|jye
+Serienfinale|letzte,Folge,Ende,Abschied,Staffel|jye
+Wiederholung|nochmal,Fernsehen,alt,gesendet,Sommer
+Seifenoper|täglich,Liebe,Drama,Folgen,endlos|ye
+Talkshow|Gäste,reden,Moderator,Sofa,Fernsehen
+Kochshow|Küche,Fernsehen,Rezept,Jury,Herd
+Nachrichten|Fernsehen,Welt,aktuell,Sprecher,abends
+Wetterbericht|Karte,Sonne,Regen,Fernsehen,morgen
+Liveübertragung|direkt,Fernsehen,Fußball,jetzt,Kamera
+Fernsehprogramm|Sender,Zeitschrift,Uhrzeit,gucken,Abend
+Fernsehsender|Kanal,Programm,Logo,umschalten,Studio
+Einschaltquote|Zuschauer,Zahl,Fernsehen,messen,Erfolg|ye
+Hörspiel|hören,Geschichte,Stimmen,Kassette,Geräusche
+Radio|hören,Sender,Musik,Auto,Nachrichten
+Hitparade|Platz,Lieder,beliebt,Charts,eins
+Charts|Platz,Hits,Woche,Liste,eins|jye
+Sommerhit|Urlaub,Lied,Strand,tanzen,Radio
+Hit|Lied,erfolgreich,bekannt,Radio,Charts
+Album|Lieder,Künstler,Platte,Sammlung,Cover
+Cover|Hülle,Bild,Album,nachsingen,neu
+Songtext|Worte,Lied,singen,schreiben,Strophe
+Strophe|Lied,Text,Teil,Refrain,singen
+Melodie|Töne,Lied,summen,Noten,Ohr
+Rhythmus|Takt,klatschen,Schlagzeug,Tempo,Gefühl
+Takt|Rhythmus,zählen,Noten,Dirigent,vier
+Noten|Musik,lesen,Linien,Schlüssel,Blatt
+Notenschlüssel|Violin,Linien,Anfang,Zeichen,geschwungen
+Tonleiter|hoch,runter,acht,Do,üben
+Akkord|Töne,gleichzeitig,Gitarre,Griff,drei
+Bass|tief,Gitarre,Saiten,wummern,Band
+E-Gitarre|Strom,Verstärker,Rock,Saiten,laut
+Keyboard|Tasten,elektrisch,Klavier,Band,Töne
+Orgel|Kirche,Pfeifen,Tasten,Pedale,riesig
+Harfe|Saiten,zupfen,Engel,groß,golden
+Cello|streichen,groß,Bogen,sitzen,tief
+Kontrabass|riesig,tief,streichen,stehen,Jazz
+Klarinette|blasen,Holz,schwarz,Klappen,Rohrblatt
+Querflöte|blasen,seitlich,silbern,Orchester,Klappen
+Blockflöte|Grundschule,blasen,Löcher,Holz,piepsen
+Posaune|Zug,blasen,Blech,schieben,lang
+Tuba|groß,tief,Blech,blasen,Blaskapelle
+Horn|blasen,Blech,rund,Jagd,Tier
+Dudelsack|Schottland,blasen,Sack,Pfeifen,laut
+Xylophon|Stäbe,schlagen,Holz,Schlägel,Töne
+Glockenspiel|Metall,Stäbe,hell,schlagen,Schlägel
+Tamburin|Schellen,schütteln,rund,schlagen,Hand
+Rassel|schütteln,Baby,Körner,Geräusch,Rhythmus
+Kastagnetten|Spanien,klappern,Hand,Flamenco,Holz
+Bongos|Trommeln,Hände,zwei,klein,Kuba
+Gong|schlagen,Metall,rund,laut,Scheibe
+Pauke|groß,Kessel,schlagen,Orchester,Donner
+Becken|Schlagzeug,Metall,scheppern,zwei,Schwimmbad
+Verstärker|laut,Gitarre,Box,Strom,Kabel
+Mischpult|Regler,Ton,DJ,Knöpfe,Studio
+Tonstudio|aufnehmen,Mikrofon,Lied,Kabine,Regler
+Plattenspieler|Nadel,drehen,Vinyl,Teller,knistern
+Stimmgabel|Ton,Metall,Kammerton,schlagen,stimmen|jye
+Metronom|Takt,ticken,Tempo,üben,Pendel|jye
+Notenständer|Blätter,Musik,stehen,klappen,Orchester
+Taktstock|Dirigent,Stab,Orchester,schwingen,Hand
+Stimme|singen,sprechen,Hals,laut,Töne
+Sopran|hoch,Stimme,Sängerin,Oper,Chor|jye
+Tenor|Stimme,Sänger,hoch,Oper,Arie|jye
+Duett|zwei,singen,zusammen,Lied,Paar
+Solo|allein,spielen,Gitarre,Konzert,einzeln
+Boygroup|Jungs,singen,tanzen,Fans,kreischen|jye
+Girlgroup|Mädchen,singen,tanzen,Fans,Pop|jye
+Vorband|zuerst,Konzert,unbekannt,warten,Aufwärmen|jye
+Straßenmusik|Fußgängerzone,Hut,Münzen,Gitarre,draußen
+Kinderlied|singen,Kindergarten,einfach,Entchen,Melodie
+Volkslied|alt,singen,Tradition,deutsch,bekannt|jye
+Kanon|singen,nacheinander,Gruppen,Bruder Jakob,versetzt
+Jazz|Saxophon,Improvisation,New Orleans,Swing,Trompete|jye
+Blues|traurig,Gitarre,Amerika,Musik,Mundharmonika|ye
+Reggae|Jamaika,Bob Marley,entspannt,Rhythmus,Insel|jye
+Techno|elektronisch,Bass,Club,schnell,tanzen|jye
+Heavy Metal|laut,Gitarren,schwarz,hart,Haare|jye
+Punk|Frisur,laut,Gitarre,rebellisch,Nieten|jye
+Popmusik|Radio,Charts,eingängig,Stars,tanzen
+Country|Cowboy,Amerika,Gitarre,Nashville,Hut|jye
+Marschmusik|Kapelle,Blech,Takt,Parade,laufen|ye
+Blaskapelle|Trompeten,Tracht,Fest,Marsch,Bayern
+Walzer|tanzen,Wien,Dreivierteltakt,drehen,Paar
+Tango|tanzen,Argentinien,Paar,Rose,leidenschaftlich|jye
+Salsa|tanzen,Kuba,Hüften,Paar,Soße|jye
+Polonaise|Schlange,Schultern,Party,laufen,Karneval
+Luftgitarre|unsichtbar,spielen,Rock,tun,Hände
+Mitsingen|Lied,Text,laut,Konzert,Refrain
+Summen|Melodie,Lippen,leise,Biene,Lied
+Pfeifen|Lippen,Ton,Luft,Melodie,Schiedsrichter
+Konzertkarte|Eintritt,teuer,kaufen,Band,ausverkauft
+Stehplatz|Konzert,Stadion,billiger,sitzen,Menge
+Fanartikel|Trikot,Schal,kaufen,Band,Shirt
+Autogrammstunde|Star,unterschreiben,Schlange,Fans,Foto
+Fanclub|Mitglieder,Star,Verein,begeistert,Treffen
+Idol|Vorbild,Star,bewundern,Poster,Fan
+Poster|Wand,Bild,Star,Zimmer,aufhängen
+Puppentheater|Kasperle,Figuren,Bühne,Kinder,Hand
+Marionette|Fäden,Puppe,Holz,bewegen,Theater
+Zaubershow|Tricks,Kaninchen,Hut,Bühne,Staunen
+Comedy|lustig,Bühne,Witze,lachen,Mikrofon
+Kabarett|Politik,Bühne,Satire,lachen,Kleinkunst|ye
+Pantomime|stumm,Bewegung,Gesicht,weiß,Wand
+Souffleur|flüstern,Text,Theater,vergessen,Kasten|ye
+Lampenfieber|aufgeregt,Bühne,Auftritt,Angst,nervös
+Generalprobe|letzte,Übung,Aufführung,Theater,vorher
+Casting|Auswahl,vorsingen,Jury,Rolle,Bewerber|jye
