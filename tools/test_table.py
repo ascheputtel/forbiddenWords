@@ -15,8 +15,13 @@ from playwright.async_api import async_playwright
 
 PAGE = pathlib.Path(__file__).resolve().parent.parent.joinpath('ios/VerboteneWoerter/Web/game.html').as_uri()
 SHOTS = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
-FAKE = ("try{localStorage.setItem('forbiddenWords.intro','true')}catch(e){}window.__out=[];window.__sfx=[];window.webkit={messageHandlers:{game:{postMessage:function(m){"
-        "if(m.cmd==='sfx')window.__sfx.push(m.name);window.__out.push(JSON.parse(JSON.stringify(m)))}}}};")
+# The app as the page sees it. The store says "owned" unless a test sets window.__locked first.
+FAKE = ("try{localStorage.setItem('forbiddenWords.intro','true');"
+        "if(!window.__locked)localStorage.setItem('forbiddenWords.premium','true')}catch(e){}"
+        "window.__out=[];window.__sfx=[];window.webkit={messageHandlers:{game:{postMessage:function(m){"
+        "if(m.cmd==='sfx')window.__sfx.push(m.name);window.__out.push(JSON.parse(JSON.stringify(m)));"
+        "if(m.cmd==='storeInfo')setTimeout(function(){window.NativeBridge&&window.NativeBridge.onStore("
+        "{owned:!window.__locked,price:'6,99\u00a0€',ready:true})},0)}}}};")
 failed = []
 
 
@@ -460,10 +465,72 @@ async def main():
         await other.goto(PAGE)
         check('an unknown language falls back to English', 'Start game' in await text(other, '#btn-start'))
 
+        # --- free and premium: one theme is free, a purchase in the app opens the others
+        ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, locale='de-DE')
+        free = await ctx.new_page()
+        free.on('pageerror', lambda e: errors.append(str(e)))
+        await free.add_init_script("window.__locked = true;")
+        await free.add_init_script(FAKE)
+        await free.goto(PAGE)
+        await free.wait_for_timeout(150)
+        counts = await free.evaluate("""() => { const L = GameLogic, ok = c => L.suits(c, ['j','y','e']);
+            return {free: L.CARDS.de.filter(c => c.c === 'a' && ok(c)).length, all: L.CARDS.de.filter(ok).length,
+                    terms: L.CARDS.de.filter(c => c.c === 'a').map(c => c.t)}; }""")
+
+        async def pool():
+            return Text(await free.text_content('#pool-count'))
+
+        async def to_app():
+            return await free.evaluate("window.__out.map(m => m.cmd)")
+
+        check('without the purchase one theme is in play', '1 von 8' in await text(free, '#val-themes'), await text(free, '#val-themes'))
+        await free.click('#tile-themes')
+        check('only the cards of the free theme count', 'Im Spiel: %d Karten' % counts['free'] in await pool(), await pool())
+        check('seven themes are locked, the free one is fixed',
+              await free.locator('#cats button.locked').count() == 7 and await free.locator('#cats .lock').count() == 7
+              and await free.is_disabled('#cat-a') and await free.is_checked('#cat-a') and await free.is_visible('#btn-unlock'))
+        if SHOTS:
+            await free.screenshot(path=str(SHOTS / 'themes-locked.png'))
+        await free.click('#cat-f')
+        check('a locked theme opens the offer with the price of the store',
+              await free.is_visible('#info') and '6,99' in await text(free, '#shop-buy') and await free.locator('#info-box .perks li').count() == 7,
+              await text(free, '#info-box'))
+        if SHOTS:
+            await free.screenshot(path=str(SHOTS / 'shop.png'))
+        await free.click('#shop-later')
+        check('the offer can be put off', await free.is_hidden('#info'))
+        await free.click('#btn-unlock')
+        await free.click('#shop-buy')
+        check('buying is the business of the app', 'storeBuy' in await to_app() and await free.is_disabled('#shop-buy'), await to_app())
+        await free.evaluate("window.NativeBridge.onStoreProblem('pending')")
+        check('a purchase that waits for approval says so', 'Bestätigung' in await text(free, '#shop-note') and await free.is_enabled('#shop-buy'))
+        await free.click('#shop-restore')
+        await free.evaluate("window.NativeBridge.onStoreProblem('nothing')")
+        check('restoring without a purchase says so', 'storeRestore' in await to_app() and 'Kein früherer Kauf' in await text(free, '#shop-note'))
+        await free.click('#shop-buy')
+        await free.evaluate("window.NativeBridge.onStoreProblem('cancelled')")
+        check('a cancelled purchase needs no words', await free.locator('#shop-note').count() == 0 and await free.is_enabled('#shop-buy'))
+        await free.click('#shop-buy')
+        await free.evaluate("window.NativeBridge.onStore({owned:true, price:'6,99 €', ready:true})")
+        check('after the purchase every theme is open',
+              await free.is_hidden('#info') and await free.locator('#cats button.locked').count() == 0 and await free.is_hidden('#btn-unlock')
+              and 'Im Spiel: %d Karten' % counts['all'] in await pool(), await pool())
+        await free.reload()
+        await free.wait_for_timeout(150)
+        check('the app has the last word: without the purchase the themes lock again', '1 von 8' in await text(free, '#val-themes'))
+        await free.click('#btn-start')
+        await free.click('#btn-go')
+        drawn = []
+        for _ in range(4):
+            drawn.append(str(await free.text_content('#target')))
+            await free.click('#btn-ok')
+        check('a free game draws from the free theme only', all(term in counts['terms'] for term in drawn), drawn)
+
         # --- the app is never asked for the microphone
         await relay.pump()
-        sent = relay.commands | set(await solo.evaluate("window.__out.map(m => m.cmd)"))
-        check('only sound and connection commands go to the app', sent <= {'sfx', 'peerStart', 'peerStop', 'peerSend'} and 'sfx' in sent, sent)
+        sent = relay.commands | set(await solo.evaluate("window.__out.map(m => m.cmd)")) | set(await to_app())
+        check('only sound, connection and store commands go to the app',
+              sent <= {'sfx', 'peerStart', 'peerStop', 'peerSend', 'storeInfo', 'storeBuy', 'storeRestore'} and 'sfx' in sent, sent)
 
         check('no script errors', not errors, errors)
         await browser.close()

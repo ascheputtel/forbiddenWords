@@ -33,6 +33,14 @@ Beim ersten Start zeigt die App, worum es geht: eine Beispielkarte ("Pizza") mit
 
 Jedes Thema hat in der Themenauswahl eine kleine Strichzeichnung. Die Pfade stehen in `ICONS` in `src/game.html`, gezeichnet auf 24 × 24.
 
+## Gratis und Premium
+
+Das Thema "Alltag & Wissen" ist gratis. Die sieben anderen Themen öffnet ein einmaliger In-App-Kauf (kein Abo, keine Werbung). Gesperrte Themen stehen mit Schloss in der Themenauswahl; ein Tipp darauf zeigt das Angebot mit dem Preis aus dem Store und "Kauf wiederherstellen".
+
+Welche Themen gratis sind, steht in `FREE_CATS` in `src/game.html`. Den Kauf erledigt `Store.swift` (StoreKit 2) mit dem Produkt `de.foxley.verbotenewoerter.premium` (Typ "Non-Consumable"). Den Preis legt App Store Connect fest, nicht der Code. Die Seite fragt bei jedem Start über `storeInfo`, was gekauft ist; die Antwort der App gilt, der lokale Merker `forbiddenWords.premium` überbrückt nur die ersten Millisekunden. Außerhalb der iOS-App (Web-Seite, Vorschau) gibt es keinen Store, dort ist nichts gesperrt.
+
+Zum Testen ohne App Store Connect: in Xcode eine StoreKit-Konfigurationsdatei anlegen (File > New > File > StoreKit Configuration File), darin ein Non-Consumable mit der Produkt-ID oben, und sie im Schema unter Run > Options > StoreKit Configuration auswählen.
+
 ## Sprachen
 
 Die App startet in der Sprache des Geräts, sonst auf Englisch. In den Einstellungen lässt sie sich umstellen. Mit der Sprache wechseln Texte, Themen, Teamnamen und Karten. Ein Tischgerät zeigt die Sprache des Spielgeräts.
@@ -59,9 +67,9 @@ Die Spielernamen bleiben auf dem Gerät gespeichert und gehen sonst nur über di
 
 ## iOS-App
 
-Am Mac `ios/VerboteneWoerter.xcodeproj` in Xcode öffnen, unter "Signing & Capabilities" das Team wählen, iPhone anschließen und starten. Die App braucht weder Mikrofon noch Internet. Nur für ein Tischgerät fragt sie nach dem Zugriff auf das lokale Netzwerk.
+Am Mac `ios/VerboteneWoerter.xcodeproj` in Xcode öffnen, unter "Signing & Capabilities" das Team wählen, iPhone anschließen und starten. Die App braucht weder Mikrofon noch Internet (nur der Kauf und das Wiederherstellen brauchen den App Store). Nur für ein Tischgerät fragt sie nach dem Zugriff auf das lokale Netzwerk.
 
-Die App zeigt das Spiel in einer Web-Ansicht (`GameView.swift`). Töne und Vibration sind nativ (`SoundBox.swift`) und auch bei stummgeschaltetem iPhone zu hören. Die Verbindung zu einem zweiten Gerät liegt in `PeerLink.swift`. Die fünf Sprachen sind in `Info.plist` eingetragen (`CFBundleLocalizations`).
+Die App zeigt das Spiel in einer Web-Ansicht (`GameView.swift`). Töne und Vibration sind nativ (`SoundBox.swift`) und auch bei stummgeschaltetem iPhone zu hören. Die Verbindung zu einem zweiten Gerät liegt in `PeerLink.swift`, der Kauf in `Store.swift`. Die fünf Sprachen sind in `Info.plist` eingetragen (`CFBundleLocalizations`).
 
 ## Tischgerät
 

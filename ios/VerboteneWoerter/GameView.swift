@@ -2,8 +2,8 @@ import SwiftUI
 import UIKit
 import WebKit
 
-/// Shows the bundled game (Web/game.html) and connects it to the native sounds
-/// and the link to a second device.
+/// Shows the bundled game (Web/game.html) and connects it to the native sounds,
+/// the link to a second device and the store.
 struct GameView: UIViewRepresentable {
     func makeCoordinator() -> GameCoordinator {
         GameCoordinator()
@@ -37,11 +37,13 @@ struct GameView: UIViewRepresentable {
 
 /// Receives messages from the page and reports back through window.NativeBridge.
 ///
-/// Commands: "sfx" (sound), "peerStart", "peerStop", "peerSend" (second device).
+/// Commands: "sfx" (sound), "peerStart", "peerStop", "peerSend" (second device),
+/// "storeInfo", "storeBuy", "storeRestore" (the purchase that opens all themes).
 final class GameCoordinator: NSObject, WKScriptMessageHandler {
     private weak var web: WKWebView?
     private let sounds = SoundBox()
     private let peers = PeerLink()
+    private let store = Store()
 
     func attach(to web: WKWebView) {
         self.web = web
@@ -55,6 +57,13 @@ final class GameCoordinator: NSObject, WKScriptMessageHandler {
         }
         peers.onProblem = { [weak self] note in
             self?.callPage("onPeerProblem", [note])
+        }
+
+        store.onChange = { [weak self] owned, price, ready in
+            self?.callPage("onStore", [["owned": owned, "price": price, "ready": ready]])
+        }
+        store.onProblem = { [weak self] code in
+            self?.callPage("onStoreProblem", [code])
         }
 
         NotificationCenter.default.addObserver(
@@ -83,6 +92,12 @@ final class GameCoordinator: NSObject, WKScriptMessageHandler {
             if let data = body["data"] {
                 peers.send(data, reliable: body["reliable"] as? Bool ?? true)
             }
+        case "storeInfo":
+            store.info()
+        case "storeBuy":
+            store.buy()
+        case "storeRestore":
+            store.restore()
         default:
             break
         }

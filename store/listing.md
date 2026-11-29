@@ -94,7 +94,15 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 ## Angaben, die App Store Connect abfragt
 
 - **Kategorie:** Spiele, Unterkategorien Wort und Familie.
-- **Datenschutz ("App Privacy"):** Die App erhebt keine Daten. Sie hat kein Konto, kein Tracking, keine Werbung und keine Netzwerkzugriffe außer der direkten Verbindung zum Tischgerät. Spielernamen bleiben auf dem Gerät.
+- **Preis:** Die App ist gratis. Das Thema "Alltag & Wissen" ist frei, alle anderen Themen öffnet ein einmaliger In-App-Kauf.
+- **In-App-Kauf:** Typ "Non-Consumable", Produkt-ID `de.foxley.verbotenewoerter.premium`, Preis 6,99 € (die Preise der anderen Länder schlägt App Store Connect vor). Der Kauf wird zusammen mit der App-Version zur Prüfung eingereicht und braucht ein Bildschirmfoto des Angebots. Voraussetzung ist der unterschriebene Vertrag für kostenpflichtige Apps mit Bank- und Steuerangaben.
+- **Anzeigename und Beschreibung des Kaufs:**
+  - Deutsch: "Alle Themen" · "Schaltet alle acht Themen frei. Einmal zahlen."
+  - English: "All themes" · "Unlocks all eight themes. Pay once."
+  - Français: "Tous les thèmes" · "Débloque les huit thèmes. Un seul paiement."
+  - Español: "Todos los temas" · "Desbloquea los ocho temas. Un solo pago."
+  - Italiano: "Tutti i temi" · "Sblocca tutti gli otto temi. Paghi una volta."
+- **Datenschutz ("App Privacy"):** Die App erhebt keine Daten. Sie hat kein Konto, kein Tracking, keine Werbung und keine Netzwerkzugriffe außer der direkten Verbindung zum Tischgerät und dem Kauf über Apples App Store. Spielernamen bleiben auf dem Gerät.
 - **Datenschutzerklärung:** Apple verlangt eine öffentlich erreichbare Adresse. Die Seite fehlt noch.
 - **Support-Adresse:** Pflichtfeld, fehlt noch.
 - **Verschlüsselung (Exportangabe):** Die App nutzt nur die Verschlüsselung des Betriebssystems (MultipeerConnectivity). Die Antwort auf Apples Frage dazu ist deine Entscheidung.
@@ -109,3 +117,5 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 3. Karten der vier neuen Sprachen von Muttersprachlern gegenlesen lassen.
 4. Datenschutzerklärung und Support-Seite veröffentlichen.
 5. Bundle-ID und App-Name in Xcode und App Store Connect angleichen.
+6. In-App-Kauf in App Store Connect anlegen und auf einem Gerät mit einem Sandbox-Konto testen: kaufen, abbrechen, wiederherstellen, erstatten.
+7. Die Store-Beschreibungen nennen noch nicht, dass ein Thema gratis ist und die anderen einen Kauf brauchen. Das gehört vor der Einreichung hinein.

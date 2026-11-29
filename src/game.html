@@ -110,6 +110,13 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .cats svg{width:26px;height:26px;margin-bottom:4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* first start: what the game is, then the rules */
 .sheetbox .card{flex:none;margin:6px 4px 12px}
+/* free and premium: a locked theme, and the offer that opens all of them */
+.cats button{position:relative;display:block;width:100%;border:0;padding:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.cats .lock{position:absolute;right:12px;top:10px;width:20px;height:20px;margin:0}
+.btn.sun{background:var(--sun);color:var(--dark);border-radius:999px;min-height:62px}
+.perks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.perks li{display:flex;align-items:center;gap:8px;background:var(--tile);border-radius:14px;padding:8px 12px;font-weight:600;font-size:.95rem;line-height:1.15}
+.perks svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .quote{background:var(--tile);border-radius:18px;padding:12px 16px;font-style:italic}
 .rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:rule}
 .rules li{counter-increment:rule;display:flex;gap:12px;align-items:baseline;background:var(--tile);border-radius:18px;padding:12px 16px;font-size:1.05rem}
@@ -277,6 +284,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       <h2 data-t="themes"></h2>
       <div class="cats" id="cats"></div>
       <p class="hint" id="pool-count" aria-live="polite"></p>
+      <button class="btn sun" id="btn-unlock" type="button" data-t="unlock" hidden></button>
     </div>
     <div class="group" data-sheet="more">
       <h2 data-t="lang"></h2>
@@ -3416,7 +3424,7 @@ var GameText = {
     start:'Spiel starten', need_age:'Mindestens eine Altersgruppe wählen', need_cat:'Mindestens ein Thema wählen', no_cards:'Keine Karten für diese Auswahl',
     round:'Runde {n} von {of}', explains:'{name} erklärt', explains_team:'{name} erklärt · {team}',
     hand_named:'Gib {name} das Handy.', hand_any:'Gib das Handy der Person, die erklärt.', hand_rule:'Das eigene Team darf nicht aufs Display schauen.',
-    go:'Los, {n} Sekunden', quit:'Spiel beenden', pause:'Pause', forbidden:'Nicht sagen', term:'Begriff', tile_time:'Zeit', val_secs:'{n} Sekunden', tile_rounds:'Teams & Runden', val_rounds:'{t} Teams · {r} Runden', from_age:'ab {n} Jahren', all_themes:'alle {n}', some_themes:'{n} von {of}', more:'Sprache, Tischgerät und mehr', done:'Fertig', rules:'Spielregeln', intro_title:'So geht’s', intro_text:'Erklär deinem Team den Begriff oben. Die Wörter darunter darfst du dabei nicht sagen.', intro_example:'„Rund, heiß, und man bestellt es abends aufs Sofa.“', intro_next:'Weiter', intro_start:'Los geht’s', rule_1:'Ein Handy geht reihum. Wer dran ist, erklärt dem eigenen Team den Begriff auf der Karte.', rule_2:'Die verbotenen Wörter auf der Karte dürfen dabei nicht fallen, auch nicht in Teilen.', rule_3:'Errät das Team den Begriff, gibt es einen Punkt und die nächste Karte.', rule_4:'Fällt ein verbotenes Wort, kostet das einen Punkt. Das andere Team passt auf.', rule_5:'Drei Karten je Runde darfst du überspringen. Das kostet nichts.', rule_6:'Nach der letzten Runde gewinnt das Team mit den meisten Punkten.', team_label:'Team {n}', btn_skip:'Weiter', skips_left:'noch {n}', btn_foul:'Verboten!', btn_ok:'Richtig',
+    go:'Los, {n} Sekunden', quit:'Spiel beenden', pause:'Pause', forbidden:'Nicht sagen', term:'Begriff', tile_time:'Zeit', val_secs:'{n} Sekunden', tile_rounds:'Teams & Runden', val_rounds:'{t} Teams · {r} Runden', from_age:'ab {n} Jahren', all_themes:'alle {n}', some_themes:'{n} von {of}', more:'Sprache, Tischgerät und mehr', done:'Fertig', unlock:'Alle Themen freischalten', locked:'{name}, gesperrt', shop_title:'Alle Themen', shop_text:'{themes} weitere Themen mit {cards}. Einmal zahlen, kein Abo, keine Werbung.', shop_buy:'Freischalten für {price}', shop_loading:'Store wird geladen …', shop_restore:'Kauf wiederherstellen', shop_later:'Später', shop_pending:'Der Kauf wartet noch auf eine Bestätigung.', shop_failed:'Der Kauf hat nicht geklappt. Versuch es später noch einmal.', shop_nothing:'Kein früherer Kauf gefunden.', shop_offline:'Der Store ist gerade nicht erreichbar.', rules:'Spielregeln', intro_title:'So geht’s', intro_text:'Erklär deinem Team den Begriff oben. Die Wörter darunter darfst du dabei nicht sagen.', intro_example:'„Rund, heiß, und man bestellt es abends aufs Sofa.“', intro_next:'Weiter', intro_start:'Los geht’s', rule_1:'Ein Handy geht reihum. Wer dran ist, erklärt dem eigenen Team den Begriff auf der Karte.', rule_2:'Die verbotenen Wörter auf der Karte dürfen dabei nicht fallen, auch nicht in Teilen.', rule_3:'Errät das Team den Begriff, gibt es einen Punkt und die nächste Karte.', rule_4:'Fällt ein verbotenes Wort, kostet das einen Punkt. Das andere Team passt auf.', rule_5:'Drei Karten je Runde darfst du überspringen. Das kostet nichts.', rule_6:'Nach der letzten Runde gewinnt das Team mit den meisten Punkten.', team_label:'Team {n}', btn_skip:'Weiter', skips_left:'noch {n}', btn_foul:'Verboten!', btn_ok:'Richtig',
     time_up:'Zeit um', time_up_who:'Zeit um · {name} hat erklärt', none_done:'Keine Karte geschafft.',
     res_ok:'erraten', res_skip:'übersprungen', res_foul:'Verstoß',
     sum_hint:'Stimmt etwas nicht? Tippe auf eine Karte, um die Wertung zu ändern.', next:'Weiter: {who}', to_result:'Zum Ergebnis',
@@ -3461,7 +3469,7 @@ var GameText = {
     start:'Start game', need_age:'Choose at least one age group', need_cat:'Choose at least one theme', no_cards:'No cards for this choice',
     round:'Round {n} of {of}', explains:'{name} explains', explains_team:'{name} explains · {team}',
     hand_named:'Hand the phone to {name}.', hand_any:'Hand the phone to the person who explains.', hand_rule:'Their own team must not look at the screen.',
-    go:'Go, {n} seconds', quit:'End game', pause:'Pause', forbidden:'Don’t say', term:'Word', tile_time:'Time', val_secs:'{n} seconds', tile_rounds:'Teams & rounds', val_rounds:'{t} teams · {r} rounds', from_age:'from age {n}', all_themes:'all {n}', some_themes:'{n} of {of}', more:'Language, table device and more', done:'Done', rules:'Rules', intro_title:'How it works', intro_text:'Explain the word at the top to your team. You must not say the words below it.', intro_example:'“Round, hot, and you order it to the sofa.”', intro_next:'Next', intro_start:'Let’s go', rule_1:'One phone goes round. Whoever holds it explains the word on the card to their own team.', rule_2:'The forbidden words on the card must not be said, not even parts of them.', rule_3:'If the team guesses the word, it scores a point and the next card comes.', rule_4:'A forbidden word costs a point. The other team keeps watch.', rule_5:'You may skip three cards per turn. That costs nothing.', rule_6:'After the last round the team with the most points wins.', team_label:'Team {n}', btn_skip:'Skip', skips_left:'{n} left', btn_foul:'Foul!', btn_ok:'Correct',
+    go:'Go, {n} seconds', quit:'End game', pause:'Pause', forbidden:'Don’t say', term:'Word', tile_time:'Time', val_secs:'{n} seconds', tile_rounds:'Teams & rounds', val_rounds:'{t} teams · {r} rounds', from_age:'from age {n}', all_themes:'all {n}', some_themes:'{n} of {of}', more:'Language, table device and more', done:'Done', unlock:'Unlock all themes', locked:'{name}, locked', shop_title:'All themes', shop_text:'{themes} more themes with {cards}. Pay once, no subscription, no ads.', shop_buy:'Unlock for {price}', shop_loading:'Loading the store …', shop_restore:'Restore purchase', shop_later:'Later', shop_pending:'The purchase is waiting for approval.', shop_failed:'The purchase did not work. Please try again later.', shop_nothing:'No earlier purchase found.', shop_offline:'The store cannot be reached right now.', rules:'Rules', intro_title:'How it works', intro_text:'Explain the word at the top to your team. You must not say the words below it.', intro_example:'“Round, hot, and you order it to the sofa.”', intro_next:'Next', intro_start:'Let’s go', rule_1:'One phone goes round. Whoever holds it explains the word on the card to their own team.', rule_2:'The forbidden words on the card must not be said, not even parts of them.', rule_3:'If the team guesses the word, it scores a point and the next card comes.', rule_4:'A forbidden word costs a point. The other team keeps watch.', rule_5:'You may skip three cards per turn. That costs nothing.', rule_6:'After the last round the team with the most points wins.', team_label:'Team {n}', btn_skip:'Skip', skips_left:'{n} left', btn_foul:'Foul!', btn_ok:'Correct',
     time_up:'Time is up', time_up_who:'Time is up · {name} explained', none_done:'No card done.',
     res_ok:'guessed', res_skip:'skipped', res_foul:'foul',
     sum_hint:'Something wrong? Tap a card to change how it counts.', next:'Next: {who}', to_result:'To the result',
@@ -3506,7 +3514,7 @@ var GameText = {
     start:'Lancer la partie', need_age:'Choisis au moins une tranche d’âge', need_cat:'Choisis au moins un thème', no_cards:'Aucune carte pour ce choix',
     round:'Manche {n} sur {of}', explains:'{name} explique', explains_team:'{name} explique · {team}',
     hand_named:'Donne le téléphone à {name}.', hand_any:'Donne le téléphone à la personne qui explique.', hand_rule:'Son équipe ne doit pas regarder l’écran.',
-    go:'C’est parti, {n} secondes', quit:'Terminer la partie', pause:'Pause', forbidden:'À ne pas dire', term:'Mot', tile_time:'Temps', val_secs:'{n} secondes', tile_rounds:'Équipes et manches', val_rounds:'{t} équipes · {r} manches', from_age:'dès {n} ans', all_themes:'les {n}', some_themes:'{n} sur {of}', more:'Langue, appareil de table et plus', done:'OK', rules:'Règles du jeu', intro_title:'Comment ça marche', intro_text:'Fais deviner le mot du haut à ton équipe. Tu ne dois pas dire les mots en dessous.', intro_example:'« Ronde, chaude, et on la commande sur le canapé. »', intro_next:'Suivant', intro_start:'C’est parti', rule_1:'Un téléphone passe de main en main. Celui qui le tient fait deviner le mot de la carte à son équipe.', rule_2:'Les mots interdits de la carte ne doivent pas être prononcés, même en partie.', rule_3:'Si l’équipe trouve le mot, elle marque un point et passe à la carte suivante.', rule_4:'Un mot interdit coûte un point. L’autre équipe surveille.', rule_5:'Tu peux passer trois cartes par manche. Cela ne coûte rien.', rule_6:'Après la dernière manche, l’équipe qui a le plus de points gagne.', team_label:'Équipe {n}', btn_skip:'Passer', skips_left:'encore {n}', btn_foul:'Faute !', btn_ok:'Trouvé',
+    go:'C’est parti, {n} secondes', quit:'Terminer la partie', pause:'Pause', forbidden:'À ne pas dire', term:'Mot', tile_time:'Temps', val_secs:'{n} secondes', tile_rounds:'Équipes et manches', val_rounds:'{t} équipes · {r} manches', from_age:'dès {n} ans', all_themes:'les {n}', some_themes:'{n} sur {of}', more:'Langue, appareil de table et plus', done:'OK', unlock:'Débloquer tous les thèmes', locked:'{name}, verrouillé', shop_title:'Tous les thèmes', shop_text:'{themes} thèmes de plus avec {cards}. Un seul paiement, sans abonnement, sans publicité.', shop_buy:'Débloquer pour {price}', shop_loading:'Chargement de la boutique …', shop_restore:'Restaurer l’achat', shop_later:'Plus tard', shop_pending:'L’achat attend encore une validation.', shop_failed:'L’achat n’a pas abouti. Réessaie plus tard.', shop_nothing:'Aucun achat antérieur trouvé.', shop_offline:'La boutique est injoignable pour le moment.', rules:'Règles du jeu', intro_title:'Comment ça marche', intro_text:'Fais deviner le mot du haut à ton équipe. Tu ne dois pas dire les mots en dessous.', intro_example:'« Ronde, chaude, et on la commande sur le canapé. »', intro_next:'Suivant', intro_start:'C’est parti', rule_1:'Un téléphone passe de main en main. Celui qui le tient fait deviner le mot de la carte à son équipe.', rule_2:'Les mots interdits de la carte ne doivent pas être prononcés, même en partie.', rule_3:'Si l’équipe trouve le mot, elle marque un point et passe à la carte suivante.', rule_4:'Un mot interdit coûte un point. L’autre équipe surveille.', rule_5:'Tu peux passer trois cartes par manche. Cela ne coûte rien.', rule_6:'Après la dernière manche, l’équipe qui a le plus de points gagne.', team_label:'Équipe {n}', btn_skip:'Passer', skips_left:'encore {n}', btn_foul:'Faute !', btn_ok:'Trouvé',
     time_up:'Temps écoulé', time_up_who:'Temps écoulé · {name} a expliqué', none_done:'Aucune carte réussie.',
     res_ok:'trouvé', res_skip:'passé', res_foul:'faute',
     sum_hint:'Une erreur ? Touche une carte pour changer son résultat.', next:'Suite : {who}', to_result:'Voir le résultat',
@@ -3551,7 +3559,7 @@ var GameText = {
     start:'Empezar partida', need_age:'Elige al menos un grupo de edad', need_cat:'Elige al menos un tema', no_cards:'No hay cartas para esta selección',
     round:'Ronda {n} de {of}', explains:'{name} explica', explains_team:'{name} explica · {team}',
     hand_named:'Dale el móvil a {name}.', hand_any:'Dale el móvil a quien explica.', hand_rule:'Su equipo no puede mirar la pantalla.',
-    go:'Vamos, {n} segundos', quit:'Terminar partida', pause:'Pausa', forbidden:'No digas', term:'Palabra', tile_time:'Tiempo', val_secs:'{n} segundos', tile_rounds:'Equipos y rondas', val_rounds:'{t} equipos · {r} rondas', from_age:'desde {n} años', all_themes:'los {n}', some_themes:'{n} de {of}', more:'Idioma, dispositivo de mesa y más', done:'Listo', rules:'Reglas', intro_title:'Así se juega', intro_text:'Explica a tu equipo la palabra de arriba. No puedes decir las palabras de debajo.', intro_example:'«Redonda, caliente, y la pides desde el sofá.»', intro_next:'Siguiente', intro_start:'¡Vamos!', rule_1:'Un móvil pasa de mano en mano. Quien lo tiene explica a su equipo la palabra de la carta.', rule_2:'Las palabras prohibidas de la carta no se pueden decir, ni siquiera en parte.', rule_3:'Si el equipo acierta la palabra, gana un punto y sale la carta siguiente.', rule_4:'Una palabra prohibida cuesta un punto. El otro equipo vigila.', rule_5:'Puedes pasar tres cartas por turno. No cuesta nada.', rule_6:'Tras la última ronda gana el equipo con más puntos.', team_label:'Equipo {n}', btn_skip:'Pasar', skips_left:'quedan {n}', btn_foul:'¡Falta!', btn_ok:'Acierto',
+    go:'Vamos, {n} segundos', quit:'Terminar partida', pause:'Pausa', forbidden:'No digas', term:'Palabra', tile_time:'Tiempo', val_secs:'{n} segundos', tile_rounds:'Equipos y rondas', val_rounds:'{t} equipos · {r} rondas', from_age:'desde {n} años', all_themes:'los {n}', some_themes:'{n} de {of}', more:'Idioma, dispositivo de mesa y más', done:'Listo', unlock:'Desbloquear todos los temas', locked:'{name}, bloqueado', shop_title:'Todos los temas', shop_text:'{themes} temas más con {cards}. Un solo pago, sin suscripción, sin anuncios.', shop_buy:'Desbloquear por {price}', shop_loading:'Cargando la tienda …', shop_restore:'Restaurar compra', shop_later:'Más tarde', shop_pending:'La compra está pendiente de aprobación.', shop_failed:'La compra no ha funcionado. Inténtalo más tarde.', shop_nothing:'No se ha encontrado ninguna compra anterior.', shop_offline:'No se puede acceder a la tienda ahora mismo.', rules:'Reglas', intro_title:'Así se juega', intro_text:'Explica a tu equipo la palabra de arriba. No puedes decir las palabras de debajo.', intro_example:'«Redonda, caliente, y la pides desde el sofá.»', intro_next:'Siguiente', intro_start:'¡Vamos!', rule_1:'Un móvil pasa de mano en mano. Quien lo tiene explica a su equipo la palabra de la carta.', rule_2:'Las palabras prohibidas de la carta no se pueden decir, ni siquiera en parte.', rule_3:'Si el equipo acierta la palabra, gana un punto y sale la carta siguiente.', rule_4:'Una palabra prohibida cuesta un punto. El otro equipo vigila.', rule_5:'Puedes pasar tres cartas por turno. No cuesta nada.', rule_6:'Tras la última ronda gana el equipo con más puntos.', team_label:'Equipo {n}', btn_skip:'Pasar', skips_left:'quedan {n}', btn_foul:'¡Falta!', btn_ok:'Acierto',
     time_up:'Se acabó el tiempo', time_up_who:'Se acabó el tiempo · explicó {name}', none_done:'Ninguna carta conseguida.',
     res_ok:'acertada', res_skip:'pasada', res_foul:'falta',
     sum_hint:'¿Algo no cuadra? Toca una carta para cambiar su resultado.', next:'Sigue: {who}', to_result:'Ver el resultado',
@@ -3596,7 +3604,7 @@ var GameText = {
     start:'Inizia la partita', need_age:'Scegli almeno una fascia d’età', need_cat:'Scegli almeno un tema', no_cards:'Nessuna carta per questa scelta',
     round:'Giro {n} di {of}', explains:'{name} spiega', explains_team:'{name} spiega · {team}',
     hand_named:'Dai il telefono a {name}.', hand_any:'Dai il telefono a chi spiega.', hand_rule:'La sua squadra non deve guardare lo schermo.',
-    go:'Via, {n} secondi', quit:'Termina la partita', pause:'Pausa', forbidden:'Non dire', term:'Parola', tile_time:'Tempo', val_secs:'{n} secondi', tile_rounds:'Squadre e giri', val_rounds:'{t} squadre · {r} giri', from_age:'da {n} anni', all_themes:'tutti e {n}', some_themes:'{n} di {of}', more:'Lingua, dispositivo da tavolo e altro', done:'Fatto', rules:'Regole', intro_title:'Come si gioca', intro_text:'Fai indovinare alla tua squadra la parola in alto. Non puoi dire le parole sotto.', intro_example:'«Rotonda, calda, e la ordini dal divano.»', intro_next:'Avanti', intro_start:'Si parte', rule_1:'Un telefono passa di mano in mano. Chi lo tiene fa indovinare alla propria squadra la parola della carta.', rule_2:'Le parole proibite della carta non si possono dire, nemmeno in parte.', rule_3:'Se la squadra indovina la parola, prende un punto e arriva la carta successiva.', rule_4:'Una parola proibita costa un punto. L’altra squadra controlla.', rule_5:'Puoi saltare tre carte per turno. Non costa nulla.', rule_6:'Dopo l’ultimo giro vince la squadra con più punti.', team_label:'Squadra {n}', btn_skip:'Salta', skips_left:'ancora {n}', btn_foul:'Errore!', btn_ok:'Giusto',
+    go:'Via, {n} secondi', quit:'Termina la partita', pause:'Pausa', forbidden:'Non dire', term:'Parola', tile_time:'Tempo', val_secs:'{n} secondi', tile_rounds:'Squadre e giri', val_rounds:'{t} squadre · {r} giri', from_age:'da {n} anni', all_themes:'tutti e {n}', some_themes:'{n} di {of}', more:'Lingua, dispositivo da tavolo e altro', done:'Fatto', unlock:'Sblocca tutti i temi', locked:'{name}, bloccato', shop_title:'Tutti i temi', shop_text:'Altri {themes} temi con {cards}. Paghi una volta, niente abbonamento, niente pubblicità.', shop_buy:'Sblocca a {price}', shop_loading:'Carico il negozio …', shop_restore:'Ripristina l’acquisto', shop_later:'Più tardi', shop_pending:'L’acquisto è in attesa di approvazione.', shop_failed:'L’acquisto non è riuscito. Riprova più tardi.', shop_nothing:'Nessun acquisto precedente trovato.', shop_offline:'Il negozio non è raggiungibile in questo momento.', rules:'Regole', intro_title:'Come si gioca', intro_text:'Fai indovinare alla tua squadra la parola in alto. Non puoi dire le parole sotto.', intro_example:'«Rotonda, calda, e la ordini dal divano.»', intro_next:'Avanti', intro_start:'Si parte', rule_1:'Un telefono passa di mano in mano. Chi lo tiene fa indovinare alla propria squadra la parola della carta.', rule_2:'Le parole proibite della carta non si possono dire, nemmeno in parte.', rule_3:'Se la squadra indovina la parola, prende un punto e arriva la carta successiva.', rule_4:'Una parola proibita costa un punto. L’altra squadra controlla.', rule_5:'Puoi saltare tre carte per turno. Non costa nulla.', rule_6:'Dopo l’ultimo giro vince la squadra con più punti.', team_label:'Squadra {n}', btn_skip:'Salta', skips_left:'ancora {n}', btn_foul:'Errore!', btn_ok:'Giusto',
     time_up:'Tempo scaduto', time_up_who:'Tempo scaduto · ha spiegato {name}', none_done:'Nessuna carta riuscita.',
     res_ok:'indovinata', res_skip:'saltata', res_foul:'errore',
     sum_hint:'Qualcosa non torna? Tocca una carta per cambiare il risultato.', next:'Tocca a: {who}', to_result:'Vai al risultato',
@@ -3737,7 +3745,24 @@ if (bridge) window.NativeBridge = {
   onPeers: function(list){ link.peers = Array.isArray(list) ? list : []; if (link.peers.length) link.problem = ''; onPeersChanged(); },
   /* the app reports what failed ("advertise" or "browse"), the page says it in the player's language */
   onPeerProblem: function(what){ link.problem = what === 'browse' ? 'problem_browse' : 'problem_advertise'; renderTableBox(); renderTable(); },
-  onPeerMessage: function(id, msg){ if (msg && typeof msg === 'object') onPeerMessage(msg); }
+  onPeerMessage: function(id, msg){ if (msg && typeof msg === 'object') onPeerMessage(msg); },
+  /* the store: what is owned and what the purchase costs. What the app says here is the truth. */
+  onStore: function(info){
+    info = info && typeof info === 'object' ? info : {};
+    shop.owned = info.owned === true; shop.ready = info.ready === true; shop.price = String(info.price || '').slice(0, 20);
+    shop.busy = false; store.set('forbiddenWords.premium', shop.owned);
+    if (shop.open){
+      if (shop.owned){ closeShop(); sfx.ok(); }
+      else { if (!shop.ready && !shop.problem) shop.problem = 'shop_offline'; renderShop(); }
+    }
+    if (!isTable){ renderCats(); renderStart(); }
+  },
+  /* "cancelled" needs no words, the others get a sentence */
+  onStoreProblem: function(code){
+    var known = {pending:1, failed:1, nothing:1, offline:1};
+    shop.busy = false; shop.problem = known[code] ? 'shop_' + code : '';
+    if (shop.open) renderShop();
+  }
 };
 
 /* ---------- setup ---------- */
@@ -3871,6 +3896,42 @@ function renderNames(){
     })(n);
   }
 }
+/* ---------- free and premium: one theme is free, a one-time purchase in the app opens the others ---------- */
+var FREE_CATS = ['a'];
+var LOCK = 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3';
+/* `owned` is what the app said last; it asks the store again on every start */
+var shop = {owned:store.get('forbiddenWords.premium', false) === true, price:'', ready:false, busy:false, problem:'', open:false};
+/* outside the iOS app there is no store, so nothing is locked there */
+function unlocked(){ return !bridge || shop.owned; }
+function isFree(c){ return FREE_CATS.indexOf(c) >= 0; }
+function activeCats(){ return unlocked() ? cfg.cats : FREE_CATS.slice(); }
+function showShop(){
+  if (unlocked()) return;
+  shop.open = true; shop.problem = '';
+  if (!shop.ready) bridge.postMessage({cmd:'storeInfo'});
+  renderShop();
+  $('info').hidden = false; $('info').scrollTop = 0;
+}
+function closeShop(){ shop.open = false; shop.problem = ''; $('info').hidden = true; }
+function renderShop(){
+  var box = $('info-box'); box.textContent = '';
+  var paid = L.CATS.filter(function(c){ return !isFree(c); });
+  var count = cards().filter(function(k){ return !isFree(k.c); }).length;
+  var list = el('ul', 'perks');
+  paid.forEach(function(c){ var li = el('li'); li.append(icon(ICONS[c]), document.createTextNode(t('cat_' + c))); list.append(li); });
+  /* the price comes from the store, in the currency of the buyer */
+  var buy = el('button', 'btn sun', shop.ready ? t('shop_buy', {price:shop.price}) : t(shop.problem ? 'unlock' : 'shop_loading'));
+  var again = el('button', 'btn quiet', t('shop_restore')), later = el('button', 'btn quiet', t('shop_later'));
+  buy.type = again.type = later.type = 'button'; buy.id = 'shop-buy'; again.id = 'shop-restore'; later.id = 'shop-later';
+  buy.disabled = !shop.ready || shop.busy; again.disabled = shop.busy;
+  var send = function(cmd){ return function(){ shop.busy = true; shop.problem = ''; renderShop(); bridge.postMessage({cmd:cmd}); }; };
+  buy.addEventListener('click', send('storeBuy'));
+  again.addEventListener('click', send('storeRestore'));
+  later.addEventListener('click', closeShop);
+  box.append(el('h2', null, t('shop_title')), el('p', null, t('shop_text', {themes:paid.length, cards:tn('cards', count)})), list);
+  if (shop.problem){ var note = el('p', 'hint', t(shop.problem)); note.id = 'shop-note'; box.append(note); }
+  box.append(buy, again, later);
+}
 /* one line drawing per theme */
 var ICONS = {
   a:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
@@ -3908,16 +3969,27 @@ function renderCats(){
   var host = $('cats'); host.textContent = '';
   L.CATS.forEach(function(c){
     var count = cards().filter(function(k){ return k.c === c && L.suits(k, cfg.ages); }).length;
-    tile(host, 'cat-' + c, cfg.cats.indexOf(c) >= 0, t('cat_' + c), tn('cards', count), function(){
+    if (!unlocked() && !isFree(c)){
+      /* a locked theme shows what is in it; a tap opens the offer */
+      var b = el('button', 'locked'), s = el('span'), lock = icon(LOCK);
+      b.type = 'button'; b.id = 'cat-' + c; b.setAttribute('aria-label', t('locked', {name:t('cat_' + c)}));
+      lock.setAttribute('class', 'lock');
+      s.append(icon(ICONS[c]), lock, document.createTextNode(t('cat_' + c)), el('small', null, tn('cards', count)));
+      b.append(s); b.addEventListener('click', showShop); host.append(b);
+      return;
+    }
+    tile(host, 'cat-' + c, unlocked() ? cfg.cats.indexOf(c) >= 0 : true, t('cat_' + c), tn('cards', count), function(){
       cfg.cats = L.CATS.filter(function(k){ return $('cat-' + k).checked; });
       saveCfg(); renderStart();
     }, ICONS[c]);
+    if (!unlocked()) $('cat-' + c).disabled = true;      /* the free theme is always in play */
   });
+  $('btn-unlock').hidden = unlocked();
 }
 function renderStart(){
   var b = $('btn-start'), pool = cards().filter(inPlay).length;
   b.disabled = !pool;
-  b.textContent = t(!cfg.ages.length ? 'need_age' : !cfg.cats.length ? 'need_cat' : pool ? 'start' : 'no_cards');
+  b.textContent = t(!cfg.ages.length ? 'need_age' : !activeCats().length ? 'need_cat' : pool ? 'start' : 'no_cards');
   $('pool-count').textContent = pool ? t('pool', {cards:tn('cards', pool)}) : '';
   renderTiles();
 }
@@ -3929,8 +4001,9 @@ function renderTiles(){
   var upwards = cfg.ages.length && cfg.ages.join('') === L.AGES.slice(L.AGES.indexOf(cfg.ages[0])).join('');
   $('val-ages').textContent = !cfg.ages.length ? '–' : upwards ? t('from_age', {n:AGE_FROM[cfg.ages[0]]})
                             : cfg.ages.map(function(g){ return t('age_' + g); }).join(', ');
-  $('val-themes').textContent = cfg.cats.length === L.CATS.length ? t('all_themes', {n:L.CATS.length})
-                              : t('some_themes', {n:cfg.cats.length, of:L.CATS.length});
+  var inPlayCats = activeCats().length;
+  $('val-themes').textContent = inPlayCats === L.CATS.length ? t('all_themes', {n:L.CATS.length})
+                              : t('some_themes', {n:inPlayCats, of:L.CATS.length});
 }
 var sheetName = '';
 function openSheet(name){
@@ -3997,7 +4070,7 @@ function renderScores(hostId, current){
 function team(){ return G.turn % cfg.teams; }
 
 /* ---------- deck ---------- */
-function inPlay(c){ return cfg.cats.indexOf(c.c) >= 0 && L.suits(c, cfg.ages); }
+function inPlay(c){ return activeCats().indexOf(c.c) >= 0 && L.suits(c, cfg.ages); }
 function usedKey(){ return 'forbiddenWords.used.' + cfg.lang; }
 function usedList(){
   var u = store.get(usedKey(), null);
@@ -4509,6 +4582,7 @@ $('btn-reroll').addEventListener('click', function(){ rollNames(true); renderNam
 ['time', 'rounds', 'ages', 'themes', 'more'].forEach(function(name){ $('tile-' + name).addEventListener('click', function(){ openSheet(name); }); });
 $('sheet-done').addEventListener('click', closeSheet);
 $('btn-rules').addEventListener('click', function(){ showInfo('rules', false); });
+$('btn-unlock').addEventListener('click', showShop);
 $('btn-start').addEventListener('click', function(){ unlockAudio(); newGame(); });
 $('btn-go').addEventListener('click', function(){ unlockAudio(); keepAwake(); startTurn(); });
 $('btn-quit').addEventListener('click', endGame);
@@ -4540,7 +4614,7 @@ document.title = T.BRAND;
 rollNames(true);
 renderSetup();
 if (cfg.role !== 'table' && !store.get('forbiddenWords.intro', false)) showInfo('intro');
-if (bridge){ if (cfg.role === 'table') enterTable(); else startLink(); }
+if (bridge){ bridge.postMessage({cmd:'storeInfo'}); if (cfg.role === 'table') enterTable(); else startLink(); }
 setInterval(syncTable, 1000);
 })();
 </script>
