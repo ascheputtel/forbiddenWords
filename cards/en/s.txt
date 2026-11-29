@@ -49,3 +49,325 @@ Knitting|wool,needles,stitches,scarf,jumper
 Scouts|badges,camp,knots,uniform,group
 Work experience|week,job,school,placement,office|jye
 Prom|dress,dance,limousine,school,leavers|jye
+Free period|teacher,absent,school,sixth form,study|jye
+Skatepark|board,ramp,tricks,half-pipe,wheels
+Class test|marks,write,revise,paper,quiet
+Maths|sums,numbers,subject,formulas,equations
+Geography|countries,maps,subject,atlas,rivers
+Biology|animals,plants,subject,cells,body
+Chemistry|experiments,laboratory,substances,formulas,subject|jye
+Physics|forces,electricity,subject,experiments,formulas|jye
+Art|paint,brush,subject,draw,create
+Music lesson|sing,notes,subject,instruments,recorder
+Religious education|God,subject,faiths,beliefs,RE
+History|past,subject,dates,kings,wars
+Computing|computers,coding,subject,programs,screen|jye
+PE|gym,school,kit,exercise,lesson
+Vocabulary|French,learn,words,language,test
+Rubber|erase,pencil,mistake,rub,soft
+Pencil|write,lead,sharpen,grey,wood
+Fountain pen|ink,write,cartridge,nib,blue
+Sharpener|pencil,turn,point,shavings,blade
+Ruler|straight,measure,centimetres,line,plastic
+Set square|angle,measure,maths,clear,triangle
+Pair of compasses|circle,maths,point,draw,pencil
+Highlighter|yellow,mark,bright,text,pen
+Exercise book|write,pages,lines,squares,cover
+Register|teacher,names,present,absent,morning
+Classroom|desks,chairs,board,school,room
+Staff room|break,coffee,teachers,knock,private
+School bell|break,ring,end,lesson,sound
+Sports hall|PE,equipment,mats,school,indoor
+Parents' evening|teacher,talk,marks,mum,dad
+Form tutor|teacher,register,class,morning,responsible
+Head teacher|boss,school,office,assembly,principal
+Primary school|year six,young,reception,infants,first
+Secondary school|eleven,GCSEs,uniform,big,year seven
+First day at school|uniform,nervous,reception,new,photo
+Assembly|hall,whole school,head,sit,morning
+Dictation|write,read out,mistakes,spelling,listen
+Essay|write,English,text,introduction,topic
+Group work|together,team,school,poster,task
+Residential trip|school,nights,away,activities,dorms
+Leavers' ball|dance,dress,suit,sixth form,celebrate|jye
+Resit|again,exam,fail,retake,marks|jye
+Skiving|absent,bunk off,school,secret,truant|jye
+Copying|neighbour,cheat,test,look,caught
+Lines|write,teacher,trouble,hundred,punishment
+Sick note|ill,letter,parents,signature,absent
+Phone ban|school,hand in,mobile,rule,confiscate
+A-levels|sixth form,exams,eighteen,university,grades|jye
+GCSEs|exams,sixteen,year eleven,grades,subjects|jye
+Snow day|school,closed,winter,sledging,home
+Sports day|school,races,summer,parents,egg and spoon
+World Cup|football,countries,trophy,tournament,four years
+Substitute teacher|supply,ill,cover,school,lesson
+Lunch break|canteen,midday,free,hungry,hour
+Bike ride|cycle,trip,route,helmet,pedal
+Escape room|puzzles,locked,time,solve,team|jye
+Presentation|talk,class,slides,topic,nervous|jye
+Exchange trip|abroad,host family,language,partner school,travel|jye
+Football|goal,ball,eleven,pitch,kick
+Handball|throw,goal,indoor,circle,hand
+Volleyball|net,set,dig,beach,spike
+Badminton|shuttlecock,racket,net,hall,light
+Ice hockey|puck,stick,skates,goal,rink
+Swimming|water,pool,lengths,crawl,stroke
+Gymnastics|bars,beam,roll,hall,vault
+Athletics|run,jump,throw,stadium,track
+Long jump|sand,run-up,pit,metres,athletics
+High jump|bar,mat,over,flop,athletics
+Relay race|baton,pass,team,run,track
+Judo|belt,throw,mat,martial art,Japan
+Karate|martial art,belt,Japan,chop,kick
+Boxing|gloves,ring,punch,round,knockout
+Horse riding|saddle,gallop,helmet,stable,pony
+Golf|club,hole,green,ball,tee
+Skiing|snow,slope,mountain,poles,winter
+Snowboard|snow,board,slope,winter,sideways
+Ice skating|blades,rink,glide,winter,frozen
+Rowing|boat,water,oars,backwards,eight
+Climbing|wall,rope,holds,up,harness
+Jogging|run,trainers,park,stamina,slow
+Press-ups|arms,floor,push,strength,exercise
+Skipping|jump,rope,playground,swing,handles
+Forward roll|tumble,mat,floor,head,over
+Handstand|hands,upside down,wall,legs,balance
+Splits|legs,stretch,floor,flexible,apart
+Kick-off|referee,start,whistle,match,centre
+Half-time|break,changing room,forty-five,football,oranges
+Extra time|draw,thirty,minutes,football,added
+Penalty shoot-out|decide,goalkeeper,spot,nerves,five
+Corner|flag,football,cross,kick,box
+Free kick|foul,wall,football,shoot,referee
+Yellow card|warning,foul,referee,football,book
+Bicycle kick|football,air,backwards,goal,overhead|jye
+Hat-trick|three,goals,player,football,ball|jye
+Premier League|football,clubs,table,champions,Saturday
+Cup|winner,trophy,silver,lift,final
+Medal|gold,silver,bronze,neck,Olympics
+Medal ceremony|podium,anthem,place,winners,flag
+World record|fastest,best,beaten,broken,ever
+Football shirt|kit,number,team,club,back
+Stadium|football,crowd,stands,pitch,huge
+Mexican wave|stadium,stand up,arms,crowd,round
+Football chant|stadium,sing,fans,terrace,loud|jye
+Tag|run,it,game,playground,catch
+French skipping|jump,elastic,legs,playground,ankles
+Musical chairs|music,sit,party,run,stop
+Chinese whispers|whisper,ear,pass on,line,message
+Treasure hunt|clues,search,prize,teams,map
+Sack race|jump,sports day,legs,hop,hessian
+Egg and spoon race|balance,sports day,drop,run,carry
+Pass the parcel|music,layers,party,unwrap,circle
+Ludo|dice,counters,home,colours,board game
+Pairs|cards,turn over,remember,same,match
+Battleships|hit,grid,coordinates,sink,paper
+Noughts and crosses|grid,three,row,paper,pencil
+Snap|cards,same,shout,pile,quick
+Draughts|pieces,black,white,jump,board
+Card game|hearts,spades,shuffle,ace,deck
+Cuddly toy|soft,teddy,bed,plush,hug
+Yo-yo|string,up,down,finger,spin
+Bubbles|blow,pop,shimmer,air,soap
+Marbles|glass,roll,colourful,play,round
+Big wheel|funfair,pods,high,turn,view
+Dodgems|funfair,bump,drive,cars,sparks
+Ghost train|funfair,scary,dark,jump,ride
+Candyfloss|funfair,sweet,pink,stick,sticky
+Circus|tent,clown,ring,acrobats,trapeze
+New Year's Eve|fireworks,midnight,countdown,Big Ben,December
+Bonfire Night|fireworks,November,Guy Fawkes,sparklers,fifth
+Pancake Day|flip,Shrove,Tuesday,lemon,toss
+Easter|eggs,bunny,hunt,spring,chocolate
+Advent calendar|doors,December,chocolate,twenty-four,open
+Birthday party|cake,presents,games,guests,candles
+Pillow fight|feathers,hit,bed,fun,throw
+Crafts|scissors,glue,paper,creative,make it
+Photography|camera,pictures,snap,lens,subject
+Diary|write,secret,lock,day,dear
+Stamp collecting|album,post,hobby,rare,old|ye
+Model railway|trains,small,tracks,loft,hobby|jye
+Babysitting|look after,children,pocket money,evening,parents|jye
+Dance class|learn,waltz,partner,steps,lessons|jye
+Youth club|meet,pool table,evening,teenagers,leader|jye
+Latin|language,Romans,dead,vocabulary,ancient
+French|language,Paris,subject,bonjour,Channel
+Philosophy|think,Socrates,questions,meaning,wisdom|jye
+Break time|bell,playground,snack,minutes,free
+Class photo|photographer,smile,rows,year,group
+School bus|coach,stop,morning,ride,driver
+Walk to school|morning,crossing,bag,feet,lollipop
+Textbook|learn,pages,subject,borrow,cover
+Worksheet|copy,fill in,teacher,sheet,questions
+Homework diary|write down,forget,dates,planner,week
+Ring binder|file,holes,pages,spine,shelf
+Hole punch|paper,two,circles,confetti,file
+Stapler|staples,fasten,paper,together,press
+Colouring pencils|draw,colours,sharpen,wood,box
+Felt tip|draw,lid,colour,dry out,pen
+Watercolours|brush,box,paint,water,palette
+Chalk|board,white,write,dust,squeak
+Ink cartridge|pen,blue,empty,change,refill
+PE kit|shorts,bag,forget,trainers,change
+Playground duty|teacher,watch,break,arguments,walk round
+School uniform|blazer,tie,same,clothes,compulsory
+Spelling test|words,learn,Friday,ten,marks
+Hands up|finger,arm,raise,answer,know
+Reading aloud|book,voice,class,story,listen
+Mental arithmetic|maths,numbers,quick,head,sums
+Times tables|multiply,learn,by heart,maths,seven
+Tutor|struggle,marks,practise,pay,extra
+Grade|A,mark,exam,letter,result
+Half-term|week,break,school,October,February
+School trip abroad|coach,ferry,France,teachers,passport|jye
+Leavers' prank|sixth form,school,fun,last day,teachers|jye
+School magazine|write,articles,editor,print,pupils
+School fête|summer,stalls,parents,cakes,raffle
+Drama club|stage,act,play,after school,parts
+School choir|sing,songs,concert,voices,rehearse
+Locker|key,books,corridor,store,metal
+Lost property|missing,box,coat,collect,found
+Fire drill|practice,alarm,line up,outside,register
+Tannoy|speaker,voice,announce,hear,message
+University|study,lectures,degree,campus,students|jye
+Apprenticeship|trade,job,train,years,learn|jye
+Job application|CV,position,letter,interview,send|jye
+CV|application,jobs,list,experience,details|jye
+Scholarship|money,study,gifted,fees,award|ye
+Water polo|pool,goal,throw,team,wet
+Hockey|stick,grass,ball,curved,goal
+American football|helmet,oval,touchdown,quarterback,pads
+Baseball|bat,America,pitch,glove,home run
+Squash|wall,racket,rubber ball,court,fast|jye
+Beach volleyball|sand,net,two,summer,dig
+Crazy golf|course,putter,hole,windmill,seaside
+Snooker|balls,cue,table,pockets,colours
+Darts|arrows,board,throw,pub,bullseye
+Table football|rods,spin,players,ball,pub
+Fencing|sword,mask,white,lunge,duel
+Archery|arrow,target,string,bow,bullseye
+Wrestling|mat,hold,fight,floor,pin
+Weightlifting|barbell,strong,lift,plates,muscles
+Shot put|heavy,metal,circle,athletics,push
+Javelin|throw,spear,athletics,run-up,far
+Discus|disc,spin,athletics,Greece,throw
+Hurdles|jump,barrier,run,track,athletics
+Sprint|hundred,metres,fast,blocks,run
+Decathlon|ten,events,athletics,days,points|jye
+Triathlon|swim,bike,run,three,endurance
+Cycle race|Tour,France,jersey,stage,pedal
+Mountain bike|off-road,hill,tyres,suspension,forest
+Rollerblades|wheels,boots,skate,pads,line
+Roller skates|wheels,four,skate,disco,old
+Sailing|wind,boat,mast,water,skipper
+Diving|water,tank,deep,flippers,fish
+Waterskiing|boat,pull,rope,lake,skis
+Kitesurfing|kite,wind,board,sea,jump|jye
+Paddleboarding|board,stand,paddle,lake,balance|jye
+Synchronised swimming|water,together,music,figures,nose clip
+High diving|board,ten,metres,somersault,water
+Cannonball|jump,splash,pool,knees,tuck
+Cross-country skiing|skis,snow,flat,trail,stamina
+Biathlon|ski,shoot,rifle,winter,penalty
+Ski jumping|ramp,fly,snow,far,winter
+Figure skating|ice,spin,routine,music,graceful
+Curling|brooms,stone,ice,sweep,slide
+Bobsleigh|ice,track,sled,fast,four
+Hiking|mountains,rucksack,walk,boots,trails
+Bouldering|climb,wall,without,rope,mat
+Parkour|jump,city,obstacles,walls,run|jye
+Slackline|strap,trees,balance,park,wobble
+Breakdance|dance,floor,spin,head,hip hop
+Pilates|mat,exercises,core,class,stretch|ye
+Weight training|dumbbells,muscles,gym,lift,strong|jye
+Sit-ups|stomach,muscles,lie,up,exercise
+Squat|legs,down,up,exercise,knees
+Pull-up|bar,lift,arms,chin,hang
+Star jump|jump,arms,legs,exercise,clap
+Warm-up|sport,before,stretch,muscles,jog
+Stitch|run,pain,side,breathe,sport
+Sweat|hot,wet,sport,forehead,smell
+Sports club|member,training,fee,team,coach
+Training|practise,sport,club,better,week
+Substitution|bench,player,on,off,manager
+Foul|rule,referee,kick,unfair,whistle
+Header|football,forehead,jump,cross,goal
+Cross|football,wing,high,box,header
+Dribbling|ball,opponent,past,feet,trick
+Goal celebration|happy,football,run,score,arms
+Dugout|sit,substitutes,side,pitch,manager
+Derby|rivals,city,football,local,match|jye
+European Championship|countries,football,tournament,continent,four
+Away match|travel,opponent,ground,fans,coach
+Draw|equal,point,match,result,level
+Final|last,match,trophy,winner,two
+Fair play|honest,rules,sport,respect,handshake
+Doping|banned,drugs,sport,test,cheat|jye
+Podium|place,three,medal,stand,winners
+Starting pistol|gun,race,go,begin,bang
+Home straight|race,end,last,metres,finish
+Swimming cap|head,hair,pool,rubber,tight
+Diving board|pool,spring,water,metres,bounce
+Slide|playground,down,smooth,ladder,whee
+Swing|playground,push,high,chains,sit
+See-saw|playground,up,down,two,plank
+Climbing frame|playground,bars,high,monkey,children
+Sandpit|spade,bucket,playground,dig,castle
+Merry-go-round|turn,funfair,horses,dizzy,round
+Bouncy castle|jump,inflate,air,children,party
+High ropes|trees,harness,climb,zip wire,course
+Water slide|pool,tube,fast,wet,bends
+Reading|book,pages,eyes,words,story
+Painting|brush,colour,picture,paper,canvas
+Drawing|pencil,paper,picture,lines,sketch
+Pottery|clay,wheel,shape,vase,kiln
+Crochet|wool,hook,stitches,loops,blanket
+Sewing|needle,thread,fabric,machine,clothes
+Baking|oven,cake,dough,flour,biscuits
+Gardening|bed,plants,soil,water,flowers
+DIY|hammer,drill,weekend,yourself,repair
+Collecting|stamps,stickers,album,swap,hobby
+Magic tricks|cards,wand,hat,vanish,abracadabra
+Juggling|balls,throw,air,three,circus
+Unicycle|wheel,saddle,balance,circus,ride
+Hula hoop|ring,hips,spin,plastic,waist
+Boules|balls,throw,France,beach,jack
+Board game|dice,counters,family,table,rainy
+Games night|friends,cards,dice,table,snacks
+Dominoes|tiles,dots,topple,row,match
+Pick-up sticks|wobble,pull,wooden,steady,pile
+Rock paper scissors|hand,fist,three,win,decide
+Arm wrestling|table,strength,hand,strong,elbow
+Race|fast,first,run,finish,go
+Spin the bottle|circle,point,truth,dare,party|jye
+Truth or dare|question,task,party,embarrassing,choose|jye
+Musical statues|music,freeze,move,party,out
+Night hike|dark,torch,woods,group,spooky
+Summer camp|tents,leaders,children,weeks,activities
+Day out|trip,drive,family,destination,picnic
+Walk|stroll,outside,slow,park,Sunday
+Snowball fight|winter,throw,cold,balls,hit
+Igloo|snow,build,ice,round,Arctic
+Water balloon|throw,wet,summer,burst,fill
+Water pistol|squirt,summer,wet,plastic,aim
+Paper aeroplane|fold,throw,sheet,fly,classroom
+Origami|fold,paper,Japan,crane,figure
+Friendship bracelet|threads,knots,wrist,plait,gift
+Stickers|peel,collect,swap,album,pictures
+Trading cards|swap,football,album,packet,rare
+Slime|gooey,squish,stretch,glue,green
+Modelling clay|shape,colourful,soft,children,figures
+Spinning top|spin,point,toy,fast,fall
+Hopscotch|chalk,stone,hop,numbers,playground
+Tree house|wood,branches,ladder,build,den
+Den|blankets,chairs,hide,build,sofa
+Penknife|fold,blade,whittle,Swiss,red
+Whittling|knife,wood,stick,shavings,carve
+Christmas market|mulled wine,stalls,December,lights,German
+Village fête|stalls,cakes,tombola,green,bunting
+Mother's Day|March,flowers,mum,Sunday,card
+Disco|dance,music,ball,lights,night
+Party|celebrate,music,guests,dance,invitation
+Theme party|dress up,costume,celebrate,idea,invitation|jye
+Invitation|card,party,come,date,birthday

@@ -240,7 +240,7 @@ Piglet|pig,young,pink,small,squeal
 Sausage dog|short,legs,long,dachshund,low
 Poodle|curls,dog,haircut,clever,fluffy
 Sheepdog|collie,herd,farm,whistle,round up
-Guide dog|blind,lead,harness,trained,help
+Guide dog|sight,lead,harness,trained,help
 Kennel|garden,roof,sleep,dog,wooden
 Litter tray|cat,scoop,clean,flat,smell
 Scratching post|claws,cat,climb,rope,lounge

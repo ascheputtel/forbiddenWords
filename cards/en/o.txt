@@ -49,3 +49,317 @@ Car park|cars,spaces,ticket,barrier,leave
 Building site|diggers,crane,helmets,noise,bricks
 Cemetery|graves,dead,headstones,quiet,flowers
 Capital city|government,country,main,biggest,London
+Edinburgh|Scotland,castle,capital,festival,Royal Mile
+Manchester|north,United,City,rain,music
+Liverpool|Beatles,Mersey,docks,football,Scouse
+Cardiff|Wales,capital,castle,rugby,bay
+Belfast|Northern Ireland,capital,Titanic,shipyard,city|jye
+Dublin|Ireland,capital,Guinness,Liffey,Temple Bar
+Berlin|Germany,capital,wall,gate,bear
+Amsterdam|Netherlands,canals,bikes,tulips,Dutch|jye
+Vienna|Austria,capital,waltz,opera,Danube|jye
+Tokyo|Japan,capital,sushi,neon,huge|jye
+Hollywood|films,sign,Los Angeles,stars,hills
+Las Vegas|casino,desert,gambling,Nevada,lights|ye
+Madrid|Spain,capital,royal,centre,Real
+Barcelona|Spain,Gaudí,Catalonia,beach,cathedral
+Lisbon|Portugal,capital,trams,hills,Atlantic|jye
+Athens|Greece,Acropolis,capital,ancient,gods
+Istanbul|Bosphorus,mosque,bazaar,two continents,Turkish
+Moscow|Russia,Kremlin,capital,Red Square,domes|jye
+Prague|Czech,bridge,capital,castle,beer|jye
+Copenhagen|Denmark,mermaid,capital,bikes,Danish|jye
+Stockholm|Sweden,capital,islands,Nobel,Swedish|jye
+Brussels|Belgium,Europe,chips,sprouts,parliament|jye
+Dubai|skyscrapers,desert,Emirates,rich,luxury
+Beijing|China,capital,Forbidden City,duck,Olympics
+Sydney|Australia,opera house,harbour,bridge,kangaroo
+Rio de Janeiro|Brazil,Sugarloaf,carnival,statue,Copacabana
+Cairo|Egypt,pyramids,Nile,capital,desert
+Washington|America,capital,president,White House,Capitol|jye
+Los Angeles|California,Hollywood,angels,beach,films
+San Francisco|bridge,California,hills,Golden Gate,fog|jye
+England|London,tea,king,football,three lions
+Scotland|kilt,bagpipes,Nessie,Highlands,tartan
+Wales|dragon,Cardiff,rugby,leek,daffodil
+Ireland|green,island,Dublin,shamrock,emerald
+Germany|Berlin,sausages,cars,beer,black red gold
+France|Paris,baguette,Eiffel Tower,Channel,croissant
+Italy|pizza,boot,pasta,Rome,Vespa
+Spain|Madrid,sun,flamenco,Majorca,paella
+Austria|Vienna,Alps,skiing,Mozart,schnitzel
+Switzerland|mountains,chocolate,cheese,watches,neutral
+Netherlands|Holland,tulips,windmills,Amsterdam,orange|jye
+Denmark|Copenhagen,Lego,Vikings,bacon,pastry|jye
+Sweden|Stockholm,flat-pack,elk,meatballs,Abba
+Norway|fjords,Oslo,north,salmon,trolls
+Finland|sauna,lakes,Helsinki,north,reindeer
+Iceland|volcanoes,geysers,island,Reykjavik,north
+Greece|Athens,islands,gods,Olympics,feta
+Portugal|Lisbon,Algarve,Atlantic,custard tarts,football
+Belgium|Brussels,chips,chocolate,waffles,sprouts
+Poland|Warsaw,east,Krakow,Baltic,pierogi
+Croatia|holiday,Adriatic,coast,islands,Dubrovnik
+Russia|Moscow,huge,cold,Siberia,Kremlin|jye
+India|curry,Taj Mahal,elephants,Bollywood,Delhi|jye
+America|USA,states,Hollywood,Statue of Liberty,dollars
+Canada|maple,syrup,ice hockey,north,Mounties|jye
+Brazil|Rio,samba,football,Amazon,carnival
+Mexico|tacos,Aztecs,cactus,Maya,tequila|jye
+Thailand|Bangkok,beach,temples,Asia,holiday
+South Africa|Cape Town,safari,Nelson Mandela,Springboks,rainbow|jye
+New Zealand|kiwi,sheep,islands,All Blacks,hobbits
+Cuba|cigars,Havana,island,Caribbean,vintage cars|ye
+Argentina|tango,Buenos Aires,steak,South America,Messi|jye
+Peru|Andes,Machu Picchu,llama,Inca,Paddington|jye
+South Korea|Seoul,K-pop,Asia,peninsula,kimchi|jye
+Vatican|pope,smallest,Rome,St Peter's,state|jye
+Monaco|tiny,rich,Formula,prince,casino|jye
+Europe|continent,Union,countries,euro,flag
+Asia|continent,China,Japan,huge,rice
+Majorca|island,Spain,holiday,Magaluf,beach
+North Sea|oil,cold,east coast,rigs,fishing|jye
+English Channel|France,ferry,swim,Dover,tunnel
+Lake District|Cumbria,Windermere,hills,walking,Wordsworth|jye
+Loch Ness|monster,Scotland,deep,Nessie,lake
+Alps|mountains,skiing,Switzerland,snow,Mont Blanc
+Ben Nevis|highest,Scotland,mountain,climb,peak|jye
+Thames|river,London,bridges,boat race,flow
+Danube|river,Vienna,blue,waltz,Budapest|jye
+Nile|river,Egypt,longest,crocodiles,Africa
+Mississippi|river,America,steamboat,long,spelling|jye
+Sahara|desert,Africa,sand,hot,camels
+Amazon|river,rainforest,Brazil,South America,jungle
+Mount Everest|mountain,highest,Himalayas,summit,climb
+Mediterranean|holiday,sea,Spain,warm,Greece
+Atlantic|ocean,America,Europe,cross,Titanic
+Pacific|ocean,biggest,Hawaii,calm,Asia
+Dead Sea|salt,float,Israel,lowest,Jordan|jye
+Caribbean|islands,pirates,beach,palms,warm
+Hawaii|island,hula,garland,surfing,volcano
+Maldives|islands,holiday,bungalow,turquoise,honeymoon|jye
+Greenland|ice,island,biggest,Denmark,cold
+Siberia|cold,Russia,vast,snow,exile|jye
+Himalayas|mountains,highest,Nepal,Everest,snow
+Grand Canyon|gorge,America,deep,red,Arizona
+Great Barrier Reef|coral,Australia,diving,biggest,fish|jye
+Bermuda Triangle|vanish,ships,planes,mystery,Atlantic|jye
+South Pole|penguins,ice,cold,Antarctic,Scott
+Eiffel Tower|Paris,France,iron,tall,landmark
+Statue of Liberty|New York,torch,America,green,crown
+Pyramid|Egypt,pharaoh,triangle,tomb,desert
+Great Wall of China|long,stones,space,build,Beijing
+Colosseum|Rome,gladiators,arena,ancient,Italy|jye
+Brandenburg Gate|Berlin,columns,horses,landmark,Germany|jye
+Big Ben|London,clock,bell,tower,bong
+Stonehenge|stones,circle,ancient,mystery,solstice
+Tower Bridge|London,Thames,lift,towers,blue
+Buckingham Palace|London,king,guards,bearskin,balcony
+Tower of London|ravens,Beefeaters,Crown Jewels,prison,Thames
+Hadrian's Wall|Romans,north,stones,Scotland,emperor|jye
+Channel Tunnel|France,train,under,sea,Folkestone
+White cliffs of Dover|chalk,Channel,ferry,coast,bluebirds|jye
+Niagara Falls|waterfall,Canada,America,huge,roar|jye
+Leaning Tower of Pisa|Italy,tilt,fall,photo,prop
+Acropolis|Athens,temple,columns,Greece,hill|jye
+Taj Mahal|India,white,tomb,marble,love|jye
+Golden Gate Bridge|red,San Francisco,fog,suspension,America
+Louvre|Paris,gallery,Mona Lisa,pyramid,glass|jye
+St Peter's Basilica|Rome,pope,dome,Vatican,church|jye
+Sagrada Família|Barcelona,Gaudí,church,unfinished,towers|ye
+Empire State Building|New York,skyscraper,King Kong,tall,view|jye
+White House|president,Washington,America,live,oval
+Harbour|ships,water,cranes,dock,boats
+Service station|motorway,break,fuel,toilets,coffee
+Underground|tube,London,tunnel,stations,lines
+Tram|rails,city,stop,bell,overhead
+Train|rails,station,engine,carriages,tickets
+Bus|stop,driver,route,double-decker,fare
+Motorbike|wheels,helmet,fast,leathers,engine
+Scooter|push,wheels,handlebars,children,kick
+Electric scooter|battery,city,hire,stand,app|jye
+Camper van|camping,drive,sleep,holiday,kitchen
+Campsite|tent,caravan,holiday,showers,pitch
+Youth hostel|school trip,bunk beds,cheap,dormitory,stay
+Holiday cottage|rent,week,kitchen,keys,family
+Reception|hotel,desk,keys,check in,bell|jye
+Visa|entry,passport,permission,embassy,stamp|ye
+Customs|border,check,goods,airport,declare|ye
+Guidebook|sights,tips,holiday,read,pages|jye
+Atlas|maps,book,countries,pages,school
+Satnav|car,route,voice,turn,destination
+Sightseeing|tourists,landmarks,famous,city,photos
+Travel agent|holiday,book,brochure,advise,flights|ye
+Wanderlust|travel,longing,far,world,itch|jye
+Sunburn|red,skin,sun,sore,peel
+Lilo|inflate,float,pool,lie,pump
+Armbands|arms,children,inflate,learn,pool
+Goggles|water,see,eyes,strap,swim
+Snorkel|tube,breathe,dive,water,mask
+Deckchair|beach,sun,fold,stripes,sit
+Beach hut|seaside,colourful,wooden,row,changing
+Pier|seaside,arcade,wooden,walk,Brighton
+Rock pool|crabs,tide,seaside,net,shore
+Ski lift|mountain,up,chair,winter,slope
+Ski slope|snow,mountain,downhill,winter,steep
+Sledging|sledge,hill,down,snow,winter
+City tour|bus,tourists,sights,guide,open top|jye
+Church|pray,spire,bells,vicar,service
+Palace|king,queen,grand,gardens,royal
+Ruin|broken,old,castle,walls,crumbling|jye
+Town hall|mayor,council,office,building,clock
+Market square|town,centre,stalls,fountain,cobbles
+High street|shops,town,walk,bank,charity
+Shopping centre|shops,mall,escalator,stores,food court
+Car boot sale|second-hand,sell,field,bargain,Sunday
+Park|green,town,benches,walk,grass
+Hospital|doctors,ill,beds,operation,ward
+Village|countryside,houses,church,pub,quiet
+City|big,skyscrapers,traffic,millions,busy
+Skyscraper|floors,lift,tall,city,glass
+Multi-storey|park,car,ticket,barrier,levels
+Newsagent|papers,sweets,corner,shop,magazines
+Launderette|washing,coins,machines,dryer,wait|ye
+Time zone|clock,hours,difference,world,travel|jye
+Equator|middle,Earth,line,hot,hemisphere|jye
+County|Yorkshire,Kent,region,council,map|jye
+Abroad|foreign,border,trip,language,holiday
+Round-the-world trip|year,countries,backpack,continents,globe|jye
+Neon sign|lights,night,advert,city,flash|ye
+Train ticket|station,buy,inspector,return,single
+Ticket machine|station,money,screen,buy,print
+Ticket inspector|train,check,uniform,fare,clip
+Baggage reclaim|airport,suitcase,wait,carousel,collect|jye
+Security check|airport,scanner,belt,liquids,beep|jye
+Boarding|plane,gate,pass,queue,call|ye
+Window seat|plane,look out,view,aisle,wing
+Turbulence|plane,shake,seatbelt,air,scared|jye
+Seat belt|car,safety,click,strap,law
+Car seat|child,safety,back,straps,baby
+Back seat|car,behind,children,middle,sit
+Boot|car,back,luggage,open,load
+Roof box|car,rack,luggage,holiday,skis|jye
+Toll booth|motorway,pay,barrier,France,fee|ye
+Speed camera|fast,photo,fine,yellow,flash|jye
+One-way street|direction,sign,arrow,drive,wrong
+Dead end|street,turn round,sign,cul-de-sac,stop
+Diversion|roadworks,sign,yellow,route,another
+Mountain hut|Alps,hiking,sleep,wooden,summit
+Cable car|mountain,gondola,up,cabin,hang
+Promenade|seaside,stroll,sea,front,walk|jye
+Viewing tower|high,stairs,look,far,platform
+Stalactite cave|dripping,dark,damp,tour,limestone|jye
+Open-air museum|outside,old,houses,past,village|jye
+Botanical garden|plants,greenhouse,flowers,tropical,beds|jye
+Planetarium|stars,dome,space,seats,projector|jye
+Driving school|licence,learn,car,instructor,theory|jye
+Garage workshop|repair,mechanic,ramp,broken,tyres
+Car wash|brushes,foam,clean,drive through,wax
+Charging point|electric,car,cable,plug,power|jye
+Electric car|battery,quiet,charge,plug,range
+Convertible|roof,open,summer,car,wind
+Lorry|big,load,driver,trailer,motorway
+Bin lorry|rubbish,empty,smelly,morning,wheelie
+Fire engine|red,ladder,siren,hose,blue lights
+Police car|blue lights,patrol,siren,chase,officers
+Digger|scoop,building site,dig,yellow,soil
+Building crane|site,high,lift,hook,loads
+Forklift|pallets,lift,warehouse,prongs,drive
+Cycle lane|bike,path,safe,road,painted
+Pavement|pedestrians,walk,road,kerb,side
+Street lamp|light,night,post,glow,road
+Manhole cover|round,road,sewer,metal,hole
+Level crossing|barrier,train,wait,rails,lights
+Platform|wait,train,edge,station,gap
+Delay|train,wait,minutes,announcement,late
+Sleeper train|night,bed,compartment,travel,bunk|jye
+Goods train|wagons,long,freight,engine,containers
+Steam train|smoke,coal,old,rails,whistle
+Gondola|Venice,boat,canal,pole,stripes
+Raft|logs,river,float,build,wooden
+Pedalo|lake,pedals,swan,hire,legs
+Dinghy|inflate,rubber,paddle,water,small
+Rowing boat|oars,lake,sit,pull,wooden
+Yacht|luxury,rich,sea,sails,expensive
+Container ship|harbour,goods,huge,stack,sea
+Anchor|ship,chain,seabed,drop,heavy
+Lifebuoy|ring,ship,red,white,drown
+Life jacket|boat,orange,safety,inflate,wear
+Cockpit|pilot,front,plane,instruments,controls
+Runway|airport,plane,land,lights,long
+Cabin crew|drinks,safety,uniform,aisle,serve
+Boarding pass|flight,seat,gate,scan,phone
+Hand luggage|plane,small,cabin,locker,carry
+Stopover|change,flight,wait,break,connection|jye
+Parachute|jump,plane,air,open,cord
+Glider|engine,silent,wind,soar,tow
+Airship|zeppelin,cigar,slow,gas,float|jye
+Drone|fly,camera,remote,rotors,buzz
+Spaceship|space,fly,astronauts,aliens,future
+Holiday|break,travel,beach,off,relax
+Package holiday|flight,hotel,book,together,brochure|ye
+All-inclusive|hotel,food,drinks,wristband,free|jye
+Half board|hotel,breakfast,dinner,book,two|ye
+Room service|hotel,order,bring,bed,tray|jye
+Minibar|hotel,fridge,expensive,drinks,room|ye
+Kids' club|hotel,holiday,games,entertainers,morning|jye
+Pool|swim,hotel,water,loungers,chlorine
+Parasol|beach,shade,open,sand,heat
+Beach towel|lie,sand,big,dry,stripes
+Cool box|cold,drinks,beach,ice packs,picnic
+Holdall|pack,handles,clothes,soft,carry
+Travel sickness|queasy,car,ferry,bag,sick
+Currency|money,country,euro,dollar,change|jye
+Bureau de change|money,swap,rate,holiday,dollars|ye
+Hospitality|guests,welcome,invite,warm,stranger|jye
+Locals|live,tourists,know,area,residents
+Backpacker|rucksack,hostel,young,gap year,cheap|jye
+Hostel|cheap,dormitory,rucksack,young,stay|jye
+Tent|poles,pegs,camping,sleep,canvas
+Sleeping bag|camping,warm,zip,tent,crawl
+Camping mat|ground,lie,tent,roll,thin
+Camping stove|flame,pan,cook,gas,canister
+Walking boots|mountains,grip,sturdy,blisters,laces
+Summit|mountain,top,cairn,goal,view
+Ski resort|slopes,lifts,snow,mountains,winter
+Spa|relax,massage,hotel,sauna,robe|jye
+Sauna|hot,sweat,wooden,steam,Finland
+Chemist|medicine,prescription,tablets,pharmacy,cross
+Post office|letters,parcels,stamps,counter,queue
+Bank|money,account,cashier,vault,river
+Police station|report,officers,cell,desk,blue lamp
+Fire station|pole,engines,doors,alarm,slide
+Court|judge,verdict,barrister,jury,tennis
+Prison|cell,bars,locked,criminals,warder
+Nursery|play,toddlers,small,group,paint
+Care home|elderly,nursing,live,rooms,carers
+Doctor's surgery|waiting room,ill,appointment,GP,receptionist
+Waiting room|doctor,magazines,sit,called,chairs
+DIY shop|tools,wood,screws,paint,weekend
+Furniture shop|beds,sofas,wardrobes,buy,flat-pack
+Department store|floors,sections,escalator,clothes,shopping
+Market|stalls,fruit,vegetables,fresh,traders
+Bookshop|novels,read,buy,shelves,browse
+Toy shop|dolls,children,shelves,wish,present
+Pet shop|food,hamsters,cages,fish,buy
+Florist|bouquet,roses,arrange,scent,shop
+Café|coffee,cake,sit,cup,waiter
+Theatre|stage,actors,curtain,play,audience
+Fountain|water,square,coin,throw,splash
+Monument|statue,memory,stone,famous,square
+Statue|figure,stone,bronze,stand,plinth
+Old town|timber,alleys,ancient,cobbles,centre
+Cobbles|stones,bumpy,old,street,round|jye
+Thatched cottage|roof,straw,village,old,pretty
+Suburb|edge,city,quiet,houses,commute|jye
+Industrial estate|factories,warehouses,lorries,edge,units|jye
+Factory|machines,produce,workers,chimney,line
+Wind farm|turbines,electricity,sea,spin,energy|jye
+Power station|electricity,energy,cooling tower,coal,generate|jye
+Sewage works|waste,clean,tanks,smell,pipes|jye
+Scrapyard|cars,old,crusher,metal,broken
+Sewer|waste,pipes,underground,rats,drain|jye
+Dam|water,wall,reservoir,electricity,hold
+Canal lock|boat,gates,rise,water level,narrowboat|jye
+Sea wall|coast,waves,protect,flood,concrete
+Jetty|wooden,lake,boat,walk,water

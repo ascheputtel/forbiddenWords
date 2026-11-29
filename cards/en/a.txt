@@ -239,7 +239,7 @@ Necklace|jewellery,pendant,gold,neck,pearls
 Wedding ring|marriage,finger,gold,married,swap|jye
 Dressing gown|towelling,shower,belt,hotel,cosy
 Contact lenses|eyes,see,put in,glasses,soft|jye
-Hearing aid|ear,deaf,small,battery,loud
+Hearing aid|ear,hear,small,battery,loud
 Wheelchair|sit,wheels,push,walk,ramp
 Crutches|leg,broken,support,hop,plaster
 Plaster cast|broken,arm,hard,white,sign

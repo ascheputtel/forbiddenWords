@@ -49,3 +49,218 @@ Notification|phone,sound,alert,pop up,message
 Game over|lost,end,lives,finished,again
 Dial-up|modem,telephone,slow,screech,internet|e
 Floppy disk|save,computer,square,drive,old|e
+Smartphone|mobile,touchscreen,apps,pocket,call
+Mobile phone|call,pocket,ring,text,signal
+Touchscreen|tap,finger,display,swipe,glass
+Unlock|code,finger,face,phone,swipe
+Lock screen|phone,time,photo,swipe,code
+Wallpaper image|photo,screen,phone,background,choose
+Front camera|selfie,face,phone,lens,flip
+Slow motion|video,camera,movement,sport,replay
+Time-lapse|fast,video,camera,clouds,hours
+Voicemail|message,missed,speak,beep,listen
+Answerphone|message,beep,speak,landline,tape|ye
+Landline|telephone,cable,home,cord,old|jye
+Area code|number,town,zero,telephone,dial|jye
+Contacts|numbers,names,phone,save,address book
+Mute|quiet,sound,microphone,phone,meeting
+Vibrate|buzz,phone,silent,pocket,feel
+Silent mode|phone,sound,cinema,off,quiet
+Charging dock|battery,power,stand,wireless,phone
+Tangled cables|mess,knots,desk,plugs,chaos
+Adapter|plug,fit,socket,travel,connect
+Extension socket|power,strip,plugs,switch,four
+Headset|headphones,microphone,gaming,talk,band
+Earbuds|small,music,wireless,ears,case
+Television|watch,screen,lounge,channels,flat
+Projector|wall,beam,presentation,light,film
+Games console|play,controller,television,gaming,box
+Joystick|lever,steer,plane,game,hand
+Arcade machine|coin,amusements,lever,old,screen|jye
+Amusement arcade|machines,coins,seaside,lights,noise|jye
+Mobile game|app,play,bus,tap,phone
+Racing game|cars,track,play,wheel,fast
+Platform game|jump,run,levels,ledges,character
+Role-playing game|character,level,quest,fantasy,hero
+Open world|free,map,explore,huge,game|jy
+Quest|task,game,reward,complete,hero|jy
+Inventory|items,backpack,game,collect,slots|jy
+Health bar|energy,red,game,empty,hearts
+Extra life|heart,die,again,game,collect
+Checkpoint|save point,back,game,flag,die
+Save game|store,load,progress,lost,file
+Difficulty level|easy,hard,medium,choose,game
+Cheat code|buttons,unfair,unlimited,enter,secret|jy
+Bug|error,program,game,glitch,insect
+Patch|update,error,fix,game,developer|jy
+Beta version|test,unfinished,early,game,errors|jy
+Expansion pack|extra,buy,add-on,game,download|jy
+In-app purchase|money,coins,pay,real,unlock
+Loading screen|wait,bar,game,tips,percent
+Progress bar|wait,percent,full,download,loading
+Leaderboard|place,first,points,table,players
+Clan|group,players,together,name,online|jy
+Guild|group,role-playing,members,together,online|jy
+Noob|beginner,bad,game,insult,new|jy
+Rage quit|angry,stop,lose,controller,throw|jy
+Co-op mode|together,team,play,friends,shared|jy
+Split screen|divided,two,sofa,together,half|jy
+Bot|computer,opponent,artificial,game,programmed|jy
+Pixel|dot,screen,small,square,resolution
+Resolution|pixels,sharp,HD,screen,quality|jye
+Graphics card|computer,games,picture,expensive,power|jye
+Processor|computer,chip,calculate,heart,fast|jye
+Hard drive|store,computer,data,gigabytes,spin|jye
+Operating system|software,computer,start,programs,interface|jye
+Desktop|screen,icons,background,computer,folders
+File|save,computer,open,name,document
+Folder|files,yellow,computer,organise,open
+Double-click|mouse,twice,open,fast,button
+Right-click|mouse,menu,button,side,options
+Scrolling|down,page,finger,wheel,endless
+Copy and paste|text,keys,duplicate,select,control
+Keyboard shortcut|together,press,faster,control,command|jye
+Space bar|long,keyboard,gap,thumb,between
+Enter key|confirm,keyboard,line,press,return
+Caps lock|capitals,keyboard,shouting,light,press|jye
+Computer mouse|click,pointer,hand,wheel,cable
+Cursor|arrow,screen,move,click,pointer
+Mouse mat|pad,desk,fabric,slide,flat
+Screensaver|pause,pictures,move,computer,wait|ye
+Restart|off,again,frozen,computer,fix
+Crash|program,freeze,sudden,error,black
+Error message|window,problem,computer,click,code
+Backup|copy,data,save,lose,drive|jye
+Coding|program,commands,computer,write,language
+Source code|program,lines,write,commands,developer|jye
+Website|internet,address,visit,browser,pages
+Homepage|first,website,open,browser,start
+Web address|www,dot,type,bar,site
+Tab|browser,open,several,close,window
+Browser history|visited,pages,delete,list,sites
+Private browsing|incognito,history,secret,window,traces|jye
+Pop-up|window,advert,appear,annoying,close
+Banner ad|advert,website,flash,click,annoying
+Ad blocker|adverts,hide,browser,program,annoying|jye
+Captcha|robot,pictures,click,traffic lights,prove
+Username|login,name,account,invent,sign in
+Sign in|password,account,log in,name,access
+Sign up|account,new,form,register,details
+Two-step verification|code,security,phone,login,double|ye
+Phishing|scam,email,password,fake,click|jye
+Firewall|protect,network,attack,block,wall|jye
+Antivirus|protect,computer,malware,scan,software|jye
+Encryption|secret,code,secure,data,key|jye
+Online banking|account,transfer,internet,money,app|ye
+Contactless payment|card,phone,tap,beep,till
+Streaming|watch,internet,series,film,buffer
+Binge-watching|series,episodes,in a row,sofa,night|jye
+Catch-up TV|programmes,missed,later,internet,watch|jye
+Video platform|clips,upload,watch,channel,internet
+Upload|file,internet,video,photo,send
+Share|send,friends,post,forward,button
+Forward|message,send,arrow,chain,again
+Chain message|forward,bad luck,ten,nonsense,send
+Read receipt|blue,ticks,message,seen,chat
+Status|profile,text,online,picture,hours
+Online|internet,connected,green,active,web
+Offline|connection,internet,disconnected,web,off
+Block|contact,bar,messages,annoying,peace
+Friend request|accept,decline,social,add,contact|jye
+Social network|profile,friends,post,platform,internet|jye
+Profile|page,photo,name,details,account
+Post|publish,photo,text,share,feed
+Feed|posts,scroll,home,endless,new|jye
+Trend|popular,now,hashtag,fashion,wave
+Viral|spread,fast,video,millions,clicks|jye
+Challenge|task,video,copy,trend,dare
+Reaction video|watch,face,comment,clip,laugh|jy
+Unboxing|open,video,box,new,product|jy
+Vlog|video,diary,camera,daily,talk|jy
+Thumbnail|preview,video,small,click,title|jy
+Live chat|type,stream,messages,fast,viewers|jy
+GIF|picture,moving,short,loop,funny|jye
+Smiley|face,laugh,yellow,sign,colon
+LOL|laugh,abbreviation,loud,chat,out|jye
+Predictive text|suggest,type,keyboard,guess,next|jye
+Voice typing|dictate,microphone,speak,text,phone
+Translation app|language,abroad,camera,text,understand
+Weather app|rain,sun,forecast,phone,degrees
+Notes app|write down,remember,phone,list,memo
+Step counter|walk,ten thousand,phone,day,movement
+Fitness tracker|steps,pulse,wrist,measure,sport
+Smart home|lights,control,house,app,connected|jye
+Robot vacuum|dust,round,drive,alone,floor
+3D printer|layers,plastic,print,model,nozzle|jye
+Self-driving car|driver,alone,sensors,future,steer|jye
+E-book|read,digital,reader,screen,novel|jye
+Audiobook|read aloud,listen,story,voice,headphones
+Digital camera|photos,memory card,lens,snap,display
+Memory card|small,photos,camera,insert,gigabytes
+Selfie stick|pole,photo,arm,phone,holiday
+Tripod|three,legs,camera,stand,steady
+Green screen|background,film,replace,studio,colour|jye
+Photo editing|picture,change,program,retouch,filter|jye
+TV aerial|roof,reception,rods,signal,old|ye
+CD|disc,music,silver,laser,round|jye
+DVD|disc,film,player,silver,menu|jye
+Morse code|dots,dashes,SOS,beep,telegraph|jye
+Walkie-talkie|radio,children,speak,over,two
+Telegram|message,old,stop,short,post|e
+Monitor|screen,watch,pixels,display,inches
+Speaker|music,sound,box,loud,bass
+Router|Wi-Fi,internet,box,flash,antennas
+Phone case|protect,smartphone,cover,drop,back
+Cracked screen|broken,smashed,glass,dropped,spider web
+Ringtone|phone,call,tune,loud,vibrate
+Working from home|laptop,kitchen,office,video call,pyjamas|jye
+Email|write,inbox,electronic,send,attachment
+Newsletter|subscribe,inbox,adverts,regular,unsubscribe|ye
+Online shop|order,basket,internet,buy,deliver
+Shopping basket|order,online,buy,icon,checkout|jye
+Food delivery|order,bring,driver,app,takeaway
+Delivery driver|bring,ring,parcel,card,neighbour
+Review|stars,opinion,customers,write,rating|jye
+Pile-on|outrage,comments,web,wave,criticism|jye
+Troll|provoke,comments,annoy,internet,anonymous|jye
+Cyberbullying|internet,insult,pick on,online,victim|jye
+Data protection|private,information,cookies,law,consent|jye
+Cookies|website,accept,banner,biscuits,decline|jye
+Virus|computer,malware,ill,protect,infected
+App|phone,program,install,store,icon
+Browser|internet,surf,tabs,window,address|jye
+Link|click,address,website,blue,send
+Dark mode|black,screen,setting,eyes,night|jye
+Face recognition|unlock,camera,phone,scan,features
+Voice assistant|ask,speaker,answer,hey,smart
+Chatbot|machine,write,answers,artificial,program|jye
+Deepfake|fake,video,face,fraud,deceive|jye
+Bluetooth|connect,wireless,headphones,pair,blue
+Hotspot|internet,share,phone,connection,tether|jye
+Data allowance|used up,internet,month,gigabytes,mobile|jye
+No signal|reception,bars,countryside,call,dead
+Storage space|full,phone,photos,delete,gigabytes
+Recycle bin|delete,computer,icon,files,empty
+Bookmark|book,page,remember,browser,place
+Comment|write,video,opinion,below,post
+Follower|follow,number,fans,account,count|jye
+Profile picture|photo,account,round,face,avatar
+Video game|play,console,level,controller,screen
+Level|stage,game,complete,next,hard
+Multiplayer|together,online,several,players,play|jye
+Skin|look,character,buy,outfit,costume|kjy
+Respawn|revive,game,died,new,back|jy
+Playthrough|play,video,comment,record,watch|jy
+Gaming chair|sit,play,backrest,desk,comfy|jy
+Emote|dance,move,character,chat,gesture|jy
+Internet café|surf,computers,pay,hour,old|e
+Text message|phone,characters,write,short,send|ye
+MP3 player|music,headphones,portable,songs,pocket|ye
+Flip phone|open,old,buttons,mobile,fold|ye
+E-sports|tournament,pro,gaming,competition,prize money|jye
+Speedrun|fast,time,finish,record,game|jy
+Loot box|buy,random,chest,skin,gambling|jy
+Filter|face,photo,change,ears,effect|jye
+Like|heart,thumb,post,press,double tap
+Clickbait|title,thumbnail,exaggerated,click,lure|jy
+Story|hours,post,vanish,watch,circle|jye

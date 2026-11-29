@@ -49,3 +49,347 @@ Millionaire|rich,money,mansion,lottery,luxury
 Fan|team,cheer,support,scarf,follow
 Babysitter|children,look after,evening,parents,paid
 Landlord|rent,flat,tenant,deposit,owner|ye
+Butcher|meat,sausages,counter,cleaver,apron
+Train driver|rails,engine,cab,signals,station
+Taxi driver|cab,passenger,fare,city,meter
+Bin collector|rubbish,lorry,empty,morning,wheelie
+Pharmacist|medicine,prescription,tablets,white,chemist
+Dancer|music,stage,ballet,move,steps
+Artist|pictures,paint,studio,creative,gallery
+Engineer|technology,machines,design,degree,bridges|jye
+Carpenter|wood,furniture,saw,workshop,joiner
+Bricklayer|bricks,wall,site,trowel,cement
+Roofer|tiles,house,ladder,roof,height
+Chimney sweep|black,luck,soot,brush,Mary Poppins
+Cashier|supermarket,scan,money,till,beep
+Shop assistant|shop,customers,help,till,sell
+Caretaker|school,repair,keys,building,sweep
+Boss|chief,company,lead,office,manager
+Programmer|code,computer,software,type,developer
+Researcher|discover,laboratory,expedition,study,science
+Inventor|idea,patent,build,light bulb,create
+Professor|university,lecture,clever,students,title|jye
+Nursery teacher|children,play,small,group,care
+Coach|team,training,sport,tactics,touchline
+Racing driver|Formula,fast,car,helmet,track
+Footballer|goal,club,ball,shirt,professional
+Mountaineer|summit,climb,rope,high,peaks
+Diver|water,tank,flippers,deep,oxygen
+Paramedic|ambulance,emergency,help,blue lights,stretcher
+Soldier|army,uniform,war,march,fight
+Captain|ship,hat,steer,sea,crew
+Sailor|ship,deck,sea,anchor,navy
+Hunter|forest,rifle,animals,hide,shoot
+Park ranger|forest,trees,animals,green,patrol
+Beekeeper|bees,honey,hive,veil,comb
+Zookeeper|zoo,feed,enclosure,animals,muck out
+Acrobat|circus,tricks,rope,trapeze,flexible
+Prince|castle,crown,king's son,horse,fairy tale
+Princess|crown,castle,dress,prince,fairy tale
+Cowboy|horse,hat,lasso,Wild West,revolver
+Viking|ship,horns,north,helmet,raid
+Ninja|black,silent,Japan,fighter,star
+Samurai|Japan,sword,warrior,armour,honour|jye
+Gladiator|Rome,arena,fight,Colosseum,sword|jye
+Pharaoh|Egypt,pyramid,king,mummy,Tutankhamun
+Mummy|Egypt,bandages,pharaoh,tomb,wrapped
+Fairy|wand,wings,wishes,tale,sparkle
+Giant|fairy tale,beanstalk,enormous,tall,fee-fi
+Werewolf|full moon,transform,howl,fur,silver
+Robot|machine,metal,programmed,artificial,arms
+Alien|UFO,green,planet,space,little
+Mermaid|tail,sea,swim,half,fish
+Father Christmas|presents,beard,red,sleigh,reindeer
+Easter bunny|eggs,hide,spring,basket,hop
+Tooth fairy|pillow,coin,night,wobbly,under
+Toddler|nappy,walk,learn,nursery,crawl
+Adult|eighteen,work,grown-up,vote,responsibility
+Pensioner|retired,pension,work,grandchildren,bus pass
+Grandad|grandfather,grandchildren,gran,parents,pop
+Mum|mother,parent,child,woman,born
+Dad|father,parent,child,man,family
+Brother|sibling,boy,family,sister,older
+Sister|sibling,girl,family,brother,younger
+Cousin|uncle,aunt,son,related,family
+Uncle|aunt,brother,parents,related,nephew
+Aunt|uncle,sister,parents,related,niece
+Friend|like,mate,trust,together,best
+Enemy|opponent,hate,bad,fight,rival|jye
+Guest|visit,invite,party,hotel,come
+Host|invite,party,home,guests,welcome|jye
+Classmate|class,school,desk,friend,learn
+Class clown|funny,jokes,lesson,disrupt,laugh
+Show-off|boast,great,look at me,better,brag
+Know-it-all|clever,correct,annoying,lecture,right
+Sleepyhead|morning,bed,late,get up,tired
+Early bird|morning,awake,alarm,dawn,worm|jye
+Night owl|late,awake,sleep,dark,long|jye
+Scaredy-cat|coward,afraid,dare,brave,run away
+Lucky devil|luck,win,lottery,chance,jammy
+Sweet tooth|sweets,chocolate,secret,eat,sugar
+Bookworm|books,read,library,pages,devour
+Water baby|swim,splash,pool,wet,bath
+Couch potato|indoors,home,sofa,television,lazy
+Joker|jokes,funny,laugh,humour,pranks
+Stubborn mule|refuse,headstrong,give in,sulky,insist
+Villain|evil,film,baddie,hero,plan
+Burglar|steal,break in,night,swag,police
+Bank robber|money,mask,hold-up,vault,gun
+Spy|secret,agent,watch,disguise,mission
+Witness|saw,court,statement,police,scene|jye
+President|state,America,elected,White House,govern
+Prime Minister|government,Downing Street,leader,elected,ten|jye
+Mayor|town,hall,elected,chain,council
+Pope|Vatican,Catholic,Rome,church,white|jye
+Celebrity|famous,star,known,television,autograph|jye
+Spectator|watch,crowd,stadium,sit,cheer
+Winner|first,victory,trophy,place,medal
+Loser|last,defeat,bad luck,sad,opponent
+Beginner|learn,new,novice,practise,starter
+Professional|expert,paid,good,career,experienced
+Apprentice|training,trade,learn,workplace,college|ye
+Intern|company,weeks,learn,coffee,unpaid|jye
+Student|university,learn,lecture,term,halls|jye
+Only child|siblings,alone,parents,one,family
+Stepmother|father,fairy tale,Cinderella,marry,new
+Godparent|christening,presents,church,promise,baby|jye
+Great-grandmother|old,gran,generation,family,mother
+Pen pal|write,post,abroad,contact,address|ye
+Team captain|armband,team,leader,skipper,toss
+Substitute|bench,come on,wait,reserve,team
+Assistant referee|flag,offside,line,football,sideline|jye
+Stadium announcer|microphone,goal,names,speaker,loud|jye
+Commentator|television,match,talk,football,explain|jye
+Presenter|programme,television,guests,microphone,host|jye
+Newsreader|news,read,studio,serious,desk|jye
+Vlogger|videos,channel,subscribers,camera,internet
+Astronomer|stars,telescope,space,planets,observe|jye
+Archaeologist|dig,old,bones,finds,brush|jye
+Librarian|books,borrow,quiet,shelves,card|jye
+Interpreter|languages,translate,understand,live,conference|jye
+Driving instructor|car,licence,lessons,pedals,test|jye
+Air traffic controller|tower,planes,radio,airport,guide|ye
+Bailiff|debts,seize,door,money,court|e
+Accountant|tax,return,numbers,receipts,office|e
+Estate agent|flat,house,sell,commission,viewing|e
+Train guard|railway,tickets,announce,uniform,whistle|jye
+Bouncer|club,door,big,turn away,ID|ye
+Bartender|drinks,mix,bar,cocktails,night|ye
+Surgeon|operate,scalpel,hospital,mask,hands
+Paediatrician|children,doctor,vaccinate,check-up,stickers
+Optician|glasses,lenses,eye test,frames,shop
+Midwife|birth,baby,help,pregnant,delivery
+Physiotherapist|massage,exercises,back,injury,stretch|jye
+Psychologist|feelings,talk,mind,therapy,couch|jye
+Lab technician|laboratory,samples,coat,test tube,examine|jye
+Emergency doctor|rescue,blue lights,fast,accident,helicopter
+CID|investigate,plain clothes,murder,detective,clues|jye
+Inspector|crime,investigate,murder,police,case
+Bodyguard|protect,celebrity,sunglasses,strong,earpiece
+Customs officer|border,check,suitcase,airport,smuggle|jye
+Prison officer|cell,keys,inmates,guard,bars
+Barrister|court,wig,gown,defend,jury|ye
+Solicitor|contract,legal,will,house,advice|e
+Politician|party,election,speeches,Parliament,govern
+Minister|government,office,politics,cabinet,department|jye
+Ambassador|abroad,country,represent,diplomat,embassy|ye
+Diplomat|abroad,negotiate,embassy,polite,state|ye
+Civil servant|government,office,Whitehall,department,desk|jye
+Bookkeeper|numbers,invoices,company,receipts,ledger|ye
+Banker|money,suit,loan,City,account|jye
+Stockbroker|shares,buy,sell,prices,City|ye
+Entrepreneur|company,found,boss,risk,own|jye
+Manager|lead,company,suit,decisions,meeting|jye
+Sales rep|sell,door,case,ring,products|ye
+Pastry chef|cakes,cream,sweet,bake,tarts
+Barista|coffee,machine,froth,café,pattern|jye
+Sommelier|wine,taste,restaurant,recommend,nose|ye
+Cleaner|mop,office,bucket,tidy,cloth
+Porter|suitcase,uniform,carry,tip,hotel|jye
+Tour guide|group,holiday,explain,umbrella,sights
+Lorry driver|truck,motorway,load,services,long
+Courier|deliver,fast,parcel,bike,van
+Pizza delivery|bring,box,moped,ring,tip
+Furniture remover|boxes,carry,house,van,stairs
+Warehouse worker|shelves,parcels,forklift,hall,sort|jye
+Factory worker|assembly line,machines,shift,hall,produce
+Welder|sparks,mask,metal,hot,join|jye
+Locksmith|keys,metal,doors,open,pick
+Blacksmith|hammer,anvil,iron,fire,horseshoe
+Goldsmith|jewellery,rings,precious,fine,workshop
+Watchmaker|cogs,magnifier,repair,tick,time
+Cobbler|shoes,sole,repair,leather,heel
+Tailor|sew,fabric,tape measure,needle,suit
+Tiler|tiles,bathroom,floor,kneel,grout
+Glazier|window,pane,broken,cut,fit
+Stonemason|stone,chisel,gravestone,hammer,dust|jye
+Car sprayer|paint,spray,mask,shine,garage|jye
+Window cleaner|glass,bucket,squeegee,ladder,clean
+Road sweeper|broom,sweep,city,orange,litter
+Sewer worker|underground,waste,manhole,smell,boots|jye
+Miner|coal,pit,helmet,dark,underground
+Lumberjack|trees,axe,saw,forest,checked
+Winemaker|wine,grapes,vines,harvest,cellar|ye
+Shepherd|sheep,flock,dog,crook,hills
+Dog trainer|commands,treats,sit,obedience,lead
+Riding instructor|horse,lessons,arena,saddle,lunge
+Animal rights activist|rescue,animals,protest,cruelty,help
+Environmentalist|nature,protest,climate,save,recycle
+Marine biologist|ocean,fish,research,dive,coral|jye
+Biologist|animals,plants,research,microscope,life|jye
+Research chemist|laboratory,substances,mix,test tube,formula|jye
+Physicist|formulas,forces,research,Einstein,atoms|jye
+Mathematician|numbers,calculate,formulas,proof,logic|jye
+Historian|past,research,sources,history,archive|jye
+Geologist|rocks,Earth,layers,volcanoes,hammer|jye
+Weather forecaster|forecast,clouds,map,temperature,television
+Polar explorer|ice,expedition,Arctic,cold,sledge
+Caver|dark,lamp,climb,stalactites,explore
+Explorer|ship,unknown,map,expedition,discover
+Test pilot|plane,new,dangerous,try out,cockpit|jye
+Harbour pilot|ship,port,guide,board,channel|ye
+Lighthouse keeper|light,coast,lonely,stairs,ships
+Docker|containers,crane,ships,load,quay
+Athlete|train,competition,fit,medal,track
+Swimmer|water,lane,crawl,pool,cap
+Gymnast|bars,beam,somersault,hall,flexible
+Boxer|ring,gloves,punch,round,dog
+Rider|horse,saddle,helmet,gallop,jump
+Skier|slope,snow,poles,downhill,helmet
+Surfer|wave,board,sea,beach,wind
+Skater|board,ramp,tricks,wheels,half-pipe
+Chess player|board,think,king,moves,checkmate
+Angler|rod,fish,lake,wait,hook
+Juggler|balls,throw,circus,clubs,air
+Tightrope walker|balance,circus,high,pole,net
+Fire-eater|flame,circus,mouth,dangerous,blow
+Ventriloquist|dummy,lips,speak,stage,move
+Fortune teller|future,crystal ball,cards,see,fairground
+Street performer|high street,hat,coins,statue,juggle
+Sculptor|stone,statue,chisel,art,figure
+Musician|instrument,play,band,concert,notes
+Composer|music,write,notes,opera,melody
+Pianist|piano,keys,concert,hands,grand
+Drummer|drums,sticks,band,rhythm,cymbals
+Guitarist|strings,band,solo,strum,rock
+Opera singer|aria,stage,loud,voice,classical
+Ballet dancer|pointe,tutu,stage,spin,graceful
+Choreographer|dance,steps,invent,stage,rehearse|jye
+Model|catwalk,photos,fashion,pose,clothes
+Fashion designer|clothes,design,catwalk,fabric,collection|jye
+Make-up artist|make up,theatre,film,wig,face|jye
+Screenwriter|film,write,dialogue,scenes,story|jye
+Producer|film,money,music,finance,studio|jye
+Voice actor|voice,cartoon,microphone,studio,character|jye
+Radio presenter|station,microphone,music,breakfast,voice
+Reporter|microphone,on the spot,report,camera,television
+Editor|texts,newspaper,write,check,office|jye
+Bookseller|shop,novels,recommend,sell,read
+Poet|poems,rhymes,write,verses,Wordsworth
+Translator|languages,books,text,convert,dictionary
+Illustrator|draw,books,pictures,children's,pen|jye
+Cartoonist|speech bubbles,characters,pictures,comic,pen
+Graphic designer|logo,computer,design,poster,creative|jye
+Game developer|code,computer,levels,studio,design|jye
+IT administrator|network,computers,passwords,rights,server|jye
+Blogger|write,internet,posts,site,topics|jye
+Mother-in-law|marriage,partner,mother,family,wedding|jye
+Brother-in-law|brother,marriage,sister,related,family|jye
+Nephew|uncle,aunt,son,siblings,related
+Niece|uncle,aunt,daughter,siblings,related
+Grandchild|grandparents,child,gran,grandad,generation
+Grandparents|gran,grandad,grandchildren,visit,parents
+Parents|mum,dad,children,raise,home
+Siblings|brother,sister,family,argue,share
+Stepfather|mother,new,man,blended,family
+Half-brother|parent,shared,family,siblings,blended|jye
+Blended family|step,new,together,siblings,parents|jye
+Adopted child|parents,taken in,family,birth,home|jye
+Foster parents|child,take in,time,social worker,family|jye
+Single parent|one,child,without,partner,alone|jye
+Married couple|wedding,rings,two,husband,wife
+Bride|wedding,dress,white,veil,bouquet
+Groom|wedding,suit,ring,bride,best man
+Best man|wedding,rings,friend,speech,groom
+Fiancée|ring,proposal,wedding,engaged,couple|jye
+Widow|husband,died,alone,grief,black|jye
+Senior citizen|pension,experience,grandchildren,retired,bus pass
+Young person|teenager,puberty,school,youth,fourteen
+Child|small,play,young,parents,grow
+Reception child|uniform,primary,four,first,read
+School leaver|sixth form,exams,finish,eighteen,results|jye
+Pupil|school,learn,class,homework,uniform
+Colleague|work,together,office,company,team
+Employee|company,staff,boss,work,team
+Customer|buy,shop,always right,pay,serve
+Patient|ill,doctor,hospital,treat,waiting room
+Passenger|plane,ship,travel,ticket,seat
+Front passenger|car,left,beside,map,seat
+Pedestrian|walk,pavement,crossing,lights,road
+Cyclist|helmet,pedal,handlebars,bell,saddle
+Motorist|wheel,licence,road,belt,traffic
+Camper|tent,caravan,pitch,outdoors,holiday
+Hiker|rucksack,mountains,boots,walk,trails
+Tenant|flat,pay,landlord,contract,month|jye
+Flatmate|share,flat,kitchen,together,rent|jye
+Heir|will,money,died,inherit,family|jye
+Founder|company,start-up,idea,beginning,first|jye
+Genius|clever,gifted,Einstein,exceptional,ideas
+Child prodigy|gifted,young,Mozart,talent,early
+Expert|knowledge,know about,ask,pro,specialist
+Layperson|beginner,clue,expert,inexperienced,opposite|jye
+Role model|admire,copy,idol,good,look up to
+Outsider|alone,group,different,left out,edge
+Loner|alone,group,withdrawn,wolf,solitary
+Leader|group,boss,decide,front,follow
+Squabbler|row,trouble,bicker,loud,always
+Mediator|argument,settle,peace,both,solution|jye
+Telltale|tell,teacher,tales,mean,secret
+Cheat|trick,game,unfair,cards,caught
+Spoilsport|fun,join in,ruin,mood,sulk
+Pessimist|bad,negative,glass,half empty,gloomy|jye
+Optimist|positive,glass,half full,good,hope|jye
+Perfectionist|mistakes,exact,tidy,finished,thorough|jye
+Scatterbrain|mess,room,forget,muddle,look for
+Dreamer|thoughts,absent,window,clouds,imagination
+Chatterbox|talk,non-stop,tell,mouth,always
+Cheeky monkey|bold,child,pranks,funny,naughty
+Whirlwind|child,lively,run,energy,sit still
+Butterfingers|clumsy,trip,drop,broken,mishap
+Shirker|work,avoid,lazy,excuses,hide
+Dawdler|slow,time,wait,hurry,late
+Penny-pincher|money,cheap,offers,stingy,discount
+Foodie|food,enjoy,restaurant,taste,gourmet
+Greedy guts|eat,hungry,lots,full,seconds
+Globetrotter|travel,countries,rucksack,on the road,world
+Adventurer|danger,jungle,brave,expedition,experience
+Lifesaver|help,accident,rescue,hero,courage
+Volunteer|unpaid,help,charity,free time,choose|jye
+Donor|money,give,blood,charity,help
+Nobel laureate|award,Stockholm,science,peace,medal|jye
+Olympic champion|gold,medal,Games,athlete,podium
+World champion|title,best,trophy,tournament,winner
+Record holder|best,Guinness,fastest,book,world
+Legend|famous,story,unforgotten,star,myth
+Elf|pointed ears,forest,bow,fantasy,immortal
+Leprechaun|small,cheeky,gold,rainbow,Ireland
+Centaur|horse,half,bow,Greece,legend|jye
+Cyclops|one,eye,giant,Odysseus,forehead|jye
+Yeti|snow,Himalayas,footprints,fur,abominable
+Phoenix|ashes,bird,fire,rise,flames
+Genie|lamp,wishes,three,bottle,rub
+Angel|wings,heaven,halo,Christmas,guardian
+Devil|hell,horns,red,evil,trident
+Court jester|king,bells,cap,jokes,Middle Ages
+Squire|knight,servant,young,horse,armour
+Emperor|empire,crown,ruler,Rome,penguin
+Tsar|Russia,ruler,old,emperor,crown|jye
+Legionary|Romans,soldier,helmet,shield,march
+Cave dweller|Stone Age,club,fur,fire,mammoth
+Neanderthal|Stone Age,early human,extinct,cave,valley|jye
+Monk|monastery,habit,pray,bald,silence
+Nun|convent,veil,pray,sister,habit
+Vicar|church,sermon,service,collar,christening
+Imam|mosque,prayer,Islam,Friday,preach|jye
+Rabbi|synagogue,Judaism,prayer,Torah,community|jye
+Altar server|church,candles,robe,service,help|jye

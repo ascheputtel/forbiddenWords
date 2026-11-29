@@ -33,7 +33,7 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
   One phone goes round. Whoever holds it explains a word to their team and must not say the five forbidden words on the card. Everybody else keeps watch.
 
-  - 389 cards in eight themes
+  - 2,721 cards in eight themes
   - Age groups: only words that everyone at the table knows, from age 8
   - A second iPhone or iPad on the table as the buzzer
   - 2 to 4 teams, with names the app rolls for you
