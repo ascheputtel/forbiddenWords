@@ -36,7 +36,7 @@ Pro Karte startet die App die Erkennung neu und gibt ihr die Wörter der Karte a
 
 ## Tischgerät
 
-Ein zweites iPhone oder iPad liegt auf dem Tisch und dient als Buzzer. Es zeigt Zeit und Punktestand, das Gegnerteam meldet dort Verstöße und beantwortet die Rückfragen des Mikrofons. Drückt jemand den Buzzer, bleibt die Zeit stehen und der Tisch entscheidet gemeinsam, ob der Buzzer berechtigt war. Erst bei "Ja" wird ein Punkt abgezogen. Die Karte erscheint nur, solange jemand den Knopf "Karte zeigen" gedrückt hält.
+Ein zweites iPhone oder iPad liegt auf dem Tisch und dient als Buzzer. Es zeigt Zeit und Punktestand, das Gegnerteam meldet dort Verstöße und beantwortet die Rückfragen des Mikrofons. Drückt jemand den Buzzer, bleibt die Zeit stehen und der Tisch entscheidet gemeinsam, was war: ein Verstoß (ein Punkt Abzug), richtig geraten (ein Punkt) oder nichts (weiterspielen). Die Karte erscheint nur, solange jemand den Knopf "Karte zeigen" gedrückt hält.
 
 Einrichten: Auf dem Spielgerät in den Einstellungen "Zweites Gerät als Buzzer verwenden" einschalten. Auf dem zweiten Gerät die App öffnen und "Dieses Gerät als Tischgerät verwenden" antippen. Danach einmal "Lautstärke abgleichen": beide Geräte nebeneinanderlegen und vier Sekunden sprechen. Das gleicht unterschiedlich empfindliche Mikrofone aus.
 
@@ -46,10 +46,12 @@ Die Geräte verbinden sich direkt über MultipeerConnectivity (WLAN oder Bluetoo
 
 Beide Geräte messen zehnmal pro Sekunde die Lautstärke ihres Mikrofons. Das Tischgerät nimmt dabei nichts auf und erkennt keine Sprache. Hört das Spielgerät ein Wort, vergleicht es die lautesten Momente der letzten anderthalb Sekunden (`GameLogic.attribute`):
 
-Die App entscheidet danach nie selbst. Das Ergebnis steht nur als Hinweis in der Frage ("Am Tisch war es lauter" oder "Am Spielgerät war es lauter").
+Die App entscheidet danach nie selbst. War es am Tisch lauter, steht das als Hinweis in der Frage ("Am Tisch war es lauter"), sonst steht dort nichts dazu.
 
-- **Verbotenes Wort gehört:** Es passiert dasselbe wie bei einem Druck auf den Buzzer. Die Zeit bleibt stehen, der Alarm ertönt, und der Tisch entscheidet: ein Punkt Abzug oder weiterspielen.
-- **Begriff gehört:** Das Tischgerät fragt: Punkt für das Team, Abzug für die erklärende Person oder Fehlalarm.
+Ein Mikrofon kann nicht unterscheiden, ob die erklärende Person oder jemand aus dem ratenden Team gesprochen hat. Deshalb hat jede Rückfrage dieselben drei Antworten: Verstoß (ein Punkt Abzug), richtig geraten (ein Punkt), nichts (weiterspielen).
+
+- **Verbotenes Wort gehört:** Es passiert dasselbe wie bei einem Druck auf den Buzzer. Die Zeit bleibt stehen, der Alarm ertönt, und der Tisch entscheidet.
+- **Begriff gehört:** Die Zeit bleibt stehen und der Tisch entscheidet, ohne Alarm.
 
 Der Vergleich ist eine Schätzung. Er setzt voraus, dass die erklärende Person das Spielgerät deutlich näher hat als das Tischgerät. Die Schwellen stehen in `LEVEL` in `src/game.html` und sind am echten Tisch noch nicht erprobt.
 

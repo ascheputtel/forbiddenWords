@@ -184,6 +184,7 @@ button.pchip{cursor:pointer}
 .dlgbox .said{font-style:italic;opacity:.85;font-size:.95rem;overflow-wrap:anywhere}
 .overlay.alarm .btn{background:var(--ink);color:var(--forbidden-deep);border-color:var(--ink)}
 .overlay.alarm .btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.overlay.alarm .btn.ok{background:var(--ok);color:var(--on-solid);border-color:var(--ok)}
 @media (prefers-reduced-motion: reduce){.miclive.live .pulse{animation:none}}
 @media (max-height:620px){.nogo-list li{font-size:1.3rem;padding:4px 0}.band{padding:10px 16px 12px}.actions .btn{min-height:58px}.tnum{font-size:2.4rem}.brand{min-height:120px}.brand::before{width:120px;height:120px}}
 </style>
@@ -1211,13 +1212,18 @@ function ask(q){
    whether the buzz was justified. Nothing is deducted before that. */
 function buzzed(){
   pause();
+  ask({alarm:true, silent:true, eyebrow:'Buzzer', title:'Gebuzzert!', wait:WAIT_TEXT, text:'Was war los? Entscheidet gemeinsam.',
+    buttons:verdicts({alarm:true, foul:function(){ foul(''); resume(); }, nothing:resume})});
+}
+/* Whatever stopped the game, the answers are the same three: a foul of the person explaining,
+   a correct guess of the team, or nothing. A microphone cannot tell who said a word. */
+var WAIT_TEXT = 'Die Zeit steht. Entscheidet gemeinsam am Tischgerät.';
+function verdicts(o){
   var name = explainerAt(G.turn);
-  ask({alarm:true, silent:true, eyebrow:'Buzzer', title:'Gebuzzert!', wait:'Die Zeit steht. Entscheidet gemeinsam am Tischgerät.',
-    text:(name ? 'Hat ' + name + ' etwas Verbotenes gesagt?' : 'War der Buzzer berechtigt?') + ' Entscheidet gemeinsam.',
-    buttons:[
-      {label:'Ja, 1 Punkt Abzug', fn:function(){ foul(''); resume(); }},
-      {label:'Nein, weiterspielen', cls:'alt', fn:resume}
-    ]});
+  var foulIt = {label:name ? 'Verstoß von ' + name + ': 1 Punkt Abzug' : 'Verstoß: 1 Punkt Abzug', cls:o.alarm ? '' : 'foul', fn:o.foul};
+  var guessed = {label:'Richtig geraten: 1 Punkt', cls:'ok', fn:function(){ correct(); resume(); }};
+  var nothing = {label:'Nichts, weiterspielen', cls:o.alarm ? 'alt' : 'quiet', fn:o.nothing};
+  return o.guessFirst ? [guessed, foulIt, nothing] : [foulIt, guessed, nothing];
 }
 function answerPending(id, index){
   if (!pending || pending.id !== id) return;
@@ -1229,34 +1235,24 @@ function checkSpeech(fresh, text){
   if (!G || !G.running || dlgOpen) return;
   var hit = L.findHit(G.trig, fresh, G.muted);
   if (!hit) return;
-  /* With a table device, the louder microphone hints at who spoke. It is only a hint in the question:
-     the app never drops a heard word on its own. */
+  /* With a table device, a word that was louder there was probably said by the team. That is only
+     a hint in the question: the app never drops a heard word and never decides on its own. */
   var who = hasTable() ? L.attribute(levels.game, levels.table, performance.now(), cfg.levelOffset || 0).who : 'unknown';
-  var hint = who === 'team' ? 'Am Tisch war es lauter. ' : who === 'explainer' ? 'Am Spielgerät war es lauter. ' : '';
+  var question = (who === 'team' ? 'Am Tisch war es lauter. ' : '') + 'Wer hat es gesagt?' + (hasTable() ? ' Entscheidet gemeinsam.' : '');
   pause();
   var said = String(text).trim().split(/\s+/).slice(-8).join(' ');
-  var name = explainerAt(G.turn);
   var mute = function(){ G.muted[hit.label] = Date.now() + 6000; resume(); };
   var unmark = function(){ Array.prototype.forEach.call($('forbidden-list').children, function(li){ li.classList.remove('hit'); }); };
   if (hit.kind === 'forbidden'){
+    /* the same as a press on the buzzer: the time stands, the alarm sounds, the table decides */
     sfx.buzz();
     Array.prototype.forEach.call($('forbidden-list').children, function(li){ li.classList.toggle('hit', li.textContent === hit.label); });
-    /* the same as a press on the buzzer: the time stands, the alarm sounds, the table decides */
-    ask({alarm:true, eyebrow:'Verbotenes Wort gehört', title:hit.label, said:said, wait:'Die Zeit steht. Entscheidet gemeinsam am Tischgerät.',
-      text:hint + (name ? 'Hat ' + name + ' das gesagt?' : 'Hat die Person, die erklärt, das gesagt?') + (hasTable() ? ' Entscheidet gemeinsam.' : ''),
-      buttons:[
-        {label:'Ja, 1 Punkt Abzug', fn:function(){ foul(hit.label); resume(); }},
-        {label:'Nein, weiterspielen', cls:'alt', fn:function(){ unmark(); mute(); }}
-      ]});
+    ask({alarm:true, eyebrow:'Verbotenes Wort gehört', title:hit.label, said:said, wait:WAIT_TEXT, text:question,
+      buttons:verdicts({alarm:true, foul:function(){ foul(hit.label); resume(); }, nothing:function(){ unmark(); mute(); }})});
   } else {
     sfx.heard();
-    /* never decided by the app: a point for the team or a foul of the person explaining */
-    ask({eyebrow:'Begriff gehört', title:hit.label, said:said, text:hint + 'Wer hat es gesagt?',
-      buttons:[
-        {label:'Das Team: richtig geraten', cls:'ok', fn:function(){ correct(); resume(); }},
-        {label:name ? name + ' hat es selbst gesagt' : 'Die Person, die erklärt', cls:'foul', fn:function(){ sfx.buzz(); foul(hit.label); resume(); }},
-        {label:'Niemand, Fehlalarm', cls:'quiet', fn:mute}
-      ]});
+    ask({eyebrow:'Begriff gehört', title:hit.label, said:said, wait:WAIT_TEXT, text:question,
+      buttons:verdicts({guessFirst:true, foul:function(){ sfx.buzz(); foul(hit.label); resume(); }, nothing:mute})});
   }
 }
 function pauseGame(){

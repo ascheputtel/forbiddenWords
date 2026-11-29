@@ -8,6 +8,7 @@ Run from anywhere:  python3 tools/test_table.py [screenshot-directory]
 """
 import asyncio
 import pathlib
+import re
 import sys
 
 from playwright.async_api import async_playwright
@@ -161,18 +162,19 @@ async def main():
         left = await text(game, '#t-num')
         check('buzzer stops the game without a deduction', 'Team Blau 0' in await score() and 'Die Zeit steht' in await text(game, '#dlg-box'), await score())
         asked = await text(table, '#dlg-box')
-        check('table asks for the decision by name', 'Gebuzzert' in asked and 'Hat Lena etwas Verbotenes gesagt?' in asked, asked)
+        check('table asks for the decision with all three answers',
+              'Gebuzzert' in asked and 'Verstoß von Lena: 1 Punkt Abzug' in asked and 'Richtig geraten: 1 Punkt' in asked and 'Nichts, weiterspielen' in asked, asked)
         await shot(table, 'table-buzzed')
         await asyncio.sleep(1.2)
         await relay.pump()
         check('time stands still while the table decides', left == await text(game, '#t-num') and left == await text(table, '#tb-num'))
-        await table.click('#dlg-box .btn:has-text("Nein, weiterspielen")')
+        await table.click('#dlg-box .btn:has-text("Nichts, weiterspielen")')
         await relay.pump()
         check('rejected buzz: no deduction, same card, game goes on',
               'Team Blau 0' in await score() and target == (await hints())[0] and await game.is_hidden('#dlg') and await table.is_enabled('#tb-buzz'), await score())
         await table.click('#tb-buzz')
         await relay.pump()
-        await table.click('#dlg-box .btn:has-text("Ja, 1 Punkt Abzug")')
+        await table.click('#dlg-box .btn:has-text("Verstoß von Lena")')
         await relay.pump()
         check('accepted buzz costs a point and brings a new card', 'Team Blau -1' in await score() and target != (await hints())[0], await score())
         check('table shows the new score', 'Team Blau -1' in (await text(table, '#tb-scores')).replace('\n', ' '))
@@ -195,9 +197,9 @@ async def main():
         check('game device waits for the table', 'Tischgerät' in await text(game, '#dlg-box'))
         check('game device has no buttons', await game.locator('#dlg-box .btn').count() == 0)
         asked = await text(table, '#dlg-box')
-        check('table asks the question by name', words[0] in asked and 'Hat Lena das gesagt?' in asked, asked)
+        check('table asks the question by name', words[0] in asked and 'Wer hat es gesagt?' in asked and 'Verstoß von Lena' in asked, asked)
         await shot(table, 'table-question')
-        await table.click('#dlg-box .btn:has-text("Ja, 1 Punkt Abzug")')
+        await table.click('#dlg-box .btn:has-text("Verstoß von Lena")')
         await relay.pump()
         check('answer costs a point and closes both dialogs',
               'Team Blau -2' in await score() and await game.is_hidden('#dlg') and await table.is_hidden('#dlg'), await score())
@@ -210,8 +212,9 @@ async def main():
         await relay.pump()
         asked = await text(table, '#dlg-box')
         check('forbidden word always stops the game and asks the table',
-              words[1] in asked and 'Am Tisch war es lauter' in asked and 'Die Zeit steht' in await text(game, '#dlg-box'), asked)
-        await table.click('#dlg-box .btn:has-text("Nein, weiterspielen")')
+              words[1] in asked and 'Am Tisch war es lauter' in asked and 'Richtig geraten: 1 Punkt' in asked
+              and 'Die Zeit steht' in await text(game, '#dlg-box'), asked)
+        await table.click('#dlg-box .btn:has-text("Nichts, weiterspielen")')
         await relay.pump()
         check('rejected word: no deduction, same card',
               'Team Blau -2' in await score() and target == (await hints())[0] and await game.is_hidden('#dlg'), await score())
@@ -225,7 +228,7 @@ async def main():
         asked = await text(table, '#dlg-box')
         check('table is asked with the hint from the levels', target in asked and 'Am Tisch war es lauter' in asked, asked)
         await shot(table, 'table-target')
-        await table.click('#dlg-box .btn:has-text("Das Team")')
+        await table.click('#dlg-box .btn:has-text("Richtig geraten")')
         await relay.pump()
         check('point for the team', 'Team Blau -1' in await score() and await game.is_hidden('#dlg'), await score())
 
@@ -236,7 +239,7 @@ async def main():
         await game.evaluate("window.NativeBridge.onReset()")
         await game.evaluate("w => window.NativeBridge.onHeard(w, false)", target)
         await relay.pump()
-        await table.click('#dlg-box .btn:has-text("Lena hat es selbst gesagt")')
+        await table.click('#dlg-box .btn:has-text("Verstoß von Lena")')
         await relay.pump()
         check('foul of the person explaining', 'Team Blau -2' in await score() and await table.is_hidden('#dlg'), await score())
 
@@ -247,7 +250,9 @@ async def main():
         await game.evaluate("window.NativeBridge.onReset()")
         await game.evaluate("w => window.NativeBridge.onHeard('das heisst ' + w, false)", target)
         await relay.pump()
-        check('table is asked who said the word', 'Am Spielgerät war es lauter. Wer hat es gesagt' in await text(table, '#dlg-box'))
+        asked = await text(table, '#dlg-box')
+        check('table is asked who said the word, without a remark about the handheld',
+              'Wer hat es gesagt' in asked and 'Spielgerät' not in asked and 'lauter' not in asked, asked)
 
         # --- the connection drops while the question is open
         relay.hold = True
@@ -256,7 +261,7 @@ async def main():
         check('game device takes over the question', await game.locator('#dlg-box .btn').count() == 3)
         check('table device searches again and drops the question',
               'Suche Spielgerät' in await text(table, '#tb-title') and await table.is_hidden('#dlg'))
-        await game.click('#dlg-box .btn:has-text("Niemand")')
+        await game.click('#dlg-box .btn:has-text("Nichts, weiterspielen")')
         relay.hold = False
         await relay.pump()
         check('table is back in the turn', 'erklärt' in await text(table, '#tb-title') and await table.is_hidden('#dlg'))
@@ -265,6 +270,16 @@ async def main():
         left_game = int(await text(game, '#t-num'))
         left_table = int(await text(table, '#tb-num'))
         check('both devices show the same time', abs(left_game - left_table) <= 1, (left_game, left_table))
+
+        # --- a buzz can also end in a point: the microphone missed a correct guess
+        before = int(re.search(r'Team Blau (-?\d+)', await score()).group(1))
+        target = (await hints())[0]
+        await table.click('#tb-buzz')
+        await relay.pump()
+        await table.click('#dlg-box .btn:has-text("Richtig geraten")')
+        await relay.pump()
+        after = int(re.search(r'Team Blau (-?\d+)', await score()).group(1))
+        check('buzz with a correct guess gives a point and a new card', after == before + 1 and target != (await hints())[0], (before, after))
 
         # --- end of the turn: the table shows who is up next, large
         await game.click('#btn-pause')
