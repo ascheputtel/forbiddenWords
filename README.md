@@ -1,10 +1,10 @@
-# NoGo – Verbotene Wörter
+# NoGo: verbotene Wörter
 
 Partyspiel für ein Handy, das reihum geht: Eine Person erklärt ihrem Team einen Begriff und darf dabei die verbotenen Wörter auf der Karte nicht sagen. Verstöße melden die Mitspielenden: mit dem Knopf "Verboten!" auf dem Handy oder mit dem Buzzer auf einem zweiten Gerät.
 
 Fünf Sprachen (Deutsch, Englisch, Französisch, Spanisch, Italienisch), acht Themen, vier Altersgruppen. 2 bis 4 Teams, Timer, Punktestand, Rundenübersicht.
 
-"NoGo" ist ein Arbeitsname. Er steht an drei Stellen: `BRAND` und `<title>` in `src/game.html` sowie `INFOPLIST_KEY_CFBundleDisplayName` in der Xcode-Projektdatei. Ob der Name frei ist, hat niemand geprüft.
+Der Name folgt in allen Sprachen dem Schema "NoGo: verbotene Wörter" (Hauptwort groß, Adjektiv klein). "NoGo" steht an drei Stellen: `BRAND` und `<title>` in `src/game.html` sowie `INFOPLIST_KEY_CFBundleDisplayName` in der Xcode-Projektdatei. Ob der Name frei ist, hat niemand geprüft.
 
 ## Aufbau
 

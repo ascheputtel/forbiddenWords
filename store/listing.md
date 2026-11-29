@@ -1,6 +1,6 @@
 # App Store: Texte und Angaben
 
-Entwurf für App Store Connect. Der Name "NoGo" ist ein Arbeitsname und nicht auf Verfügbarkeit oder Markenrechte geprüft. Kein Text nennt ein anderes Spiel oder eine fremde Marke; das verlangt Apples Richtlinie 4.1.
+Entwurf für App Store Connect. Der Name "NoGo" ist nicht auf Verfügbarkeit oder Markenrechte geprüft. Schema in allen Sprachen: "NoGo: " und dahinter die Unterzeile, das Hauptwort groß, das Adjektiv klein. Kein Text nennt ein anderes Spiel oder eine fremde Marke; das verlangt Apples Richtlinie 4.1.
 
 ## Je Sprache
 
@@ -8,7 +8,7 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
 ### Deutsch
 
-- **Name:** NoGo – Verbotene Wörter
+- **Name:** NoGo: verbotene Wörter
 - **Untertitel:** Das Erklärspiel für die Runde
 - **Werbetext:** Erklär den Begriff, ohne die verbotenen Wörter zu sagen. Ein Handy geht reihum, ein zweites wird zum Buzzer.
 - **Suchbegriffe:** partyspiel,erklären,raten,wörter,begriffe,team,gruppe,familie,spieleabend,buzzer,offline
@@ -25,7 +25,7 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
 ### English
 
-- **Name:** NoGo – Forbidden Words
+- **Name:** NoGo: forbidden Words
 - **Subtitle:** The explaining game for groups
 - **Promotional text:** Explain the word without saying the forbidden ones. One phone goes round, a second one becomes the buzzer.
 - **Keywords:** party,game,explain,guess,words,team,group,family,buzzer,offline,describe,charades
@@ -42,7 +42,7 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
 ### Français
 
-- **Nom :** NoGo – Mots interdits
+- **Nom :** NoGo: Mots interdits
 - **Sous-titre :** Le jeu où l’on explique tout
 - **Texte promotionnel :** Fais deviner le mot sans dire les mots interdits. Un téléphone passe de main en main, un second sert de buzzer.
 - **Mots-clés :** jeu,soirée,deviner,expliquer,mots,équipe,groupe,famille,buzzer,hors ligne,ambiance
@@ -59,7 +59,7 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
 ### Español
 
-- **Nombre:** NoGo – Palabras prohibidas
+- **Nombre:** NoGo: Palabras prohibidas
 - **Subtítulo:** El juego de explicar en grupo
 - **Texto promocional:** Explica la palabra sin decir las prohibidas. Un móvil pasa de mano en mano y otro hace de pulsador.
 - **Palabras clave:** juego,fiesta,adivinar,explicar,palabras,equipo,grupo,familia,pulsador,sin conexión
@@ -76,7 +76,7 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
 ### Italiano
 
-- **Nome:** NoGo – Parole proibite
+- **Nome:** NoGo: Parole proibite
 - **Sottotitolo:** Il gioco in cui spieghi tutto
 - **Testo promozionale:** Fai indovinare la parola senza dire quelle proibite. Un telefono passa di mano in mano, un secondo fa da pulsante.
 - **Parole chiave:** gioco,festa,indovinare,spiegare,parole,squadra,gruppo,famiglia,pulsante,offline
