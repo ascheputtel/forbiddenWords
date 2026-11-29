@@ -11,6 +11,7 @@
 		7A0000000000000000000A02 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000B02 /* GameView.swift */; };
 		7A0000000000000000000A03 /* SoundBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000B03 /* SoundBox.swift */; };
 		7A0000000000000000000A06 /* PeerLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000B06 /* PeerLink.swift */; };
+		7A0000000000000000000A08 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000B08 /* Store.swift */; };
 		7A0000000000000000000A04 /* Web in Resources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000B04 /* Web */; };
 		7A0000000000000000000A05 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000B05 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
@@ -21,6 +22,7 @@
 		7A0000000000000000000B02 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
 		7A0000000000000000000B03 /* SoundBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundBox.swift; sourceTree = "<group>"; };
 		7A0000000000000000000B06 /* PeerLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerLink.swift; sourceTree = "<group>"; };
+		7A0000000000000000000B08 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		7A0000000000000000000B07 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		7A0000000000000000000B04 /* Web */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Web; sourceTree = "<group>"; };
 		7A0000000000000000000B05 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -52,6 +54,7 @@
 				7A0000000000000000000B02 /* GameView.swift */,
 				7A0000000000000000000B03 /* SoundBox.swift */,
 				7A0000000000000000000B06 /* PeerLink.swift */,
+				7A0000000000000000000B08 /* Store.swift */,
 				7A0000000000000000000B04 /* Web */,
 				7A0000000000000000000B05 /* Assets.xcassets */,
 				7A0000000000000000000B07 /* Info.plist */,
@@ -142,6 +145,7 @@
 				7A0000000000000000000A02 /* GameView.swift in Sources */,
 				7A0000000000000000000A03 /* SoundBox.swift in Sources */,
 				7A0000000000000000000A06 /* PeerLink.swift in Sources */,
+				7A0000000000000000000A08 /* Store.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
