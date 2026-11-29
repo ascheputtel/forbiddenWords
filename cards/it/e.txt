@@ -47,3 +47,333 @@ Forchetta|rebbi,mangiare,posate,coltello,infilzare
 Bacchette|due,bastoncini,Asia,riso,tenere
 Panettone|Natale,canditi,uvetta,Milano,dolce
 Vino|uva,rosso,bianco,bottiglia,tappo|ye
+Hot dog|würstel,panino,senape,America,ketchup
+Salsiccia|maiale,griglia,brace,budello,finocchietto
+Waffle|piastra,impasto,quadretti,zucchero,Belgio
+Muesli|mattina,latte,fiocchi,ciotola,frutta secca
+Yogurt|latte,vasetto,cucchiaino,frutta,bianco
+Uova strapazzate|padella,mattina,mescolare,giallo,pane tostato
+Uovo al tegamino|padella,tuorlo,olio,occhio di bue,intingere
+Spezzatino|pentola,carne,patate,fuoco lento,inverno|jye
+Purè|burro,schiacciare,latte,contorno,morbido
+Pasta|Italia,bollire,acqua,sugo,formati
+Cetriolo|verde,insalata,lungo,fresco,rondelle
+Peperone|verdura,rosso,giallo,arrostito,ripieno
+Aglio|spicchio,odore,vampiro,forte,alito
+Broccoli|verdi,verdura,alberello,sani,cimette
+Spinaci|verdi,ferro,foglie,sani,saltati
+Mais|giallo,pannocchia,chicchi,scatoletta,campo
+Piselli|verdi,rotondi,baccello,prosciutto,surgelati
+Zucca|arancione,Halloween,vellutata,autunno,svuotare
+Ciliegia|rossa,nocciolo,picciolo,albero,una tira l’altra
+Arancia|spremuta,vitamina,sbucciare,agrume,Sicilia
+Anguria|verde,rossa,semi,estate,succosa
+Ananas|giallo,ciuffo,tropicale,scatoletta,fette
+Uva|vino,vigna,grappolo,chicchi,acini
+Cocco|palma,duro,latte,marrone,guscio
+Lampone|rosso,bacca,cespuglio,dolce,torta
+Kiwi|verde,Nuova Zelanda,peloso,marrone,uccello
+Mango|giallo,tropicale,dolce,nocciolo,succo|jye
+Avocado|verde,nocciolo,guacamole,toast,cremoso|jye
+Noce|schiacciare,guscio,scoiattolo,dura,cervello
+Arachidi|burro,guscio,salate,aperitivo,allergia
+Crema di nocciole|barattolo,pane,cacao,spalmare,cioccolato
+Ketchup|pomodoro,rosso,patatine,flacone,salsa
+Senape|gialla,piccante,würstel,vasetto,salsa
+Maionese|bianca,patatine,salsa,uovo,tubetto
+Sale|condire,bianco,mare,saliera,pepe
+Pepe|spezia,condire,macinino,nero,starnutire
+Zucchero|dolce,bianco,zolletta,caffè,denti
+Farina|bianca,impasto,polvere,mulino,grano
+Torta nuziale|piani,matrimonio,sposi,tagliare,bianca
+Muffin|stampo,pirottino,colazione,mirtilli,soffice
+Ciambella|rotonda,buco,fritta,zucchero,colazione
+Pan di zenzero|Natale,spezie,omino,casetta,biscotto
+Budino|vaniglia,cioccolato,tremare,dolce,cucchiaino
+Liquirizia|nera,dolce,rotella,bastoncino,Calabria
+Nachos|mais,formaggio,cinema,salsa,triangoli
+Marshmallow|bianco,morbido,falò,dolce,tostare
+Cioccolata calda|cacao,latte,densa,panna,inverno
+Succo di frutta|pera,albicocca,brick,bere,cannuccia
+Bibita alla cola|marrone,caffeina,zucchero,lattina,bollicine
+Tè freddo|pesca,limone,dolce,bottiglia,estate
+Bevanda energetica|lattina,caffeina,sveglio,zucchero,taurina|jye
+Frullato|frutta,frullatore,bere,denso,fragola
+Borraccia|bere,scuola,riempire,tappo,zaino
+Portapranzo|scuola,ufficio,coperchio,contenitore,cibo
+Pranzo|mezzogiorno,primo,piatto,fame,pausa
+Cena|sera,piatto,famiglia,tavola,leggera
+Dessert|dolce,fine,frutta,cucchiaino,dopo
+Fonduta|formaggio,fontina,forchettina,pentolino,intingere|jye
+Buffet|servirsi,scegliere,albergo,piatto,libero|jye
+Ristorante|mangiare,cameriere,menù,ordinare,tavolo
+Menù|ristorante,ordinare,piatti,prezzi,lista
+Mancia|cameriere,ristorante,monete,grazie,extra|jye
+Fast food|veloce,hamburger,patatine,grasso,asporto
+Panificio|pane,pagnotte,brioche,mattina,forno
+Gelateria|cono,estate,palline,gusti,coppetta
+Pasticceria|paste,vassoio,domenica,bignè,vetrina
+Pizzeria|forno a legna,margherita,sabato sera,tavolata,impasto
+Trattoria|casalinga,tovaglia a quadri,oste,porzioni,vino della casa
+Coperto|ristorante,conto,pane,tovaglia,euro|jye
+Libro di cucina|ricette,leggere,ingredienti,foto,chef
+Piano cottura|cucinare,fuoco,pentola,caldo,fornelli
+Padella|friggere,fuoco,manico,olio,uova
+Pentola|coperchio,fuoco,acqua,bollire,pasta
+Cucchiaio|minestra,posate,rotondo,brodo,mescolare
+Coltello|tagliare,affilato,posate,lama,forchetta
+Piatto|rotondo,mangiare,ceramica,piano,fondo
+Tazza|manico,caffè,bere,tè,piattino
+Tovagliolo|bocca,pulire,carta,piegare,tavola
+Vegetariano|carne,verdure,animali,senza,mangiare|jye
+Vegano|animale,latte,carne,vegetale,senza|jye
+Allergia|frutta secca,reazione,bolle,polline,starnutire|jye
+Fame|pancia,brontolare,mangiare,vuoto,appetito
+Sete|bere,secco,acqua,gola,deserto
+Tofu|soia,vegetale,bianco,Asia,panetto|jye
+Ramen|Giappone,tagliolini,zuppa,brodo,ciotola|jye
+Burrito|Messico,tortilla,fagioli,arrotolare,ripieno|jye
+Falafel|ceci,polpettine,fritto,pita,vegetariano|jye
+Bastoncini di pesce|impanati,merluzzo,surgelati,bambini,friggere
+Cavolini di Bruxelles|verdi,piccoli,amari,verdura,Belgio
+Cavolfiore|bianco,verdura,cimette,besciamella,testa
+Ravanello|rosso,rotondo,piccante,insalata,croccante
+Barbabietola|viola,radice,macchiare,verdura,rossa|ye
+Zucchina|verde,lunga,verdura,fiori,trifolata|jye
+Melanzana|viola,verdura,parmigiana,lucida,grigliata|ye
+Carciofo|foglie,spine,cuore,alla romana,verdura|jye
+Radicchio|rosso,amaro,Treviso,insalata,risotto|jye
+Oliva|verde,nera,olio,nocciolo,aperitivo
+Basilico|verde,erba,pesto,pomodoro,foglie|jye
+Prezzemolo|verde,erba,tritare,ovunque,aglio|jye
+Cannella|spezia,marrone,stecca,mele,polvere
+Vaniglia|bacca,gelato,crema,dolce,aroma
+Panna|montare,bianca,torta,fragole,latte
+Lievito|impasto,crescere,infornare,pane,cubetto|jye
+Pane|fetta,fornaio,crosta,mollica,pagnotta
+Vin brulé|Natale,rosso,spezie,mercatino,caldo|ye
+Birra|luppolo,schiuma,spina,pub,boccale|ye
+Cocktail|ombrellino,mescolare,bar,cannuccia,colori|ye
+Acqua del rubinetto|bere,gratis,cucina,caraffa,limpida
+Cubetto di ghiaccio|freddo,congelato,bicchiere,bibita,tintinnare
+Pizza surgelata|forno,congelatore,veloce,scatola,cartone
+Piatto pronto|microonde,veloce,vaschetta,scaldare,industriale|jye
+Mensa scolastica|scuola,vassoio,fila,mezzogiorno,cuoche
+Merendina|dolce,confezione,scuola,snack,distributore
+Uovo di Pasqua|cioccolato,sorpresa,rompere,carta,primavera
+Torta di compleanno|candeline,soffiare,desiderio,festa,fette
+Frittata|uova,padella,girare,cipolle,sbattere
+Polpette|macinata,rotonde,sugo,pomodoro,carne
+Pollo arrosto|forno,domenica,croccante,patate,girarrosto
+Crocchette di pollo|impanate,fritte,intingere,pezzetti,bambini
+Prosciutto crudo|maiale,fetta,stagionato,Parma,melone
+Prosciutto cotto|rosa,fetta,toast,panino,maiale
+Mortadella|Bologna,rosa,pistacchi,fetta,grande
+Salame|insaccato,fette,maiale,tagliere,pepe
+Bresaola|Valtellina,manzo,rucola,magra,fettine|jye
+Speck|Alto Adige,affumicato,maiale,montagna,canederli|jye
+Pancetta|maiale,cubetti,rosolare,croccante,affumicata
+Carbonara|uova,guanciale,pecorino,Roma,pepe
+Amatriciana|guanciale,pomodoro,bucatini,Lazio,pecorino
+Cacio e pepe|pecorino,Roma,cremosa,tonnarelli,semplice|jye
+Ragù|carne,pomodoro,cuocere,ore,Bologna
+Pasta al forno|teglia,besciamella,domenica,gratinata,mozzarella
+Pesto|basilico,verde,Genova,pinoli,mortaio
+Ravioli|ripieni,quadrati,ricotta,burro e salvia,sfoglia
+Tortellini|Bologna,brodo,ripieno,anello,Natale
+Cannelloni|tubi,ripieni,forno,besciamella,ricotta
+Orecchiette|Puglia,cime di rapa,pollice,Bari,conchette
+Trofie|Liguria,pesto,attorcigliate,corte,fagiolini|jye
+Pizzoccheri|Valtellina,grano saraceno,verza,formaggio,patate|ye
+Canederli|Trentino,pane,brodo,palle,speck|jye
+Polenta|mais,gialla,paiolo,mescolare,montagna
+Minestrone|verdure,brodo,cucchiaio,inverno,fagioli
+Ribollita|Toscana,pane,cavolo nero,zuppa,fagioli|ye
+Parmigiana di melanzane|strati,pomodoro,mozzarella,fritte,forno
+Cotoletta alla milanese|impanata,vitello,fritta,osso,burro
+Saltimbocca|Roma,vitello,prosciutto,salvia,stecchino|ye
+Fritto misto|calamari,gamberi,pastella,cartoccio,limone
+Baccalà|merluzzo,sale,ammollo,Venezia,mantecato|ye
+Vitello tonnato|Piemonte,salsa,fettine,capperi,freddo|ye
+Arancini|Sicilia,riso,fritti,ragù,palla
+Supplì|Roma,riso,mozzarella,fritto,filare
+Focaccia|Genova,olio,alta,sale grosso,forno
+Piadina|Romagna,sottile,squacquerone,piegare,chiosco
+Bruschetta|pane,pomodoro,aglio,olio,tostato
+Caprese|mozzarella,pomodoro,basilico,isola,tricolore
+Tramezzino|triangolo,pancarré,bar,tonno,morbido
+Toast|prosciutto,formaggio,piastra,bar,caldo
+Calzone|pizza,chiuso,ripieno,mezzaluna,forno
+Panzerotto|Puglia,fritto,mozzarella,pomodoro,mezzaluna
+Pizza margherita|pomodoro,mozzarella,basilico,Napoli,regina
+Pizza al taglio|teglia,trancio,peso,forbici,asporto
+Mozzarella|bianca,palla,bufala,filare,Campania
+Parmigiano|grattugiare,duro,forma,stagionato,Reggio
+Gorgonzola|blu,muffa,cremoso,odore,Lombardia|jye
+Pecorino|pecora,stagionato,Sardegna,Roma,grattugiare
+Ricotta|bianca,fresca,siero,cannoli,morbida
+Mascarpone|cremoso,dolci,bianco,vaschetta,grasso|jye
+Burrata|Puglia,cremosa,sacchetto,stracciatella,fresca|jye
+Feta|greco,salato,cubetti,insalata,bianco
+Formaggio spalmabile|bianco,pane,morbido,vaschetta,cremoso
+Hummus|ceci,intingere,pita,sesamo,crema
+Cuscus|semola,Nord Africa,verdure,Trapani,chicchi
+Curry|India,piccante,riso,giallo,salsa
+Involtino primavera|fritto,verdure,croccante,antipasto,agrodolce
+Wasabi|verde,piccante,sushi,Giappone,pasta|jye
+Salsa di soia|scura,salata,Asia,sushi,bottiglietta
+Taco|Messico,tortilla,carne,piccante,ripieno
+Guacamole|avocado,salsa,Messico,verde,lime|jye
+Chili con carne|fagioli,macinata,piccante,Messico,riso
+Bagel|buco,panino,New York,rotondo,ripieno
+Baguette|Francia,lunga,filone,croccante,pane
+Pane integrale|scuro,sano,semi,fetta,fibre
+Pancarré|fette,quadrato,morbido,tramezzino,busta
+Grissini|bastoncini,Torino,croccanti,sottili,prosciutto
+Taralli|Puglia,anelli,croccanti,finocchietto,aperitivo
+Pane carasau|Sardegna,sottile,croccante,sfoglie,pastori|jye
+Cornetto|colazione,bar,crema,sfoglia,cappuccino
+Bombolone|fritto,crema,zucchero,spiaggia,rotondo
+Cannolo|Sicilia,ricotta,cialda,fritta,canditi
+Cassata|Sicilia,ricotta,marzapane,canditi,verde|jye
+Pastiera|Napoli,Pasqua,grano,ricotta,fiori d’arancio|jye
+Sfogliatella|Napoli,riccia,ricotta,croccante,conchiglia|jye
+Babà|Napoli,rum,spugnoso,fungo,bagnato|jye
+Panna cotta|bianca,tremare,frutti di bosco,caramello,cucchiaino
+Zabaione|tuorli,zucchero,marsala,crema,sbattere|ye
+Torrone|Natale,mandorle,miele,duro,Cremona
+Pandoro|Natale,Verona,stella,zucchero a velo,soffice
+Colomba|Pasqua,mandorle,canditi,granella,soffice
+Chiacchiere|Carnevale,fritte,zucchero a velo,sfoglia,croccanti
+Zeppole|San Giuseppe,crema,amarena,fritte,festa del papà
+Amaretti|mandorle,biscotti,amarognoli,Saronno,rotondi|jye
+Cantucci|Toscana,mandorle,duri,vin santo,inzuppare|jye
+Crostata|frolla,marmellata,strisce,nonna,forno
+Pan di Spagna|soffice,uova,base,torta,bagna
+Cheesecake|base,biscotti,cremosa,America,frutti di bosco
+Torta di mele|impasto,forno,frutta,fetta,cannella
+Brownie|cioccolato,America,umido,quadrato,noci
+Cupcake|glassa,piccolo,pirottino,decorato,tortina
+Bignè|crema,pasta choux,glassa,pasticceria,pallina|jye
+Scatola di cioccolatini|regalo,assortiti,ripieni,fiocco,San Valentino
+Bastoncino di zucchero|Natale,rosso,bianco,strisce,succhiare
+Ghiacciolo|stecco,leccare,estate,gocciolare,menta
+Granita|ghiaccio,limone,Sicilia,brioche,estate
+Affogato|gelato,espresso,versare,bicchiere,caldo|jye
+Gelatina|tremare,frutta,stampo,dolce,colori
+Macedonia|pezzetti,colori,frutta,limone,ciotola
+Pera|frutto,albero,verde,succosa,formaggio
+Prugna|frutto,viola,nocciolo,albero,secca
+Albicocca|arancione,nocciolo,frutto,marmellata,vellutata
+Mandarino|arancione,sbucciare,inverno,spicchi,piccolo
+Pompelmo|amaro,rosa,agrume,colazione,metà
+Lime|verde,aspro,cocktail,piccolo,agrume
+Melagrana|chicchi,rossa,succosa,aprire,macchiare|jye
+Fico|frutto,dolce,foglia,secco,settembre|jye
+Fico d’India|spine,Sicilia,cactus,sbucciare,semi|jye
+Cachi|arancione,autunno,molle,dolce,albero|jye
+Dattero|palma,dolce,secco,marrone,appiccicoso|jye
+Uvetta|uva,panettone,raggrinzita,piccola,secca
+Ribes|rosso,bacca,cespuglio,aspro,grappolo
+Mora|nera,rovi,cespuglio,estate,raccogliere
+Mirtillo|blu,piccolo,muffin,bacca,bosco
+Melone|arancione,dolce,prosciutto,semi,estate
+Frutto della passione|semi,aspro,succo,tropicale,viola|jye
+Asparago|verde,bianco,punte,primavera,uova|jye
+Porro|verde,bianco,vellutata,verdura,lungo
+Sedano|coste,croccante,verde,brodo,fili
+Cavolo nero|Toscana,foglie,scuro,inverno,zuppa|jye
+Patata dolce|arancione,arrostita,radice,autunno,americana
+Zenzero|piccante,radice,tisana,biscotto,fresco
+Peperoncino|piccante,rosso,bruciare,piccolo,Calabria
+Fagiolini|baccelli,lunghi,verdura,patate,lessare
+Ceci|hummus,zuppa,rotondi,legume,barattolo|jye
+Lenticchie|legume,Capodanno,cotechino,piccole,soldi
+Fagioli|legume,borlotti,zuppa,pasta,barattolo
+Funghi porcini|bosco,autunno,risotto,secchi,profumo
+Tartufo|Alba,cane,prezioso,profumo,grattare|jye
+Capperi|Pantelleria,salati,piccoli,verdi,boccioli|ye
+Acciughe|pesce,salate,scatoletta,pizza,sott’olio|jye
+Pinoli|pigna,pesto,piccoli,bianchi,cari
+Nocciola|cespuglio,marrone,schiacciare,Piemonte,cioccolato
+Mandorla|frutta secca,torrone,latte,confetti,bianca
+Pistacchio|verde,guscio,aprire,gelato,Bronte
+Semi di girasole|guscio,sale,sacchetto,sgranocchiare,uccellini
+Sesamo|semi,pane,olio,piccolo,apriti
+Erba cipollina|verde,erba,tritare,sottile,formaggio
+Menta|fresca,verde,tè,gomma,foglie
+Origano|pizza,erba,secco,spolverare,Sicilia|jye
+Rosmarino|aghi,erba,patate,arrosto,rametto|jye
+Salvia|foglie,burro,erba,vellutate,fritta|jye
+Zafferano|caro,giallo,risotto,pistilli,spezia|jye
+Noce moscata|grattugiare,spezia,dura,marrone,besciamella|jye
+Aceto|aspro,insalata,olio,bottiglia,condimento
+Aceto balsamico|Modena,scuro,denso,botti,dolce|jye
+Olio d’oliva|extravergine,bottiglia,insalata,frantoio,Puglia
+Passata di pomodoro|bottiglia,rossa,sugo,estate,conserva
+Besciamella|bianca,latte,farina,burro,lasagne|jye
+Margarina|burro,vegetale,spalmare,vaschetta,grasso
+Sciroppo d’acero|Canada,pancake,dolce,albero,appiccicoso
+Zucchero a velo|bianco,fine,spolverare,torta,polvere
+Lievito per dolci|bustina,torta,crescere,bianco,polvere
+Pangrattato|impanare,uovo,dorato,cotoletta,croccante
+Acqua frizzante|bollicine,bottiglia,gassata,minerale,liscia
+Spremuta d’arancia|mattina,vitamina,spremere,bar,bicchiere
+Latte di mandorla|Sicilia,bianco,fresco,dolce,estate
+Aranciata|bibita,bollicine,agrume,lattina,dolce
+Chinotto|bibita,scuro,amaro,agrume,bollicine|ye
+Spritz|arancione,aperitivo,Veneto,ghiaccio,bollicine|ye
+Prosecco|bollicine,Veneto,tappo,brindare,calice|ye
+Limoncello|limoni,Sorrento,giallo,freddo,fine pasto|ye
+Espresso|piccolo,forte,tazzina,nero,bancone|jye
+Cappuccino|schiuma,cacao,tazza,mattina,cornetto|jye
+Caffè macchiato|goccia,latte,tazzina,schiuma,bar|jye
+Caffè shakerato|freddo,estate,ghiaccio,schiuma,bicchiere|jye
+Chicco di caffè|tostare,marrone,macinare,pianta,caffeina|jye
+Tisana|erbe,calma,bustina,sera,calda
+Camomilla|calma,dormire,fiori,bustina,sera
+Bevanda d’avena|vegetale,senza lattosio,cereale,cappuccino,alternativa|jye
+Frullato proteico|palestra,polvere,muscoli,agitare,borraccia|jye
+Posate|coltello,forchetta,cucchiaio,cassetto,mangiare
+Stoviglie|piatti,tazze,lavare,ceramica,credenza
+Ciotola|rotonda,insalata,fonda,cereali,zuppa
+Calice|vino,brindare,tintinnare,sottile,stelo|jye
+Moka|fornello,gorgogliare,mattina,avvitare,alluminio
+Frullatore|tritare,frullato,lame,rumore,purea
+Friggitrice|olio,patatine,calda,cestello,croccante
+Timer da cucina|minuti,suonare,cuocere,uovo,tempo
+Presine|caldo,tenere,forno,mani,imbottite
+Cucchiaio di legno|mescolare,pentola,manico,sugo,nonna
+Spatola|girare,frittata,piatta,padella,manico
+Mestolo|servire,fondo,minestra,manico,pentola
+Pelapatate|patate,sbucciare,lama,carote,sottile
+Grattugia|formaggio,grattugiare,buchi,affilata,parmigiano
+Spremiaglio|spicchio,premere,schiacciare,buchi,cucina
+Saliera|buchi,tavola,condire,pepiera,agitare
+Macinapepe|girare,macinare,grani,condire,cameriere
+Cestino del pane|tavola,fette,vimini,pranzo,ristorante
+Vassoio|portare,mensa,cameriere,piatto,bicchieri
+Dispensa|cibo,ripiani,conserve,riporre,armadio
+Congelatore|ghiaccio,freddo,surgelati,piselli,pozzetto
+Data di scadenza|scaduto,confezione,giorno,andato a male,etichetta
+Surgelati|congelatore,supermercato,scongelare,freddo,buste
+Scatoletta|metallo,conservare,aprire,tonno,dispensa
+Antipasto|inizio,menù,ristorante,affettati,tagliere
+Primo piatto|pasta,risotto,menù,ristorante,inizio
+Secondo piatto|carne,pesce,menù,ristorante,dopo
+Contorno|patate,verdure,insalata,accanto,secondo
+Asporto|portare via,cartone,pizza,ordinare,casa
+Prenotazione|tavolo,ristorante,telefono,ora,persone
+Buone maniere|comportarsi,gomiti,masticare,educato,posate
+Calorie|contare,energia,cifra,bruciare,dieta|jye
+Vitamine|sano,frutta,lettere,pastiglie,arancia
+Dieta|dimagrire,meno,calorie,sana,equilibrata|jye
+Senza glutine|grano,cereale,intolleranza,pane,celiaco|jye
+Brunch|tardi,colazione,pranzo,domenica,fine settimana|jye
+Languorino|improvviso,cioccolato,appetito,voglia,spuntino
+Piatto preferito|migliore,gusto,voglia,compleanno,adorare
+Pranzo di Natale|famiglia,tortellini,parenti,dicembre,panettone
+Cenone di Capodanno|lenticchie,cotechino,mezzanotte,spumante,famiglia
+Pranzo della domenica|famiglia,nonna,ragù,lungo,tavolata
+Aperitivo|prima,olive,spritz,amici,stuzzichini|ye
+Scarpetta|pane,sugo,piatto,pulire,raccogliere

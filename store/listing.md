@@ -84,7 +84,7 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
   Un telefono passa di mano in mano. Chi lo tiene fa indovinare una parola alla propria squadra senza dire le cinque parole proibite della carta. Gli altri controllano.
 
-  - 389 carte in otto temi
+  - 2.801 carte in otto temi
   - Fasce d’età: escono solo parole che tutto il tavolo conosce, dagli 8 anni
   - Un secondo iPhone o iPad sul tavolo fa da pulsante
   - Da 2 a 4 squadre, con nomi estratti dall’app

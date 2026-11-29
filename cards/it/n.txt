@@ -45,3 +45,318 @@ Marea|mare,alta,bassa,luna,spiaggia
 Valanga|neve,montagna,scivolare,pericolo,travolgere
 Cambiamento climatico|pianeta,caldo,ghiaccio,carbonio,tempo|jye
 Fotosintesi|piante,luce,foglie,ossigeno,verde|jye
+Tigre|strisce,felino,arancione,giungla,Asia
+Zebra|strisce,nero,bianco,cavallo,Africa
+Coccodrillo|denti,fiume,rettile,mascella,lacrime
+Tartaruga|guscio,lenta,rettile,lepre,longeva
+Medusa|mare,trasparente,pungere,tentacoli,gelatina
+Polpo|otto,braccia,ventose,mare,inchiostro
+Stella marina|braccia,cinque,spiaggia,fondale,punte
+Granchio|chele,spiaggia,di lato,guscio,pizzicare
+Lupo|ululare,branco,bosco,grigio,Cappuccetto
+Orso|bruno,miele,letargo,artigli,pelo
+Orso polare|bianco,Artico,ghiaccio,pelliccia,foca
+Koala|Australia,eucalipto,albero,grigio,dormire
+Panda|nero,bianco,bambù,Cina,occhiaie
+Scimmia|banana,arrampicarsi,giungla,zoo,dispettosa
+Gorilla|primate,petto,battere,nero,giungla
+Cammello|deserto,gobbe,sete,sabbia,carovana
+Rinoceronte|corno,grigio,Africa,massiccio,caricare
+Ippopotamo|acqua,Africa,pesante,bocca,grigio
+Pappagallo|colori,parlare,uccello,becco,ripetere
+Aquila|uccello,rapace,planare,artigli,reale
+Cicogna|bebè,uccello,zampe,campanile,nido
+Cigno|bianco,uccello,collo,elegante,lago
+Anatra|qua qua,stagno,uccello,nuotare,pane
+Gallina|uova,fattoria,chiocciare,gallo,piume
+Capra|belare,corna,latte,barba,formaggio
+Asino|grigio,testardo,orecchie,ragliare,soma
+Criceto|ruota,domestico,guance,gabbia,roditore
+Porcellino d’India|domestico,squittire,gabbia,roditore,fieno
+Pesce rosso|boccia,arancione,nuotare,domestico,memoria
+Pappagallino|uccello,gabbia,domestico,cantare,piume
+Topo|formaggio,grigio,squittire,trappola,piccolo
+Ratto|fogna,coda,roditore,grigio,infestazione
+Talpa|scavare,cunicoli,terra,prato,sottoterra
+Castoro|diga,denti,coda,legno,rosicchiare
+Capriolo|bosco,Bambi,timido,cucciolo,marrone
+Cervo|corna,bosco,bramito,cerva,caccia
+Cinghiale|bosco,setole,zanne,maiale,ghiande
+Tasso|strisce,tana,nero,bianco,notturno
+Vespa|pungere,gialla,nera,merenda,estate
+Formica|formicaio,laboriosa,insetto,fila,colonia
+Zanzara|pungere,estate,grattare,sangue,ronzio
+Mosca|ronzare,insetto,fastidiosa,scacciamosche,ali
+Libellula|stagno,ali,insetto,riflessi,acqua
+Lombrico|terra,lungo,umido,contorcersi,esca
+Cavalletta|verde,saltare,prato,frinire,insetto
+Lucciola|brillare,notte,insetto,estate,luce
+Scorpione|pungiglione,veleno,deserto,chele,segno
+Camaleonte|colore,cambiare,lingua,rettile,mimetizzarsi
+Fenicottero|zampa,uccello,rosa,laguna,una
+Pavone|coda,piume,colori,uccello,fiero
+Picchio|picchiettare,albero,uccello,becco,toc
+Cuculo|orologio,uccello,nido,canto,uova
+Gabbiano|mare,uccello,stridere,porto,bianco
+Piccione|città,uccello,grigio,tubare,piazza
+Corvo|nero,uccello,gracchiare,furbo,formaggio
+Foca|mare,pinne,pesce,ghiaccio,baffi
+Tricheco|zanne,Artico,grasso,baffi,foca|jye
+Lama|sputare,Ande,lana,Perù,alpaca
+Bradipo|lento,appeso,albero,dormire,giungla
+Puzzola|odore,nero,bianco,striscia,puzzare
+Procione|mascherina,rifiuti,strisce,coda,mani
+Suricato|Africa,in piedi,sorvegliare,deserto,gruppo
+Lontra|acqua,pesce,fiume,nuotare,pelliccia|jye
+Cavalluccio marino|piccolo,pesce,coda,ippocampo,fondale
+Piranha|denti,pesce,Amazzonia,pericoloso,mordere
+Pesce pagliaccio|arancione,anemone,strisce,mare,barriera
+Mammut|glaciazione,elefante,peli,zanne,estinto
+Drago|fuoco,sputare,ali,fiaba,cavaliere
+Unicorno|corno,cavallo,arcobaleno,magico,brillantini
+Rosa|spine,rossa,fiore,amore,profumo
+Girasole|giallo,semi,estate,campo,sole
+Tulipano|Olanda,primavera,fiore,bulbo,colori
+Soffione|soffiare,giallo,prato,erbaccia,semi
+Cactus|spine,deserto,acqua,verde,pungere
+Palma|cocco,spiaggia,tropicale,foglie,datteri
+Albero di Natale|dicembre,aghi,verde,addobbare,palline
+Muschio|verde,morbido,bosco,umido,pietra
+Erba|verde,prato,tagliare,filo,campo
+Foglia|albero,verde,autunno,cadere,raccogliere
+Radice|albero,terra,acqua,pianta,sotto
+Prato|erba,verde,fiori,mucche,merenda
+Valle|montagne,fiume,profonda,bassa,tra
+Grotta|buia,pipistrelli,roccia,orso,ingresso
+Stagno|acqua,rane,anatre,giardino,ninfea
+Oceano|mare,acqua,Pacifico,Atlantico,immenso
+Giungla|tropicale,scimmie,liane,verde,umida
+Ghiacciaio|ghiaccio,montagna,sciogliersi,neve,freddo
+Pioggia|bagnato,nuvole,gocce,ombrello,tempo
+Grandine|ghiaccio,chicchi,temporale,cielo,cadere
+Burrasca|vento,soffiare,tempo,alberi,raffiche
+Tornado|vortice,vento,America,imbuto,girare
+Fulmine|tuono,lampo,luce,cielo,cadere
+Tramonto|sera,rosso,cielo,orizzonte,romantico
+Stella cadente|desiderio,cielo,notte,cadere,cometa
+Pianeta|Terra,Marte,sole,spazio,rotondo
+Razzo|spazio,decollo,astronauta,volare,luna
+Via Lattea|galassia,stelle,spazio,notte,fascia|jye
+Buco nero|spazio,gravità,inghiottire,luce,scuro|jye
+Primavera|stagione,fiori,marzo,mite,gemme
+Autunno|stagione,foglie,colori,ottobre,cadere
+Inverno|stagione,neve,freddo,dicembre,gelare
+Fattoria|animali,mucche,trattore,stalla,contadino
+Acquario|pesci,acqua,vetro,vasca,piante
+Nido|uova,albero,rametti,nascere,pulcini
+Letargo|riccio,orso,freddo,dormire,inverno
+Ragnatela|fili,mosca,appiccicosa,tessere,angolo
+Girino|rana,stagno,coda,nuotare,uova
+Bruco|farfalla,strisciare,foglie,mangiare,bozzolo
+Pulcino|giallo,gallina,nascere,pio,Pasqua
+Cucciolo|cane,giovane,tenero,goffo,cesta
+Puledro|cavallo,giovane,giumenta,zampe,prato
+Animale domestico|cane,gatto,casa,nutrire,accarezzare
+Predatore|cacciare,carne,denti,leone,pericoloso
+Spaventapasseri|campo,paglia,corvi,spaventare,cappello
+Foresta pluviale|giungla,Amazzonia,alberi,umida,equatore
+Palude|fango,umida,acquitrino,sprofondare,zanzare
+Luna piena|rotonda,notte,lupo mannaro,chiara,cielo
+Eclissi di sole|luna,buio,occhiali,coperto,rara|jye
+Aurora boreale|nord,verde,cielo,Norvegia,bagliore|jye
+Candelotto di ghiaccio|inverno,congelato,tetto,appuntito,pendere
+Pozzanghera|pioggia,acqua,saltare,stivali,strada
+Pupazzo di neve|carota,inverno,palle,costruire,carbone
+Fiocco di neve|inverno,bianco,cadere,cristallo,cielo
+Rugiada|mattina,gocce,erba,umida,presto|jye
+Leopardo|macchie,felino,Africa,albero,veloce
+Ghepardo|veloce,felino,macchie,Africa,correre
+Lince|orecchie,ciuffi,felino,Alpi,macchie|jye
+Iena|ridere,Africa,carogne,branco,savana
+Alce|corna,Canada,enorme,bosco,nord
+Renna|Babbo Natale,slitta,corna,nord,Finlandia
+Bisonte|bufalo,prateria,America,branco,massiccio
+Antilope|Africa,corna,saltare,savana,veloce
+Stambecco|corna,Alpi,arrampicarsi,rocce,Gran Paradiso
+Camoscio|Alpi,corna,agile,rocce,salti
+Marmotta|fischiare,Alpi,letargo,dormire,tana
+Lepre|orecchie,saltare,campo,tartaruga,veloce
+Leone marino|foca,palla,circo,ruggire,pinne
+Orca|balena,nero,bianco,assassina,mare
+Manta|piatta,mare,enorme,planare,pesce
+Anguilla|lunga,pesce,scivolosa,elettrica,serpente
+Salmone|rosa,pesce,fiume,risalire,affumicato
+Trota|pesce,torrente,puntini,pescare,montagna
+Tonno|scatoletta,mare,panino,sushi,rosso
+Pesce palla|gonfiarsi,veleno,rotondo,spine,Giappone
+Corallo|barriera,mare,colori,Australia,immersioni
+Conchiglia|spiaggia,raccogliere,mare,perla,ascoltare
+Astice|chele,rosso,caro,mare,crostaceo
+Gambero|rosa,mare,sgusciare,griglia,piccolo
+Riccio di mare|spine,mare,rotondo,calpestare,piede
+Tritone|stagno,coda,anfibio,piccolo,salamandra
+Rospo|verruche,rana,marrone,stagno,principe
+Lucertola|coda,perdere,sole,rettile,muro
+Geco|muro,attaccarsi,zampe,rettile,estate
+Cobra|cappuccio,veleno,India,alzarsi,serpente
+Struzzo|uccello,correre,sabbia,testa,grande
+Colibrì|minuscolo,uccello,volo,nettare,ali
+Tucano|becco,colori,giungla,uccello,grande
+Pellicano|becco,sacca,pesce,uccello,acqua
+Gru|uccello,zampe,grigia,migratrice,cantiere
+Airone|uccello,laguna,zampe,pesce,in piedi
+Oca|starnazzare,gioco,piume,bianca,Campidoglio
+Tacchino|ringraziamento,ripieno,uccello,glu glu,cortile
+Gallo|cantare,cresta,mattina,galline,chicchirichì
+Passero|uccello,piccolo,marrone,città,briciole
+Merlo|nero,uccello,becco,cantare,giardino
+Pettirosso|uccello,petto,arancione,inverno,giardino
+Rondine|primavera,nido,migrare,bassa,tornare
+Gazza|ladra,luccicante,nera,bianca,uccello
+Falco|rapace,veloce,picchiata,caccia,guanto
+Avvoltoio|carogna,girare,calvo,montagna,rapace
+Canarino|giallo,gabbia,cantare,domestico,isole
+Bombo|grosso,ronzare,peloso,fiore,ape
+Calabrone|vespa,grande,puntura,pericoloso,nido
+Scarabeo|insetto,corazza,nero,strisciare,Egitto
+Scarabeo stercorario|palla,rotolare,sterco,nero,insetto
+Falena|luce,notte,farfalla,lampada,grigia
+Tarma|armadio,buchi,maglioni,lana,naftalina
+Pulce|saltare,cane,grattare,minuscola,circo
+Pidocchi|capelli,grattare,scuola,pettine,lendini
+Zecca|sangue,mordere,bosco,malattia,togliere
+Scarafaggio|cucina,schifo,strisciare,infestazione,nero
+Grillo|cantare,estate,notte,insetto,cri-cri
+Mantide religiosa|zampe,verde,maschio,mangiare,insetto|jye
+Millepiedi|zampe,lungo,strisciare,mille,scarpe
+Afidi|pianta,coccinella,succhiare,verdi,rose
+Tarantola|pelosa,grande,terrario,ragno,otto
+Sanguisuga|succhiare,stagno,verme,medicina,pelle|jye
+Pony|piccolo,cavalcare,criniera,bambini,maneggio
+Toro|corna,rosso,furioso,caricare,mucca
+Vitello|mucca,giovane,latte,stalla,cucciolo
+Agnello|pecora,giovane,lana,bianco,belato
+Maialino|maiale,giovane,rosa,piccolo,codino
+Bassotto|corto,zampe,lungo,salsiccia,basso
+Barboncino|ricci,cane,toelettatura,furbo,lanoso
+Cane pastore|gregge,pecore,fattoria,fischiare,custodire
+Cane guida|vedere,pettorina,addestrato,aiutare,accompagnare
+Cuccia|giardino,tetto,dormire,legno,catena
+Lettiera|paletta,pulita,appartamento,odore,sabbia
+Tiragraffi|unghie,gatto,arrampicarsi,corda,salotto
+Guinzaglio|passeggiata,collare,tirare,tenere,cane
+Museruola|cane,mordere,muso,pericoloso,obbligatoria
+Scuderia|cavalli,paglia,box,pulire,maneggio
+Fienile|fieno,fattoria,legno,porte,riporre
+Fieno|secco,erba,cavalli,allergia,balla
+Paglia|gialla,stelo,balla,stalla,cappello
+Trattore|contadino,campo,ruote,rimorchio,verde
+Mietitrebbia|raccolto,grano,campo,macchina,estate
+Campo coltivato|contadino,colture,arare,terra,grano
+Raccolto|estate,campo,grano,raccogliere,macchina
+Vendemmia|uva,autunno,vigna,raccogliere,vino|jye
+Quercia|albero,ghiande,secolare,legno,forte
+Betulla|bianca,corteccia,albero,polline,sottile|jye
+Abete|aghi,Natale,pigne,verde,bosco
+Cipresso|alto,Toscana,stretto,viale,sempreverde
+Pino marittimo|ombrello,pinoli,costa,resina,Roma
+Castagna|marrone,autunno,riccio,arrostita,calda
+Ulivo|olive,olio,Puglia,albero,Mediterraneo
+Mandorlo|fiori,bianco,Sicilia,albero,frutta secca
+Salice piangente|rami,pendere,fiume,albero,triste
+Bambù|panda,Asia,veloce,crescere,canna
+Edera|arrampicarsi,muro,verde,rampicante,foglie
+Felce|foglie,bosco,verde,ombra,preistoria
+Ortica|pungere,pelle,erbaccia,toccare,bruciore
+Cardo|spina,viola,erbaccia,Scozia,fiore
+Margherita|bianca,prato,piccola,petali,m’ama
+Violetta|viola,piccola,profumo,primavera,bosco
+Papavero|rosso,campo,primavera,fragile,grano
+Lavanda|viola,profumo,campi,tarme,sacchetto
+Garofano|rosso,fiore,occhiello,profumo,petali
+Mimosa|gialla,otto marzo,festa della donna,rametto,profumo
+Stella alpina|bianca,montagna,rara,Alpi,protetta
+Ninfea|stagno,foglia,galleggiare,rana,fiore
+Canneto|riva,stagno,steli,alti,palude
+Alga|verde,mare,viscida,spiaggia,sushi
+Pigna|squame,bosco,raccogliere,pinoli,scoiattolo
+Ghianda|quercia,cappuccio,scoiattolo,autunno,cinghiale
+Linfa|appiccicosa,albero,corteccia,sciroppo,gocciolare
+Corteccia|albero,tronco,fuori,ruvida,pelle
+Ramo|albero,rametto,spezzare,sedersi,legno
+Gemma|primavera,fiore,aprirsi,rametto,piccola
+Polline|allergia,ape,giallo,starnutire,fiore
+Semi|piantare,terra,germogliare,piccoli,bustina
+Spine|rosa,pungere,appuntite,rovo,graffiare
+Erbacce|giardino,strappare,indesiderate,orto,crescere
+Siepe|giardino,potare,recinto,verde,vicino
+Ceppo|tagliato,sedersi,anelli,bosco,sega
+Collina|piccola,montagna,rotolare,salire,paesaggio
+Canyon|profondo,rocce,stretto,fiume,gola
+Scogliera|ripida,mare,rocce,bordo,costa
+Costa|mare,terra,spiaggia,riva,onde
+Duna|sabbia,deserto,spiaggia,vento,cumulo
+Oasi|deserto,acqua,palme,cammelli,miraggio
+Savana|Africa,erba,leoni,secca,safari
+Macchia mediterranea|arbusti,costa,profumo,sempreverde,Sardegna|jye
+Sorgente|acqua,origine,fiume,sgorgare,montagna
+Ruscello|piccolo,acqua,mormorare,scorrere,torrente
+Lago|acqua,nuotare,riva,barca,tranquillo
+Mare|sale,onde,spiaggia,navi,largo
+Onda|mare,surfista,acqua,infrangersi,stadio
+Tsunami|onda gigante,terremoto,Giappone,costa,catastrofe|jye
+Alluvione|fiume,acqua,sacchi,cantina,pioggia
+Vortice|acqua,girare,inghiottire,scarico,spirale
+Geyser|Islanda,caldo,getto,acqua,sgorgare|jye
+Cratere|buco,vulcano,luna,impatto,rotondo
+Lava|vulcano,calda,liquida,rossa,roccia
+Roccia|pietra,grande,arrampicare,dura,masso
+Sasso|piccolo,rotondo,liscio,fiume,rimbalzare
+Sabbia|spiaggia,granelli,deserto,castello,fine
+Argilla|terra,appiccicosa,marrone,ceramica,modellare
+Cristallo di rocca|brillare,trasparente,pietra,punte,quarzo
+Diamante|duro,caro,brillare,anello,pietra preziosa
+Ambra|resina,gialla,insetto,gioiello,fossile
+Fossile|pietra,dinosauro,antico,impronta,roccia
+Vento|soffiare,aria,burrasca,aquilone,brezza
+Scirocco|vento,caldo,sud,Africa,sabbia|jye
+Tuono|fulmine,rumore,temporale,rimbombare,forte
+Pioggerella|fine,gocce,leggera,bagnato,grigio
+Strada ghiacciata|scivolare,inverno,lastra,gelo,incidente
+Gelata|freddo,congelato,inverno,sotto zero,parabrezza
+Ondata di caldo|estate,gradi,sudare,giorni,ventaglio
+Siccità|secco,pioggia,raccolti,acqua,crepe
+Uragano|tempesta,America,occhio,nome,distruzione
+Crepuscolo|sera,buio,luce,imbrunire,pipistrelli
+Orizzonte|linea,cielo,mare,lontano,sole
+Estate|caldo,vacanze,sole,spiaggia,luglio
+Marte|rosso,pianeta,robot,dio,vicino
+Saturno|anelli,pianeta,gas,lune,sesto
+Giove|gigante,pianeta,gas,macchia,dio|jye
+Meteorite|impatto,pietra,spazio,cratere,dinosauri
+Costellazione|cielo,figure,notte,Orsa Maggiore,Orione
+Stella polare|nord,cielo,luminosa,direzione,Orsa|jye
+Orbita|girare,pianeta,sole,satellite,traiettoria|jye
+Satellite|spazio,Terra,orbita,televisione,parabola
+Stazione spaziale|astronauti,orbita,galleggiare,Terra,internazionale
+Galassia|stelle,Via Lattea,spazio,spirale,milioni
+Big Bang|inizio,universo,esplosione,milioni,teoria|jye
+Parco nazionale|natura,protetto,guardaparco,animali,Abruzzo
+Incendio boschivo|fiamme,estate,secco,fumo,elicottero
+Migrazione degli uccelli|sud,inverno,volare,stormi,viaggio
+Branco|lupi,gruppo,capo,cacciare,insieme
+Sciame|api,insetti,gruppo,nuvola,insieme
+Gregge|pecore,capre,gruppo,pastore,insieme
+Territorio|zona,marcare,difendere,animale,spazio
+Preda|cacciare,mangiare,predatore,catturare,vittima
+Mimetismo|nascondere,colore,invisibile,camaleonte,esercito
+Pelliccia|peli,morbida,animale,calda,accarezzare
+Piuma|uccello,leggera,cuscino,volare,solletico
+Becco|uccello,beccare,appuntito,bocca,anatra
+Artiglio|affilato,gatto,uccello,graffiare,zampa
+Zampa|cane,gatto,piede,cuscinetto,impronta
+Pinna|pesce,nuotare,squalo,schiena,sub
+Proboscide|elefante,naso,lunga,afferrare,acqua
+Branchie|pesce,respirare,acqua,lato,ossigeno
+Antenne|lumaca,insetto,testa,sentire,televisione
+Bozzolo|bruco,farfalla,seta,tessere,avvolgere

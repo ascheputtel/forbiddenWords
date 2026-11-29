@@ -47,3 +47,216 @@ Download|file,internet,salvare,barra,prendere
 Notifica|telefono,suono,avviso,messaggio,schermo
 Game over|perso,vite,finire,ricominciare,schermo
 Dischetto|salvare,computer,quadrato,lettore,vecchio|e
+Smartphone|cellulare,touch,app,tasca,chiamare
+Telefonino|chiamare,tasca,squillare,messaggio,campo
+Touch screen|toccare,dito,scorrere,vetro,schermo
+Sbloccare|codice,dito,viso,telefono,scorrere
+Codice PIN|cifre,quattro,segreto,digitare,carta
+Schermata di blocco|telefono,ora,foto,scorrere,codice
+Sfondo|foto,telefono,immagine,scegliere,dietro
+Fotocamera frontale|selfie,viso,telefono,obiettivo,davanti
+Rallentatore|video,movimento,sport,lento,riprendere
+Time-lapse|video,accelerato,nuvole,ore,veloce
+Segreteria telefonica|messaggio,chiamata persa,parlare,bip,ascoltare|ye
+Telefono fisso|filo,casa,cornetta,antico,salotto|jye
+Prefisso|numero,città,zero,telefono,comporre|jye
+Rubrica|numeri,nomi,telefono,salvare,contatti
+Silenziare il microfono|zitto,audio,riunione,muto,pulsante
+Vibrazione|tremare,telefono,silenzioso,tasca,sentire
+Modalità silenziosa|telefono,suono,cinema,togliere,discreto
+Base di ricarica|batteria,corrente,appoggiare,senza fili,telefono
+Cavi aggrovigliati|groviglio,nodi,scrivania,prese,matassa
+Adattatore|presa,collegare,viaggio,spina,unire
+Ciabatta elettrica|corrente,prese,interruttore,multipla,collegare
+Cuffie con microfono|giocare,parlare,archetto,orecchie,gaming
+Auricolari senza fili|piccoli,musica,orecchie,custodia,bluetooth
+Televisione|guardare,schermo,salotto,canali,piatta
+Proiettore|parete,fascio,presentazione,luce,film
+Console|giocare,controller,tivù,salotto,videogiochi
+Controller|pulsanti,giocare,mani,levette,vibrare
+Cabinato|gettone,sala giochi,leva,vecchio,schermo|jye
+Sala giochi|cabinati,gettoni,giocare,luci,rumore|jye
+Gioco per cellulare|app,giocare,autobus,toccare,telefono
+Gioco di corse|macchine,circuito,giocare,volante,veloce
+Platform|saltare,correre,livelli,ostacoli,personaggio
+Gioco di ruolo|personaggio,livello,missione,fantasy,eroe
+Open world|libero,mappa,esplorare,enorme,gioco|jy
+Missione|incarico,gioco,ricompensa,compiere,eroe|jy
+Inventario|oggetti,zaino,gioco,raccogliere,caselle|jy
+Barra della vita|energia,rossa,gioco,vuota,cuori
+Vita extra|cuore,morire,un’altra,gioco,raccogliere
+Checkpoint|ripartire,gioco,bandiera,morire,riprendere
+Salvataggio|registrare,caricare,progressi,perdere,partita
+Livello di difficoltà|facile,difficile,medio,scegliere,gioco
+Trucco|tasti,sleale,infinito,digitare,segreto|jy
+Bug|errore,programma,gioco,bloccarsi,insetto
+Patch|aggiornamento,errore,correggere,gioco,sviluppatore|jy
+Versione beta|provare,incompiuto,presto,gioco,errori|jy
+Espansione|extra,comprare,aggiunta,gioco,scaricare|jy
+Acquisto in-app|soldi,monete,pagare,veri,sbloccare
+Schermata di caricamento|aspettare,barra,gioco,consigli,per cento
+Barra di avanzamento|aspettare,per cento,piena,scaricamento,avanzare
+Classifica|posto,primo,punti,tabella,giocatori
+Clan|gruppo,giocatori,insieme,nome,online|jy
+Gilda|gruppo,ruolo,membri,insieme,online|jy
+Principiante|nuovo,scarso,gioco,imparare,niubbo|jy
+Rage quit|rabbia,mollare,perdere,controller,lanciare|jy
+Modalità cooperativa|insieme,squadra,giocare,amici,condividere|jy
+Schermo condiviso|diviso,due,divano,insieme,metà|jy
+Bot|computer,avversario,artificiale,gioco,programmato|jy
+Pixel|punto,schermo,piccolo,quadrato,risoluzione
+Risoluzione|pixel,nitido,HD,schermo,qualità|jye
+Scheda grafica|computer,giochi,immagine,costosa,potenza|jye
+Processore|computer,chip,calcolare,core,veloce|jye
+Disco rigido|salvare,computer,dati,giga,girare|jye
+Sistema operativo|programma,computer,avviare,applicazioni,finestre|jye
+File|salvare,computer,aprire,nome,documento
+Cartella|file,gialla,computer,ordinare,aprire
+Doppio clic|mouse,due volte,aprire,veloce,tasto
+Tasto destro|mouse,menu,clic,lato,opzioni
+Scorrere la pagina|giù,dito,rotellina,infinito,schermo
+Copia e incolla|testo,tasti,duplicare,selezionare,control
+Scorciatoia da tastiera|insieme,premere,veloce,control,tasti|jye
+Barra spaziatrice|lunga,tastiera,vuoto,pollice,separare
+Tasto Invio|confermare,tastiera,riga,premere,a capo
+Blocco maiuscole|grandi,tastiera,urlare,spia,premere|jye
+Mouse|clic,puntatore,mano,rotellina,topo
+Cursore|freccia,schermo,muovere,clic,puntatore
+Tappetino del mouse|scrivania,stoffa,scivolare,piatto,sotto
+Salvaschermo|pausa,immagini,muoversi,computer,aspettare|ye
+Riavviare|spegnere,accendere,bloccato,computer,sistemare
+Crash|programma,bloccarsi,improvviso,errore,chiudersi
+Messaggio di errore|finestra,problema,computer,ok,codice
+Copia di backup|dati,salvare,perdere,disco,doppione|jye
+Programmazione|codice,comandi,computer,scrivere,linguaggio
+Codice sorgente|programma,righe,scrivere,comandi,sviluppatore|jye
+Sito web|internet,indirizzo,visitare,browser,pagine
+Home page|prima,sito,aprire,browser,inizio
+Indirizzo web|www,punto,digitare,barra,sito
+Scheda del browser|aprire,tante,chiudere,finestra,navigare
+Cronologia|browser,visitate,pagine,cancellare,elenco
+Navigazione in incognito|cronologia,segreto,finestra,tracce,privata|jye
+Pop-up|pubblicità,comparire,fastidioso,chiudere,finestra
+Banner pubblicitario|annuncio,sito,lampeggiare,clic,fastidioso
+Blocco della pubblicità|annunci,nascondere,browser,programma,fastidiosi|jye
+Captcha|robot,immagini,clic,semafori,dimostrare
+Nome utente|accesso,account,inventare,nickname,entrare
+Accedere|password,account,utente,login,entrare
+Registrarsi|account,nuovo,modulo,creare,dati
+Verifica in due passaggi|codice,sicurezza,telefono,accesso,doppia|ye
+Phishing|truffa,mail,password,falso,link|jye
+Firewall|proteggere,rete,attacco,bloccare,muro|jye
+Antivirus|proteggere,computer,programma,scansione,minaccia|jye
+Crittografia|segreto,codice,sicuro,dati,chiave|jye
+Home banking|conto,bonifico,internet,soldi,app|ye
+Pagamento contactless|carta,telefono,avvicinare,bip,cassa
+Streaming|guardare,internet,serie,film,caricare
+Maratona di serie|episodi,di fila,divano,notte,stagione|jye
+On demand|programmi,perso,dopo,internet,rivedere|jye
+Piattaforma video|clip,caricare,guardare,canale,internet
+Upload|file,internet,video,foto,caricare
+Condividere|inviare,amici,post,passare,pulsante
+Inoltrare|messaggio,inviare,freccia,catena,di nuovo
+Catena di Sant’Antonio|inoltrare,sfortuna,dieci,sciocchezza,mandare
+Spunte blu|letto,messaggio,visualizzato,chat,due
+Stato|profilo,testo,online,immagine,ore
+Online|internet,connesso,verde,attivo,rete
+Offline|internet,scollegato,rete,spento,connessione
+Bloccare|contatto,impedire,messaggi,fastidioso,tranquillo
+Richiesta di amicizia|accettare,rifiutare,rete,aggiungere,contatto|jye
+Social network|profilo,amici,pubblicare,piattaforma,internet|jye
+Profilo|pagina,foto,nome,dati,account
+Post|pubblicare,foto,testo,condividere,bacheca
+Bacheca|post,scorrere,home,infinita,novità|jye
+Tendenza|popolare,momento,hashtag,moda,onda
+Virale|diffondersi,veloce,video,milioni,visualizzazioni|jye
+Sfida|prova,video,imitare,tendenza,osare
+Video di reazione|guardare,faccia,commentare,clip,ridere|jy
+Unboxing|aprire,video,scatola,nuovo,prodotto|jy
+Vlog|video,diario,telecamera,giornata,raccontare|jy
+Miniatura|anteprima,video,piccola,clic,titolo|jy
+Chat in diretta|scrivere,live,messaggi,veloce,spettatori|jy
+GIF|immagine,animata,breve,ciclo,divertente|jye
+Faccina|viso,ridere,gialla,segno,due punti
+Ahahah|ridere,scrivere,chat,divertente,lettere|jye
+Scrittura predittiva|suggerire,digitare,tastiera,indovinare,prossima|jye
+Dettatura vocale|dettare,microfono,parlare,testo,telefono
+Traduttore|lingua,straniero,fotocamera,testo,capire
+App del meteo|pioggia,sole,previsioni,telefono,gradi
+App delle note|appuntare,ricordare,telefono,lista,promemoria
+Contapassi|camminare,diecimila,telefono,giorno,movimento
+Braccialetto fitness|contare,battito,polso,misurare,sport
+Casa intelligente|luci,comandare,domotica,app,dispositivi|jye
+Robot aspirapolvere|polvere,rotondo,girare,da solo,pavimento
+Stampante 3D|strati,plastica,stampare,oggetto,ugello|jye
+Auto a guida autonoma|conducente,da sola,sensori,futuro,volante|jye
+E-book|leggere,lettore,schermo,romanzo,scaricare|jye
+Audiolibro|letto,ascoltare,storia,voce,cuffie
+Fotocamera digitale|foto,scheda di memoria,obiettivo,clic,schermo
+Scheda di memoria|piccola,foto,macchina,inserire,giga
+Asta per selfie|bastone,foto,braccio,telefono,vacanze
+Treppiede|tre,gambe,macchina,stabile,appoggiare
+Green screen|sfondo,film,sostituire,studio,verde|jye
+Fotoritocco|immagine,modificare,programma,correggere,filtro|jye
+Antenna televisiva|tetto,ricezione,segnale,vecchia,canali|ye
+CD|disco,musica,argentato,laser,rotondo|jye
+DVD|disco,film,lettore,argentato,menu|jye
+Codice Morse|punti,linee,SOS,bip,telegrafo|jye
+Walkie-talkie|radio,bambini,parlare,passo,due
+Telegramma|messaggio,antico,stop,breve,poste|e
+Monitor|schermo,computer,pixel,pollici,guardare
+Cassa|musica,suono,scatola,forte,bassi
+Router|Wi-Fi,operatore,scatola,lampeggiare,fibra
+Cover del telefono|proteggere,custodia,cadere,retro,gomma
+Schermo rotto|crepato,vetro,caduto,ragnatela,incrinato
+Suoneria|squillare,melodia,forte,vibrare,telefono
+Smart working|computer,casa,ufficio,videochiamata,pigiama|jye
+E-mail|scrivere,casella,inviare,allegato,chiocciola
+Newsletter|iscriversi,posta,pubblicità,regolare,disiscriversi|ye
+Negozio online|ordinare,carrello,internet,comprare,spedizione
+Carrello|ordinare,online,comprare,icona,pagare|jye
+Cibo a domicilio|ordinare,portare,rider,app,asporto
+Corriere|portare,citofono,pacco,avviso,vicino
+Recensione|stelle,opinione,clienti,scrivere,voto|jye
+Gogna mediatica|indignazione,commenti,internet,ondata,critiche|jye
+Troll|provocare,commenti,infastidire,internet,anonimo|jye
+Cyberbullismo|internet,insultare,prendere di mira,online,vittima|jye
+Privacy|privato,informazioni,cookie,legge,consenso|jye
+Cookie|sito,accettare,avviso,biscotti,rifiutare|jye
+Virus informatico|computer,programma,infetto,proteggere,dannoso
+App|telefono,programma,installare,store,icona
+Browser|internet,pagine,schede,finestra,indirizzo|jye
+Link|clic,indirizzo,pagina,blu,inviare
+Modalità scura|nero,schermo,impostazione,occhi,notte|jye
+Riconoscimento facciale|sbloccare,fotocamera,telefono,scansione,lineamenti
+Assistente vocale|chiedere,cassa,rispondere,ehi,intelligente
+Chatbot|macchina,scrivere,rispondere,artificiale,programma|jye
+Deepfake|falso,video,viso,truffa,ingannare|jye
+Bluetooth|collegare,senza fili,cuffie,accoppiare,blu
+Hotspot|internet,telefono,rete,condividere,dati|jye
+Giga|finiti,internet,mese,offerta,telefono|jye
+Senza campo|rete,tacche,campagna,chiamare,nessuna
+Spazio di archiviazione|pieno,telefono,foto,cancellare,memoria
+Cestino del computer|eliminare,icona,file,svuotare,scrivania
+Segnalibro|libro,pagina,ricordare,browser,posto
+Commento|scrivere,video,opinione,sotto,pubblicare
+Foto del profilo|account,rotonda,viso,avatar,immagine
+Videogioco|giocare,console,livello,controller,schermo
+Livello|fase,gioco,superare,successivo,difficile
+Multigiocatore|insieme,online,tanti,giocatori,giocare|jye
+Skin|aspetto,personaggio,comprare,abito,costume|kjy
+Respawn|rivivere,gioco,morto,nuovo,tornare|jy
+Gameplay|giocare,commentare,registrare,guardare,partita|jy
+Sedia da gaming|seduto,giocare,schienale,scrivania,comoda|jy
+Emote|balletto,gesto,personaggio,chat,muoversi|jy
+Internet point|navigare,computer,pagare,ora,antico|e
+SMS|telefono,caratteri,scrivere,breve,inviare|ye
+Lettore MP3|musica,cuffie,portatile,canzoni,tasca|ye
+Cellulare a conchiglia|aprire,vecchio,tasti,telefono,piegare|ye
+E-sport|torneo,professionista,giochi,competizione,premio|jye
+Speedrun|veloce,tempo,finire,record,gioco|jy
+Loot box|comprare,caso,cassa,skin,scommessa|jy
+Filtro|viso,foto,cambiare,orecchie,effetto|jye
+Mi piace|cuore,pollice,post,premere,doppio
+Acchiappaclic|titolo,miniatura,esagerato,clic,attirare|jy
+Storia di ventiquattro ore|pubblicare,sparire,guardare,cerchio,social|jye

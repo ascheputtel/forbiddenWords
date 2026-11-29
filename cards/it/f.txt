@@ -49,3 +49,243 @@ Applausi|battere,mani,pubblico,bravo,fine
 Opera lirica|cantare,palco,aria,tenore,teatro|jye
 Balletto|danzare,punte,tutù,cigni,scarpette
 Musicassetta|riavvolgere,musica,matita,nastro,registrare|e
+Il gatto con gli stivali|mugnaio,parlare,marchese,orco,calzature
+Hansel e Gretel|casetta,strega,bosco,briciole,forno
+Raperonzolo|capelli,torre,lunghi,treccia,calare
+Il principe ranocchio|palla,pozzo,bacio,principessa,oro
+Geppetto|falegname,burattino,padre,legno,balena
+Il Gatto e la Volpe|imbroglioni,monete,burattino,Collodi,campo dei miracoli
+La Fata Turchina|capelli,azzurri,burattino,bacchetta,Collodi
+Peter Pan|volare,crescere,Uncino,fata,Isola che non c’è
+I vestiti nuovi dell’imperatore|nudo,invisibile,stoffa,bambino,imbroglioni
+La principessa sul pisello|materassi,sentire,delicata,notte,letto
+Il brutto anatroccolo|cigno,grigio,deriso,Andersen,stagno
+La sirenetta|Andersen,voce,gambe,principe,mare
+La regina delle nevi|Kay,Gerda,ghiaccio,specchio,Andersen
+Riccioli d’oro|orsi,zuppa,tre,sedie,letti
+Jack e la pianta di fagioli|gigante,mucca,arrampicarsi,semi,nuvole
+I tre porcellini|lupo,paglia,legno,mattoni,soffiare
+Il pifferaio magico|topi,melodia,bambini,seguire,Hamelin
+Pollicino|piccolo,sassolini,orco,stivali,fratelli
+I musicanti di Brema|asino,cane,gatto,gallo,briganti
+Il soldatino di stagno|ballerina,una gamba,Andersen,giocattolo,fuoco
+La cicala e la formica|cantare,estate,inverno,favola,lavorare
+La lepre e la tartaruga|gara,lenta,addormentarsi,favola,vincere
+La volpe e l’uva|acerba,saltare,grappolo,favola,Esopo
+Il corvo e la volpe|formaggio,lusingare,albero,favola,becco
+Al lupo, al lupo|pastore,pecore,gridare,bugia,favola
+Re Artù|Tavola Rotonda,spada,cavalieri,Merlino,roccia
+Dracula|vampiro,Transilvania,sangue,conte,bara
+Frankenstein|mostro,bulloni,scienziato,fulmine,creare
+Robin Hood|arco,frecce,ricchi,poveri,foresta
+Sherlock Holmes|detective,Watson,pipa,Londra,lente
+Robinson Crusoe|isola,naufragio,Venerdì,solo,nave
+L’isola del tesoro|pirati,mappa,gamba di legno,pappagallo,Silver
+Alice nel Paese delle Meraviglie|coniglio,tana,cappellaio,regina,gatto
+Il mago di Oz|Dorothy,spaventapasseri,leone,latta,mattoni gialli
+Tom Sawyer|Mississippi,staccionata,dipingere,Huckleberry,avventura
+Sandokan|tigre,Malesia,Salgari,Mompracem,avventura
+Moby Dick|balena,bianca,capitano,Achab,arpione|jye
+Romeo e Giulietta|amore,Shakespeare,balcone,Verona,veleno
+Amleto|Shakespeare,teschio,principe,Danimarca,essere|jye
+I miserabili|Hugo,Jean Valjean,Cosette,Parigi,barricate
+Quasimodo|campane,Notre-Dame,Esmeralda,Hugo,cattedrale
+Il conte di Montecristo|Dumas,prigione,vendetta,tesoro,fuga|jye
+I tre moschettieri|Dumas,D’Artagnan,spade,tutti per uno,Francia
+Cyrano de Bergerac|naso,Rossana,poeta,spada,lettere|jye
+Ventimila leghe sotto i mari|Nemo,sottomarino,Verne,Nautilus,calamaro
+Il giro del mondo in ottanta giorni|Phileas Fogg,scommessa,Verne,Passepartout,viaggio
+La Divina Commedia|Dante,Inferno,Paradiso,Virgilio,selva oscura|jye
+Dante|poeta,Firenze,Beatrice,alloro,Commedia|jye
+I promessi sposi|Manzoni,Renzo,Lucia,Don Abbondio,lago di Como|jye
+Libro Cuore|De Amicis,scuola,Torino,diario,maestro|ye
+Arlecchino|maschera,rombi,colorato,Bergamo,servitore
+Pulcinella|maschera,Napoli,bianco,naso,segreto
+Opera dei pupi|Sicilia,marionette,paladini,Orlando,armature|jye
+Ulisse|Troia,viaggio,ciclope,sirene,Itaca|jye
+Ercole|forte,semidio,fatiche,Grecia,leone
+Il flauto magico|Mozart,opera,Papageno,regina,notte|jye
+Il barbiere di Siviglia|Rossini,Figaro,opera,rasoio,Rosina|jye
+La Traviata|Verdi,opera,Violetta,brindisi,Parigi|jye
+Aida|Verdi,opera,Egitto,marcia,trionfale|jye
+Giuseppe Verdi|compositore,opera,Nabucco,Busseto,barba|jye
+Il lago dei cigni|balletto,Čajkovskij,uccelli,bianco,tutù|jye
+Lo schiaccianoci|balletto,Natale,re dei topi,Čajkovskij,soldatino
+Pierino e il lupo|strumenti,anatra,nonno,uccellino,Prokof’ev
+Le quattro stagioni|Vivaldi,violini,primavera,concerto,barocco|jye
+Bolero|Ravel,ripetitivo,tamburo,orchestra,crescendo|jye
+Inno alla gioia|Beethoven,Europa,nona,corale,fratelli|jye
+Mozart|compositore,Salisburgo,classico,parrucca,prodigio|jye
+Beethoven|compositore,Bonn,classico,nona,sinfonia|jye
+Cinema muto|suono,bianco e nero,pianoforte,antico,Chaplin|jye
+Film in bianco e nero|colore,vecchio,grigio,inizi,classico
+Kolossal|cinema,successo,costoso,milioni,botteghino|jye
+Film d’azione|esplosioni,inseguimento,eroe,tensione,lotte
+Film d’amore|bacio,coppia,romantico,piangere,cuore
+Film d’animazione|computer,personaggi,disegnati,bambini,voci
+Film catastrofico|vulcano,terremoto,salvataggio,naufragio,fuga|jye
+Film fantasy|draghi,maghi,elfi,spada,magia
+Cortometraggio|minuti,pochi,festival,breve,cinema|jye
+Film giallo|omicidio,commissario,sospettato,indagine,risolvere|jye
+Commedia|divertente,ridere,battute,umorismo,gag
+Western|cowboy,cavalli,duello,saloon,sceriffo|jye
+Fantascienza|futuro,astronave,spazio,robot,alieni|jye
+Lieto fine|bene,finire,film,sorriso,bacio
+Ruolo da protagonista|attore,principale,film,stella,interpretare|jye
+Sceneggiatura|film,scrivere,scene,dialoghi,storia|jye
+Grande schermo|cinema,enorme,bianco,proiettore,sala
+Serie televisiva|episodi,guardare,stagioni,settimana,seguire
+Pausa pubblicitaria|tivù,spot,interruzione,noiosa,aspettare
+Servizio di streaming|abbonamento,serie,online,guardare,mensile|jye
+Cinema in casa|divano,proiettore,schermo,salotto,popcorn
+Drive-in|macchine,schermo,fuori,radio,parcheggio|jye
+Cinema all’aperto|estate,sera,schermo,sedie,arena
+Biglietto del cinema|poltrona,fila,comprare,cassa,spettacolo
+Sala cinematografica|poltrone,buio,schermo,file,posti
+Occhiali 3D|indossare,cinema,rilievo,lenti,profondità
+Titoli di coda|nomi,musica,scorrere,fine,elenco
+Sigla|serie,musica,inizio,nomi,canzone
+Locandina|cinema,parete,titolo,pubblicità,immagine
+Scena|parte,film,girare,ciak,atto
+Ciak|film,scena,ripresa,battere,azione
+Cinepresa|filmare,obiettivo,registrare,girare,treppiede
+Set cinematografico|film,luogo,scenografia,troupe,esterni
+Scenografia|sfondo,scena,teatro,costruita,dipinta
+Oggetto di scena|teatro,film,usare,finto,attore|jye
+Costume di scena|travestirsi,attore,indossare,ruolo,abiti
+Maschera di Carnevale|viso,coprire,teatro,occhi,elastico
+Comparsa|sfondo,film,battute,folla,in piedi|jye
+Ruolo secondario|piccolo,attore,film,importante,principale
+Stella del cinema|famosa,Hollywood,attore,tappeto rosso,autografo
+Tappeto rosso|stelle,serata,fotografi,camminare,abiti
+Anteprima|prima,proiezione,cinema,stelle,sera
+Doppiaggio|voce,lingua,film,attore,tradurre|jye
+Papere sul set|errori,ridere,sbagli,riprese,risata|jye
+Effetti speciali|computer,esplosione,trucco,film,finto
+Viaggio nel tempo|passato,futuro,macchina,film,anno
+Inseguimento|macchine,veloce,polizia,scappare,azione
+Finale aperto|tensione,episodio,aspettare,continua,suspense|jye
+Flashback|passato,film,ricordo,prima,mostrare|jye
+Narratore|voce,storia,raccontare,libro,fiaba
+Episodio pilota|primo,serie,inizio,provare,stagione|jye
+Ultimo episodio|fine,serie,addio,stagione,conclusione|jye
+Replica|di nuovo,tivù,vecchio,ripetere,estate
+Telenovela|puntate,amore,dramma,pomeriggio,infinita|ye
+Talk show|ospiti,parlare,conduttore,studio,opinioni
+Programma di cucina|ricetta,tivù,giuria,chef,piatto
+Previsioni del tempo|cartina,sole,pioggia,tivù,domani
+Telecronaca in diretta|tivù,calcio,adesso,telecamera,partita
+Guida ai programmi|canali,rivista,orari,guardare,sera
+Canale televisivo|programmi,logo,telecomando,studio,numero
+Ascolti|spettatori,cifra,tivù,misurare,successo|ye
+Radiodramma|ascoltare,storia,voci,rumori,onde
+Radio|ascoltare,stazione,musica,macchina,notizie
+Hit parade|posto,canzoni,popolari,classifica,uno
+Tormentone estivo|vacanze,spiaggia,ballare,radio,orecchiabile
+Successo musicale|canzone,trionfo,famosa,radio,numero uno
+Album|canzoni,artista,disco,raccolta,copertina
+Cover|canzone,cantare,altro,nuova,originale
+Testo della canzone|versi,cantare,scrivere,strofa,rime
+Strofa|canzone,testo,parte,ritornello,cantare
+Melodia|motivo,canzone,canticchiare,note,orecchio
+Ritmo|tempo,battere,percussioni,cadenza,sentire
+Spartito|leggere,righe,chiave,pagina,suonare
+Chiave di violino|righe,inizio,segno,ricciolo,pentagramma
+Scala musicale|salire,scendere,otto,do,esercitarsi
+Accordo|note,insieme,chitarra,dita,tre
+Basso|grave,corde,gruppo,quattro,elettrico
+Chitarra elettrica|amplificatore,rock,corde,forte,spina
+Organo|chiesa,canne,tasti,pedali,enorme
+Arpa|corde,pizzicare,angelo,grande,dorata
+Violoncello|archetto,grande,seduto,grave,corde
+Contrabbasso|enorme,grave,archetto,in piedi,jazz
+Clarinetto|soffiare,legno,nero,chiavi,ancia
+Flauto traverso|soffiare,di lato,argentato,orchestra,chiavi
+Flauto dolce|scuola,soffiare,buchi,plastica,fischiare
+Sassofono|jazz,soffiare,dorato,curvo,ancia|jye
+Trombone|scorrere,soffiare,ottone,coulisse,lungo
+Tuba|grossa,grave,ottone,soffiare,banda
+Corno|soffiare,ottone,rotondo,caccia,arrotolato
+Zampogna|pastori,Natale,sacca,canne,soffiare
+Cornamusa|Scozia,soffiare,sacca,canne,kilt
+Armonica a bocca|soffiare,piccola,blues,tasca,labbra
+Ukulele|piccolo,corde,Hawaii,strimpellare,quattro
+Xilofono|lamelle,battere,legno,bacchette,note
+Tamburello|sonagli,scuotere,rotondo,battere,tarantella
+Maracas|scuotere,semi,paio,ritmo,latino
+Bonghi|tamburi,mani,due,piccoli,Cuba
+Gong|battere,metallo,rotondo,forte,disco
+Piatti|fragore,metallo,due,sbattere,banda
+Batteria musicale|tamburi,bacchette,rullante,ritmo,pedale
+Microfono|cantare,parlare,forte,palco,cavo
+Amplificatore|forte,chitarra,cassa,corrente,cavo
+Mixer|cursori,suono,DJ,manopole,studio
+Studio di registrazione|incidere,microfono,canzone,cabina,tecnico
+Giradischi|puntina,girare,vinile,disco,fruscio
+Diapason|nota,metallo,battere,la,accordare|jye
+Metronomo|battuta,tic-tac,tempo,esercitarsi,pendolo|jye
+Leggio|spartiti,appoggiare,piegare,orchestra,pagine
+Bacchetta del direttore|orchestra,bastoncino,dirigere,agitare,mano
+Direttore d’orchestra|bacchetta,musicisti,braccia,dirigere,podio
+Gruppo musicale|musicisti,chitarra,palco,cantante,provare
+Voce|cantare,parlare,gola,forte,suono
+Soprano|acuta,voce,cantante,opera,coro|jye
+Tenore|voce,cantante,acuto,opera,aria|jye
+Duetto|due,cantare,insieme,canzone,coppia
+Assolo|unico,suonare,chitarra,concerto,accompagnamento
+Boy band|ragazzi,cantare,ballare,fan,urlare|jye
+Girl band|ragazze,cantare,ballare,fan,pop|jye
+Gruppo spalla|prima,concerto,sconosciuto,aspettare,scaldare|jye
+Artista di strada|marciapiede,cappello,monete,chitarra,fuori
+Cantautore|canzoni,scrivere,chitarra,testi,voce
+Filastrocca|bambini,rima,semplice,girotondo,ripetere
+Canto popolare|antico,cantare,tradizione,regione,famoso|jye
+Canone|cantare,sfasato,gruppi,Fra Martino,di seguito
+Canto di Natale|cantare,albero,Tu scendi dalle stelle,dicembre,coro
+Festival di Sanremo|canzone,Ariston,febbraio,fiori,gara
+Mostra del cinema di Venezia|Leone d’oro,Lido,settembre,tappeto rosso,film|jye
+David di Donatello|premio,cinema,italiano,cerimonia,statuetta|jye
+Tarantella|ballo,Sud,tamburello,veloce,saltare
+Pizzica|Salento,ballo,tamburello,taranta,notte
+Ballo liscio|Romagna,coppia,balera,valzer,fisarmonica|ye
+DJ|piatti,dischi,musica,discoteca,mixare
+Hip hop|rap,ballo,ritmo,cultura,breakdance|jye
+Rock|chitarra,forte,gruppo,batteria,energia|jye
+Musica classica|Mozart,orchestra,violino,antica,Beethoven|jye
+Pop|radio,orecchiabile,stelle,classifiche,ballare
+Jazz|sassofono,improvvisare,New Orleans,swing,tromba|jye
+Blues|triste,chitarra,America,musica,armonica|ye
+Reggae|Giamaica,Bob Marley,rilassato,ritmo,isola|jye
+Techno|elettronica,bassi,discoteca,veloce,ballare|jye
+Heavy metal|forte,chitarre,nero,duro,capelli lunghi|jye
+Punk|cresta,forte,chitarra,ribelle,borchie|jye
+Country|cowboy,America,chitarra,Nashville,cappello|jye
+Banda musicale|trombe,divisa,sfilata,ottoni,paese
+Valzer|ballare,Vienna,tre tempi,girare,coppia
+Tango|ballare,Argentina,coppia,rosa,passione|jye
+Salsa|ballare,Cuba,fianchi,coppia,sugo|jye
+Trenino|fila,spalle,festa,ballare,matrimonio
+Air guitar|invisibile,suonare,rock,fingere,mani
+Cantare in coro|canzone,testo,forte,concerto,ritornello
+Canticchiare|melodia,labbra,piano,bocca,chiusa
+Fischiettare|labbra,suono,aria,melodia,soffiare
+Volume|forte,basso,manopola,musica,girare
+Dietro le quinte|retro,palco,concerto,artisti,accesso|jye
+Tournée|concerti,città,gruppo,viaggiare,pullman|jye
+Videoclip|video,canzone,guardare,cantante,ballare
+Biglietto del concerto|caro,comprare,gruppo,esaurito,coda
+Posto in piedi|concerto,stadio,prato,economico,seduti
+Merchandising|maglietta,sciarpa,comprare,gruppo,bancarella
+Firmacopie|stella,firmare,coda,fan,foto
+Fan club|membri,stella,gruppo,appassionati,incontro
+Idolo|modello,stella,ammirare,poster,fan
+Poster|parete,immagine,stella,camera,appendere
+Teatrino dei burattini|pupazzi,bastone,mani,piazza,baracca
+Marionetta|fili,pupazzo,legno,muovere,teatro
+Spettacolo di magia|trucchi,coniglio,cilindro,palco,stupire
+Monologo comico|divertente,palco,battute,ridere,cabaret
+Mimo|silenzio,gesti,viso,bianco,muro
+Suggeritore|sussurrare,testo,teatro,dimenticare,buca|ye
+Paura del palcoscenico|agitazione,recitare,tremare,pancia,pubblico
+Prova generale|ultima,spettacolo,teatro,prima,costumi
+Provino|selezione,cantare,giuria,ruolo,prova|jye

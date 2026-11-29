@@ -46,3 +46,313 @@ Affitto|appartamento,pagare,mese,padrone,casa|ye
 Cabina telefonica|gettoni,chiamare,strada,cornetta,una volta|e
 Macchina da scrivere|tasti,carta,nastro,battere,lettere|ye
 Lira|moneta,prima,euro,vecchia,Italia|e
+Patente di guida|macchina,esame,teoria,scuola guida,diciotto|jye
+Natale|dicembre,regali,albero,presepe,panettone
+Presepe|statuine,capanna,muschio,Gesù bambino,pastori
+Paghetta|genitori,settimana,risparmiare,euro,salvadanaio
+Kebab|carne,panino,rotolo,salsa,spiedo
+Strisce pedonali|righe,strada,attraversare,macchine,bianche
+Montagne russe|parco,giro,velocità,urlare,vagone
+Cuffie|musica,orecchie,ascoltare,cavo,archetto
+Occhiali da sole|occhi,estate,scuri,lenti,indossare
+Sushi|Giappone,riso,pesce,crudo,bacchette
+Bubble tea|perle,bevanda,cannuccia,tapioca,dolce
+Canile|cani,adottare,abbandonato,rifugio,gabbie
+Lavastoviglie|piatti,pastiglia,cucina,pulito,caricare
+Forno|cucina,caldo,arrostire,teglia,gradi
+Asciugacapelli|asciugare,caldo,soffiare,bagno,piega
+Ferro da stiro|vestiti,liscio,caldo,pieghe,vapore
+Lampadina|lampada,avvitare,luce,idea,brillare
+Torcia|luce,buio,pile,illuminare,mano
+Fiammifero|fuoco,sfregare,scatola,legno,fiamma
+Accendino|fiamma,gas,accendere,clic,scintilla
+Piumone|letto,dormire,caldo,copripiumino,piume
+Divano|sedersi,salotto,cuscini,comodo,tivù
+Tappeto|pavimento,morbido,salotto,volante,aspirare
+Tenda|finestra,stoffa,tirare,buio,bastone
+Soffitta|tetto,scatoloni,polvere,mansarda,botola
+Cantina|buio,sotto,fresco,scale,cianfrusaglie
+Garage|macchina,parcheggiare,saracinesca,attrezzi,casa
+Balcone|fuori,appartamento,ringhiera,piante,stendere
+Maniglia|aprire,spingere,mano,abbassare,porta
+Vasca da bagno|acqua,sdraiarsi,schiuma,bagno,tappo
+Doccia|acqua,lavarsi,getto,shampoo,box
+Asciugamano|asciugare,bagnato,spugna,spiaggia,bagno
+Sapone|lavare,mani,schiuma,pulito,scivolare
+Dentifricio|tubetto,spazzolino,menta,spremere,bianco
+Carta igienica|rotolo,gabinetto,morbida,pulire,strappi
+Pattumiera|rifiuti,buttare,coperchio,sacchetto,svuotare
+Scopa|spazzare,pavimento,manico,strega,setole
+Martello|chiodo,battere,attrezzo,manico,dito
+Cacciavite|girare,attrezzo,viti,stella,manico
+Sega|legno,tagliare,denti,attrezzo,lama
+Trapano|buco,muro,rumore,punta,attrezzo
+Forbici|tagliare,carta,lame,appuntite,lavoretti
+Nastro adesivo|rotolo,attaccare,trasparente,pacco,strappare
+Graffetta|carta,filo,tenere,piegare,ufficio
+Orologio da polso|ora,braccio,lancette,indossare,tic-tac
+Francobollo|posta,attaccare,busta,collezione,lettera
+Carta di credito|pagare,plastica,banca,chip,pin|jye
+Scontrino|negozio,prezzo,carta,prova,cassa
+Carrello della spesa|supermercato,spingere,moneta,ruote,riempire
+Jeans|pantaloni,blu,tela,tasche,gambe
+Felpa|cappuccio,scaldare,laccio,tasca,sport
+Scarpe da ginnastica|piedi,correre,lacci,sportive,suola
+Stivali di gomma|pozzanghere,piedi,fango,pioggia,alti
+Guanti|mani,inverno,caldo,dita,freddo
+Sciarpa|collo,inverno,caldo,avvolgere,lana
+Berretto|testa,inverno,caldo,lana,orecchie
+Impermeabile|bagnato,cappuccio,pioggia,indossare,giacca
+Costume da bagno|nuotare,spiaggia,estate,piscina,bagnato
+Pigiama|letto,notte,indossare,dormire,comodo
+Cravatta|collo,abito,nodo,camicia,elegante
+Cerniera|giacca,chiudere,denti,tirare,incastrata
+Bottone|camicia,rotondo,asola,cucire,allacciare
+Occhiali|occhi,vedere,lenti,naso,montatura
+Apparecchio per i denti|ferretti,dritti,ortodontista,metallo,sorriso
+Cerotto|ferita,attaccare,sangue,ginocchio,bua
+Sciroppo per la tosse|malato,cucchiaio,raffreddore,dolce,medicina
+Singhiozzo|hic,respirare,spavento,acqua,passare
+Pelle d’oca|freddo,peli,braccia,paura,brivido
+Dolori muscolari|sport,male,giorno dopo,gambe,acido lattico
+Lentiggini|viso,puntini,sole,naso,guance
+Impronta digitale|polizia,linee,unica,dito,sbloccare
+Gomito|braccio,articolazione,piegare,colpo,ginocchio
+Ombelico|pancia,nascere,buco,cordone,centro
+Ciglia|occhi,peli,mascara,sbattere,palpebra
+Scheletro|ossa,corpo,Halloween,teschio,costole
+Uscita di emergenza|verde,cartello,evacuare,incendio,porta
+Estintore|rosso,fiamme,schiuma,spruzzare,parete
+Rilevatore di fumo|suonare,soffitto,incendio,pila,allarme
+Cassetta del pronto soccorso|cerotti,urgenza,bende,macchina,scatola
+Ambulanza|sirena,urgenza,ospedale,barella,ferito
+Lampeggiante|polizia,sirena,blu,tetto,luce
+Blackout|buio,candele,elettricità,contatore,luce
+Stagioni|primavera,estate,autunno,inverno,quattro
+Alba|mattina,presto,est,cielo,sorgere
+Mezzanotte|dodici,orologio,notte,buio,Cenerentola
+Ora legale|orologio,avanti,indietro,estate,inverno|jye
+Pannello solare|sole,elettricità,tetto,energia,corrente|jye
+Pala eolica|elettricità,girare,vento,alta,energia
+Parlamento|Roma,politica,leggi,Camera,Senato|jye
+Elezioni|votare,scheda,urna,partito,seggio|jye
+Tasse|Stato,soldi,pagare,dichiarazione,fisco|ye
+Contratto d’affitto|appartamento,firmare,proprietario,caparra,carte|ye
+Interessi|banca,soldi,per cento,risparmio,prestito|ye
+Assicurazione|danni,premio,coprire,sinistro,polizza|ye
+Pensione|anziano,soldi,lavoro,contributi,riposo|ye
+Videocassetta|riavvolgere,registratore,film,nastro,videonoleggio|e
+Telefono a disco|girare,dito,buchi,antico,numeri|e
+Fax|carta,telefono,inviare,ufficio,bip|e
+Elenco telefonico|numeri,grosso,giallo,nomi,cercare|e
+Lavagna luminosa|lucido,scuola,parete,pennarello,luce|ye
+Stendino|appendere,mollette,asciugare,panni,balcone
+Molletta|stendere,filo,pizzicare,legno,panni
+Cesto della biancheria|sporca,portare,bucato,mucchio,vimini
+Gruccia|appendere,armadio,camicia,gancio,filo
+Macchina da cucire|stoffa,filo,ago,pedale,punto
+Spilla da balia|pungere,stoffa,chiudere,pannolino,metallo
+Spillo|testa,pungere,cucire,punta,puntaspilli
+Coperta|caldo,divano,lana,coprire,inverno
+Materasso|letto,sdraiarsi,dormire,molle,morbido
+Comodino|letto,lampada,sveglia,accanto,cassetto
+Cassetto|tirare,comò,calzini,mobile,riporre
+Libreria|libri,parete,ripiani,mettere,legno
+Scrivania|lavoro,compiti,sedia,computer,tavolo
+Lampada da terra|luce,salotto,paralume,angolo,alta
+Interruttore|parete,premere,lampada,buio,accendere
+Prolunga|presa,elettricità,lunga,arrotolare,cavo
+Termosifone|caldo,inverno,riscaldamento,tubi,valvola
+Camino|fuoco,legna,fumo,salotto,Babbo Natale
+Ventilatore|aria,girare,estate,fresco,pale
+Aria condizionata|fresco,estate,freddo,macchina,caldo
+Davanzale|vaso,fiori,vetro,sedersi,finestra
+Tapparella|finestra,abbassare,buio,cinghia,mattina
+Zerbino|porta,scarpe,pulire,benvenuti,ingresso
+Scarpiera|ingresso,stivali,paia,riporre,corridoio
+Attaccapanni|giacche,ingresso,ganci,appendere,corridoio
+Serratura|chiave,chiavistello,ladro,porta,chiudere
+Busta|posta,carta,chiudere,indirizzo,francobollo
+Pacco|scatola,posta,spedire,aprire,corriere
+Carta da regalo|incartare,colori,fiocco,compleanno,rotolo
+Palloncino|gonfiare,scoppiare,colori,elio,festa
+Coriandoli|colori,lanciare,carnevale,pezzetti,festa
+Stellina scintillante|scintille,torta,accendere,tenere,bastoncino
+Fuochi d’artificio|festa,razzi,cielo,botti,colori
+Annaffiatoio|acqua,fiori,giardino,piante,beccuccio
+Tagliaerba|prato,giardino,tagliare,motore,rumore
+Carriola|ruota,giardino,spingere,terra,manici
+Tubo da giardino|acqua,annaffiare,prato,lungo,arrotolare
+Pala|scavare,terra,sabbia,manico,buco
+Rastrello|foglie,giardino,denti,autunno,raccogliere
+Metro a nastro|misurare,srotolare,centimetri,cantiere,giallo
+Livella|dritto,orizzontale,bolla,quadro,storto
+Vite|girare,filetto,metallo,tassello,stringere
+Chiodo|martello,muro,punta,dito,quadro
+Pinze|stringere,attrezzo,pizzicare,filo,tirare
+Cassetta degli attrezzi|martello,chiave inglese,viti,riparare,valigetta
+Colla|tubetto,rapida,dita,attaccare,rotto
+Pennello|dipingere,colore,setole,muro,artista
+Carta da parati|parete,incollare,disegno,rotolo,tappezzare
+Spugnetta|pulire,bagnata,cucina,strizzare,panno
+Mocio|pavimento,bagnato,secchio,pulito,bastone
+Detersivo per i piatti|schiuma,lavello,flacone,unto,stoviglie
+Paglietta|strofinare,grattare,pentole,acciaio,cucina
+Spugna|acqua,assorbire,buchi,bagno,gialla
+Scarico|acqua,lavello,intasato,tubo,tappo
+Rubinetto|aprire,gocciolare,lavello,calda,fredda
+Lavandino|mani,bagno,rubinetto,specchio,denti
+Water|sciacquone,sedersi,tazza,bagno,tavoletta
+Pettine|capelli,denti,pettinare,spazzola,riga
+Spazzola per capelli|districare,nodi,setole,coda,lisci
+Rasoio|barba,lametta,schiuma,liscio,gambe
+Tagliaunghie|dita,tagliare,piccolo,piedi,pinzetta
+Deodorante|ascelle,spray,sudore,odore,stick
+Profumo|odore,boccetta,spruzzare,caro,collo
+Rossetto|bocca,trucco,colore,bacio,stick
+Bastoncini cotonati|orecchie,pulire,bianchi,cotone,bagno
+Fazzoletto|naso,soffiare,raffreddore,carta,piangere
+Borsa dell’acqua calda|caldo,mal di pancia,gomma,letto,riempire
+Thermos|caldo,tè,viaggio,tappo,gita
+Apriscatole|conserva,metallo,girare,aprire,cucina
+Cavatappi|bottiglia,sughero,girare,aprire,tirare|jye
+Mattarello|impasto,stendere,sfoglia,pasta,legno
+Frusta|sbattere,panna,uova,fili,cucina
+Scolapasta|buchi,spaghetti,scolare,acqua,lavello
+Bilancia da cucina|pesare,grammi,torta,farina,ingredienti
+Tagliere|coltello,legno,verdure,cucina,tritare
+Carta stagnola|argentata,avvolgere,rotolo,lucida,panino
+Pellicola trasparente|coprire,rotolo,avanzi,plastica,aderire
+Barattolo|coperchio,vetro,conserva,vuoto,riporre
+Tovaglia|stoffa,tavola,macchie,quadretti,apparecchiare
+Sottobicchiere|tavolo,tazza,rotondo,alone,cartone
+Calzini|piedi,paio,buco,scarpe,spaiati
+Mutande|biancheria,sotto,sedere,indossare,boxer
+Cintura|pantaloni,fibbia,cuoio,buchi,stringere
+Bretelle|spalle,pantaloni,clip,elastico,reggere
+Lacci|scarpe,allacciare,fiocco,nodo,slacciati
+Infradito|estate,dita,spiaggia,piscina,ciabatte
+Pantofole|dentro,piedi,caldo,casa,comode
+Borsa|spalla,manico,pelle,portare,dentro
+Orecchino|gioiello,buco,lobo,orecchio,cerchio
+Collana|gioiello,ciondolo,oro,collo,perle
+Fede nuziale|matrimonio,dito,oro,sposato,scambiare|jye
+Accappatoio|spugna,doccia,cintura,albergo,bagno
+Lenti a contatto|occhi,vedere,mettere,occhiali,morbide|jye
+Apparecchio acustico|orecchio,sentire,piccolo,pila,suono
+Sedia a rotelle|seduto,ruote,spingere,rampa,muoversi
+Stampelle|gamba,rotta,appoggio,saltare,gesso
+Ingessatura|rotto,braccio,dura,bianca,firmare
+Iniezione|ago,medico,vaccino,siringa,paura
+Pastiglia|inghiottire,medicina,acqua,mal di testa,scatola
+Spray nasale|raffreddore,spruzzare,tappato,liberare,naso
+Colpo di sole|testa,caldo,cappello,capogiro,estate|jye
+Raffreddore|naso,muco,fazzoletto,starnutire,malato
+Febbre|temperatura,caldo,malato,fronte,termometro
+Livido|botta,pelle,viola,male,bernoccolo
+Dentino che dondola|latte,fatina,tirare,buco,bambino
+Dente del giudizio|fondo,togliere,tardi,mascella,operazione|jye
+Battito del cuore|polso,battere,petto,veloce,sangue
+Polmoni|respirare,aria,petto,ossigeno,fumare
+Cervello|pensare,testa,grigio,intelligente,nervi
+Stomaco|pancia,digerire,brontolare,cibo,acido
+Colonna vertebrale|schiena,ossa,dritta,disco,collo
+Unghia|tagliare,mordere,smalto,mano,crescere
+Lingua|bocca,gusto,tirare fuori,leccare,rosa
+Sopracciglio|peli,fronte,depilare,alzare,arco
+Ombra|sole,scura,luce,seguire,sagoma
+Eco|montagna,gridare,tornare,suono,ripetere
+Riflesso|specchio,vetro,acqua,guardare,uguale
+Calamita|attirare,ferro,frigo,poli,metallo
+Lente d’ingrandimento|ingrandire,vetro,detective,piccolo,manico
+Microscopio|ingrandire,laboratorio,minuscolo,cellule,lente
+Binocolo|lontano,guardare,uccelli,ingrandire,due
+Telescopio|stelle,guardare,spazio,tubo,ingrandire
+Termometro|temperatura,gradi,misurare,mercurio,caldo
+Clessidra|tempo,cadere,girare,granelli,minuti
+Cronometro|tempo,misurare,secondi,sport,premere
+Meridiana|ombra,ora,giardino,asta,antica
+Gravità|cadere,Terra,attirare,Newton,mela
+Ossigeno|respirare,aria,gas,alberi,polmoni
+Elettricità|corrente,fulmine,presa,tensione,cavo|jye
+Atomo|piccolo,nucleo,particella,centrale,fisica|jye
+Velocità della luce|rapida,Einstein,secondo,chilometri,spazio|jye
+Evoluzione|Darwin,scimmia,svilupparsi,specie,milioni|jye
+Preistoria|caverna,mammut,selce,antico,fuoco
+Medioevo|cavalieri,castelli,re,peste,antico
+Antichi romani|impero,legione,latino,acquedotto,Cesare
+Rinascimento|Firenze,Leonardo,arte,Medici,Quattrocento|jye
+Unità d’Italia|Garibaldi,regno,Risorgimento,Torino,milleottocento|jye
+Geroglifici|Egitto,scrittura,segni,disegni,faraone
+Muro di Berlino|diviso,Germania,confine,caduta,ottantanove|jye
+Sbarco sulla Luna|Apollo,Armstrong,sessantanove,razzo,astronauta|jye
+Stampa a caratteri mobili|Gutenberg,lettere,libri,Bibbia,invenzione|jye
+Alfabeto|lettere,ABC,ventuno,ordine,imparare
+Lingua straniera|inglese,imparare,vocaboli,viaggio,tradurre
+Dizionario|cercare,definizione,alfabetico,lingua,grosso
+Enciclopedia|cercare,sapere,volumi,alfabetico,conoscenze
+Giornale|leggere,carta,notizie,quotidiano,articoli
+Cruciverba|caselle,lettere,orizzontali,verticali,definizioni
+Sudoku|numeri,caselle,nove,logica,Giappone
+Per cento|cento,parte,sconto,simbolo,matematica
+Frazione|numeratore,denominatore,linea,dividere,metà|jye
+Triangolo|angoli,lati,forma,tre,geometria
+Cerchio|rotondo,forma,centro,raggio,compasso
+Quadrato|quattro,angoli,uguali,lati,forma
+Infinito|fine,numero,sdraiato,otto,sempre|jye
+Dozzina|dodici,uova,quantità,mezza,numero
+Chilometro|distanza,mille,metri,lontano,strada
+Secolo|cento,anni,tempo,lungo,storia
+Fine settimana|sabato,domenica,riposo,dormire,due
+Giorno festivo|riposo,scuola,chiuso,calendario,rosso
+Ieri|giorno,prima,oggi,passato,domani
+Futuro|dopo,domani,anni,venire,passato
+Moneta|soldi,rotonda,metallo,testa,croce
+Banconota|carta,euro,soldi,pagare,portafoglio
+Estratto conto|banca,soldi,elenco,movimenti,mensile|ye
+Sconto|economico,per cento,offerta,risparmiare,prezzo
+Affare|economico,offerta,saldi,comprare,fortuna|jye
+Reso|restituire,scontrino,negozio,soldi,difettoso|jye
+Carta d’identità|foto,nome,mostrare,età,documento
+Firma|nome,scrivere,penna,contratto,autografo
+CAP|cinque,cifre,indirizzo,città,posta
+Numero civico|indirizzo,porta,targhetta,cifre,via
+Chiamata di emergenza|aiuto,comporre,pompieri,incidente,uno uno due
+Primo soccorso|incidente,benda,salvare,corso,massaggio cardiaco|jye
+Segnale stradale|strada,rosso,precedenza,stop,regole
+Casco da bici|testa,proteggere,caduta,cinturino,pedalare
+Multa|macchina,parcheggio,parabrezza,pagare,vigile|jye
+Manifestazione|strada,striscioni,gridare,opinione,folla|jye
+Democrazia|popolo,votare,maggioranza,libertà,elezioni|jye
+Legge|regola,Stato,vietato,giudice,articolo|jye
+Unione europea|paesi,Bruxelles,euro,stelle,bandiera|jye
+Nazioni Unite|paesi,pace,New York,mondo,organizzazione|ye
+Premio Nobel|Svezia,riconoscimento,scienza,pace,dinamite|jye
+Sacchetto di plastica|spesa,portare,rifiuto,supermercato,manici
+Compost|giardino,rifiuti,terra,vermi,marcire
+Isola ecologica|ingombranti,rifiuti,buttare,separare,macchina|jye
+Vicinato|accanto,strada,abitare,case,quartiere
+Trasloco|scatoloni,nuovo,camion,caricare,mobili
+Appartamento condiviso|dividere,coinquilini,cucina,studenti,affitto|ye
+Pennichella|dormire,stanco,divano,breve,dopo pranzo
+Incubo|dormire,paura,brutto,svegliarsi,sogno
+Sonnambulismo|notte,camminare,letto,addormentato,braccia|jye
+Russare|dormire,rumore,naso,forte,segare
+Sbadiglio|stanco,bocca,contagioso,aprire,annoiato
+Starnuto|naso,salute,etciù,pepe,raffreddore
+Solletico|ridere,piedi,dita,ascelle,contorcersi
+Rutto|aria,bocca,bibita,maleducato,rumore
+Occhiolino|occhio,palpebra,veloce,complice,segreto
+Incrociare le dita|fortuna,mano,sperare,desiderare,magari
+Stretta di mano|salutare,piacere,destra,stringere,educato
+Abbraccio|braccia,stringere,consolare,affetto,coccola
+Segreto|raccontare,nessuno,sapere,sussurrare,custodire
+Bugia a fin di bene|verità,frottola,innocua,educato,piccola|jye
+Noia|lungo,sbadigliare,tempo,aspettare,niente
+Superstizione|sfortuna,fortuna,gatto nero,diciassette,scala|jye
+Quadrifoglio|fortuna,verde,prato,trovare,raro
+Ferro di cavallo|zoccolo,fortuna,porta,maniscalco,metallo
+Biscotto della fortuna|ristorante,bigliettino,messaggio,rompere,predizione
+Oroscopo|segno,futuro,rivista,stelle,predizione|jye
+Segno zodiacale|nascita,dodici,leone,oroscopo,bilancia|jye
+Capsula del tempo|sotterrare,futuro,ricordi,aprire,anni
