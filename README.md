@@ -45,7 +45,7 @@ Zum Testen ohne App Store Connect: in Xcode eine StoreKit-Konfigurationsdatei an
 
 Die App startet in der Sprache des Geräts, sonst auf Englisch. In den Einstellungen lässt sie sich umstellen. Mit der Sprache wechseln Texte, Themen, Teamnamen und Karten. Ein Tischgerät zeigt die Sprache des Spielgeräts.
 
-Jede Sprache hat ihren eigenen Kartensatz. Karten werden nicht übersetzt, sondern für die Sprache geschrieben: Die verbotenen Wörter sind das, was man in dieser Sprache zuerst sagen würde. Deutsch hat 2.985 Karten (davon 380 im Gratis-Thema), die anderen Sprachen je rund 390. Die englischen Karten sind britisches Englisch.
+Jede Sprache hat ihren eigenen Kartensatz. Deutsch ist die Vorlage mit 2.985 Karten (davon 380 im Gratis-Thema). Die anderen Sprachen werden daraus übertragen, eine Sprache nach der anderen, und dabei angepasst: Die verbotenen Wörter sind das, was man in dieser Sprache zuerst sagen würde, und Karten, die nur in Deutschland funktionieren, bekommen ein Gegenstück aus dem jeweiligen Land oder fallen weg. Die rund 390 Karten, die jede Sprache schon hatte, bleiben. Stand: Englisch 1.008 Karten (Alltag und Natur übertragen), Französisch, Spanisch und Italienisch je rund 390. Die englischen Karten sind britisches Englisch. `tools/add_cards.py` fügt neue Karten ein und lässt Begriffe aus, die es in der Sprache schon gibt.
 
 Die neuen Kartensätze enthalten keine Markennamen und nur gemeinfreie Werke. Der deutsche Satz enthält noch Marken und Werktitel (zum Beispiel in `cards/de/f.txt` und `cards/de/i.txt`).
 

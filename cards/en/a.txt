@@ -45,3 +45,313 @@ Leap year|February,extra,four,calendar,twenty-nine|jye
 Mortgage|house,bank,loan,monthly,interest|ye
 Phone box|red,coins,call,street,booth|e
 Typewriter|keys,paper,ribbon,letters,clatter|ye
+Driving licence|car,test,learner,photo,seventeen|jye
+Christmas|December,presents,tree,Santa,turkey
+Pocket money|parents,weekly,save,pounds,chores
+Kebab|meat,pitta,takeaway,spit,sauce
+Zebra crossing|stripes,road,pedestrians,cross,cars
+Rollercoaster|theme park,loop,fast,scream,ride
+Headphones|music,ears,listen,cable,wireless
+Sunglasses|eyes,summer,dark,shades,wear
+Sushi|Japan,rice,fish,raw,chopsticks
+Bubble tea|pearls,drink,straw,tapioca,sweet
+Animal shelter|dogs,cats,adopt,stray,rescue
+Dishwasher|plates,tablets,kitchen,clean,load
+Oven|kitchen,hot,bake,tray,degrees
+Hairdryer|hair,dry,warm,blow,bathroom
+Iron|clothes,flat,hot,creases,steam
+Light bulb|lamp,screw,bright,idea,glow
+Torch|light,dark,battery,shine,hand
+Match|fire,strike,box,wood,flame
+Lighter|flame,gas,candle,click,spark
+Duvet|bed,sleep,warm,cover,feathers
+Sofa|sit,lounge,couch,cushions,comfy
+Carpet|floor,soft,rug,hoover,magic
+Curtain|window,fabric,draw,dark,rail
+Attic|roof,boxes,dusty,loft,hatch
+Cellar|dark,underground,cold,stairs,wine
+Garage|car,park,door,tools,house
+Balcony|outside,flat,railing,plants,sit
+Door handle|open,push,grip,hand,turn
+Bath|water,lie,bubbles,plug,soak
+Shower|water,wash,spray,shampoo,curtain
+Towel|dry,bathroom,wet,fluffy,beach
+Soap|wash,hands,bubbles,clean,slippery
+Toothpaste|tube,brush,mint,squeeze,white
+Toilet paper|roll,loo,soft,wipe,sheets
+Bin|rubbish,throw,lid,bag,empty
+Broom|sweep,floor,handle,witch,bristles
+Hammer|nail,hit,tool,handle,bang
+Screwdriver|turn,tool,screws,cross,handle
+Saw|wood,cut,teeth,tool,blade
+Drill|hole,wall,noisy,bit,tool
+Ladder|rungs,climb,up,steps,unlucky
+Scissors|cut,paper,sharp,blades,craft
+Sticky tape|roll,stick,clear,parcel,tear
+Paper clip|paper,wire,together,bend,office
+Wristwatch|time,arm,hands,wear,tick
+Stamp|post,stick,envelope,collect,lick
+Credit card|pay,plastic,bank,chip,debt|jye
+Receipt|till,shop,price,paper,proof
+Shopping trolley|supermarket,push,coin,wheels,basket
+Jeans|trousers,blue,denim,pockets,legs
+Hoodie|jumper,hood,warm,drawstring,pocket
+Trainers|shoes,feet,sport,laces,run
+Wellies|rain,puddles,boots,rubber,mud
+Gloves|hands,winter,warm,fingers,cold
+Scarf|neck,winter,warm,wrap,wool
+Woolly hat|head,winter,warm,bobble,ears
+Raincoat|wet,hood,waterproof,wear,weather
+Swimming trunks|pool,beach,summer,shorts,wet
+Pyjamas|bed,night,wear,sleep,cosy
+Tie|neck,suit,knot,shirt,smart
+Zip|jacket,close,teeth,pull,stuck
+Button|shirt,round,hole,sew,fasten
+Glasses|eyes,see,lenses,nose,frames
+Braces|teeth,wire,straight,orthodontist,metal
+Plaster|cut,stick,blood,knee,wound
+Cough syrup|ill,spoon,cold,sweet,medicine
+Hiccups|hic,breath,fright,water,stop
+Goosebumps|cold,hairs,arms,scary,shiver
+Sore muscles|exercise,ache,day after,legs,stiff
+Freckles|face,spots,sun,brown,nose
+Fingerprint|police,lines,unique,clue,unlock
+Elbow|arm,joint,bend,funny bone,bump
+Belly button|middle,birth,hole,cord,tummy
+Eyelashes|eyes,hairs,mascara,flutter,lid
+Skeleton|bones,body,Halloween,skull,ribs
+Emergency exit|green,sign,escape,fire,door
+Fire extinguisher|red,flames,foam,spray,wall
+Smoke alarm|beep,ceiling,fire,battery,detector
+First aid kit|box,plasters,emergency,bandages,green
+Ambulance|siren,emergency,paramedic,hospital,stretcher
+Blue lights|police,siren,emergency,roof,flash
+Power cut|dark,candles,electricity,fuse,lights
+Weather forecast|tomorrow,rain,sun,television,degrees
+Seasons|spring,summer,autumn,winter,four
+Sunrise|morning,early,east,sky,dawn
+Midnight|twelve,clock,night,dark,Cinderella
+Clocks change|hour,spring,autumn,forward,back|jye
+Solar panel|sun,electricity,roof,energy,power|jye
+Wind turbine|electricity,spin,blades,energy,tall
+Parliament|Westminster,MPs,politics,debate,laws|jye
+Election|vote,cross,party,ballot,polling|jye
+Tax|government,money,pay,income,percent|ye
+Tenancy agreement|flat,sign,landlord,deposit,rent|ye
+Interest|bank,money,percent,savings,loan|ye
+Insurance|damage,premium,cover,claim,policy|ye
+Pension|old,money,retire,work,savings|ye
+Video tape|rewind,recorder,film,cassette,rental|e
+Rotary dial|telephone,turn,finger,holes,old|e
+Fax machine|paper,telephone,send,office,beep|e
+Phone book|numbers,thick,yellow,names,look up|e
+Shilling|coin,old,pound,pence,decimal|e
+Overhead projector|transparency,school,wall,pen,light|ye
+Washing line|hang,pegs,dry,garden,rope
+Clothes peg|hang,line,pinch,wooden,dry
+Laundry basket|clothes,dirty,carry,washing,pile
+Coat hanger|hang,wardrobe,shirt,hook,wire
+Sewing machine|fabric,thread,needle,pedal,stitch
+Safety pin|prick,fabric,fasten,nappy,metal
+Pin|head,prick,sew,sharp,cushion
+Blanket|warm,snuggle,sofa,wool,cover
+Mattress|bed,lie,sleep,springs,soft
+Bedside table|bed,lamp,alarm,next to,drawer
+Drawer|pull,chest,socks,cupboard,slide
+Bookshelf|read,novels,wall,rows,stand
+Desk|work,homework,chair,computer,office
+Floor lamp|light,lounge,shade,switch,corner
+Light switch|wall,flick,lamp,dark,bright
+Extension lead|socket,electricity,long,reel,reach
+Radiator|warm,winter,heating,pipes,thermostat
+Fireplace|fire,logs,chimney,lounge,cosy
+Electric fan|air,spin,summer,cool,blades
+Air conditioning|cool,summer,air,car,heat
+Windowsill|plant pot,ledge,glass,sit,cat
+Blinds|window,pull,dark,slats,cord
+Doormat|door,shoes,wipe,welcome,entrance
+Shoe rack|hall,boots,pairs,shelves,entrance
+Coat rack|jackets,hall,hooks,hang,stand
+Lock|key,bolt,burglar,secure,door
+Envelope|post,paper,seal,address,stamp
+Parcel|box,post,send,unwrap,courier
+Wrapping paper|presents,colourful,ribbon,birthday,roll
+Balloon|blow up,pop,colourful,helium,party
+Confetti|colourful,bits,throw,wedding,paper
+Sparkler|sparks,bonfire night,light,hold,stick
+Fireworks|bonfire night,rockets,sky,bang,colourful
+Christmas cracker|pull,bang,paper hat,joke,dinner
+Watering can|water,flowers,garden,spout,plants
+Lawnmower|grass,garden,cut,engine,noisy
+Wheelbarrow|wheel,garden,push,soil,handles
+Hosepipe|water,spray,lawn,long,reel
+Spade|dig,soil,sand,handle,hole
+Rake|leaves,garden,prongs,autumn,gather
+Tape measure|length,metres,builder,pull,yellow
+Spirit level|straight,bubble,builder,picture,wonky
+Screw|turn,thread,metal,driver,wall plug
+Nail|hammer,wall,sharp,finger,picture
+Pliers|grip,tool,pinch,wire,pull
+Toolbox|hammer,spanner,screws,repair,case
+Superglue|tube,fast,fingers,stuck,broken
+Paintbrush|paint,colour,bristles,wall,artist
+Wallpaper|wall,paste,pattern,roll,hang
+Dishcloth|wipe,wet,clean,kitchen,squeeze
+Mop|floor,wet,bucket,clean,handle
+Washing-up liquid|dishes,bubbles,sink,bottle,grease
+Sponge|water,soak,holes,washing up,yellow
+Plughole|water,sink,blocked,pipe,drain
+Tap|turn,drip,sink,hot,cold
+Sink|hands,kitchen,tap,washing up,plug
+Toilet|loo,flush,sit,bathroom,seat
+Comb|hair,teeth,tidy,brush,parting
+Hairbrush|tangles,knots,bristles,ponytail,smooth
+Razor|beard,blade,foam,smooth,legs
+Nail scissors|fingers,cut,small,toes,curved
+Deodorant|armpits,spray,sweat,smell,can
+Perfume|scent,bottle,spray,expensive,neck
+Lipstick|red,mouth,make-up,colour,kiss
+Cotton bud|ears,clean,white,stick,soft
+Tissue|nose,blow,cold,paper,cry
+Hot-water bottle|warm,tummy ache,rubber,bed,fill
+Flask|warm,tea,coffee,trip,lid
+Tin opener|can,metal,turn,open,kitchen
+Corkscrew|bottle,wine,twist,open,pull|jye
+Rolling pin|dough,roll,baking,pastry,handles
+Whisk|stir,cream,beat,wire,kitchen
+Sieve|holes,flour,drain,water,mesh
+Kitchen scales|weigh,grams,baking,flour,ingredients
+Chopping board|knife,wood,vegetables,kitchen,cut
+Tin foil|silver,wrap,roll,shiny,sandwiches
+Cling film|clear,cover,roll,stick,leftovers
+Jam jar|lid,glass,preserve,empty,strawberry
+Tablecloth|fabric,dining,stains,checked,spread
+Coaster|glass,mug,table,ring,mat
+Socks|feet,pair,hole,shoes,odd
+Pants|underwear,under,bottom,wear,boxers
+Belt|trousers,buckle,leather,holes,tight
+Shoelaces|shoes,tie,bow,knot,undone
+Flip-flops|summer,toes,beach,shoes,slap
+Slippers|indoors,feet,warm,cosy,fluffy
+Handbag|shoulder,strap,leather,carry,purse
+Earring|jewellery,hole,lobe,pierce,stud
+Necklace|jewellery,pendant,gold,neck,pearls
+Wedding ring|marriage,finger,gold,married,swap|jye
+Dressing gown|towelling,shower,belt,hotel,cosy
+Contact lenses|eyes,see,put in,glasses,soft|jye
+Hearing aid|ear,deaf,small,battery,loud
+Wheelchair|sit,wheels,push,walk,ramp
+Crutches|leg,broken,support,hop,plaster
+Plaster cast|broken,arm,hard,white,sign
+Injection|needle,doctor,vaccine,jab,scared
+Pill|swallow,medicine,water,headache,packet
+Nasal spray|cold,squirt,blocked,clear,nose
+Sunstroke|head,heat,hat,dizzy,summer|jye
+Cold|nose,runny,tissue,sneeze,ill
+Fever|temperature,hot,ill,forehead,measure
+Bruise|bump,skin,purple,hurt,knock
+Wobbly tooth|loose,fairy,pull,gap,child
+Wisdom tooth|back,pull,late,jaw,operation|jye
+Heartbeat|pulse,thump,chest,fast,blood
+Lungs|breathe,air,chest,oxygen,smoking
+Brain|think,head,grey,clever,nerves
+Stomach|tummy,digest,rumble,food,acid
+Spine|back,bones,straight,disc,neck
+Fingernail|cut,bite,varnish,hand,grow
+Tongue|mouth,taste,stick out,lick,pink
+Eyebrow|hair,forehead,pluck,raise,arch
+Shadow|sun,dark,light,follow,outline
+Echo|mountains,shout,back,sound,repeat
+Reflection|mirror,glass,water,look,same
+Magnet|attract,iron,fridge,poles,metal
+Magnifying glass|bigger,lens,detective,small,handle
+Microscope|bigger,laboratory,tiny,cells,lens
+Binoculars|far,look,birds,bigger,both
+Telescope|stars,look,space,tube,bigger
+Thermometer|temperature,degrees,measure,mercury,hot
+Hourglass|time,trickle,turn,sand,minutes
+Stopwatch|time,measure,seconds,sport,press
+Sundial|shadow,time,garden,stick,old
+Gravity|fall,Earth,pull,Newton,apple
+Oxygen|breathe,air,gas,trees,lungs
+Electricity|power,lightning,socket,voltage,cable|jye
+Atom|small,nucleus,particle,power station,physics|jye
+Speed of light|fast,Einstein,second,miles,space|jye
+Evolution|Darwin,ape,develop,species,millions|jye
+Stone Age|cave,mammoth,flint,long ago,fire
+Middle Ages|knights,castles,kings,plague,long ago
+Romans|empire,legion,Latin,baths,Caesar
+Hieroglyphs|Egypt,writing,symbols,pictures,pharaoh
+Berlin Wall|divided,Germany,border,fell,eighty-nine|jye
+Great Fire of London|1666,bakery,Pudding Lane,burn,capital
+Moon landing|Apollo,Armstrong,step,sixty-nine,rocket|jye
+Printing press|Gutenberg,letters,books,Bible,invention|jye
+Alphabet|letters,ABC,twenty-six,order,learn
+Foreign language|French,learn,vocabulary,abroad,translate
+Dictionary|look up,meaning,alphabetical,language,thick
+Encyclopedia|look up,knowledge,volumes,alphabetical,facts
+Newspaper|read,paper,news,daily,articles
+Crossword|squares,letters,across,down,clues
+Sudoku|numbers,squares,nine,logic,Japan
+Per cent|hundred,share,discount,sign,maths
+Fraction|numerator,denominator,line,divide,half|jye
+Triangle|corners,sides,shape,three,geometry
+Circle|round,shape,centre,radius,compass
+Square|four,corners,equal,sides,shape
+Infinity|end,number,sideways,eight,forever|jye
+Dozen|twelve,eggs,amount,baker,number
+Mile|distance,road,long,kilometre,marathon
+Century|hundred,years,time,long,history
+Weekend|Saturday,Sunday,off,lie-in,two
+Bank holiday|off,school,closed,Monday,calendar
+Yesterday|day,before,today,past,tomorrow
+Future|later,tomorrow,years,come,past
+Coin|money,round,metal,heads,tails
+Banknote|paper,pounds,money,pay,wallet
+Bank statement|account,money,list,transactions,monthly|ye
+Discount|cheaper,percent,offer,save,price
+Bargain|cheap,offer,deal,buy,lucky|jye
+Refund|return,receipt,shop,money back,faulty|jye
+ID card|photo,name,show,age,proof
+Signature|name,write,pen,contract,autograph
+Postcode|letters,numbers,address,town,post
+House number|street,address,door,sign,digits
+Emergency call|help,dial,ambulance,accident,nine nine nine
+First aid|accident,bandage,save,course,recovery position|jye
+Road sign|street,red,give way,stop,rules
+Cycle helmet|head,protect,bike,fall,strap
+Parking ticket|car,fine,windscreen,pay,warden|jye
+Protest march|street,placards,shout,opinion,crowd|jye
+Democracy|vote,majority,government,freedom,elections|jye
+Law|rule,government,illegal,judge,court|jye
+European Union|countries,Brussels,euro,stars,flag|jye
+United Nations|countries,peace,New York,world,organisation|ye
+Nobel Prize|Sweden,award,science,peace,dynamite|jye
+Carrier bag|shopping,carry,plastic,supermarket,handles
+Compost|garden,waste,soil,worms,rot
+Skip|rubbish,big,metal,builders,driveway|jye
+Neighbourhood|next door,street,live,houses,area
+Moving house|boxes,new,van,carry,furniture
+Flatshare|share,housemates,kitchen,students,rent|ye
+Nap|doze,tired,sofa,short,afternoon
+Nightmare|sleep,scared,bad,wake,dream
+Sleepwalking|night,walk,bed,asleep,arms|jye
+Snoring|sleep,loud,nose,noise,sawing
+Yawning|tired,mouth,catching,wide,bored
+Sneezing|nose,bless you,atishoo,pepper,cold
+Tickling|laugh,feet,fingers,armpits,wriggle
+Burping|air,mouth,fizzy,rude,noise
+Winking|eye,lid,quick,flirt,secret
+Fingers crossed|luck,hand,hope,wish,twist
+Handshake|greeting,hello,right,grip,polite
+Hug|arms,squeeze,comfort,greeting,cuddle
+Secret|tell,nobody,know,whisper,quiet
+White lie|truth,fib,harmless,polite,small|jye
+Boredom|dull,yawn,time,wait,nothing
+Superstition|bad luck,good luck,black cat,thirteen,ladder|jye
+Four-leaf clover|luck,green,field,find,rare
+Horseshoe|horse,luck,iron,door,blacksmith
+Fortune cookie|Chinese,slip,message,restaurant,crack
+Horoscope|star sign,future,newspaper,stars,prediction|jye
+Star sign|birth,twelve,Leo,horoscope,Libra|jye
+Time capsule|bury,future,memories,open,years

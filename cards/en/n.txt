@@ -45,3 +45,312 @@ Tide|sea,in,out,moon,beach
 Avalanche|snow,mountain,slide,danger,buried
 Climate change|warmer,planet,ice,carbon,weather|jye
 Photosynthesis|plants,sunlight,leaves,oxygen,green|jye
+Tiger|stripes,big cat,orange,jungle,Asia
+Zebra|stripes,black,white,horse,Africa
+Crocodile|teeth,river,reptile,snap,tears
+Tortoise|shell,slow,reptile,old,hare
+Jellyfish|sea,see-through,sting,tentacles,wobbly
+Octopus|eight,arms,suckers,sea,ink
+Starfish|sea,arms,five,beach,points
+Crab|claws,beach,sideways,shell,pinch
+Wolf|howl,pack,forest,grey,Red Riding Hood
+Bear|brown,honey,hibernate,paws,fur
+Polar bear|white,Arctic,ice,fur,seal
+Kangaroo|Australia,pouch,hop,jump,boxing
+Koala|Australia,eucalyptus,tree,grey,sleep
+Panda|black,white,bamboo,China,bear
+Monkey|banana,climb,jungle,zoo,cheeky
+Gorilla|ape,chest,beat,black,jungle
+Camel|desert,hump,thirst,sand,caravan
+Rhino|horn,grey,Africa,thick,charge
+Hippo|water,Africa,heavy,mouth,grey
+Parrot|colourful,talk,bird,beak,repeat
+Eagle|bird,prey,soar,talons,bald
+Stork|baby,bird,legs,deliver,nest
+Swan|white,bird,neck,graceful,lake
+Duck|quack,pond,bird,swim,bread
+Chicken|eggs,farm,cluck,hen,feathers
+Goat|bleat,horns,milk,beard,cheese
+Donkey|grey,stubborn,ears,bray,beach
+Hamster|wheel,pet,cheeks,cage,rodent
+Guinea pig|pet,squeak,cage,rodent,hutch
+Goldfish|bowl,orange,swim,pet,memory
+Budgie|bird,cage,pet,tweet,feathers
+Mouse|cheese,grey,squeak,trap,small
+Rat|sewer,tail,rodent,grey,vermin
+Mole|blind,dig,hill,soil,lawn
+Beaver|dam,teeth,tail,wood,gnaw
+Deer|forest,Bambi,shy,fawn,brown
+Stag|antlers,forest,roar,male,hunt
+Wild boar|forest,bristles,tusks,pig,acorns
+Badger|stripes,sett,black,white,burrow
+Wasp|sting,yellow,black,picnic,summer
+Ant|hill,busy,insect,crawl,colony
+Mosquito|bite,summer,itch,blood,buzz
+Fly|buzz,insect,annoying,swat,wings
+Dragonfly|pond,wings,insect,shimmer,water
+Earthworm|soil,long,wet,wriggle,bait
+Grasshopper|green,jump,meadow,chirp,insect
+Firefly|glow,night,insect,summer,light
+Scorpion|sting,poison,desert,claws,star sign
+Chameleon|colour,change,tongue,reptile,blend
+Flamingo|pink,leg,bird,stand,one
+Peacock|tail,feathers,colourful,bird,proud
+Woodpecker|peck,tree,bird,beak,knock
+Cuckoo|clock,bird,nest,call,eggs
+Seagull|sea,bird,screech,chips,white
+Pigeon|city,bird,grey,coo,square
+Raven|black,bird,croak,clever,Tower
+Seal|sea,flippers,fish,pup,bark
+Walrus|tusks,Arctic,blubber,whiskers,seal|jye
+Llama|spit,Andes,wool,Peru,alpaca
+Sloth|slow,hang,tree,sleep,jungle
+Skunk|smell,black,white,stripe,stink
+Raccoon|mask,bins,stripes,tail,paws
+Meerkat|Africa,stand,lookout,desert,group
+Otter|water,fish,river,swim,fur|jye
+Seahorse|sea,tiny,fish,curly,tail
+Piranha|teeth,fish,Amazon,dangerous,bite
+Clownfish|Nemo,orange,anemone,stripes,sea
+Mammoth|Ice Age,elephant,fur,tusks,extinct
+Dragon|fire,breathe,wings,fairy tale,knight
+Unicorn|horn,horse,rainbow,magical,glitter
+Rose|thorns,red,flower,love,smell
+Sunflower|yellow,seeds,summer,field,tall
+Tulip|Holland,spring,flower,bulb,colourful
+Dandelion|clock,yellow,meadow,weed,blow
+Cactus|spikes,desert,water,green,prick
+Palm tree|coconut,beach,tropical,leaves,holiday
+Christmas tree|December,needles,green,decorate,baubles
+Moss|green,soft,forest,damp,stone
+Grass|green,lawn,mow,field,blade
+Leaf|tree,green,autumn,fall,rake
+Root|tree,soil,water,plant,underground
+Meadow|grass,green,flowers,cows,picnic
+Valley|mountains,river,deep,low,between
+Cave|dark,bats,rock,bear,entrance
+Pond|water,frogs,ducks,garden,lily
+Ocean|sea,water,Pacific,Atlantic,vast
+Jungle|rainforest,monkeys,vines,green,tropical
+Glacier|ice,mountain,melt,snow,cold
+Rain|wet,clouds,drops,umbrella,weather
+Hail|ice,stones,storm,sky,fall
+Storm|wind,blow,weather,trees,gale
+Tornado|twister,wind,America,funnel,spin
+Lightning|thunder,flash,bright,sky,strike
+Sunset|evening,red,sky,horizon,romantic
+Shooting star|wish,sky,night,fall,comet
+Planet|Earth,Mars,sun,space,round
+Rocket|space,launch,astronaut,fly,moon
+Milky Way|galaxy,stars,space,night,band|jye
+Black hole|space,gravity,swallow,light,dark|jye
+Spring|season,flowers,March,warm,bloom
+Autumn|season,leaves,colourful,October,fall
+Winter|season,snow,cold,December,freeze
+Farm|animals,cows,tractor,barn,farmer
+Aquarium|fish,water,glass,tank,plants
+Bird's nest|eggs,tree,twigs,hatch,chicks
+Hibernation|hedgehog,bear,cold,sleep,winter
+Cobweb|threads,fly,sticky,spin,corner
+Tadpole|frog,pond,tail,swim,spawn
+Caterpillar|butterfly,crawl,leaves,eat,cocoon
+Chick|yellow,hen,hatch,cheep,Easter
+Puppy|dog,young,cute,clumsy,basket
+Foal|horse,young,mare,legs,field
+Pet|dog,cat,home,feed,stroke
+Predator|hunt,meat,teeth,lion,dangerous
+Scarecrow|field,straw,crows,scare,hat
+Rainforest|jungle,tropical,Amazon,trees,humid
+Swamp|mud,wet,bog,sink,mosquitoes
+Full moon|round,night,werewolf,bright,sky
+Solar eclipse|moon,dark,glasses,covered,rare|jye
+Northern lights|aurora,green,sky,Norway,glow|jye
+Icicle|winter,frozen,roof,pointed,hang
+Puddle|rain,water,jump,wellies,road
+Snowman|carrot,winter,balls,build,coal
+Snowflake|winter,white,fall,crystal,sky
+Dew|morning,drops,grass,wet,early|jye
+Leopard|spots,big cat,Africa,tree,fast
+Cheetah|fastest,big cat,spots,Africa,run
+Lynx|ears,tufts,wild cat,forest,shy|jye
+Hyena|laugh,Africa,scavenger,pack,savannah
+Moose|antlers,Canada,huge,forest,elk
+Reindeer|Santa,sleigh,antlers,Rudolph,Christmas
+Bison|buffalo,prairie,America,herd,shaggy
+Antelope|Africa,horns,leap,savannah,fast
+Mountain goat|horns,Alps,climb,rocks,steep
+Hare|ears,hop,field,tortoise,fast
+Sea lion|seal,ball,circus,roar,flippers
+Orca|killer,black,white,whale,sea
+Stingray|flat,sea,tail,glide,fish
+Eel|long,fish,slippery,electric,snake
+Salmon|pink,fish,river,leap,smoked
+Trout|fish,stream,spots,angling,fry
+Tuna|tin,sea,sandwich,sushi,fish
+Pufferfish|inflate,poisonous,round,spikes,Japan
+Coral|reef,sea,colourful,Australia,diving
+Seashell|beach,collect,sea,pearl,listen
+Lobster|claws,red,expensive,sea,pot
+Prawn|pink,sea,peel,cocktail,small
+Sea urchin|spikes,sea,round,tread,foot
+Newt|pond,tail,amphibian,small,lizard
+Toad|warts,frog,brown,pond,hop
+Lizard|tail,drop,sun,reptile,wall
+Gecko|wall,stick,feet,reptile,tropical
+Cobra|hood,venom,India,rear up,snake
+Slow-worm|snake,lizard,legs,harmless,smooth|jye
+Ostrich|bird,run,sand,head,biggest
+Hummingbird|tiny,bird,hover,nectar,wings
+Toucan|beak,colourful,rainforest,bird,big
+Pelican|beak,pouch,fish,bird,water
+Crane|bird,legs,grey,dance,building site
+Heron|bird,pond,legs,fish,stand
+Goose|honk,Christmas,feathers,golden,white
+Turkey|Christmas,dinner,bird,gobble,country
+Cockerel|crow,comb,morning,hens,farm
+Sparrow|bird,small,brown,garden,cheeky
+Blackbird|bird,beak,sing,garden,orange
+Blue tit|bird,feeder,yellow,garden,small
+Robin|bird,breast,red,Christmas,garden
+Swallow|summer,nest,migrate,low,throat
+Magpie|thief,shiny,black,white,bird
+Crow|black,bird,caw,field,scare
+Falcon|bird,prey,fast,dive,glove
+Vulture|carcass,circle,bald,desert,bird
+Canary|yellow,cage,sing,pet,islands
+Bumblebee|fat,buzz,fuzzy,flower,stripes
+Hornet|wasp,big,sting,dangerous,nest
+Beetle|insect,shell,black,crawl,legs
+Dung beetle|ball,roll,poo,black,insect
+Moth|light,wardrobe,holes,night,butterfly
+Flea|jump,dog,itch,tiny,circus
+Head lice|hair,itch,school,comb,nits
+Tick|blood,bite,woods,disease,remove
+Cockroach|kitchen,disgusting,crawl,pest,survive
+Praying mantis|arms,green,male,eat,insect|jye
+Centipede|legs,long,crawl,hundred,shoes
+Greenfly|plant,ladybird,suck,pest,roses
+Tarantula|hairy,big,tank,spider,eight
+Leech|suck,pond,worm,medicine,skin|jye
+Pony|small,ride,mane,children,Shetland
+Bull|horns,red,Spain,charge,cow
+Calf|cow,young,milk,barn,baby
+Lamb|sheep,young,spring,wool,white
+Piglet|pig,young,pink,small,squeal
+Sausage dog|short,legs,long,dachshund,low
+Poodle|curls,dog,haircut,clever,fluffy
+Sheepdog|collie,herd,farm,whistle,round up
+Guide dog|blind,lead,harness,trained,help
+Kennel|garden,roof,sleep,dog,wooden
+Litter tray|cat,scoop,clean,flat,smell
+Scratching post|claws,cat,climb,rope,lounge
+Dog lead|walk,collar,pull,hold,park
+Muzzle|dog,bite,snout,dangerous,cage
+Stable|horses,straw,farm,muck out,door
+Barn|hay,farm,wooden,doors,store
+Hay|dry,grass,horses,fever,bale
+Straw|yellow,stalk,bale,stable,drink
+Tractor|farmer,field,wheels,trailer,green
+Combine harvester|harvest,wheat,field,machine,summer
+Field|farmer,crops,plough,soil,grass
+Harvest|autumn,field,fruit,pick,festival
+Oak|tree,acorns,old,wood,strong
+Silver birch|white,bark,tree,pollen,peel|jye
+Fir tree|needles,Christmas,cones,green,evergreen
+Conker|brown,autumn,spiky,string,horse chestnut
+Maple|leaf,Canada,syrup,tree,helicopter
+Weeping willow|branches,hang,river,tree,sad
+Bamboo|panda,Asia,fast,grow,cane
+Ivy|climb,wall,green,creep,holly
+Fern|fronds,forest,green,shade,prehistoric
+Stinging nettle|sting,skin,weed,dock leaf,touch
+Thistle|prickly,purple,weed,Scotland,flower
+Daisy|white,lawn,small,chain,petals
+Violet|purple,small,scent,spring,blue
+Snowdrop|white,spring,first,bell,winter
+Poppy|red,field,November,remembrance,seeds
+Lavender|purple,scent,France,moths,bag
+Water lily|pond,leaf,float,frog,flower
+Reeds|bank,pond,stalks,tall,marsh
+Seaweed|green,sea,slimy,beach,sushi
+Pine cone|scales,forest,collect,craft,squirrel
+Acorn|oak,cup,squirrel,autumn,nut
+Sap|sticky,tree,bark,syrup,drip
+Bark|tree,trunk,outside,rough,dog
+Branch|tree,twig,snap,sit,wood
+Bud|spring,blossom,open,twig,small
+Pollen|hay fever,bee,yellow,sneeze,flower
+Seeds|plant,soil,sprout,small,packet
+Thorns|rose,prick,sharp,hedge,scratch
+Weeds|garden,pull,unwanted,bed,grow
+Hedge|garden,trim,fence,green,neighbour
+Tree stump|felled,sit,rings,forest,saw
+Hill|small,mountain,roll,up,landscape
+Canyon|deep,rocks,narrow,river,grand
+Cliff|steep,sea,rocks,edge,coast
+Coast|sea,land,beach,shore,waves
+Sand dune|desert,beach,wind,hill,grass
+Oasis|desert,water,palms,camels,band
+Savannah|Africa,grass,lions,dry,safari
+Bog|wet,peat,sink,mist,marsh
+Stream|small,water,babble,flow,brook
+Lake|water,swim,shore,boat,still
+Sea|salt,waves,beach,ships,wide
+Wave|sea,surfer,water,break,hand
+Tsunami|giant wave,earthquake,Japan,coast,disaster|jye
+Flood|river,water,sandbags,cellar,rain
+Whirlpool|water,spin,suck,plughole,vortex
+Geyser|Iceland,hot,fountain,water,erupt|jye
+Crater|hole,volcano,moon,impact,round
+Lava|volcano,hot,liquid,red,rock
+Rock|stone,big,climb,hard,boulder
+Pebble|small,round,smooth,beach,skim
+Sand|beach,grains,desert,castle,fine
+Clay|soil,sticky,brown,bricks,mould
+Crystal|sparkle,clear,stone,points,snow
+Diamond|hard,expensive,sparkle,ring,gem
+Amber|resin,yellow,insect,jewellery,traffic light
+Fossil|stone,dinosaur,old,imprint,rock
+Wind|blow,air,storm,kite,breeze
+Thunder|lightning,loud,storm,rumble,crash
+Drizzle|fine,drops,light,wet,grey
+Black ice|slip,winter,road,frozen,accident
+Frost|cold,frozen,winter,minus,windscreen
+Heatwave|hot,summer,degrees,sweat,days
+Drought|dry,rain,crops,water,cracked
+Hurricane|storm,America,eye,name,destruction
+Dusk|evening,dark,light,twilight,bats
+Horizon|line,sky,sea,far,sun
+Summer|hot,holidays,sun,beach,July
+Mars|red,planet,rover,chocolate,neighbour
+Saturn|rings,planet,gas,moons,sixth
+Jupiter|biggest,planet,gas,spot,god|jye
+Comet|tail,sky,ice,space,Halley
+Meteorite|impact,stone,space,crater,dinosaurs
+Constellation|sky,shapes,night,Plough,Orion
+North Star|sky,bright,direction,navigate,pole|jye
+Orbit|circle,planet,sun,satellite,path|jye
+Satellite|space,Earth,orbit,television,dish
+Space station|ISS,astronauts,orbit,float,Earth
+Galaxy|stars,Milky Way,space,spiral,billions
+Big Bang|beginning,universe,explosion,billions,theory|jye
+National park|nature,protected,ranger,wildlife,wilderness
+Wildfire|flames,summer,dry,smoke,forest
+Migration|south,winter,fly,birds,flock
+Pack|wolves,group,leader,hunt,together
+Swarm|bees,insects,group,cloud,together
+Herd|cows,elephants,group,shepherd,together
+Territory|area,mark,defend,animal,patch
+Prey|hunt,eat,predator,catch,victim
+Camouflage|hide,colour,invisible,chameleon,army
+Fur|hair,soft,animal,warm,stroke
+Feather|bird,light,pillow,fly,tickle
+Beak|bird,peck,pointed,mouth,duck
+Claw|sharp,cat,bird,scratch,paw
+Paw|dog,cat,foot,pad,print
+Fin|fish,swim,shark,back,diver
+Antlers|stag,head,shed,branches,wall
+Trunk|elephant,nose,long,tree,suitcase
+Gills|fish,breathe,water,side,oxygen
+Antennae|snail,insect,head,feel,aerial
+Cocoon|caterpillar,butterfly,silk,spin,wrap
