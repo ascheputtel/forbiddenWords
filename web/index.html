@@ -165,7 +165,29 @@ button.pchip{cursor:pointer}
 
 /* table device: scoreboard, timer and the buzzer for the opposing team */
 #app.wide{max-width:760px}
-.tb-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:12px 0}
+.tb-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0;padding:12px 0}
+.tb-stage.withcard{justify-content:flex-start;align-items:stretch}
+.tb-stage.withcard .buzzer{flex:1;width:100%;min-height:110px;aspect-ratio:auto;border-radius:28px}
+.tb-stage.withcard .band{padding:10px 16px 12px}
+.tb-stage.withcard .nogo{flex:none;padding:8px 16px 6px}
+.tb-stage.withcard .nogo-list li{font-size:clamp(1.35rem,4vw,2.4rem);padding:4px 0}
+.tb-stage.withcard .card{order:-1}
+.tb-foot{display:flex;gap:8px}
+.tb-foot .btn{flex:1;min-height:46px;padding:0 8px;font-size:1.05rem}
+/* a tablet lying sideways: card on the left, buzzer on the right */
+@media (orientation:landscape) and (min-width:900px){
+  #app.wide{max-width:1100px}
+  .tb-stage.withcard{flex-direction:row}
+  .tb-stage.withcard .card,.tb-stage.withcard .buzzer{flex:1;width:auto;min-width:0}
+}
+/* a phone as the table device: less room above the card */
+@media (max-width:480px){
+  #app.wide .bigname{font-size:2.3rem}
+  #app.wide .tnum{font-size:2.4rem}
+  #scr-table{gap:10px}
+  .tb-stage{padding:4px 0}
+  .tb-stage.withcard .nogo-list li{font-size:1.25rem;padding:3px 0}
+}
 .tb-stage .card{flex:none;width:100%}
 .buzzer{width:min(72vw,44vh,520px);max-width:100%;aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;touch-action:manipulation;
   background:radial-gradient(circle at 50% 32%,#FF7FB0,var(--forbidden) 62%);color:var(--on-solid);
@@ -173,7 +195,6 @@ button.pchip{cursor:pointer}
   box-shadow:0 10px 0 var(--forbidden-deep),0 0 0 10px rgba(255,255,255,.08),0 0 70px rgba(255,46,126,.6)}
 .buzzer:active:not(:disabled){transform:translateY(8px);box-shadow:0 2px 0 var(--forbidden-deep),0 0 0 10px rgba(255,255,255,.08),0 0 40px rgba(255,46,126,.6)}
 .buzzer:disabled{opacity:.3;cursor:default}
-#tb-peek{touch-action:none}
 .tb-tools{display:flex;align-items:center;gap:6px;flex:none}
 #app.wide .tnum{font-size:clamp(3rem,10vw,5rem)}
 #app.wide .bigname{font-size:clamp(3rem,11vw,5.5rem)}
@@ -356,8 +377,10 @@ button.pchip{cursor:pointer}
         <div class="nogo"><span class="label">Verboten</span><ul id="tb-list" class="nogo-list"></ul></div>
       </article>
     </div>
-    <button class="btn" id="tb-peek" type="button" hidden>Karte zeigen (gedrückt halten)</button>
-    <button class="btn" id="tb-listen" type="button" hidden>Spracherkennung ausschalten</button>
+    <div class="tb-foot">
+      <button class="btn" id="tb-peek" type="button" hidden>Karte verbergen</button>
+      <button class="btn" id="tb-listen" type="button" hidden>Spracherkennung ausschalten</button>
+    </div>
     <p class="hint" id="tb-mic"></p>
   </section>
 
@@ -753,7 +776,7 @@ var link = {peers:[], problem:''};        // connected devices
 var levels = {game:[], table:[]};         // recent microphone levels of both devices
 var pending = null;                       // question that the table device has to answer
 var seq = 0, lastBuzz = 0, calNote = '', levelShown = 0;
-var table = {state:null, at:0, promptId:0, mic:null, micNote:'', peek:false, buzzLock:0, tick:null, meter:false};
+var table = {state:null, at:0, promptId:0, mic:null, micNote:'', showCard:store.get('forbiddenWords.tableCard', true) !== false, buzzLock:0, tick:null, meter:false};
 
 /* inside the iOS app, speech recognition and sound are done natively */
 var bridge = (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.game) || null;
@@ -1110,11 +1133,15 @@ function startTurn(){
   $('card-team').textContent = who ? who + ' erklärt · ' + teamName(team()) : teamName(team()) + ' erklärt';
   show('play'); nextCard(); resume();
 }
+/* the word on the card, as large as its longest part allows */
+function showTarget(h, word){
+  h.textContent = word;
+  var longest = word.split(/[\s-]+/).reduce(function(m, w){ return Math.max(m, w.length); }, 0);
+  h.style.setProperty('--tsize', longest <= 7 ? '3.8rem' : longest <= 10 ? '3.2rem' : longest <= 13 ? '2.6rem' : longest <= 16 ? '2.2rem' : '1.9rem');
+}
 function nextCard(){
   G.cur = draw(); G.trig = L.triggersFor(G.cur, cfg.words); G.muted = {};
-  var h = $('target'); h.textContent = G.cur.t;
-  var longest = G.cur.t.split(/[\s-]+/).reduce(function(m, w){ return Math.max(m, w.length); }, 0);
-  h.style.setProperty('--tsize', longest <= 7 ? '3.8rem' : longest <= 10 ? '3.2rem' : longest <= 13 ? '2.6rem' : longest <= 16 ? '2.2rem' : '1.9rem');
+  showTarget($('target'), G.cur.t);
   var ul = $('forbidden-list'); ul.textContent = '';
   G.cur.w.slice(0, cfg.words).forEach(function(w){ ul.append(el('li', null, w)); });
   renderScores('play-scores', team());
@@ -1541,15 +1568,19 @@ function renderTable(){
   });
   roster.hidden = !roster.children.length;
   $('tb-timer').hidden = !playing;
-  var peek = playing && table.peek && !!s.card;
-  $('tb-buzz').hidden = !playing || peek;
+  /* the card stays on screen for the team that watches; it can be hidden if the device lies in everybody's view */
+  var showCard = playing && table.showCard && !!s.card;
+  $('tb-buzz').hidden = !playing;
+  $('tb-buzz').parentNode.classList.toggle('withcard', showCard);
   $('tb-peek').hidden = !playing || !s.card;
+  $('tb-peek').textContent = table.showCard ? 'Karte verbergen' : 'Karte zeigen';
   $('tb-pause').hidden = !playing;
   $('tb-listen').hidden = !s;
   if (s) $('tb-listen').textContent = s.listen ? 'Spracherkennung ausschalten' : 'Spracherkennung einschalten';
-  $('tb-card').hidden = !peek;
-  if (peek){
-    $('tb-target').textContent = s.card.t;
+  $('tb-mic').hidden = playing;                 // during a turn the room belongs to the card and the buzzer
+  $('tb-card').hidden = !showCard;
+  if (showCard){
+    showTarget($('tb-target'), s.card.t);
     var ul = $('tb-list'); ul.textContent = '';
     s.card.w.forEach(function(w){ ul.append(el('li', null, w)); });
   }
@@ -1586,7 +1617,6 @@ function renderTableClock(){
   n.textContent = secs; n.classList.toggle('low', secs <= 10);
   $('tb-fill').style.transform = 'scaleX(' + Math.max(0, Math.min(1, left / (s.secs * 1000))) + ')';
 }
-function setPeek(on){ if (table.peek !== on){ table.peek = on; renderTable(); } }
 
 /* ---------- wiring ---------- */
 $('mic-on').addEventListener('change', function(e){ setListening(e.target.checked); });
@@ -1620,12 +1650,9 @@ $('tb-buzz').addEventListener('click', function(){
   table.buzzLock = performance.now() + 800;
   sfx.buzz(); peerSend({t:'buzz'}); renderTableClock();
 });
-(function(){
-  var peek = $('tb-peek');
-  peek.addEventListener('pointerdown', function(e){ e.preventDefault(); setPeek(true); });
-  ['pointerup','pointercancel','pointerleave'].forEach(function(name){ peek.addEventListener(name, function(){ setPeek(false); }); });
-  peek.addEventListener('contextmenu', function(e){ e.preventDefault(); });
-})();
+$('tb-peek').addEventListener('click', function(){
+  table.showCard = !table.showCard; store.set('forbiddenWords.tableCard', table.showCard); renderTable();
+});
 
 renderSetup();
 initMic();

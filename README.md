@@ -44,7 +44,7 @@ Am Ende jeder Runde zeigt das Spielgerät alle Karten der Runde. Ein Tipp auf ei
 
 Ein zweites iPhone oder iPad liegt auf dem Tisch und dient als Buzzer. Es zeigt Zeit und Punktestand, das Gegnerteam meldet dort Verstöße und beantwortet die Rückfragen des Mikrofons. Drückt jemand den Buzzer, bleibt die Zeit stehen und der Tisch entscheidet gemeinsam, was war: ein Verstoß (ein Punkt Abzug), richtig geraten (ein Punkt) oder nichts (weiterspielen). Solange das Spiel angehalten ist, steht die Restzeit auf beiden Geräten über der Frage.
 
-Das Tischgerät hat außerdem einen Pause-Knopf und den Schalter für die Spracherkennung. Das Pause-Menü erscheint auf beiden Geräten, und beide können weiterspielen. Runde oder Spiel beenden kann nur das Spielgerät. Die Karte erscheint nur, solange jemand den Knopf "Karte zeigen" gedrückt hält.
+Das Tischgerät hat außerdem einen Pause-Knopf und den Schalter für die Spracherkennung. Das Pause-Menü erscheint auf beiden Geräten, und beide können weiterspielen. Runde oder Spiel beenden kann nur das Spielgerät. Während einer Runde zeigt es dauerhaft die Karte mit Begriff und verbotenen Wörtern, darunter den Buzzer. Das ratende Team darf das Tischgerät deshalb nicht einsehen. Liegt es für alle sichtbar, blendet "Karte verbergen" die Karte aus.
 
 Einrichten: Auf dem Spielgerät in den Einstellungen "Zweites Gerät als Buzzer verwenden" einschalten. Auf dem zweiten Gerät die App öffnen und "Dieses Gerät als Tischgerät verwenden" antippen. Danach einmal "Lautstärke abgleichen": beide Geräte nebeneinanderlegen und vier Sekunden sprechen. Das gleicht unterschiedlich empfindliche Mikrofone aus.
 

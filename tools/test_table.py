@@ -221,18 +221,20 @@ async def main():
         await table.click('#dlg-box .btn:has-text("Verstoß von Lena")')
         await relay.pump()
         check('accepted buzz costs a point and brings a new card', 'Team Blau -1' in await score() and target != (await hints())[0], await score())
+        check('table follows to the new card', (await hints())[0] in await text(table, '#tb-target'))
         check('table shows the new score', 'Team Blau -1' in (await text(table, '#tb-scores')).replace('\n', ' '))
         await asyncio.sleep(0.9)
 
-        # --- peek at the card
+        # --- the card stays on the table device, next to the buzzer, and can be hidden
         target, words = await hints()
-        box = await table.locator('#tb-peek').bounding_box()
-        await table.mouse.move(box['x'] + 20, box['y'] + 20)
-        await table.mouse.down()
-        check('card shows while the button is held', target in await text(table, '#tb-card'))
-        await shot(table, 'table-peek')
-        await table.mouse.up()
-        check('card is hidden again', await table.is_hidden('#tb-card'))
+        card = await text(table, '#tb-card')
+        check('table shows the card of the turn all the time',
+              await table.is_visible('#tb-card') and await table.is_visible('#tb-buzz') and target in card and all(w in card for w in words), card)
+        await shot(table, 'table-card')
+        await table.click('#tb-peek')
+        check('card can be hidden', await table.is_hidden('#tb-card') and await table.is_visible('#tb-buzz') and 'Karte zeigen' in await text(table, '#tb-peek'))
+        await table.click('#tb-peek')
+        check('and shown again', await table.is_visible('#tb-card') and 'Karte verbergen' in await text(table, '#tb-peek'))
 
         # --- forbidden word, loud on the game device: the table decides
         await relay.levels(-28, -44, 800)
