@@ -114,7 +114,7 @@ Squid Game|Korea,Spiele,Masken,Geld,tödlich|ye
 Game of Thrones|Drachen,Eisen,Winter,Schwerter,Königreiche|ye
 Tatort|Krimi,Sonntag,Kommissar,Mord,Ermittler|ye
 Tagesschau|Nachrichten,abends,Uhr,Sprecher,Fernsehen|jye
-Germany's Next Topmodel|Heidi,Laufsteg,Foto,Mädchen,Model|jye
+Germany's Next Topmodel|Heidi,Laufsteg,Foto,Castingshow,Model|jye
 Dschungelcamp|Prüfung,Würmer,Australien,Promis,Stern|jye
 Wer wird Millionär|Quiz,Jauch,Joker,Fragen,Million
 Quizshow|Fragen,Kandidat,gewinnen,Moderator,Fernsehen

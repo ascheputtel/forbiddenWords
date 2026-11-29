@@ -3,9 +3,8 @@
 # Altersgruppen: k = Kinder (8-11), j = Jugendliche (12-15), y = junge Erwachsene (16-25), e = Erwachsene (ab 26).
 # Ohne Angabe passt die Karte für alle. Danach: python3 tools/cards.py && python3 tools/build.py
 Arzt|krank,Praxis,Rezept,Kittel,untersuchen
-Krankenschwester|Krankenhaus,pflegen,Spritze,Station,Kittel
+Pflegekraft|Krankenhaus,Station,Spritze,Kittel,Patienten
 Polizist|Uniform,Verbrecher,Streife,Handschellen,blau
-Feuerwehrmann|löschen,Brand,Schlauch,Helm,retten
 Lehrer|Schule,unterrichten,Tafel,Noten,Klasse
 Bäcker|Brot,Brötchen,früh,backen,Mehl
 Metzger|Fleisch,Wurst,schlachten,Theke,Fleischer
@@ -16,7 +15,7 @@ Busfahrer|Linie,Haltestelle,lenken,Tickets,Schule
 Lokführer|Zug,Schienen,Bahn,fahren,Lokomotive
 Taxifahrer|Auto,Fahrgast,bezahlen,Stadt,gelb
 Postbote|Briefe,Pakete,bringen,gelb,Fahrrad
-Müllmann|Tonne,Abfall,orange,Wagen,leeren
+Müllabfuhr|Tonne,Abfall,orange,Wagen,leeren
 Gärtner|Blumen,Pflanzen,Rasen,gießen,Beet
 Bauer|Hof,Traktor,Kühe,Feld,Landwirt
 Tierarzt|Tiere,krank,Hund,Praxis,Spritze
@@ -45,7 +44,7 @@ Bauarbeiter|Baustelle,Helm,Bagger,Weste,schwer
 Kassierer|Supermarkt,scannen,Geld,Kasse,piepen
 Verkäufer|Laden,Kunden,beraten,Kasse,Geschäft
 Hausmeister|Schule,reparieren,Schlüssel,Gebäude,kehren
-Sekretärin|Büro,Telefon,Termine,Chef,tippen|jye
+Sekretariat|Büro,Telefon,Termine,Schule,Anmeldung|jye
 Chef|Boss,Firma,leiten,Büro,Vorgesetzter
 Programmierer|Code,Computer,Software,tippen,Informatik
 Wissenschaftler|Labor,forschen,Experiment,Kittel,entdecken
@@ -80,7 +79,6 @@ Prinzessin|Krone,Schloss,Kleid,Prinz,Märchen
 Prinz|Schloss,Krone,Königssohn,Pferd,Märchen
 Ritter|Rüstung,Schwert,Burg,Pferd,Mittelalter
 Cowboy|Pferd,Hut,Lasso,Wilder Westen,Revolver
-Indianer|Federn,Tipi,Häuptling,Bogen,Wilder Westen
 Wikinger|Schiff,Hörner,Norden,Helm,Eroberer
 Ninja|schwarz,leise,Japan,Kämpfer,Wurfstern
 Samurai|Japan,Schwert,Krieger,Rüstung,Ehre|jye
@@ -106,8 +104,8 @@ Kleinkind|Windel,laufen,lernen,Kita,krabbeln
 Teenager|Pubertät,Jugendlicher,dreizehn,Handy,Eltern
 Erwachsener|achtzehn,arbeiten,volljährig,alt,Verantwortung
 Rentner|alt,Rente,Arbeit,Großeltern,Ruhestand
-Oma|Großmutter,alt,Enkel,stricken,Kuchen
-Opa|Großvater,alt,Enkel,Geschichten,Brille
+Oma|Großmutter,Enkel,Opa,Eltern,alt
+Opa|Großvater,Enkel,Oma,Eltern,alt
 Mutter|Mama,Eltern,Kind,Frau,geboren
 Vater|Papa,Eltern,Kind,Mann,Familie
 Bruder|Geschwister,Junge,Familie,Schwester,älter
@@ -124,7 +122,6 @@ Gast|Besuch,einladen,Party,Hotel,kommen
 Gastgeber|einladen,Party,Zuhause,Besuch,bewirten|jye
 Mitschüler|Klasse,Schule,Banknachbar,Kamerad,lernen
 Klassensprecher|wählen,Klasse,vertreten,Schule,Stimmen
-Streber|lernen,Einsen,fleißig,Schule,Lehrerliebling
 Klassenclown|lustig,Witze,Unterricht,stören,lachen
 Angeber|prahlen,toll,zeigen,besser,übertreiben
 Besserwisser|klug,korrigieren,nervig,belehren,Recht
@@ -165,7 +162,7 @@ Azubi|Ausbildung,Lehre,lernen,Betrieb,Berufsschule|ye
 Praktikant|Betrieb,Wochen,lernen,Kaffee,Schüler|jye
 Student|Universität,lernen,Vorlesung,Semester,WG|jye
 Einzelkind|Geschwister,allein,Eltern,verwöhnt,Familie
-Stiefmutter|Märchen,böse,Vater,Aschenputtel,neue
+Stiefmutter|Vater,Märchen,Aschenputtel,heiraten,Patchwork
 Patenonkel|Taufe,Geschenke,verwandt,Pate,Kirche|jye
 Urgroßmutter|alt,Oma,Generation,Familie,Mutter
 Brieffreund|schreiben,Post,Ausland,Kontakt,Adresse|ye
@@ -174,12 +171,11 @@ Schulfreund|Klasse,Pause,zusammen,kennen,spielen
 Mannschaftskapitän|Binde,Team,Anführer,Spielführer,Arm
 Ersatzspieler|Bank,einwechseln,warten,Reserve,Mannschaft
 Linienrichter|Fahne,Abseits,Seite,Fußball,Assistent|jye
-Balljunge|Tennis,Fußball,holen,Rand,werfen|jye
+Ballkind|Tennis,Fußball,holen,Rand,werfen|jye
 Stadionsprecher|Mikrofon,Durchsage,Tor,Namen,Lautsprecher|jye
 Kommentator|Fernsehen,Spiel,reden,Fußball,erklären|jye
 Moderator|Sendung,Fernsehen,Gäste,Mikrofon,präsentieren|jye
 Nachrichtensprecher|Tagesschau,vorlesen,Studio,ernst,Anzug|jye
-Wetterfee|Vorhersage,Karte,Fernsehen,Regen,zeigen|ye
 Youtuber|Videos,Kanal,Abonnenten,Kamera,Internet
 Astronom|Sterne,Teleskop,Weltall,Planeten,beobachten|jye
 Archäologe|ausgraben,alt,Knochen,Funde,Pinsel|jye
@@ -191,7 +187,6 @@ Gerichtsvollzieher|Schulden,pfänden,Kuckuck,Geld,Amt|e
 Steuerberater|Finanzamt,Erklärung,Zahlen,Belege,Büro|e
 Vermieter|Wohnung,Miete,Vertrag,Eigentümer,Kaution|ye
 Makler|Wohnung,Haus,verkaufen,Provision,Besichtigung|e
-Schaffnerin|Zug,Fahrkarten,kontrollieren,Uniform,Bahn
 Zugbegleiter|Bahn,Tickets,Durchsage,Uniform,Service|jye
 Türsteher|Club,Eingang,groß,abweisen,Ausweis|ye
 Barkeeper|Drinks,mixen,Theke,Cocktails,Nacht|ye

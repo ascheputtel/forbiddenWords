@@ -62,7 +62,7 @@ Glühbirne|Licht,Lampe,schrauben,hell,Fassung
 Taschenlampe|Licht,dunkel,Batterie,leuchten,Hand
 Kerze|Wachs,Flamme,Docht,brennen,Licht
 Streichholz|Feuer,anzünden,Schachtel,Holz,reiben
-Feuerzeug|Flamme,anzünden,Gas,Zigarette,klicken
+Feuerzeug|Flamme,anzünden,Gas,Kerze,klicken
 Spiegel|sehen,Glas,Bad,Gesicht,reflektieren
 Kleiderschrank|Klamotten,Türen,Bügel,Zimmer,aufhängen
 Bettdecke|schlafen,warm,kuscheln,Federn,Bezug
@@ -110,7 +110,7 @@ Handschuhe|Hände,Winter,warm,Finger,kalt
 Schal|Hals,Winter,warm,wickeln,Wolle
 Mütze|Kopf,Winter,warm,Wolle,Ohren
 Regenjacke|nass,Kapuze,wasserdicht,anziehen,Wetter
-Badehose|schwimmen,Jungs,Sommer,Freibad,nass
+Badehose|schwimmen,Strand,Sommer,Freibad,nass
 Schlafanzug|Bett,Nacht,anziehen,Pyjama,gemütlich
 Krawatte|Hals,Anzug,binden,Hemd,schick
 Reißverschluss|Jacke,zumachen,Zähne,ziehen,klemmen

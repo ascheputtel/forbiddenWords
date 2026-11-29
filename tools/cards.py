@@ -10,7 +10,6 @@ y (young adults 16-25), e (adults from 26). Without ages the card suits everyone
 Lines that start with # are comments.
 
 Run from anywhere:  python3 tools/cards.py   (then python3 tools/build.py)
-Whether the microphone can recognise every word is checked by tools/test_logic.js.
 """
 import pathlib
 import re
@@ -22,10 +21,10 @@ AGE_ORDER = 'kjye'
 BEGIN = '/* cards:begin, written by tools/cards.py from cards/*.txt */'
 END = '/* cards:end */'
 
-# Words nobody can avoid while explaining. As a forbidden word they would stop the game all the time.
+# Words nobody can avoid while explaining. As a forbidden word they would make a card unplayable.
 TOO_COMMON = set('''nicht kein keine immer gerne viel viele alle alles nichts nach unter oben unten zwischen
-weg erste andere weiter machen haben sein ding sache mensch menschen leute etwas ganz sehr mehr man gibt
-beispiel begriff stark hundert sechs antwort ungefähr acht echt beste anfang'''.split())
+weg andere weiter machen haben sein ding sache mensch menschen leute etwas ganz sehr mehr man gibt
+beispiel begriff antwort ungefähr'''.split())
 
 
 def key(text):

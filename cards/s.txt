@@ -192,7 +192,7 @@ Kindergeburtstag|Torte,Geschenke,Spiele,Gäste,Kerzen
 Pyjamaparty|übernachten,Freunde,Schlafanzug,Kissenschlacht,Nacht
 Kissenschlacht|Federn,hauen,Bett,Spaß,werfen
 Basteln|Schere,Kleber,Papier,kreativ,selber
-Stricken|Wolle,Nadeln,Maschen,Schal,Oma
+Stricken|Wolle,Nadeln,Maschen,Schal,Pullover
 Angeln|Fisch,Rute,Haken,See,Köder
 Fotografieren|Kamera,Bilder,knipsen,Auslöser,Motiv
 Tagebuch|schreiben,geheim,Schloss,Erlebnisse,liebes

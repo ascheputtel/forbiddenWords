@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Plays the game on two simulated devices (game device and table device) in a browser.
 
-The native parts (connection, microphone) are replaced by a small relay in this script, so
+The native part (the connection between the devices) is replaced by a small relay in this script, so
 this checks the game's own behaviour, not the iOS code. Needs Playwright.
 
 Run from anywhere:  python3 tools/test_table.py [screenshot-directory]
@@ -38,15 +38,14 @@ def check(name, ok, detail=''):
 
 
 class Relay:
-    """Stands in for PeerLink.swift and SpeechListener.swift."""
+    """Stands in for PeerLink.swift."""
 
     def __init__(self, game, table):
         self.pages = {'game': game, 'table': table}
         self.roles = {}
         self.linked = False
         self.hold = False       # keeps the connection down for a test step
-        self.meter = {}         # last microphone command of each device
-        self.listening = {}     # is speech recognition running on a device
+        self.commands = set()   # every kind of command the pages sent to the app
 
     async def pump(self, rounds=4):
         for _ in range(rounds):
@@ -54,25 +53,13 @@ class Relay:
                 other = self.pages['table' if name == 'game' else 'game']
                 for msg in await page.evaluate("window.__out.splice(0)"):
                     cmd = msg.get('cmd')
+                    self.commands.add(cmd)
                     if cmd == 'peerStart':
                         self.roles[name] = msg['role']
                     elif cmd == 'peerStop':
                         self.roles.pop(name, None)
                     elif cmd == 'peerSend' and self.linked:
                         await other.evaluate("m => window.NativeBridge.onPeerMessage('peer', m)", msg['data'])
-                    elif cmd == 'meter':
-                        self.meter[name] = bool(msg.get('on'))
-                        if msg.get('on'):
-                            await page.evaluate("window.NativeBridge.onMeter(true, '')")
-                    elif cmd == 'start':
-                        self.listening[name] = True
-                        await page.evaluate("window.NativeBridge.onState('listening', 'Hört zu.')")
-                    elif cmd == 'hints':
-                        # the app starts a fresh transcript for every card
-                        await page.evaluate("window.NativeBridge.onReset()")
-                    elif cmd == 'stop':
-                        self.listening[name] = False
-                        await page.evaluate("window.NativeBridge.onState('ready', '')")
             want = self.roles.get('game') == 'game' and self.roles.get('table') == 'table'
             if want != self.linked and not self.hold:
                 await self.link(want)
@@ -81,14 +68,6 @@ class Relay:
         self.linked = on
         await self.pages['game'].evaluate("l => window.NativeBridge.onPeers(l)", [{'id': 't', 'name': 'iPad'}] if on else [])
         await self.pages['table'].evaluate("l => window.NativeBridge.onPeers(l)", [{'id': 'g', 'name': 'iPhone'}] if on else [])
-
-    async def levels(self, game_db, table_db, ms):
-        """Both microphones report a level ten times per second."""
-        for _ in range(ms // 100):
-            await self.pages['game'].evaluate("d => window.NativeBridge.onLevel(d)", game_db)
-            await self.pages['table'].evaluate("d => window.NativeBridge.onLevel(d)", table_db)
-            await self.pump(1)
-            await asyncio.sleep(0.1)
 
 
 async def main():
@@ -113,7 +92,7 @@ async def main():
         async def score():
             return (await text(game, '#play-scores')).replace('\n', ' ')
 
-        async def hints():
+        async def on_card():
             await relay.pump()
             return await game.evaluate("document.getElementById('target').textContent"), \
                 await game.evaluate("[...document.querySelectorAll('#forbidden-list li')].map(l => l.textContent)")
@@ -140,21 +119,8 @@ async def main():
         await shot(game, 'game-names')
         await shot(table, 'table-waiting')
 
-        # --- calibration: table microphone is 6 dB less sensitive
-        await game.click('#table-cal')
-        await relay.levels(-30, -36, 5000)
-        check('calibration result', 'Abgleich: +6 dB' in await text(game, '#table-levels'), await text(game, '#table-levels'))
         await shot(game, 'game-settings')
-
-        # --- the general switch in the settings: no recognition, and the table microphone goes off too
-        await game.uncheck('#mic-on')
-        await asyncio.sleep(1.1)
-        await relay.pump()
-        check('switch off: table device stops measuring', relay.meter.get('table') is False and 'ausgeschaltet' in await text(table, '#tb-mic'), relay.meter)
-        await game.check('#mic-on')
-        await asyncio.sleep(1.1)
-        await relay.pump()
-        check('switch on: table device measures again', relay.meter.get('table') is True and 'misst hier nur die Lautstärke' in await text(table, '#tb-mic'), relay.meter)
+        check('no microphone in the settings', await game.locator('#mic-on, #mic-test, #table-cal').count() == 0)
 
         # --- a turn
         await game.click('#btn-start')
@@ -177,8 +143,8 @@ async def main():
         menu = await text(table, '#dlg-box')
         check('table pause stops the game on both devices',
               await game.is_visible('#dlg') and await table.is_visible('#dlg') and 'Kurz angehalten' in await text(game, '#dlg-box') and 'Kurz angehalten' in menu and 'Sekunden übrig' in menu, menu)
-        check('table menu continues and switches recognition, ending stays with the handheld',
-              'Weiterspielen' in menu and 'Spracherkennung ausschalten' in menu and 'beenden' not in menu and 'Spiel beenden' in await text(game, '#dlg-box'), menu)
+        check('table menu continues, ending stays with the handheld',
+              'Weiterspielen' in menu and 'beenden' not in menu and 'Spracherkennung' not in menu and 'Spiel beenden' in await text(game, '#dlg-box'), menu)
         await table.click('#dlg-box .btn:has-text("Weiterspielen")')
         await relay.pump()
         check('table continues the game', await game.is_hidden('#dlg') and await table.is_hidden('#dlg') and await table.is_enabled('#tb-buzz'))
@@ -189,20 +155,13 @@ async def main():
         await relay.pump()
         check('continuing on the handheld closes the menu on the table', await table.is_hidden('#dlg') and await game.is_hidden('#dlg'))
 
-        # --- the recognition switch on the table device
-        await table.click('#tb-listen')
-        await relay.pump()
-        check('table switches recognition off', relay.listening.get('game') is False and 'einschalten' in await text(table, '#tb-listen'), relay.listening)
-        await table.click('#tb-listen')
-        await relay.pump()
-        check('table switches recognition on again', relay.listening.get('game') is True and 'ausschalten' in await text(table, '#tb-listen'), relay.listening)
-
         # --- buzzer: the time stops and the table decides whether the buzz was justified
-        target, words = await hints()
+        target, words = await on_card()
         await table.click('#tb-buzz')
         await relay.pump()
         left = await text(game, '#t-num')
         check('buzzer stops the game without a deduction', 'Team Blau 0' in await score() and 'Die Zeit steht' in await text(game, '#dlg-box'), await score())
+        check('game device has no buttons while the table decides', await game.locator('#dlg-box .btn').count() == 0)
         asked = await text(table, '#dlg-box')
         check('table asks for the decision with all three answers',
               'Gebuzzert' in asked and 'Verstoß von Lena: 1 Punkt Abzug' in asked and 'Richtig geraten: 1 Punkt' in asked and 'Nichts, weiterspielen' in asked, asked)
@@ -215,18 +174,18 @@ async def main():
         await table.click('#dlg-box .btn:has-text("Nichts, weiterspielen")')
         await relay.pump()
         check('rejected buzz: no deduction, same card, game goes on',
-              'Team Blau 0' in await score() and target == (await hints())[0] and await game.is_hidden('#dlg') and await table.is_enabled('#tb-buzz'), await score())
+              'Team Blau 0' in await score() and target == (await on_card())[0] and await game.is_hidden('#dlg') and await table.is_enabled('#tb-buzz'), await score())
         await table.click('#tb-buzz')
         await relay.pump()
         await table.click('#dlg-box .btn:has-text("Verstoß von Lena")')
         await relay.pump()
-        check('accepted buzz costs a point and brings a new card', 'Team Blau -1' in await score() and target != (await hints())[0], await score())
-        check('table follows to the new card', (await hints())[0] in await text(table, '#tb-target'))
+        check('accepted buzz costs a point and brings a new card', 'Team Blau -1' in await score() and target != (await on_card())[0], await score())
+        check('table follows to the new card', (await on_card())[0] in await text(table, '#tb-target'))
         check('table shows the new score', 'Team Blau -1' in (await text(table, '#tb-scores')).replace('\n', ' '))
         await asyncio.sleep(0.9)
 
         # --- the card stays on the table device, next to the buzzer, and can be hidden
-        target, words = await hints()
+        target, words = await on_card()
         card = await text(table, '#tb-card')
         check('table shows the card of the turn all the time',
               await table.is_visible('#tb-card') and await table.is_visible('#tb-buzz') and target in card and all(w in card for w in words), card)
@@ -236,69 +195,11 @@ async def main():
         await table.click('#tb-peek')
         check('and shown again', await table.is_visible('#tb-card') and 'Karte verbergen' in await text(table, '#tb-peek'))
 
-        # --- forbidden word, loud on the game device: the table decides
-        await relay.levels(-28, -44, 800)
-        await game.evaluate("w => window.NativeBridge.onHeard('das ist so ein Ding mit ' + w, false)", words[0])
+        # --- an open question: the buzzer was pressed
+        await asyncio.sleep(0.9)                # the buzzer is locked for a moment after the last press
+        await table.click('#tb-buzz')
         await relay.pump()
-        check('game device waits for the table', 'Tischgerät' in await text(game, '#dlg-box'))
-        check('game device has no buttons', await game.locator('#dlg-box .btn').count() == 0)
-        asked = await text(table, '#dlg-box')
-        check('table asks the question by name', words[0] in asked and 'Wer hat es gesagt?' in asked and 'Verstoß von Lena' in asked, asked)
-        await shot(table, 'table-question')
-        await table.click('#dlg-box .btn:has-text("Verstoß von Lena")')
-        await relay.pump()
-        check('answer costs a point and closes both dialogs',
-              'Team Blau -2' in await score() and await game.is_hidden('#dlg') and await table.is_hidden('#dlg'), await score())
-
-        # --- forbidden word, loud on the table device: still the same as a buzz, the levels are only a hint
-        await asyncio.sleep(1.7)
-        target, words = await hints()
-        await relay.levels(-44, -24, 800)
-        await game.evaluate("w => window.NativeBridge.onHeard('ist es vielleicht ' + w, false)", words[1])
-        await relay.pump()
-        asked = await text(table, '#dlg-box')
-        check('forbidden word always stops the game and asks the table',
-              words[1] in asked and 'Am Tisch war es lauter' in asked and 'Richtig geraten: 1 Punkt' in asked
-              and 'Die Zeit steht' in await text(game, '#dlg-box'), asked)
-        await table.click('#dlg-box .btn:has-text("Nichts, weiterspielen")')
-        await relay.pump()
-        check('rejected word: no deduction, same card',
-              'Team Blau -2' in await score() and target == (await hints())[0] and await game.is_hidden('#dlg'), await score())
-        await relay.levels(-44, -24, 600)
-
-        # --- target word, loud on the table device: the table is asked, the team gets the point
-        await game.evaluate("window.NativeBridge.onReset()")
-        await game.evaluate("w => window.NativeBridge.onHeard('ist es ' + w, false)", target)
-        await relay.pump()
-        check('nothing is counted before the answer', 'Team Blau -2' in await score(), await score())
-        asked = await text(table, '#dlg-box')
-        check('table is asked with the hint from the levels', target in asked and 'Am Tisch war es lauter' in asked, asked)
-        await shot(table, 'table-target')
-        await table.click('#dlg-box .btn:has-text("Richtig geraten")')
-        await relay.pump()
-        check('point for the team', 'Team Blau -1' in await score() and await game.is_hidden('#dlg'), await score())
-
-        # --- the same again, but the table says the explainer said it
-        await asyncio.sleep(0.2)
-        target, words = await hints()
-        await relay.levels(-44, -24, 600)
-        await game.evaluate("window.NativeBridge.onReset()")
-        await game.evaluate("w => window.NativeBridge.onHeard(w, false)", target)
-        await relay.pump()
-        await table.click('#dlg-box .btn:has-text("Verstoß von Lena")')
-        await relay.pump()
-        check('foul of the person explaining', 'Team Blau -2' in await score() and await table.is_hidden('#dlg'), await score())
-
-        # --- target word, loud on the game device: the explainer may have said it
-        await asyncio.sleep(1.7)
-        target, words = await hints()
-        await relay.levels(-26, -45, 800)
-        await game.evaluate("window.NativeBridge.onReset()")
-        await game.evaluate("w => window.NativeBridge.onHeard('das heisst ' + w, false)", target)
-        await relay.pump()
-        asked = await text(table, '#dlg-box')
-        check('table is asked who said the word, without a remark about the handheld',
-              'Wer hat es gesagt' in asked and 'Spielgerät' not in asked and 'lauter' not in asked, asked)
+        check('the question is open on the table', 'Gebuzzert' in await text(table, '#dlg-box'))
 
         # --- the connection drops while the question is open
         relay.hold = True
@@ -317,31 +218,16 @@ async def main():
         left_table = int(await text(table, '#tb-num'))
         check('both devices show the same time', abs(left_game - left_table) <= 1, (left_game, left_table))
 
-        # --- a buzz can also end in a point: the microphone missed a correct guess
+        # --- a buzz can also end in a point: the team guessed and nobody pressed the button
+        await asyncio.sleep(0.9)
         before = int(re.search(r'Team Blau (-?\d+)', await score()).group(1))
-        target = (await hints())[0]
+        target = (await on_card())[0]
         await table.click('#tb-buzz')
         await relay.pump()
         await table.click('#dlg-box .btn:has-text("Richtig geraten")')
         await relay.pump()
         after = int(re.search(r'Team Blau (-?\d+)', await score()).group(1))
-        check('buzz with a correct guess gives a point and a new card', after == before + 1 and target != (await hints())[0], (before, after))
-
-        # --- the switch in the pause menu: off during a turn, the game goes on without recognition
-        target, words = await hints()
-        await game.click('#btn-pause')
-        await game.click('#dlg-box .btn:has-text("Spracherkennung ausschalten")')
-        await relay.pump()
-        check('pause menu switches recognition off', relay.listening.get('game') is False and await game.is_hidden('#mic-live'), relay.listening)
-        await asyncio.sleep(0.9)                # the buzzer is locked for a moment after the last press
-        check('and the turn goes on', await game.is_hidden('#dlg') and await table.is_enabled('#tb-buzz'))
-        await game.evaluate("w => window.NativeBridge.onHeard('das ist ' + w, false)", words[0])
-        await relay.pump()
-        check('a late result does not stop the game any more', await game.is_hidden('#dlg') and await table.is_hidden('#dlg'))
-        await game.click('#btn-pause')
-        await game.click('#dlg-box .btn:has-text("Spracherkennung einschalten")')
-        await relay.pump()
-        check('pause menu switches recognition on again', relay.listening.get('game') is True and await game.is_visible('#mic-live'))
+        check('buzz with a correct guess gives a point and a new card', after == before + 1 and target != (await on_card())[0], (before, after))
 
         # --- end of the turn: the table shows who is up next, large
         await game.click('#btn-pause')
@@ -467,6 +353,11 @@ async def main():
         check('no card comes twice', len(set(drawn)) == len(drawn), drawn)
         check('only cards that children know', all(t in plan['pool'] for t in drawn), drawn)
         check('played cards move to the end of the memory', memory[-9:-1] == drawn and len(set(memory)) == len(memory), memory[-9:])
+
+        # --- the app is never asked for the microphone
+        await relay.pump()
+        sent = relay.commands | set(await solo.evaluate("window.__out.map(m => m.cmd)"))
+        check('only sound and connection commands go to the app', sent <= {'sfx', 'peerStart', 'peerStop', 'peerSend'} and 'sfx' in sent, sent)
 
         check('no script errors', not errors, errors)
         await browser.close()

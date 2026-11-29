@@ -124,7 +124,6 @@ Level|Stufe,Spiel,schaffen,nächstes,schwer
 Game Over|verloren,Ende,Spiel,Leben,vorbei
 Multiplayer|zusammen,online,mehrere,Spieler,zocken|jye
 Skin|Aussehen,Figur,kaufen,Fortnite,Kostüm|kjy
-Noob|Anfänger,schlecht,Gaming,Beleidigung,Neuling|kjy
 Respawn|wiederbeleben,Spiel,gestorben,neu,zurück|jy
 Easter Egg|versteckt,Spiel,Film,Überraschung,finden|jy
 Let's Play|zocken,Video,kommentieren,YouTube,aufnehmen|jy

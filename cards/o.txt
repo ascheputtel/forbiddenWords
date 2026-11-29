@@ -33,9 +33,9 @@ China|Mauer,Peking,Reis,Drache,Asien
 Japan|Tokio,Sushi,Manga,Samurai,Insel
 Indien|Curry,Taj Mahal,Elefanten,Bollywood,Asien|jye
 Australien|Känguru,Sydney,Koala,Kontinent,weit
-Amerika|USA,Kontinent,Kolumbus,Freiheitsstatue,Cowboy
+Amerika|USA,Kontinent,Hollywood,Freiheitsstatue,Kanada
 Brasilien|Rio,Samba,Fußball,Amazonas,Karneval
-Mexiko|Tacos,Sombrero,Kaktus,Maya,Amerika|jye
+Mexiko|Tacos,Guacamole,Kaktus,Maya,Amerika|jye
 Kanada|Ahorn,Sirup,Eishockey,Norden,Amerika|jye
 Russland|Moskau,riesig,kalt,Sibirien,Kreml|jye
 Afrika|Kontinent,Savanne,Löwen,Sahara,heiß
@@ -83,7 +83,7 @@ Kreuzfahrt|Schiff,Urlaub,Meer,Kabine,Buffet|jye
 Fähre|Schiff,Autos,übersetzen,Insel,Hafen
 U-Boot|Wasser,tauchen,Periskop,gelb,Torpedo
 Segelboot|Wind,Mast,Wasser,Segel,Kapitän
-Kanu|paddeln,Fluss,Boot,schmal,Indianer
+Kanu|paddeln,Fluss,Boot,schmal,Kajak
 Motorrad|Räder,Helm,schnell,Lederjacke,Maschine
 Tretroller|fahren,treten,Räder,Lenker,Kinder
 E-Scooter|elektrisch,Stadt,leihen,Roller,App|jye

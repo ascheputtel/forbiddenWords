@@ -103,10 +103,9 @@ button.pchip{cursor:pointer}
 .cats small{font-weight:400;font-size:.8rem}
 .cats input:checked+span{background:var(--surface);color:var(--ink);border-color:var(--sun-mid);box-shadow:inset 0 0 0 1px var(--sun-mid)}
 .cats input:focus-visible+span{outline:3px solid var(--team);outline-offset:1px}
-.micbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.optbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .switch{display:flex;align-items:center;gap:10px;font-weight:600}
 .switch input{width:22px;height:22px;accent-color:var(--sun-mid);margin:0}
-.heard{min-height:1.4em;font-style:italic;color:var(--muted);overflow-wrap:anywhere}
 /* the start button floats over the list: no bar behind it, because a bar never matches the sky that stays put */
 .sticky-start{position:sticky;bottom:0;display:flex;flex-direction:column;padding:18px 0 calc(env(safe-area-inset-bottom,0px) + 10px);pointer-events:none}
 .sticky-start .btn{pointer-events:auto;box-shadow:0 10px 30px rgba(8,3,20,.75),0 0 26px rgba(255,61,139,.4)}
@@ -157,11 +156,6 @@ button.pchip{cursor:pointer}
 .nogo-list li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:3px solid var(--forbidden);
   background:linear-gradient(135deg,transparent 41%,var(--forbidden) 41% 59%,transparent 59%)}
 .nogo-list li.hit{color:var(--forbidden)}
-.miclive{display:flex;align-items:center;gap:8px;min-height:30px;border:0;background:transparent;padding:0;text-align:left;color:var(--muted);font-size:.88rem;width:100%;cursor:pointer}
-.miclive .pulse{flex:none;width:10px;height:10px;border-radius:50%;background:var(--muted)}
-.miclive.live .pulse{background:var(--forbidden);box-shadow:0 0 10px var(--forbidden);animation:pulse 1.2s ease-in-out infinite}
-.miclive span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-@keyframes pulse{50%{opacity:.25}}
 .actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.3fr);gap:8px;padding-bottom:2px}
 .actions .btn{min-height:68px;font-size:clamp(1.05rem,5.4vw,1.55rem);letter-spacing:.01em;padding:0 4px}
 
@@ -212,7 +206,6 @@ button.pchip{cursor:pointer}
 .dlgbox p{font-size:1.05rem}
 .dlgtime{display:flex;align-items:baseline;gap:10px;font-weight:600}
 .dlgtime .tnum{font-size:3.4rem;min-width:0}
-.dlgbox .said{font-style:italic;opacity:.85;font-size:.95rem;overflow-wrap:anywhere}
 .overlay.alarm .btn{background:var(--ink);color:var(--forbidden-deep);border-color:var(--ink)}
 .overlay.alarm .btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
 .overlay.alarm .btn.ok{background:var(--ok);color:var(--on-solid);border-color:var(--ok)}
@@ -236,7 +229,7 @@ button.pchip{cursor:pointer}
 @keyframes pop{from{transform:scale(.2) rotate(-12deg);opacity:0}}
 @keyframes glow{to{text-shadow:0 0 40px var(--team),0 0 90px rgba(255,210,63,.75)}}
 @keyframes rise{from{transform:translateY(18px);opacity:0}}
-@media (prefers-reduced-motion: reduce){.miclive.live .pulse,#rays::before,.bigname.winner,.heroes li{animation:none}}
+@media (prefers-reduced-motion: reduce){#rays::before,.bigname.winner,.heroes li{animation:none}}
 @media (max-height:620px){.nogo-list li{font-size:1.3rem;padding:4px 0}.band{padding:10px 16px 12px}.actions .btn{min-height:58px}.tnum{font-size:2.4rem}.brand{min-height:120px}.brand::before{width:120px;height:120px}}
 </style>
 </head>
@@ -291,23 +284,11 @@ button.pchip{cursor:pointer}
       <p class="hint" id="pool-count" aria-live="polite"></p>
     </div>
 
-    <div class="group">
-      <h2>Spracherkennung</h2>
-      <div class="micbox">
-        <label class="switch" for="mic-on"><input type="checkbox" id="mic-on"><span>Mikrofon hört mit und meldet die Wörter der Karte</span></label>
-        <p class="hint" id="mic-status">Mikrofon wird geprüft …</p>
-        <button class="btn" id="mic-test" type="button">Mikrofon testen</button>
-        <p class="heard" id="mic-heard" aria-live="polite"></p>
-      </div>
-    </div>
-
     <div class="group" id="grp-table" hidden>
       <h2>Tischgerät</h2>
-      <div class="micbox">
+      <div class="optbox">
         <label class="switch" for="table-on"><input type="checkbox" id="table-on"><span>Zweites Gerät als Buzzer verwenden</span></label>
         <p class="hint" id="table-status"></p>
-        <p class="hint" id="table-levels" hidden></p>
-        <button class="btn" id="table-cal" type="button" hidden>Lautstärke abgleichen</button>
         <button class="btn quiet" id="table-be" type="button">Dieses Gerät als Tischgerät verwenden</button>
       </div>
     </div>
@@ -351,7 +332,6 @@ button.pchip{cursor:pointer}
         <ul id="forbidden-list" class="nogo-list"></ul>
       </div>
     </article>
-    <button class="miclive" id="mic-live" type="button"><span class="pulse"></span><span id="mic-live-text"></span></button>
     <div class="actions">
       <button class="btn" id="btn-skip" type="button">Weiter</button>
       <button class="btn foul" id="btn-foul" type="button">Verboten!</button>
@@ -414,16 +394,14 @@ button.pchip{cursor:pointer}
     </div>
     <div class="tb-foot">
       <button class="btn" id="tb-peek" type="button" hidden>Karte verbergen</button>
-      <button class="btn" id="tb-listen" type="button" hidden>Spracherkennung ausschalten</button>
     </div>
-    <p class="hint" id="tb-mic"></p>
   </section>
 
   <div class="overlay" id="dlg" hidden><div class="dlgbox" id="dlg-box" role="alertdialog" aria-live="assertive"></div></div>
 </div>
 
 <script id="logic">
-/* Cards and word matching. No DOM in this block. */
+/* The cards. No DOM in this block. */
 var GameLogic = (function(){
   'use strict';
   var CATS = {a:'Alltag & Wissen', i:'Internet & Gaming', f:'Film, Serien & Musik', s:'Schule, Sport & Freizeit',
@@ -493,7 +471,7 @@ Glühbirne|Licht,Lampe,schrauben,hell,Fassung
 Taschenlampe|Licht,dunkel,Batterie,leuchten,Hand
 Kerze|Wachs,Flamme,Docht,brennen,Licht
 Streichholz|Feuer,anzünden,Schachtel,Holz,reiben
-Feuerzeug|Flamme,anzünden,Gas,Zigarette,klicken
+Feuerzeug|Flamme,anzünden,Gas,Kerze,klicken
 Spiegel|sehen,Glas,Bad,Gesicht,reflektieren
 Kleiderschrank|Klamotten,Türen,Bügel,Zimmer,aufhängen
 Bettdecke|schlafen,warm,kuscheln,Federn,Bezug
@@ -541,7 +519,7 @@ Handschuhe|Hände,Winter,warm,Finger,kalt
 Schal|Hals,Winter,warm,wickeln,Wolle
 Mütze|Kopf,Winter,warm,Wolle,Ohren
 Regenjacke|nass,Kapuze,wasserdicht,anziehen,Wetter
-Badehose|schwimmen,Jungs,Sommer,Freibad,nass
+Badehose|schwimmen,Strand,Sommer,Freibad,nass
 Schlafanzug|Bett,Nacht,anziehen,Pyjama,gemütlich
 Krawatte|Hals,Anzug,binden,Hemd,schick
 Reißverschluss|Jacke,zumachen,Zähne,ziehen,klemmen
@@ -720,7 +698,6 @@ Level|Stufe,Spiel,schaffen,nächstes,schwer
 Game Over|verloren,Ende,Spiel,Leben,vorbei
 Multiplayer|zusammen,online,mehrere,Spieler,zocken|jye
 Skin|Aussehen,Figur,kaufen,Fortnite,Kostüm|kjy
-Noob|Anfänger,schlecht,Gaming,Beleidigung,Neuling|kjy
 Respawn|wiederbeleben,Spiel,gestorben,neu,zurück|jy
 Easter Egg|versteckt,Spiel,Film,Überraschung,finden|jy
 Let's Play|zocken,Video,kommentieren,YouTube,aufnehmen|jy
@@ -843,7 +820,7 @@ Squid Game|Korea,Spiele,Masken,Geld,tödlich|ye
 Game of Thrones|Drachen,Eisen,Winter,Schwerter,Königreiche|ye
 Tatort|Krimi,Sonntag,Kommissar,Mord,Ermittler|ye
 Tagesschau|Nachrichten,abends,Uhr,Sprecher,Fernsehen|jye
-Germany's Next Topmodel|Heidi,Laufsteg,Foto,Mädchen,Model|jye
+Germany's Next Topmodel|Heidi,Laufsteg,Foto,Castingshow,Model|jye
 Dschungelcamp|Prüfung,Würmer,Australien,Promis,Stern|jye
 Wer wird Millionär|Quiz,Jauch,Joker,Fragen,Million
 Quizshow|Fragen,Kandidat,gewinnen,Moderator,Fernsehen
@@ -1089,7 +1066,7 @@ Kindergeburtstag|Torte,Geschenke,Spiele,Gäste,Kerzen
 Pyjamaparty|übernachten,Freunde,Schlafanzug,Kissenschlacht,Nacht
 Kissenschlacht|Federn,hauen,Bett,Spaß,werfen
 Basteln|Schere,Kleber,Papier,kreativ,selber
-Stricken|Wolle,Nadeln,Maschen,Schal,Oma
+Stricken|Wolle,Nadeln,Maschen,Schal,Pullover
 Angeln|Fisch,Rute,Haken,See,Köder
 Fotografieren|Kamera,Bilder,knipsen,Auslöser,Motiv
 Tagebuch|schreiben,geheim,Schloss,Erlebnisse,liebes
@@ -1484,9 +1461,9 @@ China|Mauer,Peking,Reis,Drache,Asien
 Japan|Tokio,Sushi,Manga,Samurai,Insel
 Indien|Curry,Taj Mahal,Elefanten,Bollywood,Asien|jye
 Australien|Känguru,Sydney,Koala,Kontinent,weit
-Amerika|USA,Kontinent,Kolumbus,Freiheitsstatue,Cowboy
+Amerika|USA,Kontinent,Hollywood,Freiheitsstatue,Kanada
 Brasilien|Rio,Samba,Fußball,Amazonas,Karneval
-Mexiko|Tacos,Sombrero,Kaktus,Maya,Amerika|jye
+Mexiko|Tacos,Guacamole,Kaktus,Maya,Amerika|jye
 Kanada|Ahorn,Sirup,Eishockey,Norden,Amerika|jye
 Russland|Moskau,riesig,kalt,Sibirien,Kreml|jye
 Afrika|Kontinent,Savanne,Löwen,Sahara,heiß
@@ -1534,7 +1511,7 @@ Kreuzfahrt|Schiff,Urlaub,Meer,Kabine,Buffet|jye
 Fähre|Schiff,Autos,übersetzen,Insel,Hafen
 U-Boot|Wasser,tauchen,Periskop,gelb,Torpedo
 Segelboot|Wind,Mast,Wasser,Segel,Kapitän
-Kanu|paddeln,Fluss,Boot,schmal,Indianer
+Kanu|paddeln,Fluss,Boot,schmal,Kajak
 Motorrad|Räder,Helm,schnell,Lederjacke,Maschine
 Tretroller|fahren,treten,Räder,Lenker,Kinder
 E-Scooter|elektrisch,Stadt,leihen,Roller,App|jye
@@ -1638,9 +1615,8 @@ Tierpark|Tiere,Gehege,Ausflug,füttern,Streichelzoo
 Botanischer Garten|Pflanzen,Gewächshaus,Blumen,exotisch,Beete|jye
 Planetarium|Sterne,Kuppel,Weltall,Sitze,Projektor|jye`,
 b:`Arzt|krank,Praxis,Rezept,Kittel,untersuchen
-Krankenschwester|Krankenhaus,pflegen,Spritze,Station,Kittel
+Pflegekraft|Krankenhaus,Station,Spritze,Kittel,Patienten
 Polizist|Uniform,Verbrecher,Streife,Handschellen,blau
-Feuerwehrmann|löschen,Brand,Schlauch,Helm,retten
 Lehrer|Schule,unterrichten,Tafel,Noten,Klasse
 Bäcker|Brot,Brötchen,früh,backen,Mehl
 Metzger|Fleisch,Wurst,schlachten,Theke,Fleischer
@@ -1651,7 +1627,7 @@ Busfahrer|Linie,Haltestelle,lenken,Tickets,Schule
 Lokführer|Zug,Schienen,Bahn,fahren,Lokomotive
 Taxifahrer|Auto,Fahrgast,bezahlen,Stadt,gelb
 Postbote|Briefe,Pakete,bringen,gelb,Fahrrad
-Müllmann|Tonne,Abfall,orange,Wagen,leeren
+Müllabfuhr|Tonne,Abfall,orange,Wagen,leeren
 Gärtner|Blumen,Pflanzen,Rasen,gießen,Beet
 Bauer|Hof,Traktor,Kühe,Feld,Landwirt
 Tierarzt|Tiere,krank,Hund,Praxis,Spritze
@@ -1680,7 +1656,7 @@ Bauarbeiter|Baustelle,Helm,Bagger,Weste,schwer
 Kassierer|Supermarkt,scannen,Geld,Kasse,piepen
 Verkäufer|Laden,Kunden,beraten,Kasse,Geschäft
 Hausmeister|Schule,reparieren,Schlüssel,Gebäude,kehren
-Sekretärin|Büro,Telefon,Termine,Chef,tippen|jye
+Sekretariat|Büro,Telefon,Termine,Schule,Anmeldung|jye
 Chef|Boss,Firma,leiten,Büro,Vorgesetzter
 Programmierer|Code,Computer,Software,tippen,Informatik
 Wissenschaftler|Labor,forschen,Experiment,Kittel,entdecken
@@ -1715,7 +1691,6 @@ Prinzessin|Krone,Schloss,Kleid,Prinz,Märchen
 Prinz|Schloss,Krone,Königssohn,Pferd,Märchen
 Ritter|Rüstung,Schwert,Burg,Pferd,Mittelalter
 Cowboy|Pferd,Hut,Lasso,Wilder Westen,Revolver
-Indianer|Federn,Tipi,Häuptling,Bogen,Wilder Westen
 Wikinger|Schiff,Hörner,Norden,Helm,Eroberer
 Ninja|schwarz,leise,Japan,Kämpfer,Wurfstern
 Samurai|Japan,Schwert,Krieger,Rüstung,Ehre|jye
@@ -1741,8 +1716,8 @@ Kleinkind|Windel,laufen,lernen,Kita,krabbeln
 Teenager|Pubertät,Jugendlicher,dreizehn,Handy,Eltern
 Erwachsener|achtzehn,arbeiten,volljährig,alt,Verantwortung
 Rentner|alt,Rente,Arbeit,Großeltern,Ruhestand
-Oma|Großmutter,alt,Enkel,stricken,Kuchen
-Opa|Großvater,alt,Enkel,Geschichten,Brille
+Oma|Großmutter,Enkel,Opa,Eltern,alt
+Opa|Großvater,Enkel,Oma,Eltern,alt
 Mutter|Mama,Eltern,Kind,Frau,geboren
 Vater|Papa,Eltern,Kind,Mann,Familie
 Bruder|Geschwister,Junge,Familie,Schwester,älter
@@ -1759,7 +1734,6 @@ Gast|Besuch,einladen,Party,Hotel,kommen
 Gastgeber|einladen,Party,Zuhause,Besuch,bewirten|jye
 Mitschüler|Klasse,Schule,Banknachbar,Kamerad,lernen
 Klassensprecher|wählen,Klasse,vertreten,Schule,Stimmen
-Streber|lernen,Einsen,fleißig,Schule,Lehrerliebling
 Klassenclown|lustig,Witze,Unterricht,stören,lachen
 Angeber|prahlen,toll,zeigen,besser,übertreiben
 Besserwisser|klug,korrigieren,nervig,belehren,Recht
@@ -1800,7 +1774,7 @@ Azubi|Ausbildung,Lehre,lernen,Betrieb,Berufsschule|ye
 Praktikant|Betrieb,Wochen,lernen,Kaffee,Schüler|jye
 Student|Universität,lernen,Vorlesung,Semester,WG|jye
 Einzelkind|Geschwister,allein,Eltern,verwöhnt,Familie
-Stiefmutter|Märchen,böse,Vater,Aschenputtel,neue
+Stiefmutter|Vater,Märchen,Aschenputtel,heiraten,Patchwork
 Patenonkel|Taufe,Geschenke,verwandt,Pate,Kirche|jye
 Urgroßmutter|alt,Oma,Generation,Familie,Mutter
 Brieffreund|schreiben,Post,Ausland,Kontakt,Adresse|ye
@@ -1809,12 +1783,11 @@ Schulfreund|Klasse,Pause,zusammen,kennen,spielen
 Mannschaftskapitän|Binde,Team,Anführer,Spielführer,Arm
 Ersatzspieler|Bank,einwechseln,warten,Reserve,Mannschaft
 Linienrichter|Fahne,Abseits,Seite,Fußball,Assistent|jye
-Balljunge|Tennis,Fußball,holen,Rand,werfen|jye
+Ballkind|Tennis,Fußball,holen,Rand,werfen|jye
 Stadionsprecher|Mikrofon,Durchsage,Tor,Namen,Lautsprecher|jye
 Kommentator|Fernsehen,Spiel,reden,Fußball,erklären|jye
 Moderator|Sendung,Fernsehen,Gäste,Mikrofon,präsentieren|jye
 Nachrichtensprecher|Tagesschau,vorlesen,Studio,ernst,Anzug|jye
-Wetterfee|Vorhersage,Karte,Fernsehen,Regen,zeigen|ye
 Youtuber|Videos,Kanal,Abonnenten,Kamera,Internet
 Astronom|Sterne,Teleskop,Weltall,Planeten,beobachten|jye
 Archäologe|ausgraben,alt,Knochen,Funde,Pinsel|jye
@@ -1826,7 +1799,6 @@ Gerichtsvollzieher|Schulden,pfänden,Kuckuck,Geld,Amt|e
 Steuerberater|Finanzamt,Erklärung,Zahlen,Belege,Büro|e
 Vermieter|Wohnung,Miete,Vertrag,Eigentümer,Kaution|ye
 Makler|Wohnung,Haus,verkaufen,Provision,Besichtigung|e
-Schaffnerin|Zug,Fahrkarten,kontrollieren,Uniform,Bahn
 Zugbegleiter|Bahn,Tickets,Durchsage,Uniform,Service|jye
 Türsteher|Club,Eingang,groß,abweisen,Ausweis|ye
 Barkeeper|Drinks,mixen,Theke,Cocktails,Nacht|ye`
@@ -1844,172 +1816,7 @@ Barkeeper|Drinks,mixen,Theke,Cocktails,Nacht|ye`
     return ages.length > 0 && ages.every(function(g){ return card.a.indexOf(g) >= 0; });
   }
 
-  /* everyday words that only look like a hit: "zum Beispiel" is not "Spiel" */
-  var IGNORE = {beispiel:1,beispiele:1,beispielsweise:1,beschreiben:1,beschreibe:1,beschreibt:1,'ungefähr':1,zwischen:1,inzwischen:1,dazwischen:1,begriff:1,begriffe:1,antwort:1,antworten:1,warst:1,stark:1,hundert:1,sechs:1};
-  var STOP = {der:1,die:1,das:1,und:1,von:1,des:1,dem:1,den:1,ein:1,eine:1,the:1,of:1};
-  /* small words inside a longer title ("Mensch ärgere dich nicht") never count on their own */
-  var MULTI_STOP = {mit:1,ohne:1,dass:1,wer:1,wird:1,nicht:1,dich:1,sich:1,nach:1,war:1,einmal:1,'zurück':1,'für':1,auf:1,aus:1,
-                    bei:1,vom:1,zum:1,zur:1,wie:1,was:1,ist:1,hat:1,man:1,and:1,let:1,ich:1,leicht:1,gemacht:1,mensch:1,findet:1,kart:1,
-                    allein:1,las:1,los:1,red:1,'schöne':1,seite:1,super:1,end:1};
-  /* everyday words that hold the stem of a card word and mean something else: "das stimmt" is not "Stimme" */
-  var LOOKALIKE = {
-    acht:'macht gemacht nacht nachts lacht gelacht gedacht gebracht wacht achtung', alt:'alter', alte:'alter',
-    auto:'automat automaten automatisch autor autogramm', best:'bestimmt bestimmte bestellen bestellt besteck bestehen besteht',
-    echt:'schlecht recht rechts gerecht', erde:'werde pferde', essen:'vergessen messen dessen indessen interessen',
-    fach:'einfach einfache einfacher einfaches mehrfach vielfach', fang:'anfang', hall:'hallo', hand:'handy handys',
-    heiss:'heisst heissen', 'hören':'gehören aufhören', kann:'kann kannst kannte kannten',
-    lein:'klein allein', leicht:'vielleicht', link:'links linke linker', natur:'natürlich natürliche', neu:'neun',
-    nicht:'nicht nichts', recht:'rechts zurecht', reis:'preis preise kreis kreise', richt:'richtig richtige richtiger richtung gericht gerichte bericht berichten unterricht',
-    rund:'grund aufgrund hintergrund', runde:'grund', send:'tausend', star:'start starten startet starte', stern:'gestern vorgestern',
-    stimm:'stimmt bestimmt bestimmte bestimmen', teil:'gegenteil vorteil nachteil urteil', tomat:'automat automaten automatisch',
-    train:'training', wach:'schwach', weis:'weiss weisst', weit:'weiter weitere weiteres', will:'will willst willkommen',
-    woll:'wollen wollte wollten wollt wolltest'
-  };
-  Object.keys(LOOKALIKE).forEach(function(k){
-    var set = {}; LOOKALIKE[k].split(' ').forEach(function(w){ set[foldU(w)] = 1; }); LOOKALIKE[k] = set;
-  });
-  /* endings a three-letter word may carry: "Zug" is "Züge", but not "zugucken" */
-  var SHORT_END = {'':1,e:1,en:1,er:1,es:1,s:1,n:1,em:1,ern:1,se:1,sen:1,in:1,innen:1,chen:1};
-  var KNOWS = {ich:1,er:1,sie:1,es:1,man:1,wer:1,jeder:1,keiner:1,niemand:1,gott:1};
-  var ACC = {'é':'e','è':'e','ê':'e','á':'a','à':'a','â':'a','ó':'o','ô':'o','ú':'u','û':'u','í':'i','î':'i','ç':'c','ñ':'n'};
-
-  /* lower case, ß→ss, accents off, umlauts kept, everything else becomes a space */
-  function norm(s){
-    return String(s).toLowerCase().replace(/ß/g,'ss').replace(/[éèêáàâóôúûíîçñ]/g,function(ch){return ACC[ch];})
-      .replace(/[^a-z0-9äöü]+/g,' ').trim();
-  }
-  function foldU(s){ return s.replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u'); }
-  function tokens(s){ var n = norm(s); return n ? n.split(' ') : []; }
-
-  /* Cut a German ending so that "Geschenke" also catches "Geschenk" and "geschenkt". */
-  var SUF = [['innen',5],['ern',5],['en',4],['er',5],['es',5],['em',5],['e',4],['n',4],['s',4]];
-  function stemOf(w){
-    for (var i=0;i<SUF.length;i++){
-      var suf = SUF[i][0], min = SUF[i][1];
-      if (w.length > suf.length && w.slice(-suf.length) === suf){
-        var before = w.charAt(w.length - suf.length - 1);
-        if (suf === 'n' && before !== 'l' && before !== 'r') continue;   /* klingeln, feiern; not braun, klein */
-        if (suf === 's' && (before === 's' || before === 'i')) continue; /* Tricks; not Preis, gross */
-        if (suf === 'e' && before === 'e') continue;                     /* not Schnee, Kaffee, Idee */
-        if (w.length - suf.length >= min) return w.slice(0, -suf.length);
-        if (suf === 'en') return w;
-      }
-    }
-    return w;
-  }
-  function mk(w){
-    var st = stemOf(w), ex = [];
-    if (st === w && w.length >= 5 && /[en]$/.test(w)) ex.push(w.slice(0,-1));
-    return {stem:st, raw:/[äöü]/.test(w), ex:ex};
-  }
-  function patsFor(phrase){
-    var words = tokens(phrase), multi = words.length > 1, pats = [];
-    words.forEach(function(w){
-      if (STOP[w]) return;
-      if (multi && (w.length < 3 || MULTI_STOP[w])) return;
-      pats.push(mk(w));
-    });
-    if (multi){
-      var j = words.filter(function(w){return !STOP[w];}).join('');
-      if (j.length >= 5) pats.push({joined:j, raw:/[äöü]/.test(j)});
-    }
-    return pats;
-  }
-  function patHit(p, rawT, folT){
-    var T = p.raw ? rawT : folT;
-    if (p.joined) return T.join('').indexOf(p.joined) >= 0;
-    var s = p.stem, i, rest = [];
-    for (i=0;i<T.length;i++){
-      var t = T[i];
-      if (p.ex.indexOf(t) >= 0) return true;
-      if (LOOKALIKE[s] && LOOKALIKE[s][foldU(t)] === 1) continue;
-      rest.push(t);
-      if (s.length <= 2){ if (t === s) return true; }
-      else if (s.length === 3){ if (t.indexOf(s) === 0 && SHORT_END[t.slice(3)]) return true; }
-      else if (s.length === 4){ if (t.indexOf(s) === 0 || t.slice(-4) === s) return true; }
-      else if (t.indexOf(s) >= 0) return true;
-    }
-    /* recognisers like to split German compounds: "Kühl Schrank" */
-    return s.length >= 6 && rest.join('').indexOf(s) >= 0;
-  }
-  function triggersFor(card, nWords){
-    var list = card.w.slice(0, nWords).map(function(w){ return {label:w, kind:'forbidden', pats:patsFor(w)}; });
-    list.push({label:card.t, kind:'target', pats:patsFor(card.t)});
-    return list;
-  }
-  function trigHit(tr, rawT, folT){
-    for (var k = 0; k < tr.pats.length; k++) if (patHit(tr.pats[k], rawT, folT)) return true;
-    return false;
-  }
-  /* two neighbouring words that only together give the word: "Zahn Arzt" */
-  function splitHit(tr, raw, fol){
-    for (var k = 0; k < tr.pats.length; k++){
-      var p = tr.pats[k], pair = p.raw ? raw : fol, want = p.joined || (p.stem.length >= 6 ? p.stem : '');
-      if (want && pair.indexOf(want) >= 0) return true;
-    }
-    return false;
-  }
-  /* rawT: tokens from norm(). Returns the trigger that was spoken first. A word that holds the whole
-     target ("Zahnarzt") is the target, even if a forbidden word ("Zahn") is part of it. */
-  function findHit(trigs, rawT, muted){
-    rawT = rawT.filter(function(t, i){
-      /* "ich weiß nicht" is not the colour */
-      if (t === 'weisst' || (t === 'weiss' && (KNOWS[rawT[i - 1]] || KNOWS[rawT[i + 1]] || rawT[i + 1] === 'nicht'))) return false;
-      return !IGNORE[t];
-    });
-    var folT = rawT.map(foldU);
-    var live = trigs.filter(function(tr){ return !(muted && muted[tr.label] > Date.now()); });
-    var order = live.filter(function(tr){ return tr.kind === 'target'; })
-                    .concat(live.filter(function(tr){ return tr.kind !== 'target'; }));
-    for (var i = 0; i < rawT.length; i++){
-      var one = [rawT[i]], oneF = [folT[i]], next = i + 1 < rawT.length;
-      for (var j = 0; j < order.length; j++){
-        var tr = order[j];
-        if (trigHit(tr, one, oneF)) return tr;
-        if (next && !trigHit(tr, [rawT[i + 1]], [folT[i + 1]]) && splitHit(tr, rawT[i] + rawT[i + 1], folT[i] + folT[i + 1])) return tr;
-      }
-    }
-    /* a word that the recogniser cut into more than two pieces */
-    for (var n = 0; n < live.length; n++) if (trigHit(live[n], rawT, folT)) return live[n];
-    return null;
-  }
-
-  /* Two microphones tell who spoke. The game device is close to the person explaining,
-     the table device is close to the guessing team. Samples are {t: milliseconds, db: level}.
-     offset is the level difference (game - table) measured with both devices side by side. */
-  var LEVEL = {windowMs:1500, pairMs:160, top:5, minPairs:4, marginDb:3};
-  function pairLevels(game, table, from, to){
-    var pairs = [], j = 0;
-    for (var i = 0; i < game.length; i++){
-      var g = game[i];
-      if (g.t < from || g.t > to || !table.length) continue;
-      while (j + 1 < table.length && Math.abs(table[j + 1].t - g.t) <= Math.abs(table[j].t - g.t)) j++;
-      if (Math.abs(table[j].t - g.t) <= LEVEL.pairMs) pairs.push({game:g.db, table:table[j].db});
-    }
-    return pairs;
-  }
-  /* Looks at the loudest moments just before `now`: louder on the game device means the
-     person explaining, louder on the table device means the team. */
-  function attribute(game, table, now, offset){
-    var pairs = pairLevels(game, table, now - LEVEL.windowMs, now);
-    if (pairs.length < LEVEL.minPairs) return {who:'unknown', diff:null};
-    pairs.forEach(function(p){ p.table += offset; p.loud = Math.max(p.game, p.table); });
-    pairs.sort(function(a, b){ return b.loud - a.loud; });
-    var top = pairs.slice(0, Math.min(LEVEL.top, Math.ceil(pairs.length / 2)));
-    var diff = top.reduce(function(sum, p){ return sum + p.game - p.table; }, 0) / top.length;
-    return {who: diff >= LEVEL.marginDb ? 'explainer' : diff <= -LEVEL.marginDb ? 'team' : 'unclear', diff:diff};
-  }
-  /* Both devices side by side hear the same thing; what remains is the difference of the microphones. */
-  function calibrate(game, table, from, to){
-    var pairs = pairLevels(game, table, from, to);
-    if (pairs.length < 8) return null;
-    var peak = pairs.reduce(function(m, p){ return Math.max(m, p.game); }, -Infinity);
-    var voiced = pairs.filter(function(p){ return p.game >= peak - 15; });
-    var mean = voiced.reduce(function(sum, p){ return sum + p.game - p.table; }, 0) / voiced.length;
-    return Math.round(mean * 10) / 10;
-  }
-  return {CATS:CATS, AGES:AGES, CARDS:CARDS, suits:suits, norm:norm, tokens:tokens, foldU:foldU, stemOf:stemOf, patsFor:patsFor, triggersFor:triggersFor, findHit:findHit,
-          LEVEL:LEVEL, attribute:attribute, calibrate:calibrate};
+  return {CATS:CATS, AGES:AGES, CARDS:CARDS, suits:suits};
 })();
 if (typeof module !== 'undefined') module.exports = GameLogic;
 </script>
@@ -2027,8 +1834,8 @@ var store = {
 };
 
 var TEAM_NAMES = ['Team Blau','Team Orange','Team Türkis','Team Lila'];
-var cfg = {teams:2, names:TEAM_NAMES.slice(), secs:60, rounds:4, words:5, skip:'free', cats:Object.keys(L.CATS), ages:['j','y','e'], mic:true,
-           table:false, role:'game', levelOffset:0, calibrated:false, players:[[],[],[],[]]};
+var cfg = {teams:2, names:TEAM_NAMES.slice(), secs:60, rounds:4, words:5, skip:'free', cats:Object.keys(L.CATS), ages:['j','y','e'],
+           table:false, role:'game', players:[[],[],[],[]]};
 var MAX_PLAYERS = 12;
 (function(){
   var saved = store.get('forbiddenWords.cfg', null);
@@ -2055,12 +1862,11 @@ var tick = null, lastS = -1;
 var view = 'setup';                       // screen that is showing
 var isTable = false;                      // this device is the table device
 var link = {peers:[], problem:''};        // connected devices
-var levels = {game:[], table:[]};         // recent microphone levels of both devices
 var pending = null;                       // question that the table device has to answer
-var seq = 0, lastBuzz = 0, calNote = '', levelShown = 0;
-var table = {state:null, at:0, promptId:0, mic:null, micNote:'', showCard:store.get('forbiddenWords.tableCard', true) !== false, buzzLock:0, tick:null, meter:false, party:''};
+var seq = 0, lastBuzz = 0;
+var table = {state:null, at:0, promptId:0, showCard:store.get('forbiddenWords.tableCard', true) !== false, buzzLock:0, tick:null, party:''};
 
-/* inside the iOS app, speech recognition and sound are done natively */
+/* inside the iOS app, sound and the link to a second device are done natively */
 var bridge = (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.game) || null;
 
 /* ---------- sound ---------- */
@@ -2082,7 +1888,6 @@ var webSfx = {
   ok:   function(){ tone(660,.12,'sine',.25); tone(990,.2,'sine',.25,.1); },
   skip: function(){ tone(330,.1,'triangle',.2); },
   buzz: function(){ tone(140,.55,'sawtooth',.35); tone(147,.55,'square',.2); if (navigator.vibrate) try { navigator.vibrate(300); } catch(e){} },
-  heard:function(){ tone(520,.1,'triangle',.25); tone(520,.1,'triangle',.25,.16); },
   tick: function(){ tone(880,.05,'square',.1); },
   win:  function(){ [523,659,784].forEach(function(f, i){ tone(f,.14,'square',.2,i * .13); }); tone(1047,.5,'square',.22,.39); [784,1047,1319].forEach(function(f){ tone(f,.9,'triangle',.2,.95); }); },
   end:  function(){ tone(220,.25,'square',.3); tone(165,.7,'square',.3,.25); if (navigator.vibrate) try { navigator.vibrate([200,80,400]); } catch(e){} }
@@ -2094,160 +1899,12 @@ Object.keys(webSfx).forEach(function(k){
 var wake = null;
 function keepAwake(){ try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function(w){ wake = w; }, function(){}); } catch(e){} }
 
-/* ---------- microphone ---------- */
-var mic = {src:null, state:'init', note:''};
-var inflight = 0, skipTok = 0;
-
-function setMic(state, note){ mic.state = state; mic.note = note || ''; renderMic(); }
-function micStart(){
-  if (!cfg.mic || !mic.src) return;
-  if (mic.state === 'unavailable' || mic.state === 'listening' || mic.state === 'starting') return;
-  mic.src.start();
-}
-function micStop(){ if (mic.src && (mic.state === 'listening' || mic.state === 'starting')) mic.src.stop(); }
-function markSkip(){ skipTok = inflight; }
-
-function heard(text, isFinal){
-  if (!cfg.mic) return;                   // switched off: a late result must not stop the game
-  var toks = L.tokens(text);
-  showHeard(text);
-  var fresh = toks.slice(Math.min(skipTok, toks.length));
-  if (isFinal){ skipTok = Math.max(0, skipTok - toks.length); inflight = 0; }
-  else inflight = toks.length;
-  if (fresh.length) checkSpeech(fresh, text);
-}
-
-function claudeSource(d){
-  var lang = true;
-  d.onPartial(function(e){ if (e && e.text) heard(e.text, false); });
-  d.onFinal(function(e){ if (e && e.text) heard(e.text, true); });
-  d.onState(function(e){
-    if (e.state === 'listening') setMic('listening');
-    else if (e.state === 'starting') setMic('starting');
-    else if (e.state === 'idle'){
-      if (e.reason === 'not_granted') setMic('unavailable', 'Das Mikrofon wurde nicht erlaubt.');
-      else if (e.reason === 'unavailable' && !lang) setMic('unavailable');
-      else setMic('ready', e.reason === 'viewer_stopped' || e.reason === 'hidden' ? 'Mikrofon pausiert. Antippen zum Fortsetzen.' : '');
-    }
-  });
-  return {
-    start: function(){
-      d.start(lang ? {language:'de'} : undefined).catch(function(err){
-        if (err && err.code === 'unavailable' && lang){ lang = false; setMic('ready', 'Start fehlgeschlagen. Bitte noch einmal antippen.'); }
-      });
-    },
-    stop: function(){ d.stop().catch(function(){}); }
-  };
-}
-
-function webSource(SR){
-  var rec = null, want = false, ever = false, ends = [];
-  function begin(){
-    if (rec) return;
-    var r;
-    try { r = new SR(); } catch(e){ setMic('unavailable'); return; }
-    r.lang = 'de-DE'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
-    r.onstart = function(){ ever = true; setMic('listening'); };
-    r.onresult = function(e){
-      var interim = '';
-      for (var i = e.resultIndex; i < e.results.length; i++){
-        var res = e.results[i], t = res[0] ? res[0].transcript : '';
-        if (res.isFinal) heard(t, true); else interim += ' ' + t;
-      }
-      if (interim.trim()) heard(interim, false);
-    };
-    r.onerror = function(e){
-      var c = e.error;
-      if (c === 'not-allowed' || c === 'service-not-allowed' || c === 'audio-capture'){
-        want = false;
-        if (ever) setMic('ready', 'Mikrofon pausiert. Antippen zum Fortsetzen.');
-        else setMic('unavailable', c === 'audio-capture' ? 'Kein Mikrofon gefunden.' : 'Das Mikrofon ist in dieser Ansicht nicht erlaubt.');
-      } else if (c === 'language-not-supported'){
-        want = false; setMic('unavailable', 'Die Spracherkennung dieses Browsers kann kein Deutsch.');
-      }
-    };
-    r.onend = function(){
-      rec = null;
-      if (!want){ if (mic.state === 'listening' || mic.state === 'starting') setMic('ready'); return; }
-      var now = Date.now();
-      ends = ends.filter(function(t){ return now - t < 8000; }); ends.push(now);
-      if (ends.length > 6){ want = false; setMic('ready', 'Die Spracherkennung bricht ab. Antippen zum Neustart.'); return; }
-      setTimeout(function(){ if (want) begin(); }, 300);
-    };
-    rec = r; setMic('starting');
-    try { r.start(); } catch(e){ rec = null; setMic('ready'); }
-  }
-  return {
-    start: function(){ want = true; ends = []; begin(); },
-    stop: function(){ want = false; if (rec){ try { rec.stop(); } catch(e){} } else setMic('ready'); }
-  };
-}
-
-function nativeSource(){
-  window.NativeBridge = {
-    onState: function(state, note){ setMic(state, note); renderTableBox(); },
-    onHeard: function(text, fin){ heard(text, !!fin); },
-    onReset: function(){ inflight = 0; skipTok = 0; },
-    onLevel: function(db){ onLocalLevel(db); },
-    onMeter: function(running, note){ table.mic = !!running; table.micNote = String(note || ''); renderTable(); },
-    onPeers: function(list){ link.peers = Array.isArray(list) ? list : []; if (link.peers.length) link.problem = ''; onPeersChanged(); },
-    onPeerProblem: function(note){ link.problem = String(note || ''); renderTableBox(); renderTable(); },
-    onPeerMessage: function(id, msg){ if (msg && typeof msg === 'object') onPeerMessage(msg); }
-  };
-  return {
-    start: function(){ setMic('starting'); bridge.postMessage({cmd:'start'}); },
-    stop: function(){ bridge.postMessage({cmd:'stop'}); }
-  };
-}
-
-function initMic(){
-  if (bridge){ mic.src = nativeSource(); setMic('ready'); return; }
-  var done = function(d){
-    if (d) mic.src = claudeSource(d);
-    else {
-      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (SR) mic.src = webSource(SR);
-    }
-    setMic(mic.src ? 'ready' : 'unavailable');
-  };
-  try {
-    if (window.claude && window.claude.use) window.claude.use('dictation').then(done, function(){ done(null); });
-    else done(null);
-  } catch(e){ done(null); }
-}
-
-function showHeard(text){
-  var words = String(text).trim().split(/\s+/).slice(-7).join(' ');
-  $('mic-heard').textContent = words ? '„' + words + '“' : '';
-  if (mic.state === 'listening') $('mic-live-text').textContent = words ? 'Hört mit: ' + words : 'Mikrofon hört mit';
-}
-
-function renderMic(){
-  var st = $('mic-status'), test = $('mic-test'), live = $('mic-live'), lt = $('mic-live-text');
-  var none = 'Hier gibt es kein Mikrofon. Das Spiel läuft trotzdem: Verstöße meldet ihr mit dem Knopf „Verboten!“.';
-  var txt = {
-    init: 'Mikrofon wird geprüft …',
-    ready: 'Bereit. Beim ersten Start fragt das Handy einmal nach der Erlaubnis.',
-    starting: 'Mikrofon startet …',
-    listening: 'Hört zu. Sag etwas zum Testen.',
-    unavailable: none
-  }[mic.state];
-  if (mic.note) txt = mic.state === 'unavailable' ? mic.note + ' ' + none.slice(none.indexOf('Das Spiel')) : mic.note;
-  st.textContent = txt;
-  $('mic-on').checked = !!cfg.mic;
-  $('mic-on').disabled = mic.state === 'unavailable';
-  test.disabled = !cfg.mic || !mic.src || mic.state === 'unavailable' || mic.state === 'init';
-  test.textContent = (mic.state === 'listening' || mic.state === 'starting') ? 'Test beenden' : 'Mikrofon testen';
-  live.hidden = !cfg.mic;
-  live.classList.toggle('live', mic.state === 'listening');
-  lt.textContent = {
-    init: 'Mikrofon wird geprüft …',
-    ready: mic.note || 'Mikrofon aus. Antippen zum Einschalten.',
-    starting: 'Mikrofon startet …',
-    listening: 'Mikrofon hört mit',
-    unavailable: 'Kein Mikrofon. Knopf „Verboten!“ benutzen.'
-  }[mic.state];
-}
+/* ---------- messages from the iOS app ---------- */
+if (bridge) window.NativeBridge = {
+  onPeers: function(list){ link.peers = Array.isArray(list) ? list : []; if (link.peers.length) link.problem = ''; onPeersChanged(); },
+  onPeerProblem: function(note){ link.problem = String(note || ''); renderTableBox(); renderTable(); },
+  onPeerMessage: function(id, msg){ if (msg && typeof msg === 'object') onPeerMessage(msg); }
+};
 
 /* ---------- setup ---------- */
 function seg(hostId, name, opts, key, after){
@@ -2359,7 +2016,7 @@ function renderSetup(){
   seg('seg-rounds', 'rounds', [[3,'3'],[4,'4'],[5,'5'],[6,'6']], 'rounds');
   seg('seg-words', 'words', [[3,'3'],[4,'4'],[5,'5']], 'words');
   seg('seg-skip', 'skip', [['free','kostet nichts'],['cost','kostet 1 Punkt']], 'skip');
-  renderNames(); renderAges(); renderCats(); renderStart(); renderMic(); renderTableBox();
+  renderNames(); renderAges(); renderCats(); renderStart(); renderTableBox();
 }
 
 /* ---------- screens ---------- */
@@ -2415,7 +2072,7 @@ function draw(){
 
 /* ---------- game ---------- */
 function newGame(){
-  G = {scores:[], turn:0, total:cfg.teams * cfg.rounds, deck:[], cur:null, trig:[], muted:{}, log:[], delta:0, left:0, endAt:0, running:false};
+  G = {scores:[], turn:0, total:cfg.teams * cfg.rounds, deck:[], cur:null, log:[], delta:0, left:0, endAt:0, running:false};
   for (var i = 0; i < cfg.teams; i++) G.scores.push(0);
   buildDeck(); keepAwake(); toHand();
 }
@@ -2444,14 +2101,11 @@ function showTarget(h, word){
   h.style.setProperty('--tsize', longest <= 7 ? '3.8rem' : longest <= 10 ? '3.2rem' : longest <= 13 ? '2.6rem' : longest <= 16 ? '2.2rem' : '1.9rem');
 }
 function nextCard(){
-  G.cur = draw(); G.trig = L.triggersFor(G.cur, cfg.words); G.muted = {};
+  G.cur = draw();
   showTarget($('target'), G.cur.t);
   var ul = $('forbidden-list'); ul.textContent = '';
   G.cur.w.slice(0, cfg.words).forEach(function(w){ ul.append(el('li', null, w)); });
   renderScores('play-scores', team());
-  markSkip();
-  /* the app restarts recognition per card and tells the recogniser which words to expect */
-  if (bridge) bridge.postMessage({cmd:'hints', words:[G.cur.t].concat(G.cur.w.slice(0, cfg.words))});
   syncTable();
 }
 function resume(){
@@ -2503,7 +2157,7 @@ function endTurn(){
   G.running = false; clearInterval(tick); tick = null;
   pending = null;
   if (dlgOpen){ dlgOpen = false; $('dlg').hidden = true; }
-  micStop(); sfx.end();
+  sfx.end();
   renderSummary();
   var last = G.turn + 1 >= G.total;
   $('btn-next').textContent = last ? 'Zum Ergebnis' : 'Weiter: ' + nextLabel(nextUp());
@@ -2512,7 +2166,7 @@ function endTurn(){
 function nextTurn(){ G.turn++; if (G.turn >= G.total) endGame(); else toHand(); }
 function endGame(){
   if (tick){ clearInterval(tick); tick = null; }
-  G.running = false; micStop(); pending = null;
+  G.running = false; pending = null;
   if (wake){ try { wake.release(); } catch(e){} wake = null; }
   var order = G.scores.map(function(s, i){ return {i:i, s:s}; }).sort(function(a, b){ return b.s - a.s; });
   var tie = order.length > 1 && order[0].s === order[1].s;
@@ -2609,10 +2263,7 @@ function startParty(captionEl, captions, big){
 }
 
 /* ---------- dialogs ---------- */
-function closeDlg(keepMic){
-  dlgOpen = false; $('dlg').hidden = true;
-  if (!isTable && !keepMic){ markSkip(); micStart(); }
-}
+function closeDlg(){ dlgOpen = false; $('dlg').hidden = true; }
 /* the time that is left while a turn is stopped, or null outside a turn */
 function pausedSeconds(){
   if (isTable){ var s = tableLive(); return s && s.phase === 'play' ? Math.ceil(s.left / 1000) : null; }
@@ -2632,10 +2283,9 @@ function openDlg(o){
   if (o.eyebrow) box.append(el('p', 'eyebrow', o.eyebrow));
   box.append(el('h2', null, o.title));
   if (o.text) box.append(el('p', null, o.text));
-  if (o.said) box.append(el('p', 'said', 'Gehört: „' + o.said + '“'));
   o.buttons.forEach(function(b){
     var btn = el('button', 'btn ' + (b.cls || ''), b.label); btn.type = 'button';
-    btn.addEventListener('click', function(){ closeDlg(o.keepMic); b.fn(); });
+    btn.addEventListener('click', function(){ closeDlg(); b.fn(); });
     box.append(btn);
   });
   $('dlg').hidden = false;
@@ -2654,21 +2304,18 @@ function ask(q){
   syncTable();
 }
 /* Somebody pressed the buzzer on the table device: the time stops and the table decides together
-   whether the buzz was justified. Nothing is deducted before that. */
+   what happened. A buzz has three outcomes: a foul of the person explaining, a correct guess of
+   the team, or nothing. Nothing is deducted before the decision. */
 function buzzed(){
   pause();
-  ask({alarm:true, silent:true, eyebrow:'Buzzer', title:'Gebuzzert!', wait:WAIT_TEXT, text:'Was war los? Entscheidet gemeinsam.',
-    buttons:verdicts({alarm:true, foul:function(){ foul(''); resume(); }, nothing:resume})});
-}
-/* Whatever stopped the game, the answers are the same three: a foul of the person explaining,
-   a correct guess of the team, or nothing. A microphone cannot tell who said a word. */
-var WAIT_TEXT = 'Die Zeit steht. Entscheidet gemeinsam am Tischgerät.';
-function verdicts(o){
   var name = explainerAt(G.turn);
-  var foulIt = {label:name ? 'Verstoß von ' + name + ': 1 Punkt Abzug' : 'Verstoß: 1 Punkt Abzug', cls:o.alarm ? '' : 'foul', fn:o.foul};
-  var guessed = {label:'Richtig geraten: 1 Punkt', cls:'ok', fn:function(){ correct(); resume(); }};
-  var nothing = {label:'Nichts, weiterspielen', cls:o.alarm ? 'alt' : 'quiet', fn:o.nothing};
-  return o.guessFirst ? [guessed, foulIt, nothing] : [foulIt, guessed, nothing];
+  ask({alarm:true, eyebrow:'Buzzer', title:'Gebuzzert!', text:'Was war los? Entscheidet gemeinsam.',
+    wait:'Die Zeit steht. Entscheidet gemeinsam am Tischgerät.',
+    buttons:[
+      {label:name ? 'Verstoß von ' + name + ': 1 Punkt Abzug' : 'Verstoß: 1 Punkt Abzug', fn:function(){ foul(''); resume(); }},
+      {label:'Richtig geraten: 1 Punkt', cls:'ok', fn:function(){ correct(); resume(); }},
+      {label:'Nichts, weiterspielen', cls:'alt', fn:resume}
+    ]});
 }
 function answerPending(id, index){
   if (!pending || pending.id !== id) return;
@@ -2676,50 +2323,17 @@ function answerPending(id, index){
   if (!b) return;
   pending = null; closeDlg(); b.fn(); syncTable();
 }
-function checkSpeech(fresh, text){
-  if (!G || !G.running || dlgOpen) return;
-  var hit = L.findHit(G.trig, fresh, G.muted);
-  if (!hit) return;
-  /* With a table device, a word that was louder there was probably said by the team. That is only
-     a hint in the question: the app never drops a heard word and never decides on its own. */
-  var who = hasTable() ? L.attribute(levels.game, levels.table, performance.now(), cfg.levelOffset || 0).who : 'unknown';
-  var question = (who === 'team' ? 'Am Tisch war es lauter. ' : '') + 'Wer hat es gesagt?' + (hasTable() ? ' Entscheidet gemeinsam.' : '');
-  pause();
-  var said = String(text).trim().split(/\s+/).slice(-8).join(' ');
-  var mute = function(){ G.muted[hit.label] = Date.now() + 6000; resume(); };
-  var unmark = function(){ Array.prototype.forEach.call($('forbidden-list').children, function(li){ li.classList.remove('hit'); }); };
-  if (hit.kind === 'forbidden'){
-    /* the same as a press on the buzzer: the time stands, the alarm sounds, the table decides */
-    sfx.buzz();
-    Array.prototype.forEach.call($('forbidden-list').children, function(li){ li.classList.toggle('hit', li.textContent === hit.label); });
-    ask({alarm:true, eyebrow:'Verbotenes Wort gehört', title:hit.label, said:said, wait:WAIT_TEXT, text:question,
-      buttons:verdicts({alarm:true, foul:function(){ foul(hit.label); resume(); }, nothing:function(){ unmark(); mute(); }})});
-  } else {
-    sfx.heard();
-    ask({eyebrow:'Begriff gehört', title:hit.label, said:said, wait:WAIT_TEXT, text:question,
-      buttons:verdicts({guessFirst:true, foul:function(){ sfx.buzz(); foul(hit.label); resume(); }, nothing:mute})});
-  }
-}
-/* the general switch for speech recognition, from the settings, the pause menu or the table device */
-function setListening(on){
-  cfg.mic = !!on; saveCfg();
-  if (!cfg.mic) micStop(); else if (G && view === 'play') micStart();
-  renderMic(); renderTableBox(); syncTable();
-}
 /* With a table device the pause menu shows on both devices and either may continue.
    Ending the turn or the game stays with the handheld. */
 function pauseGame(){
   if (!G || !G.running || dlgOpen) return;
   pause();
-  var buttons = [{label:'Weiterspielen', cls:'team', fn:resume}];
-  if (mic.src && mic.state !== 'unavailable') buttons.push({
-    label:cfg.mic ? 'Spracherkennung ausschalten' : 'Spracherkennung einschalten',
-    fn:function(){ setListening(!cfg.mic); resume(); }});
-  ask({eyebrow:'Pause', title:'Kurz angehalten', text:'Die Zeit steht.', both:true, silent:true,
-    buttons:buttons.concat([
+  ask({eyebrow:'Pause', title:'Kurz angehalten', text:'Die Zeit steht.', both:true,
+    buttons:[
+      {label:'Weiterspielen', cls:'team', fn:resume},
       {label:'Runde beenden', local:true, fn:endTurn},
       {label:'Spiel beenden', cls:'quiet', local:true, fn:endGame}
-    ])});
+    ]});
 }
 /* At the end of a turn every decision can still be changed before the next team starts. */
 function entryValue(r){ return r === 'ok' ? 1 : r === 'foul' ? -1 : cfg.skip === 'cost' ? -1 : 0; }
@@ -2732,7 +2346,7 @@ function correctEntry(e){
       renderSummary(); syncTable();
     };
   };
-  openDlg({eyebrow:'Wertung ändern', title:e.t, text:'Was soll für diese Karte gelten?', keepMic:true,
+  openDlg({eyebrow:'Wertung ändern', title:e.t, text:'Was soll für diese Karte gelten?',
     buttons:[
       {label:'Richtig geraten: 1 Punkt', cls:'ok', fn:choose('ok')},
       {label:'Verstoß: 1 Punkt Abzug', cls:'foul', fn:choose('foul')},
@@ -2741,7 +2355,7 @@ function correctEntry(e){
     ]});
 }
 
-/* ---------- second device: link, levels, state ---------- */
+/* ---------- second device: link and state ---------- */
 function peerSend(msg, lossy){ if (bridge && link.peers.length) bridge.postMessage({cmd:'peerSend', data:msg, reliable:!lossy}); }
 function hasTable(){ return !!bridge && !isTable && !!cfg.table && link.peers.length > 0; }
 function startLink(){
@@ -2750,23 +2364,9 @@ function startLink(){
   else if (cfg.table) bridge.postMessage({cmd:'peerStart', role:'game'});
   else { bridge.postMessage({cmd:'peerStop'}); link.peers = []; link.problem = ''; onPeersChanged(); }
 }
-function pushLevel(list, db){
-  var now = performance.now();
-  list.push({t:now, db:db});
-  while (list.length && now - list[0].t > 8000) list.shift();
-}
-function lastLevel(list){
-  var s = list[list.length - 1];
-  return s && performance.now() - s.t < 1500 ? s.db : null;
-}
-function onLocalLevel(db){
-  if (typeof db !== 'number' || !isFinite(db)) return;
-  if (isTable){ peerSend({t:'level', db:db}, true); return; }
-  pushLevel(levels.game, db); renderLevels();
-}
 /* The game device sends its whole state every time, so a table device that joins late is up to date at once. */
 function tableState(){
-  var s = {t:'state', phase:view, teams:[], current:0, round:1, rounds:cfg.rounds, secs:cfg.secs, left:0, running:false, card:null, prompt:null, explainer:'', next:null, listen:!!cfg.mic, feast:view === 'end' && feast};
+  var s = {t:'state', phase:view, teams:[], current:0, round:1, rounds:cfg.rounds, secs:cfg.secs, left:0, running:false, card:null, prompt:null, explainer:'', next:null, feast:view === 'end' && feast};
   for (var i = 0; i < cfg.teams; i++) s.teams.push({name:teamName(i), score:G ? G.scores[i] : 0, players:playersOf(i)});
   if (G){
     s.current = team(); s.round = Math.floor(G.turn / cfg.teams) + 1;
@@ -2776,7 +2376,7 @@ function tableState(){
   }
   if (pending){
     var q = pending.q;
-    s.prompt = {id:pending.id, alarm:!!q.alarm, silent:!!q.silent, eyebrow:q.eyebrow || '', title:q.title, text:q.text || '', said:q.said || '',
+    s.prompt = {id:pending.id, alarm:!!q.alarm, eyebrow:q.eyebrow || '', title:q.title, text:q.text || '',
                 buttons:q.buttons.map(function(b, i){ return {label:b.label, cls:b.cls || '', index:i, local:!!b.local}; })
                                  .filter(function(b){ return !b.local; })};
   }
@@ -2797,18 +2397,15 @@ function onPeerMessage(msg){
     return;
   }
   if (!cfg.table) return;
-  if (msg.t === 'level'){ if (typeof msg.db === 'number' && isFinite(msg.db)) pushLevel(levels.table, msg.db); }
-  else if (msg.t === 'hello') syncTable();
+  if (msg.t === 'hello') syncTable();
   else if (msg.t === 'buzz'){
     if (G && G.running && !dlgOpen && performance.now() - lastBuzz > 700){ lastBuzz = performance.now(); sfx.buzz(); buzzed(); }
   }
   else if (msg.t === 'answer') answerPending(msg.id, msg.index);
   else if (msg.t === 'pause') pauseGame();
-  else if (msg.t === 'listen') setListening(!!msg.on);
 }
 
 /* settings box on the game device */
-function fmtDb(v){ return v == null ? 'keine Messung' : Math.round(v) + ' dB'; }
 function renderTableBox(){
   var grp = $('grp-table');
   grp.hidden = !bridge;
@@ -2820,42 +2417,8 @@ function renderTableBox(){
     : link.peers.length ? 'Verbunden mit: ' + names
     : link.problem ? link.problem
     : 'Suche Tischgerät … Öffne dort die App und tippe auf „Dieses Gerät als Tischgerät verwenden“.';
-  var cal = $('table-cal');
-  cal.hidden = !hasTable();
-  cal.disabled = !cfg.mic || !mic.src || mic.state === 'unavailable' || dlgOpen;
   $('table-be').hidden = !!cfg.table;
-  levelShown = 0; renderLevels();
 }
-function renderLevels(){
-  var p = $('table-levels');
-  if (!hasTable() || view !== 'setup'){ p.hidden = true; return; }
-  var now = performance.now();
-  if (now - levelShown < 400) return;
-  levelShown = now;
-  var off = cfg.levelOffset || 0;
-  var txt = 'Lautstärke: hier ' + fmtDb(lastLevel(levels.game)) + ', Tischgerät ' + fmtDb(lastLevel(levels.table)) + '. ';
-  txt += cfg.calibrated ? 'Abgleich: ' + (off > 0 ? '+' : '') + String(off).replace('.', ',') + ' dB.' : 'Noch nicht abgeglichen.';
-  if (lastLevel(levels.game) == null) txt += ' Für die Messung hier „Mikrofon testen“ antippen.';
-  p.textContent = (calNote ? calNote + ' ' : '') + txt;
-  p.hidden = false;
-}
-function runCalibration(){
-  if (!hasTable() || dlgOpen) return;
-  var wasOn = mic.state === 'listening' || mic.state === 'starting';
-  var from = performance.now() + 700;
-  micStart();
-  openDlg({eyebrow:'Abgleich', title:'Bitte sprechen', buttons:[],
-    text:'Leg beide Geräte direkt nebeneinander und sprich vier Sekunden lang in normaler Lautstärke.'});
-  setTimeout(function(){
-    var value = L.calibrate(levels.game, levels.table, from, performance.now());
-    closeDlg(true);
-    if (!wasOn) micStop();
-    if (value == null) calNote = 'Der Abgleich hat nichts gemessen. Bitte noch einmal versuchen.';
-    else { calNote = ''; cfg.levelOffset = value; cfg.calibrated = true; saveCfg(); }
-    renderTableBox();
-  }, 4700);
-}
-
 /* ---------- table device ---------- */
 var BUTTON_CLS = {ok:1, foul:1, quiet:1, alt:1, team:1, primary:1};
 /* What arrives from the other device is data, never markup: every value is typed and cut to size. */
@@ -2863,7 +2426,7 @@ function cleanState(m){
   if (!Array.isArray(m.teams) || !m.teams.length) return null;
   var text = function(v, max){ return String(v == null ? '' : v).slice(0, max); };
   var s = {phase:text(m.phase, 10), current:m.current | 0, round:m.round | 0, rounds:m.rounds | 0, secs:Number(m.secs) || 60,
-           left:Number(m.left) || 0, running:!!m.running, card:null, prompt:null, listen:m.listen !== false, feast:!!m.feast,
+           left:Number(m.left) || 0, running:!!m.running, card:null, prompt:null, feast:!!m.feast,
            explainer:text(m.explainer, 20), next:null,
            teams:m.teams.slice(0, 4).map(function(t){
              var players = t && Array.isArray(t.players) ? t.players.slice(0, MAX_PLAYERS).map(function(n){ return text(n, 20); }) : [];
@@ -2872,8 +2435,8 @@ function cleanState(m){
   if (m.next && typeof m.next === 'object') s.next = {index:Math.max(0, Math.min(3, m.next.index | 0)), team:text(m.next.team, 30), player:text(m.next.player, 20)};
   if (m.card && Array.isArray(m.card.w)) s.card = {t:text(m.card.t, 60), w:m.card.w.slice(0, 5).map(function(w){ return text(w, 40); })};
   if (m.prompt && Array.isArray(m.prompt.buttons)){
-    s.prompt = {id:m.prompt.id | 0, alarm:!!m.prompt.alarm, silent:!!m.prompt.silent, eyebrow:text(m.prompt.eyebrow, 40), title:text(m.prompt.title, 60),
-                text:text(m.prompt.text, 120), said:text(m.prompt.said, 120),
+    s.prompt = {id:m.prompt.id | 0, alarm:!!m.prompt.alarm, eyebrow:text(m.prompt.eyebrow, 40), title:text(m.prompt.title, 60),
+                text:text(m.prompt.text, 120),
                 buttons:m.prompt.buttons.slice(0, 4).map(function(b, i){
                   var cls = text(b && b.cls, 10);
                   return {label:text(b && b.label, 60), cls:BUTTON_CLS[cls] ? cls : '', index:b && typeof b.index === 'number' ? b.index | 0 : i};
@@ -2884,19 +2447,17 @@ function cleanState(m){
 function enterTable(){
   if (!bridge) return;
   isTable = true; cfg.role = 'table'; saveCfg();
-  micStop(); G = null; link.peers = []; link.problem = ''; table.state = null; table.mic = null;
+  G = null; link.peers = []; link.problem = ''; table.state = null;
   bridge.postMessage({cmd:'peerStart', role:'table'});
-  bridge.postMessage({cmd:'meter', on:true}); table.meter = true;
   show('table'); renderTable();
   if (!table.tick) table.tick = setInterval(renderTableClock, 100);
 }
 function leaveTable(){
   isTable = false; cfg.role = 'game'; saveCfg();
-  bridge.postMessage({cmd:'meter', on:false}); table.meter = false;
   clearInterval(table.tick); table.tick = null;
   table.state = null; table.promptId = 0; table.party = ''; link.peers = [];
   $('tb-title').classList.remove('winner'); $('tb-caption').hidden = true; $('tb-heroes').hidden = true; stopParty();
-  if (dlgOpen) closeDlg(true);
+  if (dlgOpen) closeDlg();
   startLink(); setTeamColor(0); renderSetup(); show('setup');
 }
 function tableLive(){ return link.peers.length ? table.state : null; }
@@ -2968,33 +2529,21 @@ function renderTable(){
   $('tb-peek').hidden = !playing || !s.card;
   $('tb-peek').textContent = table.showCard ? 'Karte verbergen' : 'Karte zeigen';
   $('tb-pause').hidden = !playing;
-  $('tb-listen').hidden = !s;
-  if (s) $('tb-listen').textContent = s.listen ? 'Spracherkennung ausschalten' : 'Spracherkennung einschalten';
-  $('tb-mic').hidden = playing;                 // during a turn the room belongs to the card and the buzzer
   $('tb-card').hidden = !showCard;
   if (showCard){
     showTarget($('tb-target'), s.card.t);
     var ul = $('tb-list'); ul.textContent = '';
     s.card.w.forEach(function(w){ ul.append(el('li', null, w)); });
   }
-  var listen = !s || s.listen;
-  if (listen !== table.meter){                // follow the switch on the game device
-    table.meter = listen; if (!listen) table.mic = null;
-    bridge.postMessage({cmd:'meter', on:listen});
-  }
-  $('tb-mic').textContent = !listen ? 'Die Spracherkennung ist ausgeschaltet. Das Mikrofon ist hier aus.'
-    : table.mic === true ? 'Das Mikrofon misst hier nur die Lautstärke. Es nimmt nichts auf.'
-    : table.mic === false ? (table.micNote ? table.micNote + ' ' : '') + 'Der Buzzer funktioniert trotzdem.' : '';
   /* a question from the game device */
   var p = s && s.prompt;
   if (p && table.promptId !== p.id){
     table.promptId = p.id;
-    if (p.silent){ /* this device made the noise itself */ } else if (p.alarm) sfx.buzz(); else sfx.heard();
-    openDlg({alarm:p.alarm, eyebrow:p.eyebrow, title:p.title, text:p.text, said:p.said,
+    openDlg({alarm:p.alarm, eyebrow:p.eyebrow, title:p.title, text:p.text,
       buttons:p.buttons.map(function(b){ return {label:b.label, cls:b.cls, fn:function(){ peerSend({t:'answer', id:p.id, index:b.index}); }}; })});
   } else if (!p && table.promptId){
     table.promptId = 0;
-    if (dlgOpen) closeDlg(true);
+    if (dlgOpen) closeDlg();
   }
   renderTableClock();
 }
@@ -3012,19 +2561,13 @@ function renderTableClock(){
 }
 
 /* ---------- wiring ---------- */
-$('mic-on').addEventListener('change', function(e){ setListening(e.target.checked); });
-$('mic-test').addEventListener('click', function(){
-  if (mic.state === 'listening' || mic.state === 'starting'){ micStop(); $('mic-heard').textContent = ''; }
-  else { micStart(); unlockAudio(); }
-});
 $('btn-start').addEventListener('click', function(){ unlockAudio(); newGame(); });
-$('btn-go').addEventListener('click', function(){ micStart(); unlockAudio(); keepAwake(); startTurn(); });
+$('btn-go').addEventListener('click', function(){ unlockAudio(); keepAwake(); startTurn(); });
 $('btn-quit').addEventListener('click', endGame);
-$('btn-ok').addEventListener('click', function(){ micStart(); if (G && G.running) correct(); });
-$('btn-skip').addEventListener('click', function(){ micStart(); if (G && G.running) skipCard(); });
-$('btn-foul').addEventListener('click', function(){ micStart(); if (G && G.running){ sfx.buzz(); foul(''); } });
+$('btn-ok').addEventListener('click', function(){ if (G && G.running) correct(); });
+$('btn-skip').addEventListener('click', function(){ if (G && G.running) skipCard(); });
+$('btn-foul').addEventListener('click', function(){ if (G && G.running){ sfx.buzz(); foul(''); } });
 $('btn-pause').addEventListener('click', pauseGame);
-$('mic-live').addEventListener('click', micStart);
 $('btn-next').addEventListener('click', nextTurn);
 $('btn-again').addEventListener('click', function(){ unlockAudio(); newGame(); });
 $('btn-setup').addEventListener('click', function(){ G = null; setTeamColor(0); renderSetup(); show('setup'); });
@@ -3034,11 +2577,9 @@ document.addEventListener('visibilitychange', function(){
 });
 
 $('table-on').addEventListener('change', function(e){ cfg.table = e.target.checked; saveCfg(); startLink(); renderTableBox(); });
-$('table-cal').addEventListener('click', runCalibration);
 $('table-be').addEventListener('click', enterTable);
 $('tb-leave').addEventListener('click', leaveTable);
 $('tb-pause').addEventListener('click', function(){ peerSend({t:'pause'}); });
-$('tb-listen').addEventListener('click', function(){ var s = tableLive(); if (s) peerSend({t:'listen', on:!s.listen}); });
 $('tb-buzz').addEventListener('click', function(){
   table.buzzLock = performance.now() + 800;
   sfx.buzz(); peerSend({t:'buzz'}); renderTableClock();
@@ -3048,7 +2589,6 @@ $('tb-peek').addEventListener('click', function(){
 });
 
 renderSetup();
-initMic();
 if (bridge){ if (cfg.role === 'table') enterTable(); else startLink(); }
 setInterval(syncTable, 1000);
 })();
