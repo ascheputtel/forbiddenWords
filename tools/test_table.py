@@ -414,6 +414,60 @@ async def main():
         check('summary names who explained', 'Lena hat erklärt' in seen[0][0] and 'Mia hat erklärt' in seen[1][0] and 'Tom hat erklärt' in seen[2][0], seen)
         check('second turn of team Blau: second player', 'Mia erklärt' in await text(game, '#hand-player'))
 
+        # --- age groups, themes and the order of the cards (one device, settings from an older version)
+        ctx = await browser.new_context(viewport={'width': 390, 'height': 844})
+        solo = await ctx.new_page()
+        solo.on('pageerror', lambda e: errors.append(str(e)))
+        await solo.add_init_script(FAKE)
+        await solo.add_init_script("if(!localStorage.getItem('forbiddenWords.cfg'))"
+                                   "localStorage.setItem('forbiddenWords.cfg',JSON.stringify({cats:['a','i']}))")
+        await solo.goto(PAGE)
+        stats = await solo.evaluate("""() => {
+            const L = GameLogic, count = ages => L.CARDS.filter(c => L.suits(c, ages)).length;
+            return {jye: count(['j','y','e']), kjye: count(['k','j','y','e']), e: count(['e'])}; }""")
+
+        async def toggle(box):
+            await solo.evaluate("id => document.getElementById(id).click()", box)
+
+        async def chosen(host):
+            return await solo.evaluate("h => [...document.querySelectorAll(h + ' input')].filter(i => i.checked).map(i => i.id.slice(4)).sort().join('')", host)
+
+        check('older settings keep their themes and get the new ones', await chosen('#cats') == 'abeino', await chosen('#cats'))
+        check('teenagers, young adults and adults are preselected', await chosen('#ages') == 'ejy', await chosen('#ages'))
+        await toggle('cat-f')
+        await toggle('cat-s')
+        check('all themes: number of cards in play', 'Im Spiel: %d Karten' % stats['jye'] in await text(solo, '#pool-count'), await text(solo, '#pool-count'))
+        if SHOTS:
+            await solo.screenshot(path=str(SHOTS / 'setup-ages.png'), full_page=True)
+        await toggle('age-k')
+        check('with children only the cards all four groups know', 'Im Spiel: %d Karten' % stats['kjye'] in await text(solo, '#pool-count')
+              and stats['kjye'] < stats['jye'], await text(solo, '#pool-count'))
+        for group in 'kjy':
+            await toggle('age-' + group)
+        check('adults only: more cards again', 'Im Spiel: %d Karten' % stats['e'] in await text(solo, '#pool-count') and stats['e'] > stats['jye'])
+        await toggle('age-e')
+        check('without an age group the game cannot start', await solo.is_disabled('#btn-start') and 'Altersgruppe' in await text(solo, '#btn-start'))
+        await toggle('age-k')
+        check('with an age group it can', await solo.is_enabled('#btn-start') and 'Spiel starten' in await text(solo, '#btn-start'))
+
+        plan = await solo.evaluate("""() => {
+            const L = GameLogic, pool = L.CARDS.filter(c => L.suits(c, ['k'])).map(c => c.t);
+            const used = pool.slice(3);
+            localStorage.setItem('forbiddenWords.used', JSON.stringify(used));
+            return {pool, fresh: pool.slice(0, 3), oldest: used.slice(0, 40)}; }""")
+        await solo.click('#btn-start')
+        await solo.click('#btn-go')
+        drawn = []
+        for _ in range(8):
+            drawn.append(await solo.evaluate("document.getElementById('target').textContent"))
+            await solo.click('#btn-skip')
+        memory = await solo.evaluate("JSON.parse(localStorage.getItem('forbiddenWords.used'))")
+        check('cards nobody has seen come first', sorted(drawn[:3]) == sorted(plan['fresh']), drawn)
+        check('then the cards that were played longest ago', all(t in plan['oldest'] for t in drawn[3:]), drawn)
+        check('no card comes twice', len(set(drawn)) == len(drawn), drawn)
+        check('only cards that children know', all(t in plan['pool'] for t in drawn), drawn)
+        check('played cards move to the end of the memory', memory[-9:-1] == drawn and len(set(memory)) == len(memory), memory[-9:])
+
         check('no script errors', not errors, errors)
         await browser.close()
     print('failed:', len(failed))

@@ -3,6 +3,20 @@ const html=fs.readFileSync(__dirname+'/../src/game.html','utf8');
 const code=html.match(/<script id="logic">([\s\S]*?)<\/script>/)[1];
 const m={exports:{}}; new Function('module',code)(m); const L=m.exports;
 console.log('cards',L.CARDS.length, Object.keys(L.CATS).map(c=>c+':'+L.CARDS.filter(k=>k.c===c).length).join(' '));
+console.log('ages', Object.keys(L.AGES).map(g=>g+':'+L.CARDS.filter(k=>L.suits(k,[g])).length).join(' '),
+  '| j+y+e:'+L.CARDS.filter(k=>L.suits(k,['j','y','e'])).length, '| all four:'+L.CARDS.filter(k=>L.suits(k,['k','j','y','e'])).length);
+// every card: the microphone must be able to recognise the target and each forbidden word
+let deaf=0;
+L.CARDS.forEach(c=>{
+  const tr=L.triggersFor(c,5), h=L.findHit(tr,L.tokens(c.t));
+  if(!h||h.kind!=='target'){deaf++;console.log('TARGET NOT HEARD',c.c,c.t);}
+  if(!/^[kjye]+$/.test(c.a)){deaf++;console.log('AGES',c.t,c.a);}
+  c.w.forEach(w=>{ const g=L.findHit(tr,L.tokens(w));
+    if(!g){deaf++;console.log('WORD NOT HEARD',c.c,c.t,'|',w);}
+    else if(g.kind==='target'){deaf++;console.log('WORD HOLDS TARGET',c.c,c.t,'|',w);} });
+});
+console.log('cards that cannot be recognised',deaf);
+if(deaf) process.exitCode=1;
 // duplicates
 const seen={}; L.CARDS.forEach(c=>{ if(seen[c.t]) console.log('DUP',c.t); seen[c.t]=1; if(c.w.length!==5) console.log('LEN',c.t,c.w.length); });
 const card=t=>L.CARDS.find(c=>c.t===t);
@@ -46,6 +60,34 @@ const cases=[
  ['Strand','im Urlaub am Strand','forbidden:Urlaub'],
  ['Strand','Strand wie im Urlaub','target:Strand'],
  ['Kühlschrank','Gefrier Fach','forbidden:Gefrierfach'],
+ // short words only with an ending, not as the start of another word
+ ['Zug','es gibt viele Züge','target:Zug'],
+ ['Zug','du musst nur zugucken',null],
+ ['Wal','der lebt nicht im Wald',null],
+ ['Fan','die Fans jubeln','target:Fan'],
+ ['Fan','man will den Ball fangen',null],
+ // everyday words that only hold the stem
+ ['Mathe','das ist ganz einfach',null],
+ ['Mathe','ein Fach in der Schule','forbidden:Fach'],
+ ['Tante','das ist nicht schwer',null],
+ ['Tante','die hat eine Nichte','forbidden:Nichte'],
+ ['Richter','ja richtig genau',null],
+ ['Richter','der sitzt im Gericht','forbidden:Gericht'],
+ ['Sahara','wie heißt das noch',null],
+ ['Sahara','da ist es sehr heiß','forbidden:heiß'],
+ ['Schal','die wollen den nicht tragen',null],
+ ['Schal','der ist aus Wolle','forbidden:Wolle'],
+ ['Schnee','das geht ganz schnell',null],
+ ['Milch','ich weiß nicht wie ich das sagen soll',null],
+ ['Milch','die ist weiß und flüssig','forbidden:weiß'],
+ ['Mikrofon','das stimmt bestimmt',null],
+ // small words of a long title do not count alone
+ ['Mensch ärgere dich nicht','das mag ich nicht',null],
+ ['Mensch ärgere dich nicht','Mensch ärgere dich nicht','target:Mensch ärgere dich nicht'],
+ ['Mario Kart','nächste Karte bitte',null],
+ ['Mario Kart','Mario Kart','target:Mario Kart'],
+ ['Las Vegas','lass mal überlegen',null],
+ ['Der weiße Hai','der weiße Hai','target:Der weiße Hai'],
 ];
 let bad=0;
 for(const [t,s,exp,n] of cases){ const got=hit(t,s,n||5); if(got!==exp){bad++; console.log('FAIL',t,'|',s,'| got',got,'exp',exp);} }

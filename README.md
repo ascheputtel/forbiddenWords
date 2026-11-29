@@ -2,18 +2,27 @@
 
 Partyspiel für ein Handy, das reihum geht: Eine Person erklärt ihrem Team einen Begriff und darf dabei die verbotenen Wörter auf der Karte nicht sagen. Das Mikrofon hört mit und meldet Verstöße.
 
-196 Karten in vier Themen, zugeschnitten auf 14- bis 16-Jährige. 2 bis 4 Teams, Timer, Punktestand, Rundenübersicht.
+1.397 Karten in acht Themen, jede mit Angabe, welche Altersgruppen den Begriff kennen. 2 bis 4 Teams, Timer, Punktestand, Rundenübersicht.
 
 ## Aufbau
 
 | Pfad | Inhalt |
 | --- | --- |
-| `src/game.html` | Quelle des Spiels: Karten, Worterkennung, Oberfläche. Nur diese Datei bearbeiten. |
+| `src/game.html` | Quelle des Spiels: Worterkennung, Oberfläche. Der Kartenblock darin ist erzeugt. |
+| `cards/` | Die Karten, eine Datei pro Thema. Hier werden Karten ergänzt und geändert. |
 | `web/index.html` | Erzeugt. Eigenständige Seite für einen beliebigen HTTPS-Server. |
 | `ios/` | Xcode-Projekt der iOS-App. `ios/VerboteneWoerter/Web/game.html` ist erzeugt. |
-| `tools/` | Build-Skript, Tests, Erzeugung von Tönen und Icon. |
+| `tools/` | Kartenprüfung, Build-Skript, Tests, Erzeugung von Tönen und Icon. |
 
 Die Überschriften-Schrift Barlow Condensed liegt für die App in `ios/VerboteneWoerter/Web/fonts/` (SIL Open Font License, siehe `OFL.txt` dort). Die Web-Seite lädt sie von Google Fonts.
+
+## Karten, Altersgruppen und Themen
+
+Vor dem Spiel wird gewählt, wer mitspielt: Kinder (8 bis 11), Jugendliche (12 bis 15), junge Erwachsene (16 bis 25), Erwachsene (ab 26). Es kommen nur Karten, deren Begriff **alle** gewählten Gruppen kennen. Spielen Kinder mit, fallen zum Beispiel "Algorithmus" und "Mietvertrag" weg; "Telefonzelle" kommt nur, wenn ausschließlich Erwachsene spielen. Voreingestellt sind Jugendliche, junge Erwachsene und Erwachsene. Die Themen zeigen, wie viele Karten für die Auswahl übrig bleiben.
+
+Themen: Alltag & Wissen, Internet & Gaming, Film, Serien & Musik, Schule, Sport & Freizeit, Natur & Tiere, Essen & Trinken, Orte & Reisen, Berufe & Menschen.
+
+Karten wiederholen sich so spät wie möglich. Das Gerät merkt sich die Reihenfolge der gespielten Karten, auch über mehrere Abende: Zuerst kommen Karten, die noch nie dran waren, danach die, die am längsten nicht gespielt wurden. Das Gedächtnis liegt auf dem Spielgerät. Ein anderes Handy oder eine neu installierte App fängt von vorn an.
 
 ## Spielernamen
 
@@ -72,11 +81,24 @@ Der Vergleich ist eine Schätzung. Er setzt voraus, dass die erklärende Person 
 Alle Befehle im Mac-Terminal im Repo-Ordner:
 
 ```sh
+python3 tools/cards.py        # Karten aus cards/ prüfen und in src/game.html schreiben
 python3 tools/build.py        # web/index.html und die App-Kopie neu erzeugen
-node tools/test_logic.js      # Worterkennung gegen Beispielsätze prüfen
+node tools/test_logic.js      # Worterkennung gegen Beispielsätze und alle Karten prüfen
 python3 tools/test_bridge.py  # Zusammenspiel Spiel/App simulieren (braucht Playwright)
 python3 tools/test_table.py   # Spielgerät und Tischgerät gegeneinander simulieren (braucht Playwright)
 python3 tools/make_assets.py  # Töne und App-Icon neu erzeugen (braucht Pillow)
 ```
 
-Karten stehen in `src/game.html` im Block `RAW`, eine Zeile pro Karte: `Begriff|Wort1,Wort2,Wort3,Wort4,Wort5`. Die wichtigsten verbotenen Wörter zuerst, weil bei der Einstellung "3 Wörter" nur die ersten drei gelten.
+### Karten ergänzen
+
+Karten stehen in `cards/`, eine Datei pro Thema (`a` Alltag, `i` Internet, `f` Film und Musik, `s` Schule und Sport, `n` Natur, `e` Essen, `o` Orte, `b` Berufe und Menschen), eine Zeile pro Karte:
+
+```
+Begriff|Wort1,Wort2,Wort3,Wort4,Wort5|Altersgruppen
+```
+
+Die wichtigsten verbotenen Wörter zuerst, weil bei der Einstellung "3 Wörter" nur die ersten drei gelten. Die Altersgruppen sind Buchstaben: `k` Kinder, `j` Jugendliche, `y` junge Erwachsene, `e` Erwachsene. Ohne Angabe passt die Karte für alle. `jye` heißt: ab Jugendlichen, `e`: nur Erwachsene, `kjy`: kennen eher die Jüngeren.
+
+Danach `python3 tools/cards.py`, `python3 tools/build.py` und `node tools/test_logic.js`. `cards.py` lehnt doppelte Begriffe, Karten ohne fünf Wörter und Allerweltswörter wie "nicht" oder "oben" als verbotenes Wort ab. `test_logic.js` prüft für jede Karte, ob die Worterkennung den Begriff und jedes verbotene Wort überhaupt hören kann.
+
+Die Altersangaben sind eine Einschätzung, keine erhobenen Daten. Wenn eine Runde einen Begriff nicht kennt, die Angabe in der Kartendatei anpassen.

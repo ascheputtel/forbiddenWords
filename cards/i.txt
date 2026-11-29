@@ -1,0 +1,137 @@
+# Internet & Gaming
+# Eine Karte pro Zeile: Begriff|fünf verbotene Wörter, durch Komma getrennt|Altersgruppen
+# Altersgruppen: k = Kinder (8-11), j = Jugendliche (12-15), y = junge Erwachsene (16-25), e = Erwachsene (ab 26).
+# Ohne Angabe passt die Karte für alle. Danach: python3 tools/cards.py && python3 tools/build.py
+Influencer|Follower,Instagram,Werbung,berühmt,posten|jye
+Selfie|Foto,selbst,Handy,Kamera,Gesicht
+WLAN|Internet,Router,Passwort,kabellos,Verbindung
+Emoji|Smiley,Gesicht,Nachricht,gelb,Symbol
+Streamer|Twitch,live,zocken,Zuschauer,Chat|jye
+Hashtag|Raute,Zeichen,Thema,Post,Doppelkreuz|jye
+Akku|leer,laden,Batterie,Prozent,Handy
+Podcast|hören,Folge,reden,Spotify,Audio|jye
+Meme|lustig,Bild,Internet,teilen,Witz|jye
+Passwort|geheim,Login,Sicherheit,eingeben,vergessen
+Controller|Konsole,Knopf,spielen,PlayStation,Joystick
+Speedrun|schnell,Zeit,durchspielen,Rekord,Spiel|jy
+Lootbox|kaufen,Zufall,Kiste,Skin,Glücksspiel|jy
+Minecraft|Block,bauen,Creeper,Würfel,Pixel
+Fortnite|Battle Royale,bauen,Tanz,Skin,Insel
+Screenshot|Bildschirm,Foto,festhalten,Tasten,speichern
+Algorithmus|vorschlagen,Feed,Computer,berechnen,Regeln|jye
+Fake News|falsch,Nachrichten,Lüge,verbreiten,Internet|jye
+Sprachnachricht|WhatsApp,reden,aufnehmen,Mikrofon,hören
+Gruppenchat|WhatsApp,Klasse,Nachrichten,Mitglieder,schreiben
+Autokorrektur|Tippfehler,Tastatur,schreiben,Wort,ändern|jye
+Ladekabel|Akku,Strom,Stecker,Handy,USB
+Livestream|Echtzeit,übertragen,Zuschauer,Video,Twitch|jye
+Abonnent|Kanal,YouTube,folgen,Glocke,Zahl|jye
+Lag|ruckeln,Verbindung,Ping,langsam,hängen|jy
+Avatar|Figur,Profil,Spielfigur,erstellen,Aussehen
+Bildschirmzeit|Stunden,Handy,Limit,Eltern,Nutzung
+Tutorial|erklären,Anleitung,Video,lernen,Schritt|jye
+Künstliche Intelligenz|Computer,ChatGPT,lernen,Roboter,schlau|jye
+Filter|Gesicht,Foto,verändern,Snapchat,Hundeohren|jye
+Flugmodus|Handy,ausschalten,Flugzeug,Empfang,Netz
+Virtual Reality|Brille,Welt,aufsetzen,3D,digital|jye
+Endgegner|Boss,Level,besiegen,letzter,schwer
+Cheater|schummeln,betrügen,Hack,unfair,Spiel|kjy
+Highscore|Punkte,Rekord,Bestenliste,Spiel,Tabelle
+Nintendo Switch|Konsole,Mario,Japan,tragbar,Zelda
+QR-Code|scannen,Quadrat,schwarz,Kamera,Muster
+Suchmaschine|Google,finden,Internet,eingeben,Ergebnis|jye
+Spam|Werbung,nervig,Mail,unerwünscht,Müll|jye
+Hacker|Computer,eindringen,Passwort,stehlen,Code
+Story|Instagram,Stunden,posten,verschwinden,anschauen|jye
+Like|Herz,Daumen,gefällt,Post,drücken
+Clickbait|Titel,Thumbnail,übertrieben,klicken,locken|jy
+Tablet|iPad,Bildschirm,groß,tippen,Touchscreen
+Smartwatch|Uhr,Handgelenk,Schritte,Apple,Armband
+Update|neu,Version,installieren,aktualisieren,Software
+Cloud|speichern,Daten,online,Wolke,Server|jye
+E-Sport|Turnier,Profi,zocken,Wettkampf,Preisgeld|jye
+YouTube|Videos,Kanal,gucken,Plattform,abonnieren
+TikTok|Videos,kurz,Tänze,App,scrollen|jy
+WhatsApp|Nachrichten,grün,Chat,schreiben,Haken
+Instagram|Fotos,Stories,Follower,App,posten|jy
+Snapchat|Geist,Flammen,Fotos,verschwinden,gelb|jy
+Google|suchen,Internet,finden,Maps,bunt
+Wikipedia|Lexikon,Internet,Artikel,nachschlagen,Wissen
+Amazon|bestellen,Pakete,online,Prime,liefern
+Spotify|Musik,streamen,grün,Playlists,hören
+PlayStation|Konsole,Sony,zocken,Controller,Spiele
+Xbox|Konsole,Microsoft,zocken,grün,Controller
+Mario Kart|Rennen,Nintendo,Bananen,Panzer,Regenbogen
+Super Mario|Klempner,Nintendo,Mütze,Pilze,springen
+Roblox|Spiele,Klötzchen,Robux,Figuren,online|kjy
+Among Us|Verräter,Raumschiff,Aufgaben,abstimmen,verdächtig|kjy
+Tetris|Blöcke,fallen,Reihen,drehen,Klassiker
+Pac-Man|gelb,Geister,fressen,Labyrinth,Punkte
+FIFA|Fußball,Konsole,zocken,Mannschaften,Ultimate
+Die Sims|Leben,Haus,bauen,Figuren,simulieren|jye
+Twitch|Streams,lila,zuschauen,Gaming,live|jy
+Discord|Server,Sprachchat,Gaming,Kanäle,reden|jy
+Tastatur|Tasten,tippen,Computer,Buchstaben,schreiben
+Computermaus|klicken,Zeiger,Hand,Rad,Kabel
+Laptop|Computer,klappen,tragbar,Bildschirm,Akku
+Drucker|Papier,Tinte,Patronen,Scanner,Stau
+USB-Stick|speichern,klein,Daten,stecken,Anschluss
+Bildschirm|Monitor,gucken,Pixel,Anzeige,Zoll
+Lautsprecher|Musik,Ton,Boxen,laut,Bass
+Webcam|Kamera,Video,Laptop,Konferenz,filmen
+Router|WLAN,Internet,Kasten,blinken,Antennen
+Powerbank|Akku,laden,unterwegs,Strom,Handy
+Handyhülle|Schutz,Smartphone,Case,runterfallen,Rückseite
+Displayschaden|Riss,kaputt,gesprungen,Glas,runtergefallen
+Klingelton|Handy,Anruf,Melodie,laut,vibrieren
+Homeoffice|arbeiten,Zuhause,Laptop,Büro,Videokonferenz|jye
+Videokonferenz|Zoom,Kamera,Meeting,stumm,Bildschirm|jye
+E-Mail|schreiben,Postfach,elektronisch,senden,Anhang
+Newsletter|abonnieren,Postfach,Werbung,regelmäßig,abmelden|ye
+Onlineshop|bestellen,Warenkorb,Internet,kaufen,liefern
+Warenkorb|bestellen,online,kaufen,Symbol,Kasse|jye
+Lieferdienst|Essen,bestellen,bringen,Fahrer,App
+Paketbote|liefern,klingeln,Karton,Zettel,Nachbar
+Bewertung|Sterne,Meinung,Kunden,schreiben,Rezension|jye
+Shitstorm|Empörung,Kommentare,Netz,Welle,Kritik|jye
+Troll|provozieren,Kommentare,nerven,Internet,anonym|jye
+Cybermobbing|Internet,beleidigen,fertigmachen,online,Opfer|jye
+Datenschutz|privat,Informationen,Cookies,Gesetz,Einwilligung|jye
+Cookies|Webseite,akzeptieren,Banner,Kekse,ablehnen|jye
+Virus|Computer,Schadprogramm,krank,Schutz,infiziert
+Download|herunterladen,Datei,Internet,speichern,Balken
+App|Handy,Programm,installieren,Store,Symbol
+Browser|Internet,Chrome,surfen,Tabs,Firefox|jye
+Link|klicken,Adresse,Webseite,blau,schicken
+Benachrichtigung|Handy,Ton,Push,Meldung,aufleuchten
+Dark Mode|dunkel,schwarz,Bildschirm,Einstellung,Augen|jye
+Gesichtserkennung|entsperren,Kamera,Handy,scannen,Face
+Sprachassistent|Alexa,Siri,fragen,Stimme,Lautsprecher
+Chatbot|Maschine,schreiben,antwortet,künstlich,Programm|jye
+Deepfake|gefälscht,Video,Gesicht,Betrug,täuschen|jye
+Bluetooth|verbinden,kabellos,Kopfhörer,Funk,koppeln
+Hotspot|Internet,teilen,Handy,Verbindung,mobil|jye
+Datenvolumen|aufgebraucht,Internet,Monat,Gigabyte,mobil|jye
+Funkloch|Empfang,Netz,Balken,Land,telefonieren
+Speicherplatz|voll,Handy,Fotos,löschen,Gigabyte
+Papierkorb|löschen,Computer,Symbol,Dateien,leeren
+Lesezeichen|Buch,Seite,merken,Browser,Stelle
+Kommentar|schreiben,Video,Meinung,darunter,posten
+Follower|folgen,Instagram,Anzahl,Fans,Konto|jye
+Profilbild|Foto,Konto,rund,Gesicht,Account
+Videospiel|zocken,Konsole,Level,Controller,Bildschirm
+Level|Stufe,Spiel,schaffen,nächstes,schwer
+Game Over|verloren,Ende,Spiel,Leben,vorbei
+Multiplayer|zusammen,online,mehrere,Spieler,zocken|jye
+Skin|Aussehen,Figur,kaufen,Fortnite,Kostüm|kjy
+Noob|Anfänger,schlecht,Gaming,Beleidigung,Neuling|kjy
+Respawn|wiederbeleben,Spiel,gestorben,neu,zurück|jy
+Easter Egg|versteckt,Spiel,Film,Überraschung,finden|jy
+Let's Play|zocken,Video,kommentieren,YouTube,aufnehmen|jy
+Gaming-Stuhl|sitzen,zocken,Lehne,Schreibtisch,bequem|jy
+Emote|Tanz,Fortnite,Bewegung,Figur,Chat|jy
+Modem|Internet,Telefonleitung,piepen,einwählen,früher|e
+Internetcafé|surfen,Computer,bezahlen,Stunde,früher|e
+SMS|Nachricht,Handy,Zeichen,schreiben,kurz|ye
+MP3-Player|Musik,Kopfhörer,tragbar,Lieder,iPod|ye
+Klapphandy|aufklappen,früher,Tasten,Mobiltelefon,alt|ye

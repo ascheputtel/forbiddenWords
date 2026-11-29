@@ -273,8 +273,15 @@ button.pchip{cursor:pointer}
     </div>
 
     <div class="group">
+      <h2>Wer spielt mit?</h2>
+      <div class="cats" id="ages"></div>
+      <p class="hint">Es kommen nur Begriffe, die alle gewählten Altersgruppen kennen.</p>
+    </div>
+
+    <div class="group">
       <h2>Themen</h2>
       <div class="cats" id="cats"></div>
+      <p class="hint" id="pool-count" aria-live="polite"></p>
     </div>
 
     <div class="group">
@@ -412,7 +419,12 @@ button.pchip{cursor:pointer}
 /* Cards and word matching. No DOM in this block. */
 var GameLogic = (function(){
   'use strict';
-  var CATS = {a:'Alltag & Wissen', i:'Internet & Gaming', f:'Film, Serien & Musik', s:'Schule, Sport & Freizeit'};
+  var CATS = {a:'Alltag & Wissen', i:'Internet & Gaming', f:'Film, Serien & Musik', s:'Schule, Sport & Freizeit',
+              n:'Natur & Tiere', e:'Essen & Trinken', o:'Orte & Reisen', b:'Berufe & Menschen'};
+  /* who knows a term: a card carries the letters of the age groups it suits */
+  var AGES = {k:{name:'Kinder', range:'8 bis 11'}, j:{name:'Jugendliche', range:'12 bis 15'},
+              y:{name:'Junge Erwachsene', range:'16 bis 25'}, e:{name:'Erwachsene', range:'ab 26'}};
+  /* cards:begin, written by tools/cards.py from cards/*.txt */
   var RAW = {
 a:`Strand|Sand,Meer,Urlaub,Sonne,Muschel
 Kühlschrank|kalt,Küche,Milch,Gefrierfach,Lebensmittel
@@ -458,111 +470,431 @@ Tankstelle|Benzin,Auto,Sprit,Diesel,Zapfsäule
 Hängematte|liegen,Baum,schaukeln,Garten,entspannen
 Lagerfeuer|Holz,brennen,Marshmallow,Camping,Flammen
 Sushi|Japan,Reis,Fisch,roh,Stäbchen
-Pfand|Flasche,zurückgeben,Automat,Cent,Dose
+Pfand|Flasche,zurückgeben,Automat,Cent,Dose|jye
 Steckdose|Strom,Stecker,Wand,laden,Kabel
 Bubble Tea|Perlen,Getränk,Strohhalm,Tapioka,süß
-Tierheim|Hund,Katze,adoptieren,herrenlos,abgeben`,
-i:`Influencer|Follower,Instagram,Werbung,berühmt,posten
+Tierheim|Hund,Katze,adoptieren,herrenlos,abgeben
+Staubsauger|saugen,Teppich,Dreck,Schlauch,laut
+Spülmaschine|Geschirr,Tabs,Küche,sauber,einräumen
+Backofen|Küche,heiß,Kuchen,Blech,Grad
+Toaster|Brot,Scheiben,knusprig,springen,Frühstück
+Wasserkocher|heiß,Tee,sprudeln,Küche,Strom
+Föhn|Haare,trocknen,warm,pusten,Bad
+Bügeleisen|Wäsche,glatt,heiß,Falten,Dampf
+Fernbedienung|Fernseher,Knöpfe,umschalten,Sofa,Batterien
+Glühbirne|Licht,Lampe,schrauben,hell,Fassung
+Taschenlampe|Licht,dunkel,Batterie,leuchten,Hand
+Kerze|Wachs,Flamme,Docht,brennen,Licht
+Streichholz|Feuer,anzünden,Schachtel,Holz,reiben
+Feuerzeug|Flamme,anzünden,Gas,Zigarette,klicken
+Spiegel|sehen,Glas,Bad,Gesicht,reflektieren
+Kleiderschrank|Klamotten,Türen,Bügel,Zimmer,aufhängen
+Bettdecke|schlafen,warm,kuscheln,Federn,Bezug
+Kopfkissen|Bett,schlafen,weich,Federn,liegen
+Sofa|sitzen,Wohnzimmer,Couch,gemütlich,Polster
+Teppich|Boden,weich,Wohnzimmer,fliegen,saugen
+Vorhang|Fenster,Stoff,zuziehen,dunkel,Stange
+Treppe|Stufen,hoch,runter,Geländer,Stockwerk
+Dachboden|Haus,Kisten,staubig,Speicher,Luke
+Keller|dunkel,Haus,Vorräte,kalt,Treppe
+Garage|Auto,parken,Tor,Haus,Werkzeug
+Balkon|draußen,Wohnung,Geländer,Blumen,sitzen
+Klingel|Tür,läuten,drücken,Besuch,Ton
+Türklinke|öffnen,drücken,Griff,Hand,Eingang
+Badewanne|Wasser,liegen,Schaum,baden,Stöpsel
+Dusche|Wasser,waschen,Bad,Strahl,Shampoo
+Handtuch|trocknen,Bad,Stoff,nass,Frottee
+Seife|waschen,Hände,Schaum,sauber,glitschig
+Zahnpasta|Tube,putzen,Minze,Bürste,weiß
+Klopapier|Rolle,Toilette,weich,abwischen,Lagen
+Mülleimer|Abfall,wegwerfen,Tonne,Deckel,Beutel
+Besen|kehren,Boden,Stiel,Hexe,fegen
+Hammer|Nagel,schlagen,Werkzeug,Stiel,klopfen
+Schraubenzieher|drehen,Werkzeug,Schrauben,Kreuz,Griff
+Säge|Holz,schneiden,Zähne,Werkzeug,Blatt
+Bohrmaschine|Loch,Wand,laut,Dübel,Werkzeug
+Leiter|Sprossen,hoch,klettern,steigen,Unglück
+Schere|schneiden,Papier,scharf,Klingen,basteln
+Klebeband|Rolle,kleben,Tesa,durchsichtig,Paket
+Büroklammer|Papier,Draht,zusammen,heften,biegen
+Kalender|Monate,Tage,Termine,Jahr,Wand
+Armbanduhr|Zeit,Handgelenk,Zeiger,tragen,ticken
+Briefmarke|Post,kleben,Umschlag,Porto,sammeln
+Geldbeutel|Münzen,Scheine,Tasche,Portemonnaie,bezahlen
+Kreditkarte|bezahlen,Plastik,Bank,Chip,Geld|jye
+Geldautomat|Bank,abheben,Karte,Scheine,Geheimzahl
+Sparschwein|Münzen,Schlitz,Geld,rosa,schlachten
+Kassenzettel|Bon,Supermarkt,Preis,Papier,einkaufen
+Einkaufswagen|Supermarkt,schieben,Chip,Rollen,Gitter
+Jeans|Hose,blau,Stoff,Denim,Taschen
+Kapuzenpullover|Hoodie,warm,Kopf,Kordel,Tasche
+Turnschuhe|Sneaker,Füße,Sport,Schnürsenkel,laufen
+Gummistiefel|Regen,Pfützen,Füße,wasserdicht,Matsch
+Handschuhe|Hände,Winter,warm,Finger,kalt
+Schal|Hals,Winter,warm,wickeln,Wolle
+Mütze|Kopf,Winter,warm,Wolle,Ohren
+Regenjacke|nass,Kapuze,wasserdicht,anziehen,Wetter
+Badehose|schwimmen,Jungs,Sommer,Freibad,nass
+Schlafanzug|Bett,Nacht,anziehen,Pyjama,gemütlich
+Krawatte|Hals,Anzug,binden,Hemd,schick
+Reißverschluss|Jacke,zumachen,Zähne,ziehen,klemmen
+Knopf|Hemd,rund,Loch,annähen,zumachen
+Brille|Augen,sehen,Gläser,Nase,Gestell
+Zahnspange|Zähne,Draht,gerade,Kieferorthopäde,fest
+Pflaster|Wunde,kleben,Blut,Schnitt,Schutz
+Fieberthermometer|Temperatur,krank,messen,Grad,piepen
+Hustensaft|krank,Löffel,Erkältung,süß,Medizin
+Schluckauf|hicksen,Luft,erschrecken,Zwerchfell,Wasser
+Gänsehaut|kalt,Härchen,Arme,gruselig,Schauer
+Muskelkater|Sport,Schmerzen,Tag,danach,Beine
+Sommersprossen|Gesicht,Punkte,Sonne,braun,Nase
+Fingerabdruck|Polizei,Linien,einzigartig,Spuren,entsperren
+Ellenbogen|Arm,Gelenk,knicken,Musikantenknochen,stoßen
+Bauchnabel|Mitte,Geburt,Loch,Schnur,Körper
+Wimpern|Augen,Haare,Tusche,klimpern,Lid
+Skelett|Knochen,Körper,Gerippe,Halloween,Schädel
+Notausgang|grün,Schild,Fluchtweg,Brand,Tür
+Feuerlöscher|rot,Brand,Schaum,sprühen,Wand
+Rauchmelder|piepen,Decke,Feuer,Alarm,Batterie
+Verbandskasten|Auto,Pflaster,Notfall,Hilfe,Binden
+Krankenwagen|Blaulicht,Sirene,Notfall,Sanitäter,Klinik
+Blaulicht|Polizei,Sirene,Einsatz,Dach,blinken
+Stromausfall|dunkel,Kerzen,Licht,Sicherung,Steckdose
+Wettervorhersage|morgen,Regen,Sonne,Fernsehen,Grad
+Jahreszeiten|Frühling,Sommer,Herbst,Winter,vier
+Sonnenaufgang|morgens,früh,Osten,Himmel,hell
+Mitternacht|zwölf,Uhr,Geisterstunde,dunkel,Silvester
+Schaltjahr|Februar,Tag,vier,Kalender,neunundzwanzig|jye
+Zeitumstellung|Uhr,Stunde,Sommer,Winter,vorstellen|jye
+Recycling|Müll,trennen,Umwelt,wiederverwerten,Plastik|jye
+Mülltrennung|gelb,Tonne,Papier,Bio,Sack
+Klimawandel|Erde,wärmer,Gletscher,Treibhaus,Umwelt|jye
+Solaranlage|Sonne,Strom,Dach,Energie,Platten|jye
+Windrad|Strom,drehen,Flügel,Energie,hoch
+Bundestag|Berlin,Abgeordnete,Politik,Kuppel,Parlament|jye
+Wahl|Stimme,Kreuz,Partei,Zettel,Urne|jye
+Grundgesetz|Verfassung,Deutschland,Rechte,Artikel,Würde|ye
+Steuern|Staat,Geld,zahlen,Finanzamt,Abgaben|ye
+Mietvertrag|Wohnung,unterschreiben,Vermieter,Kaution,Papier|ye
+Zinsen|Bank,Geld,Prozent,sparen,Kredit|ye
+Versicherung|Schaden,Beitrag,Haftpflicht,absichern,Vertrag|ye
+Rente|alt,Geld,Arbeit,Ruhestand,einzahlen|ye
+Telefonzelle|gelb,Münzen,Hörer,Straße,früher|e
+Videokassette|VHS,Band,zurückspulen,Rekorder,Film|e
+Kassettenrekorder|Band,Musik,aufnehmen,Bleistift,Tape|e
+Wählscheibe|Telefon,drehen,Finger,Löcher,früher|e
+Diskette|speichern,Computer,Laufwerk,quadratisch,Megabyte|e
+Faxgerät|Papier,Telefon,schicken,Büro,piepen|e
+Walkman|Kassette,Kopfhörer,Musik,tragbar,Sony|e
+Telefonbuch|Nummern,dick,gelb,Namen,nachschlagen|e
+D-Mark|Geld,früher,Pfennig,Euro,Währung|e
+Schreibmaschine|tippen,Papier,Tasten,Farbband,klappern|ye
+Overheadprojektor|Folie,Schule,Wand,Stift,Licht|ye
+Röhrenfernseher|dick,Bildschirm,früher,schwer,Flimmern|e`,
+i:`Influencer|Follower,Instagram,Werbung,berühmt,posten|jye
 Selfie|Foto,selbst,Handy,Kamera,Gesicht
 WLAN|Internet,Router,Passwort,kabellos,Verbindung
 Emoji|Smiley,Gesicht,Nachricht,gelb,Symbol
-Streamer|Twitch,live,zocken,Zuschauer,Chat
-Hashtag|Raute,Zeichen,Thema,Post,Doppelkreuz
+Streamer|Twitch,live,zocken,Zuschauer,Chat|jye
+Hashtag|Raute,Zeichen,Thema,Post,Doppelkreuz|jye
 Akku|leer,laden,Batterie,Prozent,Handy
-Podcast|hören,Folge,reden,Spotify,Audio
-Meme|lustig,Bild,Internet,teilen,Witz
+Podcast|hören,Folge,reden,Spotify,Audio|jye
+Meme|lustig,Bild,Internet,teilen,Witz|jye
 Passwort|geheim,Login,Sicherheit,eingeben,vergessen
 Controller|Konsole,Knopf,spielen,PlayStation,Joystick
-Speedrun|schnell,Zeit,durchspielen,Rekord,Spiel
-Lootbox|kaufen,Zufall,Kiste,Skin,Glücksspiel
+Speedrun|schnell,Zeit,durchspielen,Rekord,Spiel|jy
+Lootbox|kaufen,Zufall,Kiste,Skin,Glücksspiel|jy
 Minecraft|Block,bauen,Creeper,Würfel,Pixel
 Fortnite|Battle Royale,bauen,Tanz,Skin,Insel
 Screenshot|Bildschirm,Foto,festhalten,Tasten,speichern
-Algorithmus|vorschlagen,Feed,Computer,berechnen,Regeln
-Fake News|falsch,Nachrichten,Lüge,verbreiten,Internet
+Algorithmus|vorschlagen,Feed,Computer,berechnen,Regeln|jye
+Fake News|falsch,Nachrichten,Lüge,verbreiten,Internet|jye
 Sprachnachricht|WhatsApp,reden,aufnehmen,Mikrofon,hören
 Gruppenchat|WhatsApp,Klasse,Nachrichten,Mitglieder,schreiben
-Autokorrektur|Tippfehler,Tastatur,schreiben,Wort,ändern
+Autokorrektur|Tippfehler,Tastatur,schreiben,Wort,ändern|jye
 Ladekabel|Akku,Strom,Stecker,Handy,USB
-Livestream|Echtzeit,übertragen,Zuschauer,Video,Twitch
-Abonnent|Kanal,YouTube,folgen,Glocke,Zahl
-Lag|ruckeln,Verbindung,Ping,langsam,hängen
+Livestream|Echtzeit,übertragen,Zuschauer,Video,Twitch|jye
+Abonnent|Kanal,YouTube,folgen,Glocke,Zahl|jye
+Lag|ruckeln,Verbindung,Ping,langsam,hängen|jy
 Avatar|Figur,Profil,Spielfigur,erstellen,Aussehen
 Bildschirmzeit|Stunden,Handy,Limit,Eltern,Nutzung
-Tutorial|erklären,Anleitung,Video,lernen,Schritt
-Künstliche Intelligenz|Computer,ChatGPT,lernen,Roboter,schlau
-Filter|Gesicht,Foto,verändern,Snapchat,Hundeohren
+Tutorial|erklären,Anleitung,Video,lernen,Schritt|jye
+Künstliche Intelligenz|Computer,ChatGPT,lernen,Roboter,schlau|jye
+Filter|Gesicht,Foto,verändern,Snapchat,Hundeohren|jye
 Flugmodus|Handy,ausschalten,Flugzeug,Empfang,Netz
-Virtual Reality|Brille,Welt,aufsetzen,3D,digital
+Virtual Reality|Brille,Welt,aufsetzen,3D,digital|jye
 Endgegner|Boss,Level,besiegen,letzter,schwer
-Cheater|schummeln,betrügen,Hack,unfair,Spiel
+Cheater|schummeln,betrügen,Hack,unfair,Spiel|kjy
 Highscore|Punkte,Rekord,Bestenliste,Spiel,Tabelle
 Nintendo Switch|Konsole,Mario,Japan,tragbar,Zelda
 QR-Code|scannen,Quadrat,schwarz,Kamera,Muster
-Suchmaschine|Google,finden,Internet,eingeben,Ergebnis
-Spam|Werbung,nervig,Mail,unerwünscht,Müll
+Suchmaschine|Google,finden,Internet,eingeben,Ergebnis|jye
+Spam|Werbung,nervig,Mail,unerwünscht,Müll|jye
 Hacker|Computer,eindringen,Passwort,stehlen,Code
-Story|Instagram,Stunden,posten,verschwinden,anschauen
+Story|Instagram,Stunden,posten,verschwinden,anschauen|jye
 Like|Herz,Daumen,gefällt,Post,drücken
-Clickbait|Titel,Thumbnail,übertrieben,klicken,locken
+Clickbait|Titel,Thumbnail,übertrieben,klicken,locken|jy
 Tablet|iPad,Bildschirm,groß,tippen,Touchscreen
 Smartwatch|Uhr,Handgelenk,Schritte,Apple,Armband
 Update|neu,Version,installieren,aktualisieren,Software
-Cloud|speichern,Daten,online,Wolke,Server
-E-Sport|Turnier,Profi,zocken,Wettkampf,Preisgeld`,
+Cloud|speichern,Daten,online,Wolke,Server|jye
+E-Sport|Turnier,Profi,zocken,Wettkampf,Preisgeld|jye
+YouTube|Videos,Kanal,gucken,Plattform,abonnieren
+TikTok|Videos,kurz,Tänze,App,scrollen|jy
+WhatsApp|Nachrichten,grün,Chat,schreiben,Haken
+Instagram|Fotos,Stories,Follower,App,posten|jy
+Snapchat|Geist,Flammen,Fotos,verschwinden,gelb|jy
+Google|suchen,Internet,finden,Maps,bunt
+Wikipedia|Lexikon,Internet,Artikel,nachschlagen,Wissen
+Amazon|bestellen,Pakete,online,Prime,liefern
+Spotify|Musik,streamen,grün,Playlists,hören
+PlayStation|Konsole,Sony,zocken,Controller,Spiele
+Xbox|Konsole,Microsoft,zocken,grün,Controller
+Mario Kart|Rennen,Nintendo,Bananen,Panzer,Regenbogen
+Super Mario|Klempner,Nintendo,Mütze,Pilze,springen
+Roblox|Spiele,Klötzchen,Robux,Figuren,online|kjy
+Among Us|Verräter,Raumschiff,Aufgaben,abstimmen,verdächtig|kjy
+Tetris|Blöcke,fallen,Reihen,drehen,Klassiker
+Pac-Man|gelb,Geister,fressen,Labyrinth,Punkte
+FIFA|Fußball,Konsole,zocken,Mannschaften,Ultimate
+Die Sims|Leben,Haus,bauen,Figuren,simulieren|jye
+Twitch|Streams,lila,zuschauen,Gaming,live|jy
+Discord|Server,Sprachchat,Gaming,Kanäle,reden|jy
+Tastatur|Tasten,tippen,Computer,Buchstaben,schreiben
+Computermaus|klicken,Zeiger,Hand,Rad,Kabel
+Laptop|Computer,klappen,tragbar,Bildschirm,Akku
+Drucker|Papier,Tinte,Patronen,Scanner,Stau
+USB-Stick|speichern,klein,Daten,stecken,Anschluss
+Bildschirm|Monitor,gucken,Pixel,Anzeige,Zoll
+Lautsprecher|Musik,Ton,Boxen,laut,Bass
+Webcam|Kamera,Video,Laptop,Konferenz,filmen
+Router|WLAN,Internet,Kasten,blinken,Antennen
+Powerbank|Akku,laden,unterwegs,Strom,Handy
+Handyhülle|Schutz,Smartphone,Case,runterfallen,Rückseite
+Displayschaden|Riss,kaputt,gesprungen,Glas,runtergefallen
+Klingelton|Handy,Anruf,Melodie,laut,vibrieren
+Homeoffice|arbeiten,Zuhause,Laptop,Büro,Videokonferenz|jye
+Videokonferenz|Zoom,Kamera,Meeting,stumm,Bildschirm|jye
+E-Mail|schreiben,Postfach,elektronisch,senden,Anhang
+Newsletter|abonnieren,Postfach,Werbung,regelmäßig,abmelden|ye
+Onlineshop|bestellen,Warenkorb,Internet,kaufen,liefern
+Warenkorb|bestellen,online,kaufen,Symbol,Kasse|jye
+Lieferdienst|Essen,bestellen,bringen,Fahrer,App
+Paketbote|liefern,klingeln,Karton,Zettel,Nachbar
+Bewertung|Sterne,Meinung,Kunden,schreiben,Rezension|jye
+Shitstorm|Empörung,Kommentare,Netz,Welle,Kritik|jye
+Troll|provozieren,Kommentare,nerven,Internet,anonym|jye
+Cybermobbing|Internet,beleidigen,fertigmachen,online,Opfer|jye
+Datenschutz|privat,Informationen,Cookies,Gesetz,Einwilligung|jye
+Cookies|Webseite,akzeptieren,Banner,Kekse,ablehnen|jye
+Virus|Computer,Schadprogramm,krank,Schutz,infiziert
+Download|herunterladen,Datei,Internet,speichern,Balken
+App|Handy,Programm,installieren,Store,Symbol
+Browser|Internet,Chrome,surfen,Tabs,Firefox|jye
+Link|klicken,Adresse,Webseite,blau,schicken
+Benachrichtigung|Handy,Ton,Push,Meldung,aufleuchten
+Dark Mode|dunkel,schwarz,Bildschirm,Einstellung,Augen|jye
+Gesichtserkennung|entsperren,Kamera,Handy,scannen,Face
+Sprachassistent|Alexa,Siri,fragen,Stimme,Lautsprecher
+Chatbot|Maschine,schreiben,antwortet,künstlich,Programm|jye
+Deepfake|gefälscht,Video,Gesicht,Betrug,täuschen|jye
+Bluetooth|verbinden,kabellos,Kopfhörer,Funk,koppeln
+Hotspot|Internet,teilen,Handy,Verbindung,mobil|jye
+Datenvolumen|aufgebraucht,Internet,Monat,Gigabyte,mobil|jye
+Funkloch|Empfang,Netz,Balken,Land,telefonieren
+Speicherplatz|voll,Handy,Fotos,löschen,Gigabyte
+Papierkorb|löschen,Computer,Symbol,Dateien,leeren
+Lesezeichen|Buch,Seite,merken,Browser,Stelle
+Kommentar|schreiben,Video,Meinung,darunter,posten
+Follower|folgen,Instagram,Anzahl,Fans,Konto|jye
+Profilbild|Foto,Konto,rund,Gesicht,Account
+Videospiel|zocken,Konsole,Level,Controller,Bildschirm
+Level|Stufe,Spiel,schaffen,nächstes,schwer
+Game Over|verloren,Ende,Spiel,Leben,vorbei
+Multiplayer|zusammen,online,mehrere,Spieler,zocken|jye
+Skin|Aussehen,Figur,kaufen,Fortnite,Kostüm|kjy
+Noob|Anfänger,schlecht,Gaming,Beleidigung,Neuling|kjy
+Respawn|wiederbeleben,Spiel,gestorben,neu,zurück|jy
+Easter Egg|versteckt,Spiel,Film,Überraschung,finden|jy
+Let's Play|zocken,Video,kommentieren,YouTube,aufnehmen|jy
+Gaming-Stuhl|sitzen,zocken,Lehne,Schreibtisch,bequem|jy
+Emote|Tanz,Fortnite,Bewegung,Figur,Chat|jy
+Modem|Internet,Telefonleitung,piepen,einwählen,früher|e
+Internetcafé|surfen,Computer,bezahlen,Stunde,früher|e
+SMS|Nachricht,Handy,Zeichen,schreiben,kurz|ye
+MP3-Player|Musik,Kopfhörer,tragbar,Lieder,iPod|ye
+Klapphandy|aufklappen,früher,Tasten,Mobiltelefon,alt|ye`,
 f:`Harry Potter|Zauberer,Hogwarts,Narbe,Brille,Voldemort
 Spider-Man|Spinne,Netz,Marvel,klettern,Superheld
 Kino|Film,Leinwand,Popcorn,Saal,Ticket
 Konzert|Bühne,live,Band,Musik,Ticket
 Schlagzeug|Trommel,Sticks,Rhythmus,Band,Becken
 Zombie|untot,Gehirn,Apokalypse,beißen,Horror
-Titanic|Schiff,Eisberg,untergehen,Film,Ozean
+Titanic|Schiff,Eisberg,untergehen,Film,Ozean|jye
 Star Wars|Lichtschwert,Darth Vader,Jedi,Weltraum,Galaxie
 Netflix|Streaming,Serie,Abo,schauen,Filme
 Rapper|Hip-Hop,Reim,Beat,Sprechgesang,Mikrofon
-Musical|singen,tanzen,Bühne,Theater,Show
-Trailer|Vorschau,Film,kurz,Kino,Werbung
-Staffel|Serie,Folge,Teil,nächste,Season
-Spoiler|verraten,Schluss,Handlung,Überraschung,Film
-Karaoke|singen,Text,Mikrofon,Bildschirm,Party
+Musical|singen,tanzen,Bühne,Theater,Show|jye
+Trailer|Vorschau,Film,kurz,Kino,Werbung|jye
+Staffel|Serie,Folge,Teil,nächste,Season|jye
+Spoiler|verraten,Schluss,Handlung,Überraschung,Film|jye
+Karaoke|singen,Text,Mikrofon,Bildschirm,Party|jye
 Gitarre|Saiten,zupfen,Instrument,Akustik,Rock
 Superheld|Kraft,retten,Umhang,Marvel,Bösewicht
-Anime|Japan,Zeichentrick,Manga,Augen,Serie
+Anime|Japan,Zeichentrick,Manga,Augen,Serie|jye
 Disney|Micky Maus,Prinzessin,Zeichentrick,Schloss,Freizeitpark
 Shrek|Oger,grün,Esel,Sumpf,Fiona
 Die Eiskönigin|Elsa,Anna,Olaf,Disney,Winter
 Der König der Löwen|Simba,Afrika,Disney,Mufasa,Savanne
 Minions|gelb,Banane,klein,Brille,Schurke
 Batman|Fledermaus,Gotham,Joker,Robin,schwarz
-Playlist|Lied,Spotify,Liste,zusammenstellen,Musik
+Playlist|Lied,Spotify,Liste,zusammenstellen,Musik|jye
 Ohrwurm|Lied,Kopf,Melodie,summen,hängen
-Regisseur|Film,drehen,Kamera,Anweisung,Chef
-Stuntman|gefährlich,Double,Schauspieler,springen,Action
-Oscar|Preis,Hollywood,gold,Verleihung,Schauspieler
-Horrorfilm|gruselig,Angst,Monster,erschrecken,Blut
-Untertitel|lesen,Text,unten,Sprache,Übersetzung
+Regisseur|Film,drehen,Kamera,Anweisung,Chef|jye
+Stuntman|gefährlich,Double,Schauspieler,springen,Action|jye
+Oscar|Preis,Hollywood,gold,Verleihung,Schauspieler|jye
+Horrorfilm|gruselig,Angst,Monster,erschrecken,Blut|jye
+Untertitel|lesen,Text,Schrift,Sprache,Übersetzung|jye
 DJ|auflegen,Platten,Musik,Club,mixen
-Refrain|Lied,wiederholen,Strophe,Teil,singen
+Refrain|Lied,wiederholen,Strophe,Teil,singen|jye
 Chor|singen,Gruppe,Kirche,gemeinsam,Lied
-Festival|Musik,Zelt,Bühne,Sommer,draußen
+Festival|Musik,Zelt,Bühne,Sommer,draußen|jye
 Vampir|Blut,Zahn,Dracula,Sarg,Knoblauch
-James Bond|Agent,Spion,Geheimdienst,Martini,null
+James Bond|Agent,Spion,Geheimdienst,Martini,null|jye
 Pirat|Schiff,Schatz,Augenklappe,Meer,Säbel
-Fluch der Karibik|Piraten,Jack Sparrow,Schiff,Kapitän,Perle
+Fluch der Karibik|Piraten,Jack Sparrow,Schiff,Kapitän,Perle|jye
 Die Simpsons|gelb,Homer,Bart,Springfield,Zeichentrick
 SpongeBob|Schwamm,Ananas,Patrick,Meer,gelb
 Pokémon|Pikachu,sammeln,Ball,Karten,Monster
-Jurassic Park|Dinosaurier,Insel,klonen,ausbrechen,Zaun
-Der Herr der Ringe|Frodo,Hobbit,Gandalf,Mittelerde,Schmuck
-Die Tribute von Panem|Katniss,Bogen,Arena,Distrikt,Hunger
+Jurassic Park|Dinosaurier,Insel,klonen,ausbrechen,Zaun|jye
+Der Herr der Ringe|Frodo,Hobbit,Gandalf,Mittelerde,Schmuck|jye
+Die Tribute von Panem|Katniss,Bogen,Arena,Distrikt,Hunger|jye
 Barbie|Puppe,pink,Mattel,blond,Spielzeug
-Soundtrack|Filmmusik,Lied,Album,Hintergrund,Komponist
+Soundtrack|Filmmusik,Lied,Album,Hintergrund,Komponist|jye
 Autogramm|Unterschrift,Promi,Stift,Karte,berühmt
-Schallplatte|Vinyl,Nadel,schwarz,drehen,Plattenspieler
-Castingshow|Jury,singen,Talent,Fernsehen,Gewinner`,
+Schallplatte|Vinyl,Nadel,schwarz,drehen,Plattenspieler|jye
+Castingshow|Jury,singen,Talent,Fernsehen,Gewinner|jye
+Schneewittchen|Zwerge,Apfel,Spiegel,Stiefmutter,Sarg
+Aschenputtel|Schuh,Ball,Stiefmutter,Prinz,Tauben
+Rotkäppchen|Wolf,Großmutter,Korb,Wald,Jäger
+Dornröschen|Spindel,schlafen,Jahre,Kuss,Hecke
+Rapunzel|Haare,Turm,lang,Zopf,herunterlassen
+Hänsel und Gretel|Lebkuchen,Hexe,Wald,Brotkrumen,Ofen
+Froschkönig|Kugel,Brunnen,küssen,Prinzessin,golden
+Pinocchio|Nase,lügen,Holz,Puppe,Geppetto
+Peter Pan|fliegen,Nimmerland,erwachsen,Hook,Fee
+Pippi Langstrumpf|Zöpfe,Schweden,Affe,Pferd,Villa
+Biene Maja|Honig,Willi,fliegen,gestreift,Wiese
+Pumuckl|Kobold,Schreiner,rote,Haare,unsichtbar
+Die Sendung mit der Maus|orange,Elefant,erklären,Sonntag,Lachgeschichten
+Sesamstraße|Ernie,Bert,Krümelmonster,Puppen,Kinder
+Benjamin Blümchen|Elefant,Törööö,Zoo,Otto,sprechen
+Bibi Blocksberg|Hexe,Besen,Hex-hex,Kartoffelbrei,Mädchen
+Paw Patrol|Hunde,Welpen,retten,Ryder,Pfoten|kjy
+Toy Story|Spielzeug,Woody,Buzz,Cowboy,lebendig
+Findet Nemo|Clownfisch,Vater,Ozean,suchen,Dorie
+Cars|Autos,Rennen,Lightning,sprechen,Hook
+Ratatouille|Ratte,kochen,Paris,Restaurant,Küche
+Ice Age|Eiszeit,Mammut,Faultier,Eichhörnchen,Nuss
+Madagascar|Zoo,Löwe,Pinguine,Insel,Zebra
+Kung Fu Panda|Bär,kämpfen,China,Nudeln,Drachenkrieger
+Drachenzähmen leicht gemacht|Wikinger,Ohnezahn,fliegen,Hicks,Feuer
+Die Schöne und das Biest|Rose,Schloss,verzaubert,Belle,Monster
+Aladdin|Lampe,Dschinni,Wünsche,Teppich,Jasmin
+Arielle|Meerjungfrau,Flosse,Stimme,Ozean,Krabbe
+Das Dschungelbuch|Mogli,Balu,Bär,Tiger,Urwald
+Bambi|Reh,Wald,Mutter,Klopfer,Kitz
+Dumbo|Elefant,Ohren,fliegen,Zirkus,riesig
+Micky Maus|Ohren,Disney,schwarz,Handschuhe,Minnie
+Donald Duck|Ente,Matrose,schimpfen,Entenhausen,Neffen
+Asterix|Gallier,Zaubertrank,Römer,Obelix,klein
+Lucky Luke|Cowboy,Schatten,schneller,Daltons,Pferd
+Die Schlümpfe|blau,klein,Pilze,Gargamel,Mützen
+Garfield|Kater,Lasagne,faul,orange,Montag
+Tom und Jerry|Katze,Maus,jagen,Zeichentrick,Streit
+Scooby-Doo|Hund,Geister,Rätsel,Kekse,Mystery
+Wickie|Wikinger,Idee,Nase,reiben,Schiff
+Heidi|Alpen,Großvater,Peter,Ziegen,Berge
+Avengers|Helden,Marvel,Team,Thanos,zusammen
+Iron Man|Rüstung,Marvel,Tony Stark,fliegen,reich
+Superman|Umhang,fliegen,Kryptonit,Krypton,Clark Kent
+Hulk|grün,wütend,Muskeln,Marvel,riesig
+Wonder Woman|Heldin,Lasso,Amazone,Schild,Diana|jye
+Joker|Batman,Clown,Bösewicht,grün,lachen|jye
+Darth Vader|Maske,Atem,schwarz,Vater,dunkle Seite
+Yoda|grün,klein,Jedi,Meister,Ohren
+Gandalf|Zauberer,grau,Bart,Stab,Hobbit|jye
+Hogwarts|Schule,Zauberer,Schloss,Häuser,Internat
+Voldemort|Bösewicht,Nase,Zauberer,Name,Schlange
+Indiana Jones|Peitsche,Hut,Archäologe,Abenteuer,Schatz|ye
+Zurück in die Zukunft|Zeitmaschine,Auto,Doc,Marty,DeLorean|ye
+Der weiße Hai|Fisch,Strand,Flosse,Zähne,Angst|ye
+Kevin allein zu Haus|Weihnachten,Einbrecher,Fallen,Familie,Paris
+Fack ju Göhte|Lehrer,Schule,Chantal,Komödie,Zeki|jye
+Stranger Things|Elf,Upside Down,Achtziger,Kinder,Monster|jy
+Squid Game|Korea,Spiele,Masken,Geld,tödlich|ye
+Game of Thrones|Drachen,Eisen,Winter,Schwerter,Königreiche|ye
+Tatort|Krimi,Sonntag,Kommissar,Mord,Ermittler|ye
+Tagesschau|Nachrichten,abends,Uhr,Sprecher,Fernsehen|jye
+Germany's Next Topmodel|Heidi,Laufsteg,Foto,Mädchen,Model|jye
+Dschungelcamp|Prüfung,Würmer,Australien,Promis,Stern|jye
+Wer wird Millionär|Quiz,Jauch,Joker,Fragen,Million
+Quizshow|Fragen,Kandidat,gewinnen,Moderator,Fernsehen
+Zeichentrickfilm|gemalt,Figuren,animiert,Kinder,Cartoon
+Dokumentation|Wirklichkeit,Tiere,Natur,lernen,Fernsehen|jye
+Krimi|Mord,Kommissar,Täter,spannend,lösen|jye
+Komödie|lustig,lachen,Film,Witze,Humor|jye
+Western|Cowboy,Pferde,Duell,Saloon,Sheriff|jye
+Science-Fiction|Zukunft,Raumschiff,Weltall,Roboter,Aliens|jye
+Märchen|es war einmal,Prinzessin,Brüder Grimm,Hexe,Ende
+Fortsetzung|Teil,zwei,Nachfolger,Film,danach|jye
+Happy End|gut,Schluss,Film,glücklich,Kuss
+Hauptrolle|Schauspieler,wichtigste,Film,Star,spielen|jye
+Drehbuch|Film,schreiben,Text,Szenen,Dialoge|jye
+Leinwand|Kino,groß,weiß,Projektor,Film
+Fernsehserie|Folgen,gucken,Staffeln,Episoden,wöchentlich
+Werbepause|Fernsehen,Unterbrechung,Spots,nervig,Toilette
+Streamingdienst|Netflix,Abo,Serien,online,gucken|jye
+Klavier|Tasten,schwarz,weiß,Flügel,spielen
+Geige|Bogen,Saiten,Violine,streichen,Kinn
+Flöte|pusten,Löcher,Holz,blasen,Töne
+Trompete|blasen,Blech,Ventile,laut,golden
+Saxophon|Jazz,blasen,golden,gebogen,Blasinstrument|jye
+Trommel|schlagen,Stöcke,Rhythmus,laut,Fell
+Mundharmonika|blasen,klein,Blues,Lagerfeuer,Lippen
+Akkordeon|ziehen,Tasten,Balg,Quetschkommode,Volksmusik|jye
+Ukulele|klein,Saiten,Hawaii,zupfen,vier
+Triangel|Dreieck,Metall,klingen,schlagen,Stab
+Mikrofon|singen,sprechen,laut,Bühne,Kabel
+Orchester|Musiker,Dirigent,Instrumente,Konzert,klassisch
+Dirigent|Taktstock,Orchester,Arme,leiten,Musiker
+Band|Musiker,Gruppe,Gitarre,Bühne,Sänger
+Schlager|Helene Fischer,deutsch,Party,Musik,mitsingen|jye
+Rockmusik|Gitarre,laut,Band,Schlagzeug,hart|jye
+Klassik|Mozart,Orchester,Geige,alt,Beethoven|jye
+Oper|singen,Bühne,Arie,klassisch,hoch|jye
+Ballett|tanzen,Spitze,Tutu,Schwanensee,Zehen
+Hip-Hop|Rap,tanzen,Beats,Kultur,Breakdance|jye
+Nationalhymne|Lied,Land,singen,Fußball,Einigkeit
+Schlaflied|Baby,singen,Nacht,leise,einschlafen
+Weihnachtslied|singen,Tannenbaum,Dezember,Stille Nacht,Glocken
+Lautstärke|laut,leise,Regler,Musik,drehen
+Zugabe|Konzert,Ende,rufen,nochmal,Applaus|jye
+Applaus|klatschen,Hände,Publikum,Ende,Beifall
+Backstage|hinter,Bühne,Konzert,Künstler,Pass|jye
+Tournee|Konzerte,Städte,Band,reisen,Bus|jye
+Musikvideo|Clip,Lied,gucken,YouTube,Sänger
+Mozart|Komponist,Salzburg,Klassik,Perücke,Wunderkind|jye
+Beethoven|Komponist,taub,Klassik,Bonn,Neunte|jye
+Michael Jackson|Moonwalk,Pop,Thriller,Handschuh,King|jye
+Die Beatles|Liverpool,Band,Pilzköpfe,John Lennon,Yesterday|ye
+Elvis|Rock,King,Tolle,Memphis,Hüftschwung|e
+ABBA|Schweden,Waterloo,Mamma Mia,Siebziger,Dancing Queen|ye
+Taylor Swift|Sängerin,Amerika,blond,Tour,Alben|jy
+Eurovision Song Contest|Länder,Punkte,singen,Wettbewerb,Europa|jye`,
 s:`Klassenfahrt|Ausflug,Schule,Jugendherberge,Bus,Lehrer
 Elfmeter|Fußball,Tor,Punkt,Foul,schießen
-Freistunde|Ausfall,Lehrer,Schule,Pause,krank
+Freistunde|Ausfall,Lehrer,Schule,Pause,krank|jye
 Skatepark|Board,Rampe,Tricks,Halfpipe,rollen
 Hausaufgaben|Schule,nachmittags,erledigen,Lehrer,vergessen
 Zeugnis|Noten,Halbjahr,Schule,Sommerferien,Fächer
@@ -574,13 +906,13 @@ Taschenrechner|Mathe,rechnen,Zahlen,Tasten,Gerät
 Vokabeln|Englisch,lernen,Wort,Sprache,Test
 Sportunterricht|Turnhalle,Schule,umziehen,bewegen,Stunde
 Schwimmbad|Wasser,Becken,Rutsche,baden,Chlor
-Abseits|Fußball,Regel,Schiedsrichter,Linie,Stürmer
+Abseits|Fußball,Regel,Schiedsrichter,Linie,Stürmer|jye
 Marathon|laufen,Kilometer,Ausdauer,Strecke,42
 Olympia|Spiele,Medaille,Fackel,Sportler,Jahre
 Basketball|Korb,dribbeln,NBA,werfen,orange
 Torwart|Tor,Handschuhe,Fußball,Kasten,Keeper
 Schiedsrichter|Pfeife,Regeln,Karte,Spiel,entscheiden
-Fitnessstudio|Gewichte,trainieren,Muskeln,Geräte,Mitglied
+Fitnessstudio|Gewichte,trainieren,Muskeln,Geräte,Mitglied|jye
 Trampolin|springen,hüpfen,Netz,Garten,hoch
 Zelten|Camping,Schlafsack,draußen,Heringe,übernachten
 Freibad|Sommer,schwimmen,Pommes,Sprungturm,draußen
@@ -590,38 +922,948 @@ Eigentor|Fußball,falsch,schießen,peinlich,Versehen
 Kletterhalle|Wand,Seil,hoch,bouldern,Gurt
 Skateboard|Rollen,Brett,Tricks,fahren,Ollie
 Nachsitzen|Strafe,Schule,länger,bleiben,Lehrer
-Referat|Vortrag,Klasse,präsentieren,Thema,Plakat
-Schüleraustausch|Ausland,Gastfamilie,Sprache,Partnerschule,Reise
-Abitur|Abschluss,Gymnasium,Prüfung,Oberstufe,Reife
+Referat|Vortrag,Klasse,präsentieren,Thema,Plakat|jye
+Schüleraustausch|Ausland,Gastfamilie,Sprache,Partnerschule,Reise|jye
+Abitur|Abschluss,Gymnasium,Prüfung,Oberstufe,Reife|jye
 Hitzefrei|Sommer,warm,Schule,Hause,Temperatur
 Weltmeisterschaft|Fußball,Länder,Pokal,Turnier,gewinnen
 Tischtennis|Schläger,Platte,Ball,Netz,Ping-Pong
 Schach|König,Brett,Figuren,matt,Dame
-Yoga|Matte,dehnen,Entspannung,Übungen,Indien
+Yoga|Matte,dehnen,Entspannung,Übungen,Indien|jye
 Surfen|Wellen,Brett,Meer,stehen,Wind
 Bowling|Kugel,Pins,Bahn,Strike,werfen
 Übernachtungsparty|schlafen,Freunde,Pyjama,Nacht,Schlafsack
 Vertretungsstunde|Lehrer,krank,Ersatz,Schule,Ausfall
-Praktikum|Betrieb,arbeiten,Schule,Wochen,Beruf
+Praktikum|Betrieb,arbeiten,Schule,Wochen,Beruf|jye
 Mittagspause|Kantine,Mensa,Uhr,frei,Hunger
 Bundesjugendspiele|Sport,Urkunde,laufen,werfen,Schule
 Rote Karte|Platzverweis,Foul,Schiedsrichter,Fußball,raus
 Fahrradtour|radeln,Ausflug,Strecke,Helm,treten
-Escape Room|Rätsel,eingesperrt,Zeit,entkommen,Team
+Escape Room|Rätsel,eingesperrt,Zeit,entkommen,Team|jye
 Freizeitpark|Achterbahn,Karussell,Eintritt,Attraktion,Schlange
-Sommerferien|Wochen,frei,Urlaub,Schule,Juli`
+Sommerferien|Wochen,frei,Urlaub,Schule,Juli
+Mathe|rechnen,Zahlen,Fach,Formeln,Gleichung
+Erdkunde|Länder,Karten,Fach,Atlas,Geografie
+Biologie|Tiere,Pflanzen,Fach,Zellen,Körper
+Chemie|Experimente,Labor,Stoffe,Formeln,Fach|jye
+Physik|Kräfte,Strom,Fach,Experimente,Formeln|jye
+Kunstunterricht|malen,Pinsel,Fach,zeichnen,basteln
+Musikunterricht|singen,Noten,Fach,Instrumente,Flöte
+Religion|Gott,Fach,Kirche,Bibel,glauben
+Geschichte|früher,Fach,Jahreszahlen,Vergangenheit,Kriege
+Informatik|Computer,programmieren,Fach,Code,Rechner|jye
+Federmäppchen|Stifte,Reißverschluss,Schule,Radiergummi,Tasche
+Radiergummi|wegmachen,Bleistift,Fehler,rubbeln,weich
+Bleistift|schreiben,Mine,spitzen,grau,Holz
+Füller|Tinte,schreiben,Patrone,Feder,blau
+Anspitzer|Bleistift,drehen,spitz,Späne,Klinge
+Lineal|gerade,messen,Zentimeter,Strich,Plastik
+Geodreieck|Winkel,messen,Mathe,durchsichtig,zeichnen
+Zirkel|Kreis,Mathe,Spitze,zeichnen,stechen
+Textmarker|gelb,anstreichen,leuchten,markieren,Stift
+Heft|schreiben,Seiten,Linien,Karos,Umschlag
+Klassenbuch|Lehrer,eintragen,Fehlzeiten,Stunden,Tadel
+Stundenplan|Fächer,Wochentage,Tabelle,Schule,Zeiten
+Klassenzimmer|Tische,Stühle,Tafel,Schule,Raum
+Lehrerzimmer|Pause,Kaffee,Schule,klopfen,Kollegium
+Schulhof|Pause,draußen,spielen,Aufsicht,Klingeln
+Schulglocke|Pause,klingeln,Gong,Ende,Stunde
+Turnhalle|Sport,Geräte,Matten,Schule,Boden
+Mensa|Mittagessen,Schule,Tablett,Schlange,Kantine
+Elternsprechtag|Lehrer,Gespräch,Noten,Mama,Papa
+Klassenlehrer|Hauptlehrer,Schule,zuständig,Klasse,Zeugnis
+Schulleiter|Direktor,Chef,Schule,Büro,Rektor
+Grundschule|vierte,Klasse,klein,Ranzen,Einschulung
+Gymnasium|Abitur,Schule,Oberstufe,weiterführend,Latein
+Einschulung|Schultüte,Erstklässler,Klasse,Sommer,Ranzen
+Schultüte|Einschulung,Süßigkeiten,Kegel,erster,Tag
+Diktat|schreiben,vorlesen,Fehler,Rechtschreibung,Deutsch
+Aufsatz|schreiben,Deutsch,Text,Einleitung,Thema
+Gruppenarbeit|zusammen,Team,Schule,Plakat,Aufgabe
+Projektwoche|Schule,Thema,Tage,Gruppen,Präsentation
+Wandertag|Ausflug,Klasse,laufen,Schule,Rucksack
+Schullandheim|Klassenfahrt,übernachten,Woche,Zimmer,Betreuer
+Abschlussball|tanzen,Kleid,Anzug,Abitur,feiern|jye
+Sitzenbleiben|wiederholen,Klasse,Noten,Jahr,schlecht
+Schwänzen|fehlen,blaumachen,Schule,heimlich,unentschuldigt|jye
+Abschreiben|Nachbar,spicken,Test,gucken,erwischt
+Strafarbeit|schreiben,Lehrer,Ärger,zusätzlich,Seiten
+Entschuldigung|krank,Zettel,Eltern,Unterschrift,fehlen
+Handyverbot|Schule,abgeben,Smartphone,Regel,einsammeln
+Fußball|Tor,Ball,elf,Rasen,kicken
+Handball|werfen,Tor,Halle,Kreis,Hand
+Volleyball|Netz,pritschen,baggern,Strand,schmettern
+Tennis|Schläger,Netz,Aufschlag,gelb,Wimbledon
+Badminton|Federball,Schläger,Netz,Halle,leicht
+Eishockey|Puck,Schläger,Schlittschuhe,Tor,Eis
+Schwimmen|Wasser,Becken,Bahnen,kraulen,tauchen
+Turnen|Reck,Barren,Rolle,Halle,Geräte
+Leichtathletik|laufen,springen,werfen,Stadion,Bahn
+Weitsprung|Sand,Anlauf,Grube,Meter,Leichtathletik
+Hochsprung|Latte,Matte,drüber,Flop,Leichtathletik
+Staffellauf|Stab,übergeben,Team,rennen,Bahn
+Judo|Gürtel,werfen,Matte,Kampfsport,Japan
+Karate|Kampfsport,Gürtel,Japan,Handkante,Tritt
+Boxen|Handschuhe,Ring,schlagen,Runde,Knockout
+Reiten|Pferd,Sattel,Galopp,Helm,Stall
+Golf|Schläger,Loch,Rasen,Ball,Abschlag
+Skifahren|Schnee,Piste,Berg,Stöcke,Winter
+Snowboard|Schnee,Brett,Piste,Winter,seitlich
+Schlittschuhlaufen|Eis,Kufen,Bahn,gleiten,Winter
+Rudern|Boot,Wasser,Riemen,rückwärts,Achter
+Klettern|Wand,Seil,Griffe,hoch,Karabiner
+Joggen|laufen,Schuhe,Park,Ausdauer,langsam
+Liegestütze|Arme,Boden,drücken,Kraft,Übung
+Seilspringen|hüpfen,Schnur,Schulhof,schwingen,Griffe
+Purzelbaum|Rolle,vorwärts,Boden,Kinder,Kopf
+Handstand|Hände,kopfüber,Wand,Beine,Balance
+Spagat|Beine,dehnen,Boden,gelenkig,auseinander
+Anpfiff|Schiedsrichter,Beginn,Pfeife,Spiel,Start
+Halbzeit|Pause,Kabine,fünfundvierzig,Fußball,Mitte
+Verlängerung|unentschieden,dreißig,Minuten,Fußball,Zusatz
+Elfmeterschießen|Entscheidung,Torwart,Punkt,Verlängerung,Nerven
+Eckball|Fahne,Fußball,Flanke,Ecke,treten
+Freistoß|Foul,Mauer,Fußball,schießen,Schiedsrichter
+Gelbe Karte|Verwarnung,Foul,Schiedsrichter,Fußball,zeigen
+Fallrückzieher|Fußball,Luft,rückwärts,Tor,akrobatisch|jye
+Hattrick|drei,Tore,Spieler,hintereinander,Fußball|jye
+Bundesliga|Fußball,Vereine,Tabelle,Meister,Samstag
+Pokal|Sieger,gewinnen,Trophäe,golden,hochheben
+Medaille|Gold,Silber,Bronze,Hals,Olympia
+Siegerehrung|Podest,Medaillen,Hymne,Platz,Gewinner
+Weltrekord|schnellster,Bestleistung,Welt,gebrochen,Guinness
+Trikot|Shirt,Nummer,Mannschaft,Verein,Rücken
+Stadion|Fußball,Zuschauer,Tribüne,Rasen,riesig
+La-Ola-Welle|Stadion,aufstehen,Arme,Zuschauer,rundherum
+Fangesang|Stadion,singen,Fans,Kurve,laut|jye
+Verstecken|suchen,zählen,finden,Spiel,Augen
+Fangen|rennen,ticken,Spiel,Schulhof,abschlagen
+Gummitwist|hüpfen,Band,Beine,Schulhof,springen
+Topfschlagen|Löffel,Kindergeburtstag,Augen,verbunden,heiß
+Reise nach Jerusalem|Stühle,Musik,setzen,Kindergeburtstag,rennen
+Stille Post|flüstern,Ohr,weitersagen,Reihe,Wort
+Schnitzeljagd|Hinweise,suchen,Schatz,Gruppen,Kindergeburtstag
+Sackhüpfen|springen,Wettrennen,Beine,Kindergeburtstag,Jute
+Eierlaufen|Löffel,balancieren,Wettrennen,fallen,Ostern
+Tauziehen|Seil,Teams,zerren,Mitte,Kraft
+Monopoly|Straßen,Geld,Gefängnis,Würfel,Hotels
+Mensch ärgere dich nicht|Würfel,Figuren,rauswerfen,Häuschen,Brettspiel
+Uno|Karten,Farben,Zahlen,letzte,rufen
+Memory|Paare,Karten,umdrehen,merken,gleiche
+Puzzle|Teile,zusammensetzen,Bild,Ecken,tausend
+Vier gewinnt|Reihe,Chips,gelb,rot,einwerfen
+Schiffe versenken|Treffer,Kästchen,Koordinaten,Wasser,Papier
+Stadt Land Fluss|Buchstabe,Zettel,Punkte,schreiben,Kategorien
+Kniffel|Würfel,Becher,Block,Punkte,Pasch
+Mau-Mau|Karten,Sieben,Bube,ablegen,Spiel
+Skat|Karten,drei,reizen,Buben,Kneipe|e
+Würfel|Augen,Seiten,Spiel,werfen,Zahl
+Kartenspiel|Herz,Pik,mischen,Ass,Blatt
+Lego|Steine,bauen,bunt,Dänemark,stecken
+Playmobil|Figuren,Plastik,spielen,Ritter,Haare
+Kuscheltier|weich,Teddy,Bett,Plüsch,knuddeln
+Jojo|Schnur,hoch,runter,Finger,Rolle
+Drachen steigen|Wind,Herbst,Schnur,fliegen,Himmel
+Seifenblasen|pusten,platzen,schillern,Luft,rund
+Murmeln|Kugeln,Glas,rollen,bunt,spielen
+Zauberwürfel|Farben,drehen,lösen,Seiten,Rubik
+Kirmes|Karussell,Zuckerwatte,Buden,Riesenrad,Rummel
+Riesenrad|Kirmes,Gondeln,hoch,drehen,Aussicht
+Autoscooter|Kirmes,rammen,fahren,Chips,Strom
+Geisterbahn|Kirmes,gruselig,dunkel,erschrecken,fahren
+Zuckerwatte|Kirmes,süß,rosa,Stiel,klebrig
+Zirkus|Zelt,Clown,Manege,Akrobaten,Tiere
+Karneval|verkleiden,Kostüm,Kamelle,Umzug,Fasching
+Silvester|Feuerwerk,Jahr,Mitternacht,Raketen,Dezember
+Halloween|Kürbis,gruselig,Süßes,Saures,Oktober
+Ostern|Eier,Hase,suchen,Frühling,Nest
+Adventskalender|Türchen,Dezember,Schokolade,vierundzwanzig,öffnen
+Kindergeburtstag|Torte,Geschenke,Spiele,Gäste,Kerzen
+Pyjamaparty|übernachten,Freunde,Schlafanzug,Kissenschlacht,Nacht
+Kissenschlacht|Federn,hauen,Bett,Spaß,werfen
+Basteln|Schere,Kleber,Papier,kreativ,selber
+Stricken|Wolle,Nadeln,Maschen,Schal,Oma
+Angeln|Fisch,Rute,Haken,See,Köder
+Fotografieren|Kamera,Bilder,knipsen,Auslöser,Motiv
+Tagebuch|schreiben,geheim,Schloss,Erlebnisse,liebes
+Briefmarkensammlung|Album,Post,Hobby,Zacken,alt|ye
+Modelleisenbahn|Züge,klein,Schienen,Keller,Hobby|jye
+Babysitten|aufpassen,Kinder,Taschengeld,abends,Eltern|jye
+Tanzschule|lernen,Walzer,Partner,Schritte,Kurs|jye
+Pfadfinder|Halstuch,Zelten,Gruppe,Knoten,Natur
+Jugendzentrum|Treffpunkt,Kicker,Nachmittag,Jugendliche,Betreuer|jye`,
+n:`Elefant|Rüssel,grau,Afrika,Stoßzähne,Dickhäuter
+Giraffe|Hals,lang,Afrika,Flecken,Savanne
+Löwe|König,Mähne,brüllen,Raubkatze,Afrika
+Tiger|Streifen,Raubkatze,orange,Dschungel,Asien
+Zebra|Streifen,schwarz,weiß,Pferd,Afrika
+Krokodil|Zähne,Wasser,Reptil,grün,Fluss
+Schlange|kriechen,Gift,Zunge,lang,zischen
+Schildkröte|Panzer,langsam,Reptil,alt,Wasser
+Delfin|Meer,schlau,springen,Säugetier,Flosse
+Hai|Zähne,Meer,Flosse,gefährlich,Fisch
+Wal|Meer,riesig,Säugetier,Fontäne,blau
+Qualle|Meer,durchsichtig,brennen,Tentakel,glibberig
+Tintenfisch|Arme,Saugnäpfe,Meer,Tinte,Krake
+Seestern|Meer,Arme,fünf,Strand,Zacken
+Krebs|Scheren,Strand,seitwärts,Panzer,Meer
+Frosch|grün,quaken,Teich,hüpfen,Kaulquappe
+Igel|Stacheln,Winterschlaf,Garten,stachelig,einrollen
+Eichhörnchen|Nüsse,Baum,Schwanz,buschig,klettern
+Fuchs|rot,schlau,Wald,Schwanz,Hühner
+Wolf|heulen,Rudel,Wald,grau,Rotkäppchen
+Bär|braun,Honig,Winterschlaf,Tatzen,Fell
+Eisbär|weiß,Arktis,Scholle,Fell,Robbe
+Känguru|Australien,Beutel,hüpfen,springen,boxen
+Koala|Australien,Eukalyptus,Baum,grau,schlafen
+Panda|schwarz,weiß,Bambus,China,Bär
+Affe|Banane,klettern,Dschungel,Zoo,Schimpanse
+Gorilla|Affe,trommeln,Brust,schwarz,Dschungel
+Kamel|Wüste,Höcker,Durst,Sand,Karawane
+Nashorn|Horn,grau,Afrika,dick,schwer
+Nilpferd|Wasser,Afrika,dick,Maul,grau
+Papagei|bunt,sprechen,Vogel,Schnabel,nachplappern
+Eule|Nacht,Vogel,Augen,weise,Uhu
+Adler|Vogel,Greifvogel,fliegen,Krallen,Wappen
+Storch|Baby,Vogel,Beine,klappern,Nest
+Schwan|weiß,Vogel,Hals,elegant,Teich
+Ente|quaken,Teich,Vogel,schwimmen,Brot
+Huhn|Eier,Bauernhof,gackern,Hahn,Federn
+Kuh|Milch,muhen,Bauernhof,Weide,Flecken
+Schwein|rosa,grunzen,Bauernhof,Schnitzel,Ringelschwanz
+Schaf|Wolle,blöken,Herde,weiß,Lamm
+Ziege|meckern,Hörner,Milch,Bart,Käse
+Pferd|reiten,Sattel,wiehern,Hufe,Stall
+Esel|grau,stur,Ohren,störrisch,Lasten
+Hund|bellen,Haustier,Leine,Gassi,Welpe
+Katze|miauen,Haustier,schnurren,Maus,Krallen
+Hamster|Rad,Haustier,Backen,Käfig,Nagetier
+Meerschweinchen|Haustier,quieken,Käfig,Nagetier,Fell
+Kaninchen|Ohren,Möhre,hoppeln,Hase,Stall
+Goldfisch|Aquarium,orange,schwimmen,Glas,Haustier
+Wellensittich|Vogel,Käfig,Haustier,zwitschern,Federn
+Maus|Käse,grau,piepsen,Falle,Nagetier
+Ratte|Kanal,Schwanz,Nagetier,grau,Maus
+Fledermaus|Nacht,fliegen,Höhle,kopfüber,Vampir
+Maulwurf|blind,graben,Hügel,Erde,Garten
+Biber|Damm,Zähne,Schwanz,Holz,nagen
+Reh|Wald,Bambi,scheu,Kitz,braun
+Hirsch|Geweih,Wald,röhren,Reh,Jäger
+Wildschwein|Wald,Borsten,Keiler,Frischlinge,Eicheln
+Dachs|Wald,Streifen,Bau,schwarz,weiß
+Marienkäfer|Punkte,rot,Glück,Insekt,Käfer
+Schmetterling|Raupe,Flügel,bunt,Insekt,flattern
+Biene|Honig,Stachel,summen,Blüte,Imker
+Wespe|Stachel,gelb,schwarz,stechen,Sommer
+Ameise|Haufen,fleißig,Insekt,krabbeln,Kolonie
+Spinne|Netz,Faden,Beine,Angst,krabbeln
+Mücke|stechen,Sommer,jucken,Blut,summen
+Fliege|summen,Insekt,nervig,Klatsche,Flügel
+Libelle|Teich,Flügel,Insekt,schillern,Wasser
+Regenwurm|Erde,lang,nass,Angel,kriechen
+Schnecke|langsam,Haus,Schleim,Fühler,Salat
+Grashüpfer|grün,springen,Wiese,zirpen,Insekt
+Glühwürmchen|leuchten,Nacht,Insekt,Sommer,Licht
+Skorpion|Stachel,Gift,Wüste,Scheren,Sternzeichen
+Chamäleon|Farbe,wechseln,Zunge,Reptil,tarnen
+Flamingo|rosa,Bein,Vogel,stehen,einbeinig
+Pfau|Rad,Federn,bunt,Vogel,stolz
+Specht|klopfen,Baum,Vogel,Schnabel,Holz
+Kuckuck|Uhr,Vogel,Nest,rufen,Eier
+Möwe|Meer,Vogel,kreischen,Hafen,weiß
+Taube|Stadt,Vogel,grau,gurren,Brief
+Rabe|schwarz,Vogel,krächzen,schlau,Krähe
+Robbe|Meer,Flossen,Fisch,Heuler,Seehund
+Walross|Stoßzähne,Arktis,dick,Bart,Robbe|jye
+Lama|spucken,Anden,Wolle,Peru,Alpaka
+Faultier|langsam,hängen,Baum,schlafen,Dschungel
+Stinktier|stinken,schwarz,weiß,Streifen,Geruch
+Waschbär|Maske,Mülltonne,Streifen,Schwanz,Pfoten
+Erdmännchen|Afrika,stehen,Wache,Wüste,Gruppe
+Otter|Wasser,Fisch,Fluss,schwimmen,Fell|jye
+Seepferdchen|Meer,Schwimmabzeichen,Fisch,Pferd,winzig
+Piranha|Zähne,Fisch,Amazonas,gefährlich,beißen
+Clownfisch|Nemo,orange,Anemone,Streifen,Meer
+Mammut|Eiszeit,Elefant,Fell,Stoßzähne,ausgestorben
+Drache|Feuer,spucken,Flügel,Märchen,Ritter
+Einhorn|Horn,Pferd,Regenbogen,Märchen,Glitzer
+Baum|Blätter,Stamm,Wald,Äste,Holz
+Blume|Blüte,duften,Garten,pflücken,Vase
+Rose|Dornen,rot,Blume,Liebe,duften
+Sonnenblume|gelb,Kerne,Sommer,Feld,hoch
+Tulpe|Holland,Frühling,Blume,Zwiebel,bunt
+Löwenzahn|Pusteblume,gelb,Wiese,Unkraut,pusten
+Kaktus|Stacheln,Wüste,Wasser,grün,stechen
+Palme|Kokosnuss,Strand,Südsee,Blätter,Urlaub
+Tannenbaum|Weihnachten,Nadeln,grün,schmücken,Wald
+Pilz|Wald,sammeln,giftig,Hut,Champignon
+Moos|grün,weich,Wald,feucht,Stein
+Gras|grün,Wiese,mähen,Rasen,Halm
+Blatt|Baum,grün,Herbst,fallen,Laub
+Wurzel|Baum,Erde,Wasser,Pflanze,unterirdisch
+Wald|Bäume,Tiere,spazieren,Förster,grün
+Wiese|Gras,grün,Blumen,Kühe,Picknick
+Berg|hoch,Gipfel,wandern,klettern,Alpen
+Tal|Berge,Fluss,tief,Senke,Schlucht
+Höhle|dunkel,Fledermaus,Stein,Bär,Eingang
+Fluss|Wasser,fließen,Brücke,Ufer,Rhein
+Teich|Wasser,Frösche,Enten,Garten,Seerosen
+Ozean|Meer,Wasser,Pazifik,Atlantik,riesig
+Insel|Wasser,Meer,Palme,einsam,Schiff
+Wüste|Sand,heiß,trocken,Kamel,Sahara
+Dschungel|Regenwald,Affen,Lianen,grün,tropisch
+Wasserfall|Wasser,fallen,hoch,Felsen,rauschen
+Gletscher|Eis,Berg,schmelzen,Schnee,kalt
+Lawine|Schnee,Berg,rutschen,Gefahr,Ski
+Schnee|weiß,Winter,kalt,Flocken,Schlitten
+Regen|nass,Wolken,Tropfen,Schirm,Wetter
+Nebel|grau,sehen,Wolke,Herbst,dicht
+Hagel|Eis,Körner,Gewitter,Himmel,fallen
+Sturm|Wind,pusten,Wetter,Bäume,Orkan
+Tornado|Wirbel,Wind,Amerika,Sturm,Trichter
+Blitz|Gewitter,Donner,hell,Himmel,einschlagen
+Sonnenuntergang|Abend,rot,Himmel,Horizont,romantisch
+Sternschnuppe|Wunsch,Himmel,Nacht,fallen,Komet
+Sonne|heiß,gelb,Himmel,Stern,scheinen
+Stern|Himmel,Nacht,leuchten,funkeln,Zacken
+Planet|Erde,Mars,Sonne,Weltall,rund
+Rakete|Weltall,Start,Astronaut,fliegen,Mond
+Astronaut|Weltall,Rakete,Raumanzug,schweben,Mond
+Milchstraße|Galaxie,Sterne,Weltall,Nacht,Band|jye
+Schwarzes Loch|Weltall,Schwerkraft,verschlucken,Licht,dunkel|jye
+Jahreszeit|Frühling,Sommer,Herbst,Winter,vier
+Frühling|Jahreszeit,Blumen,März,warm,blühen
+Herbst|Jahreszeit,Blätter,Laub,bunt,Oktober
+Winter|Jahreszeit,Schnee,kalt,Dezember,frieren
+Ebbe|Flut,Meer,Wasser,Nordsee,Watt|jye
+Leuchtturm|Meer,Licht,Schiffe,Küste,hoch
+Bauernhof|Tiere,Kühe,Traktor,Stall,Landwirt
+Zoo|Tiere,Gehege,Eintritt,Käfig,Affen
+Aquarium|Fische,Wasser,Glas,Becken,Pflanzen
+Vogelnest|Eier,Baum,Zweige,brüten,Küken
+Winterschlaf|Igel,Bär,kalt,schlafen,Höhle
+Spinnennetz|Fäden,Fliege,kleben,weben,Ecke
+Kaulquappe|Frosch,Teich,Schwanz,schwimmen,Laich
+Raupe|Schmetterling,kriechen,Blätter,fressen,Kokon
+Küken|gelb,Huhn,schlüpfen,piepsen,Ostern
+Welpe|Hund,jung,süß,tapsig,Körbchen
+Fohlen|Pferd,jung,Stute,Beine,Weide
+Haustier|Hund,Katze,Zuhause,füttern,streicheln
+Raubtier|jagen,Fleisch,Zähne,Löwe,gefährlich
+Vogelscheuche|Feld,Stroh,Krähen,vertreiben,Hut
+Regenwald|Dschungel,tropisch,Amazonas,Bäume,feucht
+Sumpf|Matsch,nass,Moor,versinken,Mücken
+Vollmond|rund,Nacht,Werwolf,hell,Himmel
+Sonnenfinsternis|Mond,dunkel,Brille,verdeckt,selten|jye
+Polarlicht|Norden,grün,Himmel,Nacht,leuchten|jye
+Nordlicht|Polar,grün,Himmel,Norwegen,leuchten|ye
+Eiszapfen|Winter,gefroren,Dach,spitz,hängen
+Pfütze|Regen,Wasser,springen,Gummistiefel,Straße
+Schneemann|Karotte,Winter,Kugeln,bauen,Kohle
+Schneeflocke|Winter,weiß,fallen,Kristall,Himmel
+Tau|Morgen,Tropfen,Gras,nass,früh|jye`,
+e:`Spaghetti|Nudeln,Italien,lang,Tomatensoße,Bolognese
+Lasagne|Nudeln,Schichten,Italien,Hackfleisch,Ofen
+Pommes|Kartoffel,frittiert,Ketchup,Mayo,Stäbchen
+Hamburger|Brötchen,Fleisch,Burger,McDonalds,Käse
+Hotdog|Würstchen,Brötchen,Senf,Amerika,Ketchup
+Currywurst|Wurst,Soße,Berlin,Pommes,scharf
+Bratwurst|Grill,Senf,Brötchen,Wurst,Thüringen
+Schnitzel|paniert,Fleisch,Wien,Pommes,Zitrone
+Pfannkuchen|Teig,Pfanne,Eier,wenden,süß
+Waffel|Eisen,Teig,Herz,Puderzucker,Sahne
+Crêpe|Frankreich,dünn,Nutella,Pfannkuchen,rollen
+Müsli|Frühstück,Milch,Haferflocken,Schüssel,Körner
+Cornflakes|Frühstück,Milch,Mais,knusprig,Schüssel
+Toast|Brot,rösten,Frühstück,Scheibe,knusprig
+Brötchen|Bäcker,Frühstück,aufschneiden,Semmel,knusprig
+Brezel|Bayern,Salz,Lauge,Knoten,Bäcker
+Croissant|Frankreich,Butter,Frühstück,Hörnchen,Blätterteig
+Butter|Brot,streichen,Milch,gelb,Fett
+Käse|Milch,Löcher,Maus,gelb,Scheibe
+Joghurt|Milch,Becher,Löffel,Frucht,sauer
+Quark|Milch,weiß,Kartoffeln,Speise,cremig|jye
+Rührei|Eier,Pfanne,Frühstück,rühren,gelb
+Spiegelei|Pfanne,braten,Dotter,Frühstück,Eigelb
+Salat|grün,Blätter,gesund,Dressing,Schüssel
+Suppe|Löffel,heiß,flüssig,Teller,Brühe
+Eintopf|Topf,Suppe,Gemüse,Kartoffeln,kochen|jye
+Kartoffel|Erde,Knolle,Pommes,schälen,Püree
+Kartoffelbrei|Püree,stampfen,Milch,Beilage,weich
+Reis|Körner,Asien,weiß,kochen,Beilage
+Nudeln|Pasta,Italien,kochen,Wasser,Soße
+Knödel|Kloß,rund,Bayern,Soße,Kartoffel
+Sauerkraut|Kohl,sauer,Wurst,deutsch,Fass|jye
+Rotkohl|lila,Weihnachten,Gans,Klöße,Gemüse|jye
+Tomate|rot,Ketchup,Salat,Gemüse,rund
+Gurke|grün,Salat,lang,Wasser,Gemüse
+Karotte|orange,Möhre,Hase,Gemüse,knackig
+Paprika|rot,gelb,grün,Gemüse,Schote
+Zwiebel|weinen,schneiden,Schichten,Augen,scharf
+Knoblauch|Zehe,riechen,Vampir,scharf,Atem
+Brokkoli|grün,Gemüse,Röschen,gesund,Baum
+Spinat|grün,Popeye,Eisen,Blätter,gesund
+Mais|gelb,Kolben,Popcorn,Körner,Feld
+Erbsen|grün,rund,Schote,Möhren,Gemüse
+Kürbis|orange,Halloween,Suppe,Herbst,schnitzen
+Apfel|Obst,rot,Baum,Kern,gesund
+Banane|gelb,krumm,Affe,schälen,Obst
+Erdbeere|rot,Sommer,süß,Obst,Sahne
+Kirsche|rot,Stein,Stiel,Baum,Obst
+Zitrone|sauer,gelb,Saft,Obst,Limonade
+Orange|Saft,Vitamin,schälen,Obst,Apfelsine
+Wassermelone|grün,rot,Kerne,Sommer,saftig
+Ananas|gelb,Stacheln,Hawaii,Dose,tropisch
+Weintraube|Wein,Rebe,grün,Kerne,Rosine
+Kokosnuss|Palme,hart,Milch,braun,Schale
+Himbeere|rot,Beere,Strauch,süß,Marmelade
+Pfirsich|Haut,pelzig,Kern,saftig,Obst
+Kiwi|grün,Neuseeland,pelzig,braun,Vitamin
+Mango|gelb,tropisch,süß,Kern,Lassi|jye
+Avocado|grün,Kern,Guacamole,Toast,cremig|jye
+Nuss|knacken,Schale,Eichhörnchen,hart,Hasel
+Erdnuss|Butter,Flips,Schale,salzig,Allergie
+Marmelade|Brot,süß,Frucht,Glas,Frühstück
+Nutella|Schokolade,Brot,Haselnuss,Glas,streichen
+Honig|Biene,süß,gelb,klebrig,Brot
+Ketchup|Tomate,rot,Pommes,Flasche,Soße
+Senf|gelb,scharf,Wurst,Tube,Glas
+Mayonnaise|weiß,Pommes,Soße,Tube,fettig
+Salz|würzen,weiß,Meer,Streuer,Pfeffer
+Pfeffer|scharf,würzen,Mühle,schwarz,Salz
+Zucker|süß,weiß,Würfel,Kaffee,Karies
+Mehl|weiß,backen,Pulver,Mühle,Getreide
+Kuchen|backen,Geburtstag,süß,Ofen,Stück
+Torte|Sahne,Hochzeit,Schichten,Geburtstag,Kerzen
+Muffin|backen,Förmchen,Schoko,Papier,Küchlein
+Donut|Loch,rund,Glasur,Homer,frittiert
+Keks|backen,knusprig,Krümel,Dose,Weihnachten
+Lebkuchen|Weihnachten,Herz,Gewürze,Nürnberg,Hexenhaus
+Pudding|Vanille,Schokolade,Nachtisch,wackeln,Löffel
+Gummibärchen|Haribo,bunt,süß,Tüte,kauen
+Lakritz|schwarz,Schnecke,süß,salzig,Stange
+Lolli|Stiel,lutschen,rund,süß,Zunge
+Chips|Tüte,knusprig,Kartoffel,salzig,Paprika
+Salzstangen|knabbern,dünn,Party,Tüte,Brezel
+Nachos|Mais,Käse,Kino,Dip,dreieckig
+Marshmallow|weiß,weich,Lagerfeuer,süß,rösten
+Wasser|trinken,durstig,Flasche,klar,Leitung
+Milch|Kuh,weiß,trinken,Glas,Kakao
+Kakao|Schokolade,Milch,heiß,trinken,braun
+Saft|Frucht,Apfel,Orange,trinken,Glas
+Apfelschorle|Saft,Sprudel,Wasser,mischen,trinken
+Limonade|süß,Sprudel,Zitrone,Flasche,Brause
+Cola|braun,Koffein,Zucker,Dose,Sprudel
+Eistee|kalt,Pfirsich,Zitrone,süß,Flasche
+Tee|heiß,Beutel,Tasse,Kanne,Kräuter
+Kaffee|Bohnen,Koffein,schwarz,Tasse,wach|jye
+Energydrink|Dose,Koffein,wach,Red Bull,Flügel|jye
+Smoothie|Frucht,Mixer,gesund,trinken,püriert
+Milchshake|Strohhalm,Erdbeere,Becher,cremig,Vanille
+Strohhalm|trinken,saugen,Plastik,Röhrchen,Glas
+Trinkflasche|Wasser,Schule,auffüllen,Deckel,Rucksack
+Brotdose|Schule,Pause,Deckel,Stulle,Rucksack
+Pausenbrot|Schule,Dose,belegt,Käse,Hunger
+Frühstück|morgens,Brötchen,Müsli,Mahlzeit,Kaffee
+Mittagessen|zwölf,warm,Kantine,Mahlzeit,Hunger
+Abendbrot|abends,Brot,Mahlzeit,Aufschnitt,Familie
+Nachtisch|süß,Dessert,Pudding,Eis,Abschluss
+Picknick|Decke,Korb,draußen,Wiese,essen
+Grillen|Sommer,Würstchen,Kohle,Garten,Rost
+Fondue|Käse,Schweiz,Spieß,Topf,eintauchen|jye
+Raclette|Käse,Pfännchen,Silvester,schmelzen,Schweiz|jye
+Buffet|nehmen,Auswahl,Hotel,Teller,Selbstbedienung|jye
+Restaurant|essen,Kellner,Speisekarte,bestellen,Tisch
+Speisekarte|Restaurant,bestellen,Gerichte,Preise,lesen
+Kellner|Restaurant,bedienen,Trinkgeld,bestellen,servieren
+Trinkgeld|Kellner,Restaurant,extra,Münzen,danke|jye
+Fastfood|schnell,Burger,Pommes,ungesund,McDonalds
+Imbiss|Bude,Pommes,schnell,Wurst,Stand
+Bäckerei|Brot,Brötchen,Kuchen,morgens,backen
+Eisdiele|Kugel,Sommer,Waffel,Becher,Italiener
+Kochbuch|Rezepte,lesen,Küche,Zutaten,Bilder
+Rezept|Zutaten,kochen,Anleitung,backen,Arzt
+Herd|kochen,Platte,Topf,heiß,Küche
+Pfanne|braten,Herd,Stiel,Fett,Spiegelei
+Kochtopf|Deckel,Herd,Wasser,Nudeln,Suppe
+Gabel|Zinken,Besteck,Messer,stechen,essen
+Löffel|Suppe,Besteck,rund,Müsli,essen
+Messer|schneiden,scharf,Besteck,Klinge,Gabel
+Essstäbchen|Asien,Sushi,essen,Holz,China
+Teller|rund,essen,Porzellan,Geschirr,flach
+Tasse|Henkel,Kaffee,trinken,Becher,Untertasse
+Serviette|Mund,abwischen,Papier,falten,Tisch
+Vegetarier|Fleisch,Gemüse,Tiere,verzichten,essen|jye
+Veganer|tierisch,Milch,Fleisch,pflanzlich,verzichten|jye
+Allergie|Nüsse,vertragen,Ausschlag,Heuschnupfen,reagieren|jye
+Hunger|Magen,knurren,essen,leer,Appetit
+Durst|trinken,trocken,Wasser,Kehle,Wüste
+Tofu|Soja,vegan,weiß,Asien,Fleischersatz|jye
+Ramen|Japan,Nudeln,Suppe,Brühe,Schüssel|jye
+Burrito|Mexiko,Wrap,Bohnen,rollen,Tortilla|jye
+Falafel|Kichererbsen,Bällchen,frittiert,arabisch,vegetarisch|jye
+Tiramisu|Italien,Nachtisch,Kaffee,Mascarpone,Löffelbiskuit|jye
+Gulasch|Fleisch,Ungarn,Paprika,Soße,schmoren|jye
+Fischstäbchen|paniert,Käpt'n,Iglo,Tiefkühl,Spinat
+Rosenkohl|grün,Kugeln,Gemüse,bitter,Winter|jye
+Blumenkohl|weiß,Gemüse,Röschen,Kopf,Käsesoße
+Radieschen|rot,rund,scharf,Garten,Salat
+Rote Bete|lila,Knolle,färben,Gemüse,erdig|ye
+Zucchini|grün,lang,Gemüse,Kürbis,Garten|jye
+Aubergine|lila,Gemüse,Ei,Moussaka,glänzend|ye
+Olive|grün,schwarz,Öl,Kern,Mittelmeer|jye
+Basilikum|grün,Kraut,Pesto,Tomate,Italien|jye
+Petersilie|grün,Kraut,kraus,Deko,hacken|jye
+Zimt|Gewürz,braun,Weihnachten,Stange,Milchreis
+Vanille|Schote,Eis,gelb,Pudding,süß
+Sahne|schlagen,weiß,Kuchen,Sprühdose,Milch
+Hefe|Teig,aufgehen,Würfel,backen,Brot|jye
+Brot|Scheibe,Bäcker,Kruste,schneiden,Laib
+Laugenstange|Brezel,Salz,Bäcker,lang,Butter
+Berliner|Marmelade,Karneval,Puderzucker,Krapfen,frittiert
+Apfelstrudel|Österreich,Teig,Vanillesoße,Rosinen,warm|jye
+Kaiserschmarrn|Österreich,Pfannkuchen,zerrissen,Puderzucker,Apfelmus|jye
+Milchreis|Zimt,Zucker,süß,Topf,warm
+Grießbrei|Milch,süß,Kirschen,weich,Löffel
+Apfelmus|Kartoffelpuffer,süß,püriert,Glas,Obst
+Reibekuchen|Kartoffel,Puffer,Apfelmus,Pfanne,Weihnachtsmarkt
+Glühwein|Weihnachtsmarkt,heiß,rot,Tasse,Gewürze|ye
+Kinderpunsch|Weihnachtsmarkt,heiß,süß,Tasse,alkoholfrei
+Bier|Hopfen,Malz,Schaum,Flasche,Oktoberfest|ye
+Wein|Trauben,rot,weiß,Flasche,Korken|ye
+Sekt|Silvester,anstoßen,Bläschen,Korken,Glas|ye
+Cocktail|Schirmchen,mixen,Bar,Strohhalm,bunt|ye
+Leitungswasser|Hahn,trinken,kostenlos,Küche,klar
+Eiswürfel|kalt,gefroren,Glas,Getränk,klirren
+Tiefkühlpizza|Ofen,gefroren,schnell,Karton,Salami
+Dosenravioli|Blech,Tomatensoße,aufwärmen,Camping,Nudeln|jye
+Mikrowellenessen|fertig,aufwärmen,schnell,Packung,Minuten|jye
+Mensaessen|Schule,Tablett,Kantine,mittags,Schlange|jye
+Kaugummiautomat|Münze,drehen,Kugel,rot,Straße|jye
+Bonbon|lutschen,süß,Papier,hart,Karneval
+Schokoriegel|Snickers,Mars,süß,Pause,Verpackung
+Überraschungsei|Schokolade,Spielzeug,gelb,Kapsel,Kinder
+Adventsplätzchen|backen,Weihnachten,ausstechen,Teig,Dose
+Osterei|bunt,bemalen,suchen,gekocht,Hase
+Geburtstagskuchen|Kerzen,auspusten,Wunsch,feiern,backen`,
+o:`Berlin|Hauptstadt,Deutschland,Brandenburger Tor,Mauer,Fernsehturm
+Hamburg|Hafen,Elbe,Norden,Reeperbahn,Fischmarkt|jye
+München|Bayern,Oktoberfest,Süden,Weißwurst,Isar
+Köln|Dom,Karneval,Rhein,Kölsch,Geißbock|jye
+Paris|Frankreich,Eiffelturm,Liebe,Hauptstadt,Louvre
+London|England,Themse,Hauptstadt,König,Doppeldeckerbus
+Rom|Italien,Kolosseum,Papst,Hauptstadt,antik
+New York|Freiheitsstatue,Amerika,Wolkenkratzer,Manhattan,Apfel
+Venedig|Gondel,Kanäle,Italien,Wasser,Karneval|jye
+Amsterdam|Holland,Grachten,Fahrräder,Niederlande,Tulpen|jye
+Wien|Österreich,Hauptstadt,Walzer,Schnitzel,Prater|jye
+Tokio|Japan,Hauptstadt,Sushi,Asien,riesig|jye
+Hollywood|Filme,Schrift,Los Angeles,Stars,Hügel
+Las Vegas|Casino,Wüste,Glücksspiel,Nevada,Lichter|ye
+Deutschland|Berlin,schwarz,rot,gold,Bundesländer
+Frankreich|Paris,Baguette,Eiffelturm,Nachbarland,Croissant
+Italien|Pizza,Stiefel,Pasta,Mittelmeer,Vespa
+Spanien|Madrid,Sonne,Stierkampf,Mallorca,Paella
+England|London,Tee,König,Insel,Fußball
+Österreich|Wien,Alpen,Nachbarland,Ski,Schnitzel
+Schweiz|Berge,Schokolade,Käse,Uhren,neutral
+Niederlande|Holland,Tulpen,Käse,Amsterdam,orange|jye
+Dänemark|Kopenhagen,Lego,Norden,Wikinger,Nachbarland|jye
+Schweden|Ikea,Stockholm,Elche,Pippi Langstrumpf,Norden
+Griechenland|Athen,Inseln,Götter,Olympia,Gyros
+Türkei|Istanbul,Döner,Urlaub,Ankara,Halbmond
+Ägypten|Pyramiden,Nil,Pharao,Wüste,Sphinx
+China|Mauer,Peking,Reis,Drache,Asien
+Japan|Tokio,Sushi,Manga,Samurai,Insel
+Indien|Curry,Taj Mahal,Elefanten,Bollywood,Asien|jye
+Australien|Känguru,Sydney,Koala,Kontinent,weit
+Amerika|USA,Kontinent,Kolumbus,Freiheitsstatue,Cowboy
+Brasilien|Rio,Samba,Fußball,Amazonas,Karneval
+Mexiko|Tacos,Sombrero,Kaktus,Maya,Amerika|jye
+Kanada|Ahorn,Sirup,Eishockey,Norden,Amerika|jye
+Russland|Moskau,riesig,kalt,Sibirien,Kreml|jye
+Afrika|Kontinent,Savanne,Löwen,Sahara,heiß
+Europa|Kontinent,Union,Länder,Euro,Flagge
+Asien|Kontinent,China,Japan,riesig,Reis
+Antarktis|Südpol,Eis,Pinguine,kalt,Kontinent
+Mallorca|Insel,Spanien,Urlaub,Ballermann,Strand
+Nordsee|Meer,Watt,Ebbe,Krabben,Friesland
+Ostsee|Meer,Rügen,Strand,Küste,Kiel
+Bodensee|Schweiz,Österreich,Süden,Wasser,Konstanz|jye
+Alpen|Berge,Ski,Schweiz,Gebirge,Zugspitze
+Schwarzwald|Kuckucksuhr,Kirschtorte,Bäume,Baden,Tannen|jye
+Rhein|Fluss,Köln,Schiffe,Loreley,lang
+Sahara|Wüste,Afrika,Sand,heiß,Kamel
+Amazonas|Fluss,Regenwald,Brasilien,Südamerika,Dschungel
+Mount Everest|Berg,höchster,Himalaya,Gipfel,klettern
+Eiffelturm|Paris,Frankreich,Eisen,hoch,Wahrzeichen
+Freiheitsstatue|New York,Fackel,Amerika,grün,Krone
+Pyramide|Ägypten,Pharao,Dreieck,Grab,Wüste
+Chinesische Mauer|lang,Steine,Weltall,Bauwerk,Peking
+Kolosseum|Rom,Gladiatoren,Arena,antik,Italien|jye
+Brandenburger Tor|Berlin,Säulen,Pferde,Wahrzeichen,Quadriga
+Neuschwanstein|Bayern,Märchen,König,Ludwig,Schloss
+Big Ben|London,Uhr,Glocke,Turm,England
+Stonehenge|Steine,England,Kreis,alt,Rätsel|jye
+Niagarafälle|Wasserfall,Kanada,Amerika,riesig,rauschen|jye
+Bahnhof|Züge,Gleis,abfahren,Fahrkarte,warten
+Hafen|Schiffe,Wasser,Kräne,anlegen,Container
+Autobahn|schnell,fahren,Spuren,Stau,Raststätte
+Raststätte|Autobahn,Pause,tanken,Toilette,essen
+Stau|Autobahn,stehen,warten,Autos,langsam
+Tunnel|dunkel,Berg,durchfahren,Röhre,Licht
+Brücke|Fluss,überqueren,Pfeiler,Bogen,drüber
+Kreisverkehr|rund,fahren,Kreuzung,Ausfahrt,blinken
+Bushaltestelle|warten,Fahrplan,einsteigen,Schild,Bank
+U-Bahn|Untergrund,Stadt,Tunnel,Station,Zug
+Straßenbahn|Schienen,Stadt,Tram,Haltestelle,klingeln
+Zug|Schienen,Bahnhof,Lokomotive,Waggon,fahren
+ICE|schnell,Bahn,weiß,Deutschland,Schienen
+Flugzeug|fliegen,Pilot,Flügel,Himmel,Flughafen
+Hubschrauber|Rotor,fliegen,Rettung,senkrecht,laut
+Heißluftballon|Korb,fliegen,Feuer,Himmel,langsam
+Schiff|Wasser,Kapitän,Meer,Hafen,schwimmen
+Kreuzfahrt|Schiff,Urlaub,Meer,Kabine,Buffet|jye
+Fähre|Schiff,Autos,übersetzen,Insel,Hafen
+U-Boot|Wasser,tauchen,Periskop,gelb,Torpedo
+Segelboot|Wind,Mast,Wasser,Segel,Kapitän
+Kanu|paddeln,Fluss,Boot,schmal,Indianer
+Motorrad|Räder,Helm,schnell,Lederjacke,Maschine
+Tretroller|fahren,treten,Räder,Lenker,Kinder
+E-Scooter|elektrisch,Stadt,leihen,Roller,App|jye
+Taxi|gelb,Fahrer,bezahlen,Stadt,bestellen
+Bus|Haltestelle,Fahrer,Linie,einsteigen,Schule
+Wohnmobil|Camping,fahren,schlafen,Urlaub,Küche
+Wohnwagen|Camping,Anhänger,Auto,schlafen,Urlaub
+Campingplatz|Zelt,Wohnwagen,Urlaub,Duschen,Stellplatz
+Hotel|übernachten,Zimmer,Rezeption,Urlaub,Sterne
+Jugendherberge|Klassenfahrt,Stockbett,übernachten,günstig,Gruppe
+Ferienwohnung|Urlaub,mieten,Küche,Schlüssel,Familie
+Rezeption|Hotel,Empfang,Schlüssel,einchecken,Theke|jye
+Reisepass|Ausweis,Grenze,Foto,Stempel,Ausland
+Visum|Einreise,Pass,Erlaubnis,Botschaft,Stempel|ye
+Grenze|Länder,Kontrolle,Zoll,Linie,Pass
+Zoll|Grenze,Kontrolle,Waren,Flughafen,anmelden|ye
+Rucksack|Rücken,tragen,wandern,Schule,Träger
+Reiseführer|Buch,Sehenswürdigkeiten,Tipps,Urlaub,lesen|jye
+Landkarte|Papier,Wege,falten,Atlas,finden
+Globus|rund,Erde,drehen,Länder,Kugel
+Navi|Auto,Route,Stimme,GPS,abbiegen
+Souvenir|Andenken,Urlaub,mitbringen,kaufen,Laden
+Postkarte|Urlaub,schreiben,Briefmarke,Gruß,Bild
+Sehenswürdigkeit|Touristen,besichtigen,berühmt,Stadt,Foto
+Tourist|Urlaub,Kamera,fremd,besichtigen,Reisender
+Reisebüro|Urlaub,buchen,Katalog,beraten,Flug|ye
+Jetlag|Zeitverschiebung,müde,Flug,Uhr,schlafen|jye
+Heimweh|vermissen,Zuhause,traurig,Sehnsucht,weinen
+Fernweh|reisen,Sehnsucht,Ferne,Welt,Urlaub|jye
+Sonnencreme|Haut,Schutz,Sommer,eincremen,Sonnenbrand
+Sonnenbrand|rot,Haut,Sonne,verbrannt,eincremen
+Sandburg|Strand,bauen,Schaufel,Eimer,Wasser
+Luftmatratze|aufblasen,schwimmen,Camping,liegen,Pumpe
+Schwimmflügel|Arme,Kinder,aufblasen,lernen,Wasser
+Taucherbrille|Wasser,sehen,Schnorchel,Maske,Augen
+Schnorchel|Rohr,atmen,tauchen,Wasser,Brille
+Liegestuhl|Strand,Sonne,klappen,liegen,Pool
+Skilift|Berg,hoch,Sessel,Winter,Piste
+Skipiste|Schnee,Berg,abfahren,Winter,steil
+Rodelbahn|Schlitten,Berg,runter,Schnee,Winter
+Stadtrundfahrt|Bus,Touristen,Sehenswürdigkeiten,Führer,doppelstöckig|jye
+Museum|Ausstellung,Bilder,alt,Führung,Eintritt
+Kirche|beten,Turm,Glocken,Pfarrer,Gottesdienst
+Burg|Ritter,Mauer,Mittelalter,Graben,Turm
+Schloss|König,Prinzessin,prächtig,Park,Tür
+Ruine|kaputt,alt,Burg,Mauern,verfallen|jye
+Rathaus|Bürgermeister,Stadt,Amt,Markt,Gebäude
+Marktplatz|Stadt,Mitte,Stände,Brunnen,Rathaus
+Fußgängerzone|Geschäfte,laufen,Innenstadt,Autos,bummeln
+Einkaufszentrum|Geschäfte,Mall,shoppen,Rolltreppe,Läden
+Flohmarkt|gebraucht,verkaufen,Stand,alt,handeln
+Spielplatz|Rutsche,Schaukel,Sandkasten,Kinder,Klettergerüst
+Park|grün,Stadt,Bänke,spazieren,Wiese
+Friedhof|Gräber,Tote,Kerzen,still,Beerdigung
+Krankenhaus|Ärzte,krank,Betten,Operation,Notaufnahme
+Dorf|Land,Häuser,Kirche,Bauern,ruhig
+Großstadt|Einwohner,Hochhäuser,Verkehr,Millionen,laut
+Hochhaus|Stockwerke,Aufzug,hoch,Stadt,Wolkenkratzer
+Aufzug|Stockwerke,Knopf,hoch,Kabine,Fahrstuhl
+Tiefgarage|parken,Auto,Schranke,dunkel,unterirdisch
+Parkplatz|Auto,abstellen,Lücke,Ticket,frei
+Baustelle|Bagger,Kran,Helm,Lärm,Absperrung
+Kiosk|Zeitung,Süßigkeiten,Bude,Ecke,Büdchen
+Waschsalon|Wäsche,Münzen,Maschinen,Trockner,warten|ye
+Zeitzone|Uhr,Stunden,Unterschied,Welt,Reise|jye
+Äquator|Mitte,Erde,Linie,heiß,Halbkugel|jye
+Hauptstadt|Regierung,Land,Berlin,wichtigste,Sitz
+Bundesland|sechzehn,Bayern,Deutschland,Region,Landtag
+Ausland|fremd,Grenze,Reise,Sprache,Urlaub
+Weltreise|Jahr,Länder,Rucksack,Kontinente,Globus|jye
+Leuchtreklame|Neon,Nacht,Werbung,Stadt,blinken|ye
+Fahrkarte|Zug,Bus,kaufen,Kontrolle,Ticket
+Fahrkartenautomat|Ticket,Bahnhof,Geld,Bildschirm,kaufen
+Schaffner|Zug,Fahrkarte,kontrollieren,Uniform,Bahn
+Gepäckband|Flughafen,Koffer,warten,drehen,abholen|jye
+Sicherheitskontrolle|Flughafen,Scanner,Gürtel,Flüssigkeiten,piepen|jye
+Boarding|Flugzeug,einsteigen,Gate,Bordkarte,Aufruf|ye
+Fensterplatz|Flugzeug,rausgucken,Sitz,Aussicht,Wand
+Turbulenzen|Flugzeug,wackeln,anschnallen,Luft,Angst|jye
+Anschnallgurt|Auto,Sicherheit,klicken,Sitz,Pflicht
+Kindersitz|Auto,Sicherheit,Rückbank,Gurt,Baby
+Rückbank|Auto,hinten,sitzen,Kinder,Mitte
+Kofferraum|Auto,hinten,Gepäck,Klappe,einladen
+Dachbox|Auto,Träger,Gepäck,Urlaub,Ski|jye
+Mautstelle|Autobahn,bezahlen,Schranke,Italien,Gebühr|ye
+Blitzer|schnell,Foto,Strafe,Geschwindigkeit,Straße|jye
+Einbahnstraße|Richtung,Schild,Pfeil,fahren,verboten
+Sackgasse|Ende,Straße,umdrehen,Schild,wenden
+Umleitung|Baustelle,Schild,gelb,Strecke,anders
+Zeltplatz|Camping,Heringe,Schlafsack,Wiese,Lagerfeuer
+Berghütte|Alpen,wandern,übernachten,Holz,Gipfel
+Gipfelkreuz|Berg,Spitze,Ziel,wandern,Foto
+Seilbahn|Berg,Gondel,hoch,Kabine,schweben
+Strandkorb|Nordsee,sitzen,Wind,geflochten,mieten
+Wattwanderung|Nordsee,Ebbe,Schlamm,barfuß,Würmer
+Promenade|Strand,spazieren,Meer,Ufer,flanieren|jye
+Aussichtsturm|hoch,Treppen,gucken,weit,Plattform
+Tropfsteinhöhle|Stalaktiten,dunkel,feucht,Führung,kühl|jye
+Freilichtmuseum|draußen,alte,Häuser,früher,Dorf|jye
+Tierpark|Tiere,Gehege,Ausflug,füttern,Streichelzoo
+Botanischer Garten|Pflanzen,Gewächshaus,Blumen,exotisch,Beete|jye
+Planetarium|Sterne,Kuppel,Weltall,Sitze,Projektor|jye`,
+b:`Arzt|krank,Praxis,Rezept,Kittel,untersuchen
+Krankenschwester|Krankenhaus,pflegen,Spritze,Station,Kittel
+Polizist|Uniform,Verbrecher,Streife,Handschellen,blau
+Feuerwehrmann|löschen,Brand,Schlauch,Helm,retten
+Lehrer|Schule,unterrichten,Tafel,Noten,Klasse
+Bäcker|Brot,Brötchen,früh,backen,Mehl
+Metzger|Fleisch,Wurst,schlachten,Theke,Fleischer
+Koch|Küche,Restaurant,Mütze,Rezept,Herd
+Friseur|Haare,schneiden,Schere,Salon,föhnen
+Pilot|Flugzeug,fliegen,Cockpit,Uniform,Kapitän
+Busfahrer|Linie,Haltestelle,lenken,Tickets,Schule
+Lokführer|Zug,Schienen,Bahn,fahren,Lokomotive
+Taxifahrer|Auto,Fahrgast,bezahlen,Stadt,gelb
+Postbote|Briefe,Pakete,bringen,gelb,Fahrrad
+Müllmann|Tonne,Abfall,orange,Wagen,leeren
+Gärtner|Blumen,Pflanzen,Rasen,gießen,Beet
+Bauer|Hof,Traktor,Kühe,Feld,Landwirt
+Tierarzt|Tiere,krank,Hund,Praxis,Spritze
+Apotheker|Medikamente,Rezept,Tabletten,weiß,Laden
+Anwalt|Gericht,Recht,verteidigen,Robe,Klient
+Richter|Gericht,Urteil,Hammer,Robe,entscheiden
+Detektiv|Lupe,ermitteln,Fall,Spuren,Sherlock
+Journalist|Zeitung,schreiben,Nachrichten,Interview,berichten
+Fotograf|Kamera,Bilder,Lächeln,Blitz,Hochzeit
+Schauspieler|Film,Rolle,Theater,spielen,Bühne
+Sänger|Mikrofon,Lied,Stimme,Bühne,singen
+Tänzer|Musik,Bühne,Ballett,bewegen,Schritte
+Maler|Pinsel,Farbe,Wand,Bild,streichen
+Künstler|Bilder,malen,Atelier,kreativ,Kunst
+Schriftsteller|Bücher,schreiben,Roman,Autor,Geschichten
+Architekt|Häuser,planen,zeichnen,Gebäude,entwerfen
+Ingenieur|Technik,Maschinen,planen,studiert,bauen|jye
+Mechaniker|Auto,Werkstatt,reparieren,Schraubenschlüssel,Öl
+Elektriker|Strom,Kabel,Steckdose,Leitung,Sicherung
+Klempner|Rohre,Wasser,verstopft,Bad,reparieren
+Schreiner|Holz,Möbel,sägen,Werkstatt,Tischler
+Maurer|Steine,Mauer,Baustelle,Kelle,Zement
+Dachdecker|Ziegel,Haus,Leiter,Dach,Höhe
+Schornsteinfeger|schwarz,Glück,Kamin,Ruß,Dach
+Bauarbeiter|Baustelle,Helm,Bagger,Weste,schwer
+Kassierer|Supermarkt,scannen,Geld,Kasse,piepen
+Verkäufer|Laden,Kunden,beraten,Kasse,Geschäft
+Hausmeister|Schule,reparieren,Schlüssel,Gebäude,kehren
+Sekretärin|Büro,Telefon,Termine,Chef,tippen|jye
+Chef|Boss,Firma,leiten,Büro,Vorgesetzter
+Programmierer|Code,Computer,Software,tippen,Informatik
+Wissenschaftler|Labor,forschen,Experiment,Kittel,entdecken
+Forscher|entdecken,Labor,Expedition,untersuchen,Wissenschaft
+Erfinder|Idee,Patent,bauen,Glühbirne,Tüftler
+Professor|Universität,Vorlesung,klug,Studenten,Titel|jye
+Erzieher|Kindergarten,Kinder,betreuen,spielen,Gruppe
+Babysitter|Kinder,aufpassen,abends,Eltern,Geld
+Bademeister|Schwimmbad,aufpassen,pfeifen,retten,Beckenrand
+Trainer|Mannschaft,Training,Sport,Taktik,Seitenlinie
+Rennfahrer|Formel,schnell,Auto,Helm,Strecke
+Fußballer|Tor,Verein,Ball,Trikot,Profi
+Bergsteiger|Gipfel,klettern,Seil,hoch,Berge
+Taucher|Wasser,Flasche,Flossen,tief,Sauerstoff
+Rettungsschwimmer|Strand,retten,ertrinken,Baywatch,Boje
+Sanitäter|Krankenwagen,Notfall,helfen,Blaulicht,Trage
+Soldat|Armee,Uniform,Krieg,Bundeswehr,kämpfen
+Kapitän|Schiff,Mütze,steuern,Meer,Mannschaft
+Matrose|Schiff,Seemann,Deck,Meer,Anker
+Fischer|Netz,Boot,Angel,Meer,fangen
+Jäger|Wald,Gewehr,Tiere,Hochsitz,schießen
+Förster|Wald,Bäume,Tiere,grün,Revier
+Imker|Bienen,Honig,Stock,Schleier,Waben
+Tierpfleger|Zoo,füttern,Gehege,Tiere,ausmisten
+Zauberer|Hut,Kaninchen,Trick,Stab,Hokuspokus
+Clown|Zirkus,rote,Nase,lustig,Schminke
+Akrobat|Zirkus,Kunststücke,Seil,Trapez,gelenkig
+Dompteur|Zirkus,Löwen,Peitsche,Tiere,Manege|jye
+König|Krone,Schloss,regieren,Thron,Herrscher
+Königin|Krone,Schloss,regieren,Thron,Schach
+Prinzessin|Krone,Schloss,Kleid,Prinz,Märchen
+Prinz|Schloss,Krone,Königssohn,Pferd,Märchen
+Ritter|Rüstung,Schwert,Burg,Pferd,Mittelalter
+Cowboy|Pferd,Hut,Lasso,Wilder Westen,Revolver
+Indianer|Federn,Tipi,Häuptling,Bogen,Wilder Westen
+Wikinger|Schiff,Hörner,Norden,Helm,Eroberer
+Ninja|schwarz,leise,Japan,Kämpfer,Wurfstern
+Samurai|Japan,Schwert,Krieger,Rüstung,Ehre|jye
+Gladiator|Rom,Arena,kämpfen,Kolosseum,Schwert|jye
+Pharao|Ägypten,Pyramide,König,Mumie,Tutanchamun
+Mumie|Ägypten,Binden,Pharao,Sarg,gewickelt
+Hexe|Besen,Zauber,Hut,Warze,Kessel
+Fee|Zauberstab,Flügel,Wünsche,Märchen,Glitzer
+Zwerg|sieben,Mütze,Bart,Schneewittchen,Bergwerk
+Riese|Märchen,Bohnenranke,gewaltig,Gulliver,Zwerg
+Geist|spuken,weiß,durchsichtig,Schloss,gruselig
+Werwolf|Vollmond,verwandeln,heulen,Fell,Silber
+Roboter|Maschine,Metall,programmiert,künstlich,Arme
+Außerirdischer|Alien,Ufo,grün,Planet,Weltall
+Meerjungfrau|Fischschwanz,Meer,Arielle,schwimmen,halb
+Weihnachtsmann|Geschenke,Bart,rot,Schlitten,Rentiere
+Osterhase|Eier,verstecken,Ostern,Korb,hoppeln
+Nikolaus|Stiefel,Dezember,Bart,Sack,Rute
+Zahnfee|Zahn,Kissen,Geld,Nacht,wackeln
+Sandmännchen|schlafen,Sand,Augen,Fernsehen,Abend
+Baby|Windel,schreien,Schnuller,neugeboren,Säugling
+Kleinkind|Windel,laufen,lernen,Kita,krabbeln
+Teenager|Pubertät,Jugendlicher,dreizehn,Handy,Eltern
+Erwachsener|achtzehn,arbeiten,volljährig,alt,Verantwortung
+Rentner|alt,Rente,Arbeit,Großeltern,Ruhestand
+Oma|Großmutter,alt,Enkel,stricken,Kuchen
+Opa|Großvater,alt,Enkel,Geschichten,Brille
+Mutter|Mama,Eltern,Kind,Frau,geboren
+Vater|Papa,Eltern,Kind,Mann,Familie
+Bruder|Geschwister,Junge,Familie,Schwester,älter
+Schwester|Geschwister,Mädchen,Familie,Bruder,jünger
+Zwillinge|gleich,Geburt,Geschwister,ähnlich,doppelt
+Cousin|Onkel,Tante,Sohn,verwandt,Familie
+Onkel|Tante,Bruder,Eltern,verwandt,Neffe
+Tante|Onkel,Schwester,Eltern,verwandt,Nichte
+Nachbar|nebenan,wohnen,Haus,Zaun,Tür
+Freund|mögen,Kumpel,vertrauen,zusammen,Clique
+Feind|Gegner,hassen,böse,Streit,Rivale|jye
+Fremder|unbekannt,kennen,ansprechen,mitgehen,Vorsicht
+Gast|Besuch,einladen,Party,Hotel,kommen
+Gastgeber|einladen,Party,Zuhause,Besuch,bewirten|jye
+Mitschüler|Klasse,Schule,Banknachbar,Kamerad,lernen
+Klassensprecher|wählen,Klasse,vertreten,Schule,Stimmen
+Streber|lernen,Einsen,fleißig,Schule,Lehrerliebling
+Klassenclown|lustig,Witze,Unterricht,stören,lachen
+Angeber|prahlen,toll,zeigen,besser,übertreiben
+Besserwisser|klug,korrigieren,nervig,belehren,Recht
+Langschläfer|morgens,Bett,spät,aufstehen,müde
+Frühaufsteher|morgens,wach,Wecker,früh,Lerche|jye
+Nachteule|spät,wach,schlafen,dunkel,lange|jye
+Morgenmuffel|schlecht,gelaunt,früh,aufstehen,Kaffee
+Angsthase|feige,fürchten,trauen,mutig,weglaufen
+Glückspilz|Glück,gewinnen,Lotto,Zufall,Treffer
+Pechvogel|Unglück,verlieren,Missgeschick,schief,Pech
+Naschkatze|Süßigkeiten,Schokolade,heimlich,essen,Bonbons
+Leseratte|Bücher,lesen,Bibliothek,Seiten,verschlingen
+Wasserratte|schwimmen,baden,Schwimmbad,nass,planschen
+Stubenhocker|drinnen,Zuhause,Zimmer,raus,Sofa
+Bücherwurm|lesen,Bibliothek,Seiten,Romane,Brille
+Spaßvogel|Witze,lustig,lachen,Humor,Streiche
+Dickkopf|stur,eigensinnig,nachgeben,bockig,durchsetzen
+Held|mutig,retten,Abenteuer,Vorbild,Umhang
+Bösewicht|böse,Film,Schurke,Held,Plan
+Dieb|stehlen,klauen,Einbrecher,Beute,Polizei
+Räuber|stehlen,Bank,Maske,Beute,Hotzenplotz
+Bankräuber|Geld,Maske,Überfall,Tresor,Pistole
+Spion|geheim,Agent,beobachten,verkleidet,Auftrag
+Zeuge|gesehen,Gericht,Aussage,Polizei,Tatort|jye
+Präsident|Staat,Amerika,gewählt,Weißes Haus,regieren
+Bundeskanzler|Regierung,Deutschland,Chef,Berlin,gewählt|jye
+Bürgermeister|Stadt,Rathaus,gewählt,Chef,Gemeinde
+Papst|Vatikan,katholisch,Rom,Kirche,weiß|jye
+Millionär|reich,Geld,Villa,Lotto,Luxus
+Promi|berühmt,Star,bekannt,Fernsehen,Autogramm|jye
+Fan|Verein,jubeln,Trikot,Anhänger,begeistert
+Zuschauer|gucken,Publikum,Stadion,Fernseher,sitzen
+Gewinner|erster,Sieg,Pokal,Platz,Medaille
+Verlierer|letzter,Niederlage,Pech,traurig,Gegner
+Anfänger|lernen,unerfahren,Neuling,üben,Einsteiger
+Profi|Experte,Geld,gut,Beruf,erfahren
+Azubi|Ausbildung,Lehre,lernen,Betrieb,Berufsschule|ye
+Praktikant|Betrieb,Wochen,lernen,Kaffee,Schüler|jye
+Student|Universität,lernen,Vorlesung,Semester,WG|jye
+Einzelkind|Geschwister,allein,Eltern,verwöhnt,Familie
+Stiefmutter|Märchen,böse,Vater,Aschenputtel,neue
+Patenonkel|Taufe,Geschenke,verwandt,Pate,Kirche|jye
+Urgroßmutter|alt,Oma,Generation,Familie,Mutter
+Brieffreund|schreiben,Post,Ausland,Kontakt,Adresse|ye
+Sitznachbar|Schule,neben,Tisch,abschreiben,quatschen
+Schulfreund|Klasse,Pause,zusammen,kennen,spielen
+Mannschaftskapitän|Binde,Team,Anführer,Spielführer,Arm
+Ersatzspieler|Bank,einwechseln,warten,Reserve,Mannschaft
+Linienrichter|Fahne,Abseits,Seite,Fußball,Assistent|jye
+Balljunge|Tennis,Fußball,holen,Rand,werfen|jye
+Stadionsprecher|Mikrofon,Durchsage,Tor,Namen,Lautsprecher|jye
+Kommentator|Fernsehen,Spiel,reden,Fußball,erklären|jye
+Moderator|Sendung,Fernsehen,Gäste,Mikrofon,präsentieren|jye
+Nachrichtensprecher|Tagesschau,vorlesen,Studio,ernst,Anzug|jye
+Wetterfee|Vorhersage,Karte,Fernsehen,Regen,zeigen|ye
+Youtuber|Videos,Kanal,Abonnenten,Kamera,Internet
+Astronom|Sterne,Teleskop,Weltall,Planeten,beobachten|jye
+Archäologe|ausgraben,alt,Knochen,Funde,Pinsel|jye
+Bibliothekar|Bücher,ausleihen,leise,Regale,Ausweis|jye
+Dolmetscher|Sprachen,übersetzen,verstehen,gleichzeitig,Konferenz|jye
+Fahrlehrer|Auto,Führerschein,Stunden,Pedale,Prüfung|jye
+Fluglotse|Tower,Flugzeuge,Funk,Flughafen,leiten|ye
+Gerichtsvollzieher|Schulden,pfänden,Kuckuck,Geld,Amt|e
+Steuerberater|Finanzamt,Erklärung,Zahlen,Belege,Büro|e
+Vermieter|Wohnung,Miete,Vertrag,Eigentümer,Kaution|ye
+Makler|Wohnung,Haus,verkaufen,Provision,Besichtigung|e
+Schaffnerin|Zug,Fahrkarten,kontrollieren,Uniform,Bahn
+Zugbegleiter|Bahn,Tickets,Durchsage,Uniform,Service|jye
+Türsteher|Club,Eingang,groß,abweisen,Ausweis|ye
+Barkeeper|Drinks,mixen,Theke,Cocktails,Nacht|ye`
   };
+  /* cards:end */
   var CARDS = [];
   Object.keys(RAW).forEach(function(c){
     RAW[c].trim().split('\n').forEach(function(line){
       var p = line.split('|');
-      CARDS.push({t:p[0].trim(), w:p[1].split(',').map(function(x){return x.trim();}), c:c});
+      CARDS.push({t:p[0].trim(), w:p[1].split(',').map(function(x){return x.trim();}), c:c, a:(p[2] || 'kjye').trim()});
     });
   });
+  /* a card is in play when every age group at the table knows the term */
+  function suits(card, ages){
+    return ages.length > 0 && ages.every(function(g){ return card.a.indexOf(g) >= 0; });
+  }
 
   /* everyday words that only look like a hit: "zum Beispiel" is not "Spiel" */
   var IGNORE = {beispiel:1,beispiele:1,beispielsweise:1,beschreiben:1,beschreibe:1,beschreibt:1,'ungefähr':1,zwischen:1,inzwischen:1,dazwischen:1,begriff:1,begriffe:1,antwort:1,antworten:1,warst:1,stark:1,hundert:1,sechs:1};
   var STOP = {der:1,die:1,das:1,und:1,von:1,des:1,dem:1,den:1,ein:1,eine:1,the:1,of:1};
+  /* small words inside a longer title ("Mensch ärgere dich nicht") never count on their own */
+  var MULTI_STOP = {mit:1,ohne:1,dass:1,wer:1,wird:1,nicht:1,dich:1,sich:1,nach:1,war:1,einmal:1,'zurück':1,'für':1,auf:1,aus:1,
+                    bei:1,vom:1,zum:1,zur:1,wie:1,was:1,ist:1,hat:1,man:1,and:1,let:1,ich:1,leicht:1,gemacht:1,mensch:1,findet:1,kart:1,
+                    allein:1,las:1,los:1,red:1,'schöne':1,seite:1,super:1,end:1};
+  /* everyday words that hold the stem of a card word and mean something else: "das stimmt" is not "Stimme" */
+  var LOOKALIKE = {
+    acht:'macht gemacht nacht nachts lacht gelacht gedacht gebracht wacht achtung', alt:'alter', alte:'alter',
+    auto:'automat automaten automatisch autor autogramm', best:'bestimmt bestimmte bestellen bestellt besteck bestehen besteht',
+    echt:'schlecht recht rechts gerecht', erde:'werde pferde', essen:'vergessen messen dessen indessen interessen',
+    fach:'einfach einfache einfacher einfaches mehrfach vielfach', fang:'anfang', hall:'hallo', hand:'handy handys',
+    heiss:'heisst heissen', 'hören':'gehören aufhören', kann:'kann kannst kannte kannten',
+    lein:'klein allein', leicht:'vielleicht', link:'links linke linker', natur:'natürlich natürliche', neu:'neun',
+    nicht:'nicht nichts', recht:'rechts zurecht', reis:'preis preise kreis kreise', richt:'richtig richtige richtiger richtung gericht gerichte bericht berichten unterricht',
+    rund:'grund aufgrund hintergrund', runde:'grund', send:'tausend', star:'start starten startet starte', stern:'gestern vorgestern',
+    stimm:'stimmt bestimmt bestimmte bestimmen', teil:'gegenteil vorteil nachteil urteil', tomat:'automat automaten automatisch',
+    train:'training', wach:'schwach', weis:'weiss weisst', weit:'weiter weitere weiteres', will:'will willst willkommen',
+    woll:'wollen wollte wollten wollt wolltest'
+  };
+  Object.keys(LOOKALIKE).forEach(function(k){
+    var set = {}; LOOKALIKE[k].split(' ').forEach(function(w){ set[foldU(w)] = 1; }); LOOKALIKE[k] = set;
+  });
+  /* endings a three-letter word may carry: "Zug" is "Züge", but not "zugucken" */
+  var SHORT_END = {'':1,e:1,en:1,er:1,es:1,s:1,n:1,em:1,ern:1,se:1,sen:1,in:1,innen:1,chen:1};
+  var KNOWS = {ich:1,er:1,sie:1,es:1,man:1,wer:1,jeder:1,keiner:1,niemand:1,gott:1};
   var ACC = {'é':'e','è':'e','ê':'e','á':'a','à':'a','â':'a','ó':'o','ô':'o','ú':'u','û':'u','í':'i','î':'i','ç':'c','ñ':'n'};
 
   /* lower case, ß→ss, accents off, umlauts kept, everything else becomes a space */
@@ -641,6 +1883,7 @@ Sommerferien|Wochen,frei,Urlaub,Schule,Juli`
         var before = w.charAt(w.length - suf.length - 1);
         if (suf === 'n' && before !== 'l' && before !== 'r') continue;   /* klingeln, feiern; not braun, klein */
         if (suf === 's' && (before === 's' || before === 'i')) continue; /* Tricks; not Preis, gross */
+        if (suf === 'e' && before === 'e') continue;                     /* not Schnee, Kaffee, Idee */
         if (w.length - suf.length >= min) return w.slice(0, -suf.length);
         if (suf === 'en') return w;
       }
@@ -656,7 +1899,7 @@ Sommerferien|Wochen,frei,Urlaub,Schule,Juli`
     var words = tokens(phrase), multi = words.length > 1, pats = [];
     words.forEach(function(w){
       if (STOP[w]) return;
-      if (multi && w.length < 4) return;
+      if (multi && (w.length < 3 || MULTI_STOP[w])) return;
       pats.push(mk(w));
     });
     if (multi){
@@ -668,17 +1911,19 @@ Sommerferien|Wochen,frei,Urlaub,Schule,Juli`
   function patHit(p, rawT, folT){
     var T = p.raw ? rawT : folT;
     if (p.joined) return T.join('').indexOf(p.joined) >= 0;
-    var s = p.stem, i;
+    var s = p.stem, i, rest = [];
     for (i=0;i<T.length;i++){
       var t = T[i];
       if (p.ex.indexOf(t) >= 0) return true;
+      if (LOOKALIKE[s] && LOOKALIKE[s][foldU(t)] === 1) continue;
+      rest.push(t);
       if (s.length <= 2){ if (t === s) return true; }
-      else if (s.length === 3){ if (t.indexOf(s) === 0) return true; }
+      else if (s.length === 3){ if (t.indexOf(s) === 0 && SHORT_END[t.slice(3)]) return true; }
       else if (s.length === 4){ if (t.indexOf(s) === 0 || t.slice(-4) === s) return true; }
       else if (t.indexOf(s) >= 0) return true;
     }
     /* recognisers like to split German compounds: "Kühl Schrank" */
-    return s.length >= 6 && T.join('').indexOf(s) >= 0;
+    return s.length >= 6 && rest.join('').indexOf(s) >= 0;
   }
   function triggersFor(card, nWords){
     var list = card.w.slice(0, nWords).map(function(w){ return {label:w, kind:'forbidden', pats:patsFor(w)}; });
@@ -700,7 +1945,11 @@ Sommerferien|Wochen,frei,Urlaub,Schule,Juli`
   /* rawT: tokens from norm(). Returns the trigger that was spoken first. A word that holds the whole
      target ("Zahnarzt") is the target, even if a forbidden word ("Zahn") is part of it. */
   function findHit(trigs, rawT, muted){
-    rawT = rawT.filter(function(t){ return !IGNORE[t]; });
+    rawT = rawT.filter(function(t, i){
+      /* "ich weiß nicht" is not the colour */
+      if (t === 'weisst' || (t === 'weiss' && (KNOWS[rawT[i - 1]] || KNOWS[rawT[i + 1]] || rawT[i + 1] === 'nicht'))) return false;
+      return !IGNORE[t];
+    });
     var folT = rawT.map(foldU);
     var live = trigs.filter(function(tr){ return !(muted && muted[tr.label] > Date.now()); });
     var order = live.filter(function(tr){ return tr.kind === 'target'; })
@@ -752,7 +2001,7 @@ Sommerferien|Wochen,frei,Urlaub,Schule,Juli`
     var mean = voiced.reduce(function(sum, p){ return sum + p.game - p.table; }, 0) / voiced.length;
     return Math.round(mean * 10) / 10;
   }
-  return {CATS:CATS, CARDS:CARDS, norm:norm, tokens:tokens, foldU:foldU, stemOf:stemOf, patsFor:patsFor, triggersFor:triggersFor, findHit:findHit,
+  return {CATS:CATS, AGES:AGES, CARDS:CARDS, suits:suits, norm:norm, tokens:tokens, foldU:foldU, stemOf:stemOf, patsFor:patsFor, triggersFor:triggersFor, findHit:findHit,
           LEVEL:LEVEL, attribute:attribute, calibrate:calibrate};
 })();
 if (typeof module !== 'undefined') module.exports = GameLogic;
@@ -771,14 +2020,19 @@ var store = {
 };
 
 var TEAM_NAMES = ['Team Blau','Team Orange','Team Türkis','Team Lila'];
-var cfg = {teams:2, names:TEAM_NAMES.slice(), secs:60, rounds:4, words:5, skip:'free', cats:['a','i','f','s'], mic:true,
+var cfg = {teams:2, names:TEAM_NAMES.slice(), secs:60, rounds:4, words:5, skip:'free', cats:Object.keys(L.CATS), ages:['j','y','e'], mic:true,
            table:false, role:'game', levelOffset:0, calibrated:false, players:[[],[],[],[]]};
 var MAX_PLAYERS = 12;
 (function(){
   var saved = store.get('forbiddenWords.cfg', null);
   if (saved && typeof saved === 'object') Object.keys(cfg).forEach(function(k){ if (saved[k] != null) cfg[k] = saved[k]; });
   if (!Array.isArray(cfg.names) || cfg.names.length !== 4) cfg.names = TEAM_NAMES.slice();
-  if (!Array.isArray(cfg.cats)) cfg.cats = ['a','i','f','s'];
+  if (!Array.isArray(cfg.cats)) cfg.cats = Object.keys(L.CATS);
+  /* settings saved before there were age groups: the themes added since then start switched on */
+  if (saved && typeof saved === 'object' && saved.ages == null) ['n','e','o','b'].forEach(function(c){ if (cfg.cats.indexOf(c) < 0) cfg.cats.push(c); });
+  cfg.cats = cfg.cats.filter(function(c){ return L.CATS[c]; });
+  if (!Array.isArray(cfg.ages)) cfg.ages = ['j','y','e'];
+  cfg.ages = Object.keys(L.AGES).filter(function(g){ return cfg.ages.indexOf(g) >= 0; });
   if (!Array.isArray(cfg.players)) cfg.players = [];
   for (var i = 0; i < 4; i++) if (!Array.isArray(cfg.players[i])) cfg.players[i] = [];
 })();
@@ -1057,24 +2311,40 @@ function renderNames(){
     })(n);
   }
 }
+function renderAges(){
+  var host = $('ages'); host.textContent = '';
+  Object.keys(L.AGES).forEach(function(g){
+    var l = el('label'), i = el('input'), s = el('span');
+    i.type = 'checkbox'; i.id = 'age-' + g; i.checked = cfg.ages.indexOf(g) >= 0;
+    i.addEventListener('change', function(){
+      cfg.ages = Object.keys(L.AGES).filter(function(k){ return $('age-' + k).checked; });
+      saveCfg(); renderCats(); renderStart();
+    });
+    s.append(document.createTextNode(L.AGES[g].name), el('small', null, L.AGES[g].range + ' Jahre'));
+    l.append(i, s); host.append(l);
+  });
+}
+function cardCount(n){ return n === 1 ? '1 Karte' : n + ' Karten'; }
 function renderCats(){
   var host = $('cats'); host.textContent = '';
   Object.keys(L.CATS).forEach(function(c){
     var l = el('label'), i = el('input'), s = el('span');
-    var count = L.CARDS.filter(function(k){ return k.c === c; }).length;
+    var count = L.CARDS.filter(function(k){ return k.c === c && L.suits(k, cfg.ages); }).length;
     i.type = 'checkbox'; i.id = 'cat-' + c; i.checked = cfg.cats.indexOf(c) >= 0;
     i.addEventListener('change', function(){
       cfg.cats = Object.keys(L.CATS).filter(function(k){ return $('cat-' + k).checked; });
       saveCfg(); renderStart();
     });
-    s.append(document.createTextNode(L.CATS[c]), el('small', null, count + ' Karten'));
+    s.append(document.createTextNode(L.CATS[c]), el('small', null, cardCount(count)));
     l.append(i, s); host.append(l);
   });
 }
 function renderStart(){
-  var b = $('btn-start');
-  b.disabled = !cfg.cats.length;
-  b.textContent = cfg.cats.length ? 'Spiel starten' : 'Mindestens ein Thema wählen';
+  var b = $('btn-start'), pool = L.CARDS.filter(inPlay).length;
+  b.disabled = !pool;
+  b.textContent = !cfg.ages.length ? 'Mindestens eine Altersgruppe wählen' : !cfg.cats.length ? 'Mindestens ein Thema wählen'
+                : pool ? 'Spiel starten' : 'Keine Karten für diese Auswahl';
+  $('pool-count').textContent = pool ? 'Im Spiel: ' + cardCount(pool) + '.' : '';
 }
 function renderSetup(){
   seg('seg-teams', 'teams', [[2,'2'],[3,'3'],[4,'4']], 'teams', renderNames);
@@ -1082,7 +2352,7 @@ function renderSetup(){
   seg('seg-rounds', 'rounds', [[3,'3'],[4,'4'],[5,'5'],[6,'6']], 'rounds');
   seg('seg-words', 'words', [[3,'3'],[4,'4'],[5,'5']], 'words');
   seg('seg-skip', 'skip', [['free','kostet nichts'],['cost','kostet 1 Punkt']], 'skip');
-  renderNames(); renderCats(); renderStart(); renderMic(); renderTableBox();
+  renderNames(); renderAges(); renderCats(); renderStart(); renderMic(); renderTableBox();
 }
 
 /* ---------- screens ---------- */
@@ -1113,21 +2383,25 @@ function team(){ return G.turn % cfg.teams; }
 
 /* ---------- deck ---------- */
 function shuffle(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-function inCats(c){ return cfg.cats.indexOf(c.c) >= 0; }
+function inPlay(c){ return cfg.cats.indexOf(c.c) >= 0 && L.suits(c, cfg.ages); }
+function usedList(){ var u = store.get('forbiddenWords.used', []); return Array.isArray(u) ? u : []; }
+/* Cards repeat as late as possible. The device remembers the order in which cards were played:
+   cards nobody has seen come first, then the ones that were played longest ago. */
 function buildDeck(){
-  var used = store.get('forbiddenWords.used', []); if (!Array.isArray(used)) used = [];
-  var pool = L.CARDS.filter(function(c){ return inCats(c) && used.indexOf(c.t) < 0; });
-  if (pool.length < 10){
-    used = used.filter(function(t){ return !L.CARDS.some(function(c){ return c.t === t && inCats(c); }); });
-    store.set('forbiddenWords.used', used);
-    pool = L.CARDS.filter(inCats);
-  }
-  G.deck = shuffle(pool);
+  var when = {}, RUN = 40;
+  usedList().forEach(function(t, i){ when[t] = i + 1; });
+  var pool = L.CARDS.filter(inPlay);
+  var fresh = shuffle(pool.filter(function(c){ return !when[c.t]; }));
+  var seen = pool.filter(function(c){ return when[c.t]; }).sort(function(x, y){ return when[x.t] - when[y.t]; });
+  var order = fresh;
+  /* shuffled in runs, so that a second pass does not come in the order of the first */
+  for (var i = 0; i < seen.length; i += RUN) order = order.concat(shuffle(seen.slice(i, i + RUN)));
+  G.deck = order.reverse();   /* draw() takes from the end */
 }
 function draw(){
   if (!G.deck.length) buildDeck();
   var c = G.deck.pop();
-  var used = store.get('forbiddenWords.used', []); if (!Array.isArray(used)) used = [];
+  var used = usedList().filter(function(t){ return t !== c.t; });
   used.push(c.t); store.set('forbiddenWords.used', used);
   return c;
 }

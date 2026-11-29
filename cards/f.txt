@@ -1,0 +1,172 @@
+# Film, Serien & Musik
+# Eine Karte pro Zeile: Begriff|fünf verbotene Wörter, durch Komma getrennt|Altersgruppen
+# Altersgruppen: k = Kinder (8-11), j = Jugendliche (12-15), y = junge Erwachsene (16-25), e = Erwachsene (ab 26).
+# Ohne Angabe passt die Karte für alle. Danach: python3 tools/cards.py && python3 tools/build.py
+Harry Potter|Zauberer,Hogwarts,Narbe,Brille,Voldemort
+Spider-Man|Spinne,Netz,Marvel,klettern,Superheld
+Kino|Film,Leinwand,Popcorn,Saal,Ticket
+Konzert|Bühne,live,Band,Musik,Ticket
+Schlagzeug|Trommel,Sticks,Rhythmus,Band,Becken
+Zombie|untot,Gehirn,Apokalypse,beißen,Horror
+Titanic|Schiff,Eisberg,untergehen,Film,Ozean|jye
+Star Wars|Lichtschwert,Darth Vader,Jedi,Weltraum,Galaxie
+Netflix|Streaming,Serie,Abo,schauen,Filme
+Rapper|Hip-Hop,Reim,Beat,Sprechgesang,Mikrofon
+Musical|singen,tanzen,Bühne,Theater,Show|jye
+Trailer|Vorschau,Film,kurz,Kino,Werbung|jye
+Staffel|Serie,Folge,Teil,nächste,Season|jye
+Spoiler|verraten,Schluss,Handlung,Überraschung,Film|jye
+Karaoke|singen,Text,Mikrofon,Bildschirm,Party|jye
+Gitarre|Saiten,zupfen,Instrument,Akustik,Rock
+Superheld|Kraft,retten,Umhang,Marvel,Bösewicht
+Anime|Japan,Zeichentrick,Manga,Augen,Serie|jye
+Disney|Micky Maus,Prinzessin,Zeichentrick,Schloss,Freizeitpark
+Shrek|Oger,grün,Esel,Sumpf,Fiona
+Die Eiskönigin|Elsa,Anna,Olaf,Disney,Winter
+Der König der Löwen|Simba,Afrika,Disney,Mufasa,Savanne
+Minions|gelb,Banane,klein,Brille,Schurke
+Batman|Fledermaus,Gotham,Joker,Robin,schwarz
+Playlist|Lied,Spotify,Liste,zusammenstellen,Musik|jye
+Ohrwurm|Lied,Kopf,Melodie,summen,hängen
+Regisseur|Film,drehen,Kamera,Anweisung,Chef|jye
+Stuntman|gefährlich,Double,Schauspieler,springen,Action|jye
+Oscar|Preis,Hollywood,gold,Verleihung,Schauspieler|jye
+Horrorfilm|gruselig,Angst,Monster,erschrecken,Blut|jye
+Untertitel|lesen,Text,Schrift,Sprache,Übersetzung|jye
+DJ|auflegen,Platten,Musik,Club,mixen
+Refrain|Lied,wiederholen,Strophe,Teil,singen|jye
+Chor|singen,Gruppe,Kirche,gemeinsam,Lied
+Festival|Musik,Zelt,Bühne,Sommer,draußen|jye
+Vampir|Blut,Zahn,Dracula,Sarg,Knoblauch
+James Bond|Agent,Spion,Geheimdienst,Martini,null|jye
+Pirat|Schiff,Schatz,Augenklappe,Meer,Säbel
+Fluch der Karibik|Piraten,Jack Sparrow,Schiff,Kapitän,Perle|jye
+Die Simpsons|gelb,Homer,Bart,Springfield,Zeichentrick
+SpongeBob|Schwamm,Ananas,Patrick,Meer,gelb
+Pokémon|Pikachu,sammeln,Ball,Karten,Monster
+Jurassic Park|Dinosaurier,Insel,klonen,ausbrechen,Zaun|jye
+Der Herr der Ringe|Frodo,Hobbit,Gandalf,Mittelerde,Schmuck|jye
+Die Tribute von Panem|Katniss,Bogen,Arena,Distrikt,Hunger|jye
+Barbie|Puppe,pink,Mattel,blond,Spielzeug
+Soundtrack|Filmmusik,Lied,Album,Hintergrund,Komponist|jye
+Autogramm|Unterschrift,Promi,Stift,Karte,berühmt
+Schallplatte|Vinyl,Nadel,schwarz,drehen,Plattenspieler|jye
+Castingshow|Jury,singen,Talent,Fernsehen,Gewinner|jye
+Schneewittchen|Zwerge,Apfel,Spiegel,Stiefmutter,Sarg
+Aschenputtel|Schuh,Ball,Stiefmutter,Prinz,Tauben
+Rotkäppchen|Wolf,Großmutter,Korb,Wald,Jäger
+Dornröschen|Spindel,schlafen,Jahre,Kuss,Hecke
+Rapunzel|Haare,Turm,lang,Zopf,herunterlassen
+Hänsel und Gretel|Lebkuchen,Hexe,Wald,Brotkrumen,Ofen
+Froschkönig|Kugel,Brunnen,küssen,Prinzessin,golden
+Pinocchio|Nase,lügen,Holz,Puppe,Geppetto
+Peter Pan|fliegen,Nimmerland,erwachsen,Hook,Fee
+Pippi Langstrumpf|Zöpfe,Schweden,Affe,Pferd,Villa
+Biene Maja|Honig,Willi,fliegen,gestreift,Wiese
+Pumuckl|Kobold,Schreiner,rote,Haare,unsichtbar
+Die Sendung mit der Maus|orange,Elefant,erklären,Sonntag,Lachgeschichten
+Sesamstraße|Ernie,Bert,Krümelmonster,Puppen,Kinder
+Benjamin Blümchen|Elefant,Törööö,Zoo,Otto,sprechen
+Bibi Blocksberg|Hexe,Besen,Hex-hex,Kartoffelbrei,Mädchen
+Paw Patrol|Hunde,Welpen,retten,Ryder,Pfoten|kjy
+Toy Story|Spielzeug,Woody,Buzz,Cowboy,lebendig
+Findet Nemo|Clownfisch,Vater,Ozean,suchen,Dorie
+Cars|Autos,Rennen,Lightning,sprechen,Hook
+Ratatouille|Ratte,kochen,Paris,Restaurant,Küche
+Ice Age|Eiszeit,Mammut,Faultier,Eichhörnchen,Nuss
+Madagascar|Zoo,Löwe,Pinguine,Insel,Zebra
+Kung Fu Panda|Bär,kämpfen,China,Nudeln,Drachenkrieger
+Drachenzähmen leicht gemacht|Wikinger,Ohnezahn,fliegen,Hicks,Feuer
+Die Schöne und das Biest|Rose,Schloss,verzaubert,Belle,Monster
+Aladdin|Lampe,Dschinni,Wünsche,Teppich,Jasmin
+Arielle|Meerjungfrau,Flosse,Stimme,Ozean,Krabbe
+Das Dschungelbuch|Mogli,Balu,Bär,Tiger,Urwald
+Bambi|Reh,Wald,Mutter,Klopfer,Kitz
+Dumbo|Elefant,Ohren,fliegen,Zirkus,riesig
+Micky Maus|Ohren,Disney,schwarz,Handschuhe,Minnie
+Donald Duck|Ente,Matrose,schimpfen,Entenhausen,Neffen
+Asterix|Gallier,Zaubertrank,Römer,Obelix,klein
+Lucky Luke|Cowboy,Schatten,schneller,Daltons,Pferd
+Die Schlümpfe|blau,klein,Pilze,Gargamel,Mützen
+Garfield|Kater,Lasagne,faul,orange,Montag
+Tom und Jerry|Katze,Maus,jagen,Zeichentrick,Streit
+Scooby-Doo|Hund,Geister,Rätsel,Kekse,Mystery
+Wickie|Wikinger,Idee,Nase,reiben,Schiff
+Heidi|Alpen,Großvater,Peter,Ziegen,Berge
+Avengers|Helden,Marvel,Team,Thanos,zusammen
+Iron Man|Rüstung,Marvel,Tony Stark,fliegen,reich
+Superman|Umhang,fliegen,Kryptonit,Krypton,Clark Kent
+Hulk|grün,wütend,Muskeln,Marvel,riesig
+Wonder Woman|Heldin,Lasso,Amazone,Schild,Diana|jye
+Joker|Batman,Clown,Bösewicht,grün,lachen|jye
+Darth Vader|Maske,Atem,schwarz,Vater,dunkle Seite
+Yoda|grün,klein,Jedi,Meister,Ohren
+Gandalf|Zauberer,grau,Bart,Stab,Hobbit|jye
+Hogwarts|Schule,Zauberer,Schloss,Häuser,Internat
+Voldemort|Bösewicht,Nase,Zauberer,Name,Schlange
+Indiana Jones|Peitsche,Hut,Archäologe,Abenteuer,Schatz|ye
+Zurück in die Zukunft|Zeitmaschine,Auto,Doc,Marty,DeLorean|ye
+Der weiße Hai|Fisch,Strand,Flosse,Zähne,Angst|ye
+Kevin allein zu Haus|Weihnachten,Einbrecher,Fallen,Familie,Paris
+Fack ju Göhte|Lehrer,Schule,Chantal,Komödie,Zeki|jye
+Stranger Things|Elf,Upside Down,Achtziger,Kinder,Monster|jy
+Squid Game|Korea,Spiele,Masken,Geld,tödlich|ye
+Game of Thrones|Drachen,Eisen,Winter,Schwerter,Königreiche|ye
+Tatort|Krimi,Sonntag,Kommissar,Mord,Ermittler|ye
+Tagesschau|Nachrichten,abends,Uhr,Sprecher,Fernsehen|jye
+Germany's Next Topmodel|Heidi,Laufsteg,Foto,Mädchen,Model|jye
+Dschungelcamp|Prüfung,Würmer,Australien,Promis,Stern|jye
+Wer wird Millionär|Quiz,Jauch,Joker,Fragen,Million
+Quizshow|Fragen,Kandidat,gewinnen,Moderator,Fernsehen
+Zeichentrickfilm|gemalt,Figuren,animiert,Kinder,Cartoon
+Dokumentation|Wirklichkeit,Tiere,Natur,lernen,Fernsehen|jye
+Krimi|Mord,Kommissar,Täter,spannend,lösen|jye
+Komödie|lustig,lachen,Film,Witze,Humor|jye
+Western|Cowboy,Pferde,Duell,Saloon,Sheriff|jye
+Science-Fiction|Zukunft,Raumschiff,Weltall,Roboter,Aliens|jye
+Märchen|es war einmal,Prinzessin,Brüder Grimm,Hexe,Ende
+Fortsetzung|Teil,zwei,Nachfolger,Film,danach|jye
+Happy End|gut,Schluss,Film,glücklich,Kuss
+Hauptrolle|Schauspieler,wichtigste,Film,Star,spielen|jye
+Drehbuch|Film,schreiben,Text,Szenen,Dialoge|jye
+Leinwand|Kino,groß,weiß,Projektor,Film
+Fernsehserie|Folgen,gucken,Staffeln,Episoden,wöchentlich
+Werbepause|Fernsehen,Unterbrechung,Spots,nervig,Toilette
+Streamingdienst|Netflix,Abo,Serien,online,gucken|jye
+Klavier|Tasten,schwarz,weiß,Flügel,spielen
+Geige|Bogen,Saiten,Violine,streichen,Kinn
+Flöte|pusten,Löcher,Holz,blasen,Töne
+Trompete|blasen,Blech,Ventile,laut,golden
+Saxophon|Jazz,blasen,golden,gebogen,Blasinstrument|jye
+Trommel|schlagen,Stöcke,Rhythmus,laut,Fell
+Mundharmonika|blasen,klein,Blues,Lagerfeuer,Lippen
+Akkordeon|ziehen,Tasten,Balg,Quetschkommode,Volksmusik|jye
+Ukulele|klein,Saiten,Hawaii,zupfen,vier
+Triangel|Dreieck,Metall,klingen,schlagen,Stab
+Mikrofon|singen,sprechen,laut,Bühne,Kabel
+Orchester|Musiker,Dirigent,Instrumente,Konzert,klassisch
+Dirigent|Taktstock,Orchester,Arme,leiten,Musiker
+Band|Musiker,Gruppe,Gitarre,Bühne,Sänger
+Schlager|Helene Fischer,deutsch,Party,Musik,mitsingen|jye
+Rockmusik|Gitarre,laut,Band,Schlagzeug,hart|jye
+Klassik|Mozart,Orchester,Geige,alt,Beethoven|jye
+Oper|singen,Bühne,Arie,klassisch,hoch|jye
+Ballett|tanzen,Spitze,Tutu,Schwanensee,Zehen
+Hip-Hop|Rap,tanzen,Beats,Kultur,Breakdance|jye
+Nationalhymne|Lied,Land,singen,Fußball,Einigkeit
+Schlaflied|Baby,singen,Nacht,leise,einschlafen
+Weihnachtslied|singen,Tannenbaum,Dezember,Stille Nacht,Glocken
+Lautstärke|laut,leise,Regler,Musik,drehen
+Zugabe|Konzert,Ende,rufen,nochmal,Applaus|jye
+Applaus|klatschen,Hände,Publikum,Ende,Beifall
+Backstage|hinter,Bühne,Konzert,Künstler,Pass|jye
+Tournee|Konzerte,Städte,Band,reisen,Bus|jye
+Musikvideo|Clip,Lied,gucken,YouTube,Sänger
+Mozart|Komponist,Salzburg,Klassik,Perücke,Wunderkind|jye
+Beethoven|Komponist,taub,Klassik,Bonn,Neunte|jye
+Michael Jackson|Moonwalk,Pop,Thriller,Handschuh,King|jye
+Die Beatles|Liverpool,Band,Pilzköpfe,John Lennon,Yesterday|ye
+Elvis|Rock,King,Tolle,Memphis,Hüftschwung|e
+ABBA|Schweden,Waterloo,Mamma Mia,Siebziger,Dancing Queen|ye
+Taylor Swift|Sängerin,Amerika,blond,Tour,Alben|jy
+Eurovision Song Contest|Länder,Punkte,singen,Wettbewerb,Europa|jye
