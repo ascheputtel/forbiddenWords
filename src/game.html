@@ -591,15 +591,36 @@ Sommerferien|Wochen,frei,Urlaub,Schule,Juli`
     list.push({label:card.t, kind:'target', pats:patsFor(card.t)});
     return list;
   }
-  /* rawT: tokens from norm(); returns the first trigger heard, forbidden words before the target */
+  function trigHit(tr, rawT, folT){
+    for (var k = 0; k < tr.pats.length; k++) if (patHit(tr.pats[k], rawT, folT)) return true;
+    return false;
+  }
+  /* two neighbouring words that only together give the word: "Zahn Arzt" */
+  function splitHit(tr, raw, fol){
+    for (var k = 0; k < tr.pats.length; k++){
+      var p = tr.pats[k], pair = p.raw ? raw : fol, want = p.joined || (p.stem.length >= 6 ? p.stem : '');
+      if (want && pair.indexOf(want) >= 0) return true;
+    }
+    return false;
+  }
+  /* rawT: tokens from norm(). Returns the trigger that was spoken first. A word that holds the whole
+     target ("Zahnarzt") is the target, even if a forbidden word ("Zahn") is part of it. */
   function findHit(trigs, rawT, muted){
     rawT = rawT.filter(function(t){ return !IGNORE[t]; });
     var folT = rawT.map(foldU);
-    for (var i=0;i<trigs.length;i++){
-      var tr = trigs[i];
-      if (muted && muted[tr.label] > Date.now()) continue;
-      for (var k=0;k<tr.pats.length;k++) if (patHit(tr.pats[k], rawT, folT)) return tr;
+    var live = trigs.filter(function(tr){ return !(muted && muted[tr.label] > Date.now()); });
+    var order = live.filter(function(tr){ return tr.kind === 'target'; })
+                    .concat(live.filter(function(tr){ return tr.kind !== 'target'; }));
+    for (var i = 0; i < rawT.length; i++){
+      var one = [rawT[i]], oneF = [folT[i]], next = i + 1 < rawT.length;
+      for (var j = 0; j < order.length; j++){
+        var tr = order[j];
+        if (trigHit(tr, one, oneF)) return tr;
+        if (next && !trigHit(tr, [rawT[i + 1]], [folT[i + 1]]) && splitHit(tr, rawT[i] + rawT[i + 1], folT[i] + folT[i + 1])) return tr;
+      }
     }
+    /* a word that the recogniser cut into more than two pieces */
+    for (var n = 0; n < live.length; n++) if (trigHit(live[n], rawT, folT)) return live[n];
     return null;
   }
 

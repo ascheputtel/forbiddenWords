@@ -34,6 +34,18 @@ const cases=[
  ['Spider-Man','Spiderman','target:Spider-Man'],
  ['Minecraft','man baut mit Blöcken','forbidden:Block'],
  ['Strand','muschel',null, 3],
+ // the target wins over a forbidden word that is part of it
+ ['Zahnarzt','Zahnarzt!','target:Zahnarzt'],
+ ['Zahnarzt','ist es der Zahn Arzt','target:Zahnarzt'],
+ ['Zahnarzt','der hat einen Zahn gezogen','forbidden:Zahn'],
+ ['Torwart','Torwart','target:Torwart'],
+ ['Torwart','der steht im Tor','forbidden:Tor'],
+ ['Taschenrechner','ein Taschenrechner','target:Taschenrechner'],
+ ['Übernachtungsparty','Übernachtungsparty','target:Übernachtungsparty'],
+ // what was spoken first decides
+ ['Strand','im Urlaub am Strand','forbidden:Urlaub'],
+ ['Strand','Strand wie im Urlaub','target:Strand'],
+ ['Kühlschrank','Gefrier Fach','forbidden:Gefrierfach'],
 ];
 let bad=0;
 for(const [t,s,exp,n] of cases){ const got=hit(t,s,n||5); if(got!==exp){bad++; console.log('FAIL',t,'|',s,'| got',got,'exp',exp);} }
