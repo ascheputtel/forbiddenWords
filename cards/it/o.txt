@@ -1,0 +1,51 @@
+# Luoghi e viaggi
+Roma|capitale,Colosseo,papa,antica,sette colli
+Milano|Lombardia,duomo,moda,nebbia,nord
+Venezia|canali,gondola,laguna,acqua,maschere
+Napoli|Vesuvio,pizza,golfo,sud,Campania
+Parigi|Francia,torre,capitale,amore,Senna
+Londra|Inghilterra,capitale,Tamigi,ponte,palazzo
+New York|grattacieli,statua,America,mela,taxi
+Egitto|piramidi,Nilo,faraone,deserto,sfinge
+Australia|canguro,koala,Sydney,lontana,continente
+Cina|muraglia,Pechino,drago,immensa,Asia
+Giappone|Tokyo,sushi,isola,samurai,ciliegi
+Africa|continente,savana,Sahara,leoni,caldo
+Antartide|sud,ghiaccio,pinguini,freddo,polo
+Polo Nord|ghiaccio,freddo,Artico,orso bianco,Babbo Natale
+Aeroporto|aerei,volare,terminal,bagagli,imbarco
+Stazione|treni,binario,biglietti,partenza,aspettare
+Autostrada|veloce,corsie,auto,casello,autogrill
+Ingorgo|auto,bloccato,aspettare,lento,coda
+Galleria|buio,attraversare,sotterranea,montagna,luce
+Ponte|fiume,attraversare,sopra,arco,unire
+Rotatoria|cerchio,auto,incrocio,uscita,girare
+Fermata dell’autobus|aspettare,orari,pensilina,palina,salire
+Aereo|volare,ali,pilota,cielo,passeggeri
+Elicottero|pale,volare,soccorso,rumore,elica
+Mongolfiera|cesto,galleggiare,fiamma,cielo,lenta
+Nave|mare,capitano,navigare,porto,ponte
+Sottomarino|sott’acqua,immergersi,periscopio,marina,profondo
+Metropolitana|sotterranea,città,vagoni,stazioni,biglietto
+Taxi|autista,corsa,pagare,tassametro,città
+Roulotte|vacanze,trainare,dormire,campeggio,ruote
+Albergo|dormire,camera,reception,vacanze,stelle
+Passaporto|frontiera,foto,viaggiare,timbro,identità
+Confine|paesi,controllo,linea,attraversare,dogana
+Cartina|carta,strade,piegare,direzioni,trovare
+Mappamondo|rotondo,Terra,girare,paesi,palla
+Ricordino|vacanze,comprare,negozio,portare,regalo
+Cartolina|vacanze,scrivere,francobollo,spedire,immagine
+Turista|vacanze,macchina fotografica,visitare,straniero,monumenti
+Fuso orario|ora,stanco,volo,differenza,dormire|jye
+Crema solare|pelle,proteggere,estate,spalmare,scottatura
+Castello di sabbia|spiaggia,costruire,secchiello,paletta,marea
+Faro|costa,luce,navi,torre,segnale
+Castello|cavalieri,mura,torri,fossato,re
+Museo|mostre,antico,quadri,visita,storia
+Zoo|animali,gabbie,visita,guardiani,recinti
+Ascensore|piani,pulsante,salire,scendere,porte
+Parcheggio|auto,posti,biglietto,sbarra,lasciare
+Cantiere|ruspe,gru,caschi,rumore,mattoni
+Cimitero|tombe,morti,silenzio,fiori,lapidi
+Stabilimento balneare|spiaggia,ombrelloni,lettini,estate,bagnino

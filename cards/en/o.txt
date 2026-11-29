@@ -1,0 +1,51 @@
+# Places & travel
+London|capital,England,Thames,bridge,palace
+Paris|France,tower,capital,love,baguette
+Rome|Italy,Colosseum,capital,ancient,pope
+New York|skyscrapers,statue,America,apple,yellow
+Venice|canals,gondola,Italy,water,masks|jye
+Egypt|pyramids,Nile,pharaoh,desert,sphinx
+Australia|kangaroo,koala,Sydney,down under,outback
+China|wall,Beijing,dragon,huge,Asia
+Japan|Tokyo,sushi,island,samurai,cherry
+Africa|continent,savannah,Sahara,lions,hot
+Antarctica|south,ice,penguins,cold,pole
+North Pole|ice,cold,Arctic,polar bear,Santa
+Airport|planes,fly,terminal,luggage,gate
+Train station|trains,platform,tickets,depart,wait
+Motorway|fast,lanes,cars,drive,services
+Traffic jam|cars,stuck,wait,slow,queue
+Tunnel|dark,through,underground,mountain,light
+Bridge|river,cross,over,arch,span
+Roundabout|circle,cars,junction,exit,round
+Bus stop|wait,timetable,shelter,sign,get on
+Aeroplane|fly,wings,pilot,sky,passengers
+Helicopter|blades,hover,fly,rescue,noisy
+Hot-air balloon|basket,float,flame,sky,slow
+Ship|sea,captain,sail,harbour,deck
+Submarine|underwater,dive,periscope,navy,deep
+Taxi|driver,fare,cab,pay,ride
+Caravan|holiday,tow,sleep,campsite,wheels
+Hotel|stay,room,reception,holiday,stars
+Passport|border,photo,travel,stamp,identity
+Border|countries,control,line,cross,customs
+Rucksack|back,carry,hiking,straps,bag
+Map|paper,roads,fold,directions,find
+Globe|round,Earth,spin,countries,ball
+Souvenir|keepsake,holiday,buy,shop,bring
+Postcard|holiday,write,stamp,send,picture
+Tourist|holiday,camera,visit,foreign,sights
+Jet lag|time,tired,flight,zones,sleep|jye
+Homesick|miss,away,sad,family,cry
+Sun cream|skin,protect,summer,rub,burn
+Sandcastle|beach,build,bucket,spade,tide
+Lighthouse|coast,light,ships,tower,warn
+Castle|knights,walls,towers,moat,king
+Museum|exhibits,old,paintings,visit,history
+Zoo|animals,cages,visit,keepers,enclosures
+Playpark|swings,slide,children,climb,roundabout
+Lift|floors,button,up,down,doors
+Car park|cars,spaces,ticket,barrier,leave
+Building site|diggers,crane,helmets,noise,bricks
+Cemetery|graves,dead,headstones,quiet,flowers
+Capital city|government,country,main,biggest,London

@@ -1,0 +1,51 @@
+# Film, TV & music
+Cinema|film,screen,popcorn,seats,ticket
+Concert|stage,live,band,music,crowd
+Drums|sticks,beat,rhythm,band,cymbals
+Zombie|undead,brains,apocalypse,bite,horror
+Rapper|rhyme,beat,microphone,lyrics,hip hop
+Musical|sing,dance,stage,theatre,show|jye
+Trailer|preview,film,short,cinema,advert|jye
+Season|series,episodes,next,finale,watch|jye
+Spoiler|reveal,ending,plot,surprise,ruin|jye
+Karaoke|sing,lyrics,microphone,screen,bar|jye
+Guitar|strings,strum,instrument,acoustic,rock
+Superhero|powers,save,cape,villain,mask
+Cartoon|drawn,animated,characters,funny,children
+Playlist|songs,list,music,shuffle,favourites|jye
+Earworm|song,head,tune,stuck,hum
+Director|film,shoot,camera,action,boss|jye
+Stunt double|dangerous,actor,jump,action,replace|jye
+Horror film|scary,fear,monster,scream,blood|jye
+Subtitles|read,text,bottom,language,translation|jye
+Chorus|song,repeat,verse,sing,catchy|jye
+Choir|sing,group,church,together,voices
+Festival|music,tents,stages,summer,mud|jye
+Vampire|blood,fangs,coffin,garlic,bat
+Pirate|ship,treasure,eye patch,sea,parrot
+Soundtrack|film,music,album,background,composer|jye
+Autograph|signature,famous,pen,sign,star
+Vinyl record|needle,black,spin,turntable,groove|jye
+Talent show|judges,sing,audition,television,winner|jye
+Cinderella|slipper,ball,stepmother,prince,midnight
+Snow White|dwarfs,apple,mirror,queen,coffin
+Sleeping Beauty|spindle,hundred,kiss,thorns,curse
+Little Red Riding Hood|wolf,grandmother,basket,forest,hunter
+Robin Hood|arrows,forest,rich,poor,sheriff
+Sherlock Holmes|detective,pipe,magnifying glass,mystery,clues
+Fairy tale|once upon a time,princess,witch,happy,ever after
+Quiz show|questions,contestant,prize,host,answer
+News|headlines,presenter,evening,reports,world|jye
+Documentary|real,animals,nature,learn,narrator|jye
+Sequel|second,part,follow,film,number|jye
+Piano|keys,black,white,play,grand
+Violin|bow,strings,chin,fiddle,orchestra
+Trumpet|blow,brass,valves,loud,golden
+Orchestra|musicians,conductor,instruments,classical,concert
+Lullaby|baby,sing,sleep,gentle,night
+National anthem|song,country,stand,sing,flag
+Encore|concert,extra,end,again,clap|jye
+Applause|clap,hands,audience,cheer,end
+Opera|sing,stage,aria,classical,loud|jye
+Ballet|dance,toes,tutu,swan,pointe
+Cassette tape|rewind,music,pencil,player,recording|e

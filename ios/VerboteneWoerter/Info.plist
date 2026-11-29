@@ -2,12 +2,22 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>de</string>
+		<string>en</string>
+		<string>fr</string>
+		<string>es</string>
+		<string>it</string>
+	</array>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_forbiddenwords._tcp</string>
 		<string>_forbiddenwords._udp</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Verbindet das Spielgerät mit dem Tischgerät, das als Buzzer dient.</string>
+	<string>Connects the game device with a second device on the table that serves as the buzzer.</string>
 </dict>
 </plist>

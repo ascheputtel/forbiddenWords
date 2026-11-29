@@ -1,0 +1,49 @@
+# Internet e videogiochi
+Selfie|foto,se stessi,telefono,braccio,viso
+Password|segreta,accesso,sicurezza,digitare,dimenticare
+Wi-Fi|internet,router,senza fili,connessione,segnale
+Emoji|faccina,viso,messaggio,gialla,simbolo
+Hashtag|cancelletto,simbolo,argomento,post,tendenza|jye
+Batteria|scarica,caricare,percentuale,energia,telefono
+Podcast|ascoltare,puntata,parlare,audio,programma|jye
+Meme|divertente,immagine,condividere,battuta,virale|jye
+Influencer|seguaci,post,pubblicità,famoso,marche|jye
+Diretta|dal vivo,trasmettere,spettatori,video,guardare|jye
+Joystick|console,tasti,giocare,leva,mani
+Schermata|immagine,foto,salvare,tasti,telefono
+Algoritmo|consigliare,computer,calcolare,regole,suggerimenti|jye
+Bufala|bugia,falsa,voce,condividere,notizia|jye
+Messaggio vocale|registrare,parlare,ascoltare,microfono,audio
+Chat di gruppo|messaggi,classe,membri,scrivere,silenziare
+Correttore automatico|errore,tastiera,ortografia,cambiare,scrivere|jye
+Caricabatterie|cavo,batteria,presa,collegare,corrente
+Iscritto|canale,seguire,campanella,numero,video|jye
+Lag|lento,connessione,scatti,bloccarsi,ritardo|jy
+Avatar|personaggio,profilo,creare,aspetto,figura|jye
+Tempo di utilizzo|ore,telefono,limite,genitori,schermo
+Tutorial|spiegare,guida,video,imparare,passaggi|jye
+Intelligenza artificiale|computer,imparare,robot,macchina,risposte|jye
+Modalità aereo|telefono,spegnere,volo,segnale,rete
+Realtà virtuale|visore,mondo,occhiali,digitale,immersione|jye
+Boss finale|livello,sconfiggere,ultimo,difficile,nemico
+Imbroglione|ingiusto,regole,trucco,vincere,partita|kjy
+Record|punti,primato,classifica,battere,migliore
+Codice QR|scansionare,quadrato,nero,fotocamera,motivo|jye
+Motore di ricerca|trovare,internet,digitare,risultati,cercare|jye
+Posta indesiderata|pubblicità,fastidiosa,cestino,cancellare,spam|jye
+Pirata informatico|computer,rubare,codice,sicurezza,dati
+Tablet|schermo,tattile,piatto,scorrere,dito
+Smartwatch|polso,passi,ora,notifiche,cinturino
+Aggiornamento|nuova,versione,installare,programma,riavviare
+Cloud|archiviare,dati,in rete,server,file|jye
+Tastiera|tasti,scrivere,lettere,computer,premere
+Portatile|computer,piegare,trasportare,schermo,coperchio
+Stampante|carta,inchiostro,cartuccia,pagine,inceppata
+Chiavetta|salvare,piccola,file,inserire,dati
+Webcam|video,chiamata,riprendere,schermo,obiettivo
+Batteria esterna|caricare,portatile,viaggio,cavo,emergenza
+Videochiamata|telecamera,riunione,microfono,schermo,facce|jye
+Download|file,internet,salvare,barra,prendere
+Notifica|telefono,suono,avviso,messaggio,schermo
+Game over|perso,vite,finire,ricominciare,schermo
+Dischetto|salvare,computer,quadrato,lettore,vecchio|e

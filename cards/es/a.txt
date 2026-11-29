@@ -1,0 +1,48 @@
+# Vida cotidiana
+Playa|arena,mar,vacaciones,sol,concha
+Nevera|frío,cocina,leche,congelador,comida
+Dentista|dientes,torno,caries,sillón,ortodoncia
+Arcoíris|colores,sol,cielo,lluvia,siete
+Despertador|sonar,mañana,levantarse,dormir,hora
+Volcán|lava,montaña,erupción,ceniza,fuego
+Supermercado|compra,caja,carrito,pasillos,alimentos
+Cumpleaños|tarta,regalos,velas,fiesta,años
+Cepillo de dientes|lavar,pasta,baño,cerdas,boca
+Bicicleta|pedales,ruedas,casco,cadena,montar
+Paraguas|lluvia,mojado,abrir,seco,varillas
+Llave|puerta,cerradura,abrir,perder,llavero
+Semáforo|rojo,verde,ámbar,parar,cruce
+Escalera mecánica|peldaños,subir,bajar,centro comercial,sola
+Biblioteca|libros,préstamo,silencio,leer,estanterías
+Microondas|calentar,cocina,minutos,plato,pitido
+Chicle|mascar,globo,menta,pegajoso,boca
+Bomberos|incendio,manguera,camión,rescatar,sirena
+Maleta|viaje,equipaje,vacaciones,ruedas,llenar
+Lavadora|ropa,limpia,tambor,centrifugar,detergente
+Buzón|cartas,amarillo,cartero,correo,sello
+Brújula|norte,dirección,aguja,mapa,orientarse
+Terremoto|temblar,suelo,sismo,catástrofe,placas
+Gasolinera|combustible,coche,surtidor,depósito,diésel
+Hamaca|tumbarse,árboles,balancear,jardín,siesta
+Hoguera|leña,arder,campamento,llamas,noche
+Enchufe|electricidad,pared,cargador,cable,corriente
+Aspiradora|polvo,alfombra,tubo,ruido,limpiar
+Tostadora|pan,rebanadas,tostar,saltar,desayuno
+Hervidor|agua,hervir,té,vapor,cocina
+Mando a distancia|televisión,botones,canal,sofá,pilas
+Vela|cera,llama,mecha,arder,luz
+Espejo|reflejo,cristal,cara,mirarse,baño
+Armario|ropa,puertas,perchas,dormitorio,guardar
+Almohada|cama,dormir,blanda,cabeza,plumas
+Escalera|peldaños,subir,bajar,barandilla,piso
+Timbre|sonar,pulsar,visita,puerta,ring
+Hucha|monedas,ahorrar,ranura,cerdito,dinero
+Calendario|meses,días,fechas,año,pared
+Cartera|dinero,tarjetas,bolsillo,billetes,pagar
+Cajero automático|banco,sacar,tarjeta,clave,billetes|jye
+Reciclaje|basura,separar,contenedores,plástico,medio ambiente|jye
+Año bisiesto|febrero,día,cuatro,calendario,veintinueve|jye
+Alquiler|piso,pagar,mes,casero,vivienda|ye
+Cabina telefónica|monedas,llamar,calle,auricular,antes|e
+Máquina de escribir|teclas,papel,cinta,teclear,letras|ye
+Peseta|moneda,antes,euro,duro,España|e

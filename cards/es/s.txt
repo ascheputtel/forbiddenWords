@@ -1,0 +1,51 @@
+# Escuela, deporte y ocio
+Excursión|autobús,profesora,visita,museo,clase
+Penalti|fútbol,gol,punto,falta,tirar
+Deberes|colegio,tarde,cuaderno,olvidar,ejercicios
+Boletín de notas|calificaciones,trimestre,profesor,padres,suspenso
+Examen|prueba,estudiar,hoja,nota,nervios
+Chuleta|copiar,examen,escondida,respuestas,trampa|jye
+Patio|recreo,fuera,timbre,jugar,colegio
+Pizarra|tiza,escribir,profesor,borrar,clase
+Calculadora|matemáticas,números,teclas,cuentas,sumar
+Piscina|agua,largos,tirarse,cloro,gorro
+Fuera de juego|fútbol,regla,árbitro,línea,banderín|jye
+Maratón|correr,kilómetros,larga,distancia,meta
+Juegos Olímpicos|medallas,antorcha,atletas,aros,cuatro años
+Baloncesto|canasta,botar,rebote,cancha,altos
+Portero|portería,guantes,fútbol,parar,red
+Árbitro|silbato,reglas,tarjetas,partido,decidir
+Gimnasio|pesas,músculos,máquinas,cuota,sudar|jye
+Cama elástica|saltar,rebotar,red,jardín,muelles
+Acampada|tienda,saco de dormir,aire libre,piquetas,hoguera
+Mochila|libros,llevar,espalda,tirantes,colegio
+Gol en propia puerta|fútbol,error,marcar,vergüenza,propia
+Monopatín|ruedas,tabla,trucos,rampa,patinar
+Castigo|recreo,quedarse,profesor,portarse mal,copiar
+Ping-pong|pala,pelota,red,mesa,tenis
+Ajedrez|rey,tablero,piezas,jaque mate,reina
+Yoga|esterilla,estirar,relajación,posturas,respirar|jye
+Surf|olas,tabla,mar,de pie,neopreno
+Bolos|bola,pista,pleno,tirar,bolera
+Fiesta de pijamas|amigos,noche,dormir,colchón,risas
+Tarjeta roja|expulsado,falta,árbitro,fútbol,fuera
+Parque de atracciones|montaña rusa,cola,entradas,emoción,noria
+Vacaciones de verano|julio,agosto,colegio,descanso,calor
+Estuche|bolígrafos,cremallera,colegio,goma,lápices
+Horario|clases,días,asignaturas,horas,semana
+Tenis|raqueta,red,saque,pista,pelota
+Balonmano|mano,portería,pabellón,área,lanzar
+Pádel|pala,pared,pista,cuatro,cristal
+Ciclismo|bicicleta,etapas,puerto,pelotón,pedalear
+Escondite|contar,encontrar,ojos,buscar,escondido
+Soga-tira|cuerda,tirar,equipos,fuerza,línea
+Rompecabezas|piezas,imagen,encajar,esquinas,mil
+Dado|seis,tirar,puntos,juego,caras
+Cometa|viento,hilo,volar,cielo,cola
+Feria|atracciones,algodón de azúcar,casetas,coches de choque,noria
+Disfraz|traje,carnaval,vestirse,personaje,máscara
+Pesca|caña,anzuelo,cebo,río,pez
+Ganchillo|lana,aguja,puntos,bufanda,tejer
+Selectividad|bachillerato,examen,universidad,nota,junio|jye
+Prácticas|empresa,aprender,semanas,estudiante,trabajo|jye
+Recreo|patio,descanso,bocadillo,jugar,timbre

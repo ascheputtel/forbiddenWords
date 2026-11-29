@@ -1,58 +1,69 @@
-# verboteneWörter
+# NoGo – Verbotene Wörter
 
 Partyspiel für ein Handy, das reihum geht: Eine Person erklärt ihrem Team einen Begriff und darf dabei die verbotenen Wörter auf der Karte nicht sagen. Verstöße melden die Mitspielenden: mit dem Knopf "Verboten!" auf dem Handy oder mit dem Buzzer auf einem zweiten Gerät.
 
-1.391 Karten in acht Themen, jede mit Angabe, welche Altersgruppen den Begriff kennen. 2 bis 4 Teams, Timer, Punktestand, Rundenübersicht.
+Fünf Sprachen (Deutsch, Englisch, Französisch, Spanisch, Italienisch), acht Themen, vier Altersgruppen. 2 bis 4 Teams, Timer, Punktestand, Rundenübersicht.
+
+"NoGo" ist ein Arbeitsname. Er steht an drei Stellen: `BRAND` und `<title>` in `src/game.html` sowie `INFOPLIST_KEY_CFBundleDisplayName` in der Xcode-Projektdatei. Ob der Name frei ist, hat niemand geprüft.
 
 ## Aufbau
 
 | Pfad | Inhalt |
 | --- | --- |
-| `src/game.html` | Quelle des Spiels. Der Kartenblock darin ist erzeugt. |
-| `cards/` | Die Karten, eine Datei pro Thema. Hier werden Karten ergänzt und geändert. |
+| `src/game.html` | Quelle des Spiels: Aussehen, Texte aller Sprachen, Ablauf. Der Kartenblock darin ist erzeugt. |
+| `cards/<Sprache>/` | Die Karten, je Sprache ein Ordner, je Thema eine Datei. |
 | `web/index.html` | Erzeugt. Eigenständige Seite für einen beliebigen HTTPS-Server. |
 | `ios/` | Xcode-Projekt der iOS-App. `ios/VerboteneWoerter/Web/game.html` ist erzeugt. |
-| `tools/` | Kartenprüfung, Build-Skript, Tests, Erzeugung von Tönen und Icon. |
+| `store/listing.md` | Texte und Angaben für die Einreichung im App Store. |
+| `tools/` | Kartenprüfung, Build-Skript, Test, Erzeugung von Tönen und Icon. |
 
-Die Überschriften-Schrift Barlow Condensed liegt für die App in `ios/VerboteneWoerter/Web/fonts/` (SIL Open Font License, siehe `OFL.txt` dort). Die Web-Seite lädt sie von Google Fonts.
+Die Schriften Barlow Condensed und Courier Prime liegen für die App in `ios/VerboteneWoerter/Web/fonts/` (SIL Open Font License, Lizenztexte dort). Die Web-Seite lädt sie von Google Fonts.
+
+## Aussehen
+
+Ein zensiertes Dokument: Papier, schwarze Tinte, Schreibmaschinenschrift und ein Textmarker. Der Begriff ist gelb markiert, jedes verbotene Wort steht in einem schwarzen Balken, und was etwas auslöst, ist gelb. Teams unterscheiden sich durch Formen (Kreis, Quadrat, Dreieck, Raute), nicht durch Farben.
+
+## Sprachen
+
+Die App startet in der Sprache des Geräts, sonst auf Englisch. In den Einstellungen lässt sie sich umstellen. Mit der Sprache wechseln Texte, Themen, Teamnamen und Karten. Ein Tischgerät zeigt die Sprache des Spielgeräts.
+
+Jede Sprache hat ihren eigenen Kartensatz. Karten werden nicht übersetzt, sondern für die Sprache geschrieben: Die verbotenen Wörter sind das, was man in dieser Sprache zuerst sagen würde. Deutsch hat 1.391 Karten, die anderen Sprachen je rund 390. Die englischen Karten sind britisches Englisch.
+
+Die neuen Kartensätze enthalten keine Markennamen und nur gemeinfreie Werke. Der deutsche Satz enthält noch Marken und Werktitel (zum Beispiel in `cards/de/f.txt` und `cards/de/i.txt`).
 
 ## Karten, Altersgruppen und Themen
 
-Vor dem Spiel wird gewählt, wer mitspielt: Kinder (8 bis 11), Jugendliche (12 bis 15), junge Erwachsene (16 bis 25), Erwachsene (ab 26). Es kommen nur Karten, deren Begriff **alle** gewählten Gruppen kennen. Spielen Kinder mit, fallen zum Beispiel "Algorithmus" und "Mietvertrag" weg; "Telefonzelle" kommt nur, wenn ausschließlich Erwachsene spielen. Voreingestellt sind Jugendliche, junge Erwachsene und Erwachsene. Die Themen zeigen, wie viele Karten für die Auswahl übrig bleiben.
+Vor dem Spiel wird gewählt, wer mitspielt: Kinder (8 bis 11), Jugendliche (12 bis 15), junge Erwachsene (16 bis 25), Erwachsene (ab 26). Es kommen nur Karten, deren Begriff **alle** gewählten Gruppen kennen. Voreingestellt sind Jugendliche, junge Erwachsene und Erwachsene. Die Themen zeigen, wie viele Karten für die Auswahl übrig bleiben.
 
-Themen: Alltag & Wissen, Internet & Gaming, Film, Serien & Musik, Schule, Sport & Freizeit, Natur & Tiere, Essen & Trinken, Orte & Reisen, Berufe & Menschen.
+Karten wiederholen sich so spät wie möglich. Das Gerät merkt sich je Sprache die Reihenfolge der gespielten Karten, auch über mehrere Abende: Zuerst kommen Karten, die noch nie dran waren, danach die, die am längsten nicht gespielt wurden.
 
-Karten wiederholen sich so spät wie möglich. Das Gerät merkt sich die Reihenfolge der gespielten Karten, auch über mehrere Abende: Zuerst kommen Karten, die noch nie dran waren, danach die, die am längsten nicht gespielt wurden. Das Gedächtnis liegt auf dem Spielgerät. Ein anderes Handy oder eine neu installierte App fängt von vorn an.
+Die Karten vermeiden Fremdbezeichnungen für Völker, abwertende Wörter für Menschen und Berufsbezeichnungen, die nur ein Geschlecht meinen, wo es ein gebräuchliches neutrales Wort gibt.
 
-## Spielernamen
+## Teams und Spielernamen
 
-In den Einstellungen lassen sich pro Team Namen eintragen (freiwillig, bis zu zwölf). Mit Namen zeigt die App, wer erklärt: Die Namen eines Teams wechseln sich in der Reihenfolge der Eingabe ab. Die Rückfrage nach einem Buzzer nennt die Person beim Namen ("Verstoß von Lena"). Das Tischgerät zeigt, wer erklärt und wer danach dran ist. Zwischen den Runden steht dort groß, wer als Nächstes erklärt, darunter die Teams mit ihren Namen. Eine Wertung je Person gibt es nicht.
+Jedes Team bekommt bei jedem Start der App einen zufälligen Namen aus einer Liste der gewählten Sprache. "Neue Teamnamen würfeln" zieht neue, und jeder Name lässt sich überschreiben.
 
-Die Namen bleiben auf dem Gerät gespeichert und gehen sonst nur über die verschlüsselte Verbindung an das Tischgerät.
+Pro Team lassen sich Namen eintragen (freiwillig, bis zu zwölf). Mit Namen zeigt die App, wer erklärt: Die Namen eines Teams wechseln sich in der Reihenfolge der Schildchen ab. Ein Schildchen lässt sich ziehen: an eine andere Stelle im Team oder in ein anderes Team. Das × entfernt es.
+
+Die Spielernamen bleiben auf dem Gerät gespeichert und gehen sonst nur über die verschlüsselte Verbindung an das Tischgerät.
 
 ## iOS-App
 
 Am Mac `ios/VerboteneWoerter.xcodeproj` in Xcode öffnen, unter "Signing & Capabilities" das Team wählen, iPhone anschließen und starten. Die App braucht weder Mikrofon noch Internet. Nur für ein Tischgerät fragt sie nach dem Zugriff auf das lokale Netzwerk.
 
-Die App zeigt das Spiel in einer Web-Ansicht. Töne und Vibration sind nativ (`SoundBox.swift`), verbunden über `GameView.swift`. Die Töne sind auch bei stummgeschaltetem iPhone zu hören. Die Verbindung zu einem zweiten Gerät liegt in `PeerLink.swift`.
-
-## Spielende
-
-Am Ende feiert die App das Siegerteam absichtlich maßlos: Konfetti, Strahlenkranz, Fanfare und für jede Person im Team ein Ehrentitel. Das Tischgerät feiert mit. Bei Gleichstand gibt es Konfetti ohne Sieger. Wer in den Systemeinstellungen "Bewegung reduzieren" eingeschaltet hat, sieht das Ergebnis ohne Animation.
-
-## Wertung korrigieren
-
-Am Ende jeder Runde zeigt das Spielgerät alle Karten der Runde. Ein Tipp auf eine Karte ändert ihre Wertung: richtig geraten, Verstoß oder übersprungen. Der Punktestand passt sich sofort an, auch auf dem Tischgerät.
+Die App zeigt das Spiel in einer Web-Ansicht (`GameView.swift`). Töne und Vibration sind nativ (`SoundBox.swift`) und auch bei stummgeschaltetem iPhone zu hören. Die Verbindung zu einem zweiten Gerät liegt in `PeerLink.swift`. Die fünf Sprachen sind in `Info.plist` eingetragen (`CFBundleLocalizations`).
 
 ## Tischgerät
 
-Ein zweites iPhone oder iPad liegt auf dem Tisch und dient als Buzzer. Es zeigt Zeit und Punktestand, das Gegnerteam meldet dort Verstöße. Drückt jemand den Buzzer, bleibt die Zeit stehen und der Tisch entscheidet gemeinsam, was war: ein Verstoß (ein Punkt Abzug), richtig geraten (ein Punkt) oder nichts (weiterspielen). Solange das Spiel angehalten ist, steht die Restzeit auf beiden Geräten über der Frage.
+Ein zweites iPhone oder iPad liegt auf dem Tisch und dient als Buzzer. Es zeigt Zeit, Punktestand und die Karte der Runde. Drückt jemand den Buzzer, bleibt die Zeit stehen und der Tisch entscheidet gemeinsam: ein Verstoß (ein Punkt Abzug), richtig geraten (ein Punkt) oder nichts (weiterspielen). Das Tischgerät hat außerdem einen Pause-Knopf. Runde oder Spiel beenden kann nur das Spielgerät.
 
-Das Tischgerät hat außerdem einen Pause-Knopf. Das Pause-Menü erscheint auf beiden Geräten, und beide können weiterspielen. Runde oder Spiel beenden kann nur das Spielgerät. Während einer Runde zeigt es dauerhaft die Karte mit Begriff und verbotenen Wörtern, darunter den Buzzer. Das ratende Team darf das Tischgerät deshalb nicht einsehen. Liegt es für alle sichtbar, blendet "Karte verbergen" die Karte aus.
+Das ratende Team darf das Tischgerät nicht einsehen. Liegt es für alle sichtbar, blendet "Karte verbergen" die Karte aus.
 
-Einrichten: Auf dem Spielgerät in den Einstellungen "Zweites Gerät als Buzzer verwenden" einschalten. Auf dem zweiten Gerät die App öffnen und "Dieses Gerät als Tischgerät verwenden" antippen.
+Einrichten: Auf dem Spielgerät "Zweites Gerät als Buzzer verwenden" einschalten. Auf dem zweiten Gerät die App öffnen und "Dieses Gerät als Tischgerät verwenden" antippen. Die Geräte verbinden sich direkt über MultipeerConnectivity (WLAN oder Bluetooth), verschlüsselt, ohne Internet und ohne Server. Jedes Gerät in der Nähe, das die App als Tischgerät startet, kann beitreten.
 
-Die Geräte verbinden sich direkt über MultipeerConnectivity (WLAN oder Bluetooth), verschlüsselt, ohne Internet und ohne Server. Jedes Gerät in der Nähe, das die App als Tischgerät startet, kann beitreten.
+## Rundenende und Spielende
+
+Am Ende jeder Runde zeigt das Spielgerät alle Karten der Runde. Ein Tipp auf eine Karte ändert ihre Wertung. Am Ende feiert die App das Siegerteam absichtlich maßlos, das Tischgerät feiert mit. Wer "Bewegung reduzieren" eingeschaltet hat, sieht das Ergebnis ohne Animation.
 
 ## Entwickeln
 
@@ -61,22 +72,22 @@ Alle Befehle im Mac-Terminal im Repo-Ordner:
 ```sh
 python3 tools/cards.py        # Karten aus cards/ prüfen und in src/game.html schreiben
 python3 tools/build.py        # web/index.html und die App-Kopie neu erzeugen
-python3 tools/test_table.py   # Spielgerät und Tischgerät gegeneinander simulieren (braucht Playwright)
+python3 tools/test_table.py   # Spielgerät und Tischgerät im Browser simulieren (braucht Playwright)
 python3 tools/make_assets.py  # Töne und App-Icon neu erzeugen (braucht Pillow)
 ```
 
 ### Karten ergänzen
 
-Karten stehen in `cards/`, eine Datei pro Thema (`a` Alltag, `i` Internet, `f` Film und Musik, `s` Schule und Sport, `n` Natur, `e` Essen, `o` Orte, `b` Berufe und Menschen), eine Zeile pro Karte:
+Eine Zeile pro Karte in `cards/<Sprache>/<Thema>.txt` (`a` Alltag, `i` Internet, `f` Film und Musik, `s` Schule und Sport, `n` Natur, `e` Essen, `o` Orte, `b` Berufe und Menschen):
 
 ```
 Begriff|Wort1,Wort2,Wort3,Wort4,Wort5|Altersgruppen
 ```
 
-Die wichtigsten verbotenen Wörter zuerst, weil bei der Einstellung "3 Wörter" nur die ersten drei gelten. Die Altersgruppen sind Buchstaben: `k` Kinder, `j` Jugendliche, `y` junge Erwachsene, `e` Erwachsene. Ohne Angabe passt die Karte für alle. `jye` heißt: ab Jugendlichen, `e`: nur Erwachsene, `kjy`: kennen eher die Jüngeren.
+Die wichtigsten verbotenen Wörter zuerst, weil bei der Einstellung "3 Wörter" nur die ersten drei gelten. Die Altersgruppen sind Buchstaben: `k` Kinder, `j` Jugendliche, `y` junge Erwachsene, `e` Erwachsene. Ohne Angabe passt die Karte für alle. `cards.py` lehnt doppelte Begriffe, Karten ohne fünf Wörter und Allerweltswörter als verbotenes Wort ab.
 
-Danach `python3 tools/cards.py` und `python3 tools/build.py`. `cards.py` lehnt doppelte Begriffe, Karten ohne fünf Wörter und Allerweltswörter wie "nicht" oder "oben" als verbotenes Wort ab.
+Die Altersangaben sind eine Einschätzung, keine erhobenen Daten.
 
-Die Karten vermeiden Fremdbezeichnungen für Völker, abwertende Wörter für Menschen und Berufsbezeichnungen, die nur ein Geschlecht meinen, wo es ein gebräuchliches neutrales Wort gibt.
+### Texte und Sprachen
 
-Die Altersangaben sind eine Einschätzung, keine erhobenen Daten. Wenn eine Runde einen Begriff nicht kennt, die Angabe in der Kartendatei anpassen.
+Alle Texte stehen in `src/game.html` im Block `GameText`, je Sprache ein Abschnitt mit denselben Schlüsseln. Eine neue Sprache braucht dort einen Abschnitt, einen Eintrag in `LANGS`, einen Kartenordner, einen Eintrag in `LANGUAGES` in `tools/cards.py` und in `CFBundleLocalizations` in `Info.plist`.

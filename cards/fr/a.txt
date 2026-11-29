@@ -1,0 +1,48 @@
+# Vie quotidienne
+Plage|sable,mer,vacances,soleil,coquillage
+Frigo|froid,cuisine,lait,congélateur,aliments
+Dentiste|dents,roulette,carie,fauteuil,appareil
+Arc-en-ciel|couleurs,soleil,ciel,pluie,sept
+Réveil|sonner,matin,lever,dormir,heure
+Volcan|lave,montagne,éruption,cendres,feu
+Supermarché|courses,caisse,chariot,rayons,acheter
+Anniversaire|gâteau,cadeaux,bougies,fête,âge
+Brosse à dents|laver,dentifrice,salle de bain,poils,bouche
+Vélo|pédales,roues,casque,chaîne,rouler
+Parapluie|pluie,mouillé,ouvrir,sec,baleines
+Clé|porte,serrure,ouvrir,perdre,trousseau
+Feu rouge|vert,orange,arrêt,carrefour,voitures
+Escalator|marches,mécanique,magasin,monter,descendre
+Bibliothèque|livres,emprunter,silence,lire,étagères
+Micro-ondes|chauffer,cuisine,minutes,plat,sonner
+Chewing-gum|mâcher,bulle,menthe,coller,bouche
+Pompiers|incendie,lance,camion,sauver,sirène
+Valise|voyage,bagages,vacances,roulettes,remplir
+Lave-linge|vêtements,propre,tambour,essorage,lessive
+Boîte aux lettres|courrier,jaune,facteur,poster,timbre
+Boussole|nord,direction,aiguille,carte,randonnée
+Tremblement de terre|secouer,sol,séisme,catastrophe,plaques
+Station-service|essence,voiture,pompe,plein,gazole
+Hamac|allongé,arbres,balancer,jardin,sieste
+Feu de camp|bois,brûler,guimauves,camping,flammes
+Prise électrique|courant,mur,brancher,chargeur,câble
+Aspirateur|poussière,tapis,tuyau,bruit,ménage
+Grille-pain|tartines,tranches,griller,sauter,petit-déjeuner
+Bouilloire|eau,bouillir,thé,vapeur,cuisine
+Télécommande|télévision,boutons,chaîne,canapé,piles
+Bougie|cire,flamme,mèche,brûler,lumière
+Miroir|reflet,glace,visage,regarder,salle de bain
+Armoire|vêtements,portes,cintres,chambre,ranger
+Oreiller|lit,dormir,moelleux,tête,plumes
+Escalier|marches,monter,descendre,rampe,étage
+Sonnette|sonner,appuyer,visiteur,porte,ding
+Tirelire|pièces,économiser,fente,cochon,argent
+Calendrier|mois,jours,dates,année,mur
+Portefeuille|argent,cartes,poche,billets,payer
+Distributeur de billets|banque,retirer,carte,code,argent|jye
+Recyclage|déchets,trier,poubelles,plastique,environnement|jye
+Année bissextile|février,jour,quatre,calendrier,vingt-neuf|jye
+Loyer|appartement,payer,mois,propriétaire,logement|ye
+Cabine téléphonique|pièces,appeler,rue,combiné,autrefois|e
+Annuaire|numéros,téléphone,épais,noms,chercher|e
+Machine à écrire|touches,papier,ruban,taper,lettres|ye

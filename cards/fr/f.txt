@@ -1,0 +1,51 @@
+# Cinéma, séries et musique
+Cinéma|film,écran,pop-corn,salle,billet
+Concert|scène,direct,groupe,musique,foule
+Tambour|baguettes,rythme,frapper,fanfare,peau
+Zombie|mort-vivant,cerveau,apocalypse,mordre,horreur
+Rappeur|rimes,rythme,micro,paroles,hip-hop
+Comédie musicale|chanter,danser,scène,théâtre,spectacle|jye
+Bande-annonce|extrait,film,court,cinéma,avant|jye
+Saison|série,épisodes,suivante,final,regarder|jye
+Spoiler|révéler,fin,intrigue,surprise,gâcher|jye
+Karaoké|chanter,paroles,micro,écran,soirée|jye
+Guitare|cordes,gratter,instrument,acoustique,rock
+Super-héros|pouvoirs,sauver,cape,méchant,masque
+Dessin animé|dessiné,personnages,drôle,enfants,animation
+Liste de lecture|chansons,musique,aléatoire,favoris,écouter|jye
+Réalisateur|film,tourner,caméra,action,diriger|jye
+Cascadeur|dangereux,acteur,sauter,action,doublure|jye
+Film d’horreur|peur,monstre,crier,sang,nuit|jye
+Sous-titres|lire,texte,bas,langue,traduction|jye
+Refrain|chanson,répéter,couplet,chanter,entêtant|jye
+Chorale|chanter,groupe,église,ensemble,voix
+Festival|musique,tentes,scènes,été,boue|jye
+Vampire|sang,crocs,cercueil,ail,chauve-souris
+Pirate|bateau,trésor,bandeau,mer,perroquet
+Bande originale|film,musique,album,compositeur,fond|jye
+Autographe|signature,célèbre,stylo,signer,vedette
+Vinyle|aiguille,noir,tourner,platine,sillon|jye
+Télé-crochet|jury,chanter,audition,télévision,gagnant|jye
+Cendrillon|pantoufle,bal,belle-mère,prince,minuit
+Blanche-Neige|nains,pomme,miroir,reine,cercueil
+La Belle au bois dormant|fuseau,cent,baiser,ronces,sort
+Le Petit Chaperon rouge|loup,grand-mère,panier,forêt,galette
+Le Petit Poucet|cailloux,ogre,frères,forêt,bottes
+Les Trois Mousquetaires|épée,roi,un pour tous,cape,duel
+Conte de fées|il était une fois,princesse,sorcière,heureux,enfants
+Jeu télévisé|questions,candidat,cadeau,animateur,réponse
+Journal télévisé|informations,présentateur,soir,reportages,vingt heures|jye
+Documentaire|réel,animaux,nature,apprendre,narrateur|jye
+Suite|deuxième,partie,film,après,numéro|jye
+Piano|touches,noires,blanches,jouer,queue
+Violon|archet,cordes,menton,orchestre,aigu
+Trompette|souffler,cuivre,pistons,fort,dorée
+Accordéon|soufflet,touches,bal,musette,bretelles
+Orchestre|musiciens,chef,instruments,classique,concert
+Berceuse|bébé,chanter,dormir,douce,nuit
+Hymne national|chanson,pays,debout,chanter,drapeau
+Rappel|concert,fin,revenir,applaudir,dernier|jye
+Applaudissements|taper,mains,public,bravo,fin
+Opéra|chanter,scène,air,classique,voix|jye
+Ballet|danser,pointes,tutu,cygnes,chaussons
+Cassette|rembobiner,musique,crayon,bande,enregistrer|e

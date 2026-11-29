@@ -1,0 +1,49 @@
+# Manger et boire
+Pizza|Italie,fromage,pâte,tomate,part
+Chocolat|sucré,cacao,marron,tablette,lait
+Pop-corn|cinéma,maïs,sucré,salé,éclater
+Sandwich|pain,garniture,midi,jambon,beurre
+Frites|pommes de terre,huile,sel,ketchup,cornet
+Chips|paquet,croustillant,salé,apéritif,pomme de terre
+Hamburger|pain,steak,fromage,rapide,frites
+Crêpe|fine,sauter,pâte,sucre,chandeleur
+Tartine|pain,beurre,confiture,matin,tranche
+Céréales|bol,lait,matin,boîte,cuillère
+Œuf|coquille,jaune,poule,dur,omelette
+Fromage|lait,odeur,camembert,plateau,souris
+Beurre|tartiner,pain,jaune,doux,salé
+Confiture|sucrée,fruits,tartiner,pot,fraise
+Miel|abeilles,sucré,doré,collant,pot
+Pomme|fruit,rouge,verte,arbre,pépins
+Banane|jaune,éplucher,singe,fruit,courbée
+Fraise|rouge,graines,fruit,chantilly,été
+Citron|acide,jaune,agrume,jus,presser
+Carotte|orange,légume,lapin,croquante,racine
+Pomme de terre|purée,frites,légume,éplucher,terre
+Oignon|pleurer,couches,éplucher,couper,larmes
+Tomate|rouge,ketchup,salade,juteuse,sauce
+Riz|grains,blanc,cuire,Asie,bol
+Spaghettis|pâtes,longs,Italie,sauce,fourchette
+Soupe|bol,cuillère,chaude,légumes,hiver
+Salade|laitue,verte,vinaigrette,feuilles,essorer
+Glace|froide,cornet,boule,fondre,parfums
+Biscuit|boîte,tremper,croquant,goûter,sucré
+Gâteau|anniversaire,four,part,bougies,chocolat
+Bonbons|sucre,sachet,mâcher,couleurs,boulangerie
+Sucette|bâton,lécher,sucrée,ronde,bonbon
+Lait|vache,blanc,boire,verre,brique
+Thé|tasse,sachet,chaud,bouilloire,infuser
+Café|grains,tasse,caféine,matin,noir|jye
+Limonade|bulles,citron,sucrée,boisson,pétillante
+Eau|boire,robinet,transparente,bouteille,soif
+Petit-déjeuner|matin,premier,repas,tartines,bol
+Goûter|quatre heures,après l’école,biscuits,enfants,collation
+Pique-nique|nappe,panier,dehors,parc,sandwichs
+Barbecue|grill,saucisses,charbon,jardin,été
+Recette|ingrédients,cuisiner,étapes,livre,suivre
+Fourchette|dents,manger,couverts,couteau,piquer
+Baguettes|deux,bâtons,Asie,riz,tenir
+Croissant|beurre,boulangerie,matin,feuilleté,viennoiserie
+Baguette|pain,boulangerie,longue,croûte,bras
+Raclette|fromage,fondu,pommes de terre,hiver,appareil
+Vin|raisin,rouge,blanc,bouteille,bouchon|ye

@@ -1,0 +1,51 @@
+# Cine, series y música
+Cine|película,pantalla,palomitas,sala,entrada
+Concierto|escenario,en vivo,grupo,música,público
+Tambor|baquetas,ritmo,golpear,banda,parche
+Zombi|muerto,cerebro,apocalipsis,morder,terror
+Rapero|rimas,ritmo,micrófono,letras,hip hop
+Musical|cantar,bailar,escenario,teatro,espectáculo|jye
+Tráiler|avance,película,corto,cine,antes|jye
+Temporada|serie,episodios,siguiente,final,ver|jye
+Espóiler|revelar,final,trama,sorpresa,contar|jye
+Karaoke|cantar,letra,micrófono,pantalla,bar|jye
+Guitarra|cuerdas,rasguear,instrumento,acústica,flamenco
+Superhéroe|poderes,salvar,capa,villano,máscara
+Dibujos animados|dibujados,personajes,divertidos,niños,animación
+Lista de reproducción|canciones,música,aleatorio,favoritas,escuchar|jye
+Director|película,rodar,cámara,acción,dirigir|jye
+Especialista|peligroso,actor,saltar,acción,doble|jye
+Película de terror|miedo,monstruo,gritar,sangre,noche|jye
+Subtítulos|leer,texto,abajo,idioma,traducción|jye
+Estribillo|canción,repetir,estrofa,cantar,pegadizo|jye
+Coro|cantar,grupo,iglesia,juntos,voces
+Festival|música,tiendas,escenarios,verano,barro|jye
+Vampiro|sangre,colmillos,ataúd,ajo,murciélago
+Pirata|barco,tesoro,parche,mar,loro
+Banda sonora|película,música,disco,compositor,fondo|jye
+Autógrafo|firma,famoso,bolígrafo,firmar,estrella
+Vinilo|aguja,negro,girar,tocadiscos,surco|jye
+Concurso de talentos|jurado,cantar,audición,televisión,ganador|jye
+Cenicienta|zapato,baile,madrastra,príncipe,medianoche
+Blancanieves|enanitos,manzana,espejo,reina,ataúd
+La Bella Durmiente|huso,cien,beso,espinas,hechizo
+Caperucita Roja|lobo,abuela,cesta,bosque,cazador
+Don Quijote|molinos,caballero,Sancho,Mancha,locura
+Cuento de hadas|érase una vez,princesa,bruja,felices,niños
+Concurso de televisión|preguntas,concursante,premio,presentador,respuesta
+Telediario|noticias,presentador,noche,reportajes,informar|jye
+Documental|real,animales,naturaleza,aprender,narrador|jye
+Secuela|segunda,parte,película,después,número|jye
+Piano|teclas,negras,blancas,tocar,cola
+Violín|arco,cuerdas,barbilla,orquesta,agudo
+Trompeta|soplar,metal,pistones,fuerte,dorada
+Castañuelas|flamenco,manos,chocar,madera,bailar
+Orquesta|músicos,director,instrumentos,clásica,concierto
+Nana|bebé,cantar,dormir,suave,cuna
+Himno nacional|canción,país,de pie,cantar,bandera
+Bis|concierto,final,volver,aplaudir,otra|jye
+Aplausos|palmas,manos,público,bravo,final
+Ópera|cantar,escenario,aria,clásica,voz|jye
+Ballet|bailar,puntas,tutú,cisnes,zapatillas
+Casete|rebobinar,música,lápiz,cinta,grabar|e
+Villancico|Navidad,cantar,zambomba,pandereta,diciembre

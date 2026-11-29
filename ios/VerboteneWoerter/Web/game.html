@@ -4,169 +4,163 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>verboteneWörter</title>
+<title>NoGo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<style>@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;src:url("fonts/BarlowCondensed-SemiBold.ttf") format("truetype")}@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:700;src:url("fonts/BarlowCondensed-BoldItalic.ttf") format("truetype")}@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:800;src:url("fonts/BarlowCondensed-ExtraBoldItalic.ttf") format("truetype")}</style>
+<style>@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;src:url("fonts/BarlowCondensed-SemiBold.woff2") format("woff2")}@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;src:url("fonts/BarlowCondensed-ExtraBold.woff2") format("woff2")}@font-face{font-family:"Courier Prime";font-style:normal;font-weight:400;src:url("fonts/CourierPrime-Regular.woff2") format("woff2")}@font-face{font-family:"Courier Prime";font-style:normal;font-weight:700;src:url("fonts/CourierPrime-Bold.woff2") format("woff2")}</style>
 <style>
-/* Look: one committed world, a neon sunset over a coastal city at dusk. Night-violet ground with a
-   glow on the horizon, headlines in heavy condensed italics, the sun gradient for whatever starts something.
-   Layout: one phone-height screen. The card is a team-coloured band with the word,
-   the forbidden list below it, and the three answers in the thumb zone. */
+/* Look: a censored document. Paper, black ink, typewriter text, and one highlighter. The word to
+   explain is marked with the highlighter, the forbidden words sit in black bars, and whatever
+   starts something is yellow. Teams differ by shape, not by colour.
+   Layout: one phone-height screen. The card holds the word and the bars, the three answers are in the thumb zone. */
 :root{
-  color-scheme:dark;
-  --bg:#160A2C; --surface:rgba(48,24,92,.86); --ink:#FFF3E6; --muted:#C7B3E8; --line:#553784;
-  --sun-top:#FFD23F; --sun-mid:#FF8A3D; --sun-low:#FF3D8B;
-  --forbidden:#FF2E7E; --forbidden-deep:#A80F52; --ok:#A8F04C; --on-solid:#1A0A2E;
-  --t0:#38D6FF; --t1:#FF9F3D; --t2:#2FE6C8; --t3:#C58CFF;
-  --font-display:"Barlow Condensed","Avenir Next Condensed","Arial Narrow",sans-serif;
-  --font-body:"Avenir Next",system-ui,-apple-system,sans-serif;
-  --sun:linear-gradient(100deg,var(--sun-top),var(--sun-mid) 48%,var(--sun-low));
-  --r:18px;
+  color-scheme:light;
+  --paper:#F3F0E8; --sheet:#FFFFFF; --ink:#0B0B0B; --muted:#5F5A50; --line:#C9C3B5; --mark:#FFE600;
+  --font-display:"Barlow Condensed","DIN Condensed","Arial Narrow",sans-serif;
+  --font-body:"Courier Prime","Courier New",ui-monospace,monospace;
+  --hard:4px 4px 0 var(--ink);
 }
 html{box-sizing:border-box;height:100%}
 *,*::before,*::after{box-sizing:inherit}
-body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-/* the sky stays put while a long screen scrolls */
-body::before{content:"";position:fixed;inset:0;z-index:-1;
-  background:radial-gradient(130% 55% at 50% 108%,rgba(255,138,61,.5) 0%,rgba(255,61,139,.34) 38%,transparent 72%),
-             linear-gradient(180deg,#160A2C 0%,#2A0F50 55%,#4A1668 100%)}
+body{height:100%;margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input{-webkit-user-select:text;user-select:text}
-#app{--team:var(--t0);min-height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;
+#app{min-height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px}
-.screen{flex:1;display:flex;flex-direction:column;gap:16px;min-height:0}
+.screen{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;gap:16px;min-height:0}
 h1,h2,h3,p{margin:0}
 button,input{font:inherit;color:inherit}
 button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid var(--team);outline-offset:2px}
-.eyebrow,.label{font:600 .74rem/1.2 var(--font-body);letter-spacing:.12em;text-transform:uppercase}
-.eyebrow{color:var(--sun-mid)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.eyebrow,.label{font:700 .76rem/1.2 var(--font-body);letter-spacing:.14em;text-transform:uppercase}
 .hint{color:var(--muted);font-size:.9rem}
 
 /* buttons */
-.btn{border-radius:14px;min-height:54px;min-width:0;padding:0 18px;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);
-  font:italic 700 1.3rem/1.05 var(--font-display);text-transform:uppercase;letter-spacing:.03em}
-.btn.primary{background:var(--sun);background-origin:border-box;color:var(--on-solid);border-color:transparent;box-shadow:0 0 26px rgba(255,61,139,.4)}
-.btn.team{background:var(--team);color:var(--on-solid);border-color:var(--team)}
-.btn.ok{background:var(--ok);color:var(--on-solid);border-color:var(--ok)}
-.btn.foul{background:var(--forbidden);color:var(--on-solid);border-color:var(--forbidden)}
-.btn.quiet{background:transparent;border-color:transparent;color:var(--muted);min-height:44px;font-size:1.1rem}
-.btn:disabled{opacity:.45;cursor:default}
-.btn:active:not(:disabled){transform:translateY(1px)}
+.btn{border-radius:0;min-height:54px;min-width:0;padding:0 18px;cursor:pointer;background:var(--sheet);color:var(--ink);border:2px solid var(--ink);
+  font:800 1.35rem/1.05 var(--font-display);text-transform:uppercase;letter-spacing:.04em}
+.btn.primary,.btn.team,.btn.ok{background:var(--mark);box-shadow:var(--hard)}
+.btn.foul{background:var(--ink);color:var(--paper)}
+.btn.quiet{background:transparent;border-color:transparent;color:var(--muted);min-height:44px;font-size:1.1rem;text-decoration:underline;text-underline-offset:4px}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:none}
 
 /* setup */
-.brand{position:relative;min-height:150px;padding-top:10px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
-.brand::before{content:"";position:absolute;right:0;top:0;width:150px;height:150px;border-radius:50%;
-  background:linear-gradient(180deg,var(--sun-top),var(--sun-mid) 48%,var(--sun-low));
-  -webkit-mask-image:linear-gradient(#000 0 50%,transparent 50% 54%,#000 54% 64%,transparent 64% 69%,#000 69% 78%,transparent 78% 84%,#000 84% 90%,transparent 90% 96%,#000 96%);
-  mask-image:linear-gradient(#000 0 50%,transparent 50% 54%,#000 54% 64%,transparent 64% 69%,#000 69% 78%,transparent 78% 84%,#000 84% 90%,transparent 90% 96%,#000 96%)}
-.brand>*{position:relative}
-.brand h1{font:italic 800 3.7rem/.86 var(--font-display);text-transform:uppercase;align-self:flex-start;display:flex;flex-direction:column;align-items:flex-start;
-  text-shadow:0 3px 0 var(--on-solid),0 0 26px rgba(255,61,139,.8)}
-.brand h1 span{position:relative}
-.brand h1 span::after{content:"";position:absolute;left:-6px;right:-10px;top:50%;height:7px;background:var(--t0);transform:rotate(-4deg);border-radius:2px;box-shadow:0 0 14px var(--t0)}
-.brand .lede{max-width:34ch;color:var(--muted)}
+.brand{position:relative;padding:6px 0 4px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+/* lines of a document that somebody went over with a marker */
+.brand::before{content:"";position:absolute;right:0;top:8px;width:36%;height:74px;
+  background:linear-gradient(var(--ink) 0 0) 0 0/100% 12px,linear-gradient(var(--ink) 0 0) 100% 20px/62% 12px,
+             linear-gradient(var(--mark) 0 0) 0 40px/84% 12px,linear-gradient(var(--ink) 0 0) 100% 60px/46% 12px;background-repeat:no-repeat}
+.brand h1{font:800 clamp(3.4rem,19vw,4.6rem)/.86 var(--font-display);text-transform:uppercase;letter-spacing:.01em;background:var(--mark);padding:.06em .14em 0;margin-left:-.06em}
+.brand .sub{background:var(--ink);color:var(--paper);padding:3px 10px 1px;font:800 1.5rem/1.1 var(--font-display);text-transform:uppercase;letter-spacing:.06em}
+.brand .lede{max-width:36ch}
 .group{display:flex;flex-direction:column;gap:8px}
-.group h2{font:600 .74rem/1.2 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;padding:3px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
-.seg label{position:relative;display:block}
+.group h2{font:700 .76rem/1.2 var(--font-body);letter-spacing:.14em;text-transform:uppercase;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:2px solid var(--ink);background:var(--sheet)}
+.seg label{position:relative;display:block;border-left:2px solid var(--ink)}
+.seg label:first-child{border-left:0}
 .seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.seg span{display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:9px;text-align:center;padding:0 6px;
-  font:italic 700 1.15rem/1.05 var(--font-display);text-transform:uppercase;letter-spacing:.03em}
-.seg input:checked+span{background:var(--sun);color:var(--on-solid)}
-.seg input:focus-visible+span{outline:3px solid var(--team);outline-offset:1px}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;padding:0 4px;
+  font:800 1.15rem/1.05 var(--font-display);text-transform:uppercase;letter-spacing:.03em}
+.seg.small span{font-size:1rem;letter-spacing:0}
+.seg input:checked+span{background:var(--ink);color:var(--paper)}
+.seg input:focus-visible+span{outline:3px solid var(--mark);outline-offset:-5px}
 .names{display:flex;flex-direction:column;gap:8px}
-.teambox{display:flex;flex-direction:column;gap:6px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:2px 12px 4px}
-.teambox:focus-within{border-color:var(--sun-mid)}
-.teamname{display:flex;align-items:center;gap:8px;min-width:0}
-.names input{flex:1;min-width:0;border:0;background:transparent;min-height:44px;font-size:1rem;font-weight:500}
+.teambox{display:flex;flex-direction:column;gap:6px;min-width:0;background:var(--sheet);border:2px solid var(--ink);padding:2px 12px 4px}
+.teambox.drop{background:var(--mark)}
+.teamname{display:flex;align-items:center;gap:10px;min-width:0}
+.names input{flex:1;min-width:0;border:0;background:transparent;min-height:44px;font-size:1rem}
 .names input:focus{outline:none}
-.teamname input{font-size:1.05rem;font-weight:600}
+.teamname input{font:800 1.4rem/1 var(--font-display);text-transform:uppercase;letter-spacing:.03em}
 .players{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
-.pchip{display:inline-flex;align-items:center;gap:6px;min-height:34px;max-width:100%;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 .95rem/1.2 var(--font-body);cursor:default}
-button.pchip{cursor:pointer}
-.pchip span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pchip .x{color:var(--muted);font-size:1.15rem;line-height:1}
-.pchip.now{border-color:var(--team);box-shadow:inset 0 0 0 1px var(--team);font-weight:600}
-.addplayer{display:flex;align-items:center;gap:8px;margin:0;border-top:1px solid var(--line)}
-.addplayer button{flex:none;width:40px;height:34px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}
-.who{font:italic 700 2rem/1 var(--font-display);text-transform:uppercase}
+.pchip{display:inline-flex;align-items:center;gap:4px;min-height:36px;max-width:100%;padding:0 10px;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font:700 .95rem/1.2 var(--font-body)}
+.pchip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pchip.now{background:var(--mark)}
+/* in the settings a tag can be dragged: to another place in its team or into another team */
+.players.edit .pchip{touch-action:none;cursor:grab;padding-right:0}
+.pchip .x{border:0;background:transparent;width:34px;height:32px;font-size:1.2rem;line-height:1;cursor:pointer}
+.pchip.lifted{opacity:.3}
+.pchip.before{box-shadow:-5px 0 0 var(--mark),-7px 0 0 var(--ink)}
+.pchip.after{box-shadow:5px 0 0 var(--mark),7px 0 0 var(--ink)}
+.pchip.ghost{position:fixed;z-index:30;left:0;top:0;pointer-events:none;background:var(--mark);box-shadow:var(--hard);cursor:grabbing}
+.addplayer{display:flex;align-items:center;gap:8px;margin:0;border-top:2px dashed var(--line)}
+.addplayer button{flex:none;width:40px;height:34px;border:2px solid var(--ink);background:var(--sheet);font-size:1.3rem;line-height:1;cursor:pointer}
+.who{font:800 2rem/1 var(--font-display);text-transform:uppercase}
 .rosters{display:flex;flex-direction:column;gap:6px}
 .rosters p{display:flex;align-items:baseline;gap:8px;min-width:0;overflow-wrap:anywhere;font-size:1.1rem}
 .rosters .dot{align-self:center}
 .rosters span:last-child{color:var(--muted)}
 .log small{display:block;font-weight:400;font-size:.85rem;color:var(--muted)}
-.dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c,var(--team));box-shadow:0 0 8px var(--c,var(--team))}
+/* teams differ by shape */
+.dot{flex:none;width:14px;height:14px;background:var(--ink);clip-path:circle(50%)}
+.dot[data-team="1"]{clip-path:inset(1px)}
+.dot[data-team="2"]{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.dot[data-team="3"]{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cats label{position:relative;display:block}
 .cats input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.cats span{display:flex;flex-direction:column;gap:2px;justify-content:center;min-height:58px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:600;font-size:.95rem;line-height:1.2}
+.cats span{display:flex;flex-direction:column;gap:2px;justify-content:center;min-height:58px;padding:8px 12px;border:2px dashed var(--line);color:var(--muted);font-weight:700;font-size:.92rem;line-height:1.2}
 .cats small{font-weight:400;font-size:.8rem}
-.cats input:checked+span{background:var(--surface);color:var(--ink);border-color:var(--sun-mid);box-shadow:inset 0 0 0 1px var(--sun-mid)}
-.cats input:focus-visible+span{outline:3px solid var(--team);outline-offset:1px}
-.optbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
-.switch{display:flex;align-items:center;gap:10px;font-weight:600}
-.switch input{width:22px;height:22px;accent-color:var(--sun-mid);margin:0}
-/* the start button floats over the list: no bar behind it, because a bar never matches the sky that stays put */
-.sticky-start{position:sticky;bottom:0;display:flex;flex-direction:column;padding:18px 0 calc(env(safe-area-inset-bottom,0px) + 10px);pointer-events:none}
-.sticky-start .btn{pointer-events:auto;box-shadow:0 10px 30px rgba(8,3,20,.75),0 0 26px rgba(255,61,139,.4)}
+.cats input:checked+span{background:var(--sheet);color:var(--ink);border:2px solid var(--ink)}
+.cats input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.optbox{background:var(--sheet);border:2px solid var(--ink);padding:12px;display:flex;flex-direction:column;gap:10px}
+.switch{display:flex;align-items:center;gap:10px;font-weight:700}
+.switch input{width:22px;height:22px;accent-color:var(--ink);margin:0}
+.sticky-start{position:sticky;bottom:0;display:flex;flex-direction:column;padding:18px 4px calc(env(safe-area-inset-bottom,0px) + 12px) 0;pointer-events:none}
+.sticky-start .btn{pointer-events:auto}
 
 /* scores */
 .scores{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
-.chip{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:.9rem;font-feature-settings:"tnum";min-width:0}
-.chip .nm{max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chip.on{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
-.scores.big .chip{font-size:1.1rem;padding:8px 14px}
-.scores.big .chip .nm{max-width:14ch}
+.chip{display:flex;align-items:center;gap:7px;padding:4px 10px;border:2px solid var(--ink);background:var(--sheet);font-weight:700;font-size:.9rem;min-width:0}
+.chip .nm{max-width:13ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.on{background:var(--mark)}
+.scores.big .chip{font-size:1.05rem;padding:8px 14px}
+.scores.big .chip .nm{max-width:16ch}
 
 /* handover + summary + end */
 .center{justify-content:center}
-.bigname{font:italic 800 clamp(2.4rem,12vw,3.4rem)/.92 var(--font-display);text-transform:uppercase;color:var(--team);overflow-wrap:anywhere;text-wrap:balance;
-  text-shadow:0 0 24px color-mix(in srgb,var(--team) 55%,transparent)}
-.stack{display:flex;flex-direction:column;gap:10px}
-.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.log li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-weight:600}
+.bigname{font:800 clamp(2.4rem,12vw,3.4rem)/.95 var(--font-display);text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
+.bigname span{background:var(--mark);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.02em .12em 0}
+.stack{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;background:var(--sheet);border:2px solid var(--ink)}
+.log li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 14px;border-top:2px dashed var(--line);font-weight:700}
 .log li:first-child{border-top:0}
 .log li.edit{padding:0}
 .logrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;padding:10px 14px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .logrow>span{min-width:0;overflow-wrap:anywhere}
-.logrow .res{white-space:normal;text-align:right}
-.logrow .res::after{content:"  ›";color:var(--muted)}
-.log .res{font-weight:500;font-size:.9rem;white-space:nowrap}
-.log .ok .res{color:var(--ok)} .log .foul .res{color:var(--forbidden)} .log .skip .res{color:var(--muted)}
+.log .res{font-size:.85rem;padding:1px 7px;text-align:right}
+.log .ok .res{background:var(--mark)}
+.log .foul .res{background:var(--ink);color:var(--paper)}
+.log .skip .res{color:var(--muted)}
 .log .empty{color:var(--muted);font-weight:400}
 .grow{flex:1}
 
 /* play */
 .playtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.iconbtn{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer}
+.iconbtn{flex:none;width:44px;height:44px;border:2px solid var(--ink);background:var(--sheet);display:grid;place-items:center;cursor:pointer}
 .iconbtn i{display:block;width:14px;height:16px;border-left:5px solid var(--ink);border-right:5px solid var(--ink)}
 .timer{display:flex;align-items:center;gap:12px}
-.tnum{font:italic 800 3rem/.9 var(--font-display);font-feature-settings:"tnum";min-width:2.2ch}
-.tnum.low{color:var(--forbidden);text-shadow:0 0 18px rgba(255,46,126,.7)}
-.tbar{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden}
-.tbar i{display:block;height:100%;background:var(--team);transform-origin:left center;border-radius:5px}
-.card{flex:1;display:flex;flex-direction:column;min-height:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.35)}
-.band{background:var(--team);color:var(--on-solid);padding:14px 18px 16px}
-.band h2{font:italic 800 var(--tsize,2.6rem)/.95 var(--font-display);text-transform:uppercase;margin-top:6px;overflow-wrap:anywhere;text-wrap:balance}
-.nogo{flex:1;display:flex;flex-direction:column;padding:12px 18px 10px;min-height:0}
-.nogo .label{color:var(--forbidden)}
-.nogo-list{list-style:none;margin:6px 0 0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
-.nogo-list li{display:flex;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--line);font:600 1.6rem/1.1 var(--font-display);overflow-wrap:anywhere}
-.nogo-list li:first-child{border-top:0}
-.nogo-list li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:3px solid var(--forbidden);
-  background:linear-gradient(135deg,transparent 41%,var(--forbidden) 41% 59%,transparent 59%)}
-.nogo-list li.hit{color:var(--forbidden)}
-.actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.3fr);gap:8px;padding-bottom:2px}
-.actions .btn{min-height:68px;font-size:clamp(1.05rem,5.4vw,1.55rem);letter-spacing:.01em;padding:0 4px}
+.tnum{font:800 3rem/.9 var(--font-display);font-feature-settings:"tnum";min-width:2.2ch;padding:.04em .08em 0}
+.tnum.low{background:var(--ink);color:var(--mark)}
+.tbar{flex:1;height:12px;background:var(--line);overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--ink);transform-origin:left center}
+.card{flex:1;display:flex;flex-direction:column;min-height:0;background:var(--sheet);border:3px solid var(--ink);box-shadow:var(--hard)}
+.band{padding:12px 16px 14px;border-bottom:3px solid var(--ink)}
+.band h2{font:800 var(--tsize,2.6rem)/1 var(--font-display);text-transform:uppercase;margin-top:6px;overflow-wrap:anywhere;text-wrap:balance}
+.band h2 span{background:var(--mark);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.02em .1em 0}
+.nogo{flex:1;display:flex;flex-direction:column;padding:12px 16px 12px;min-height:0}
+.nogo-list{list-style:none;margin:8px 0 0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:6px}
+/* each forbidden word in its own black bar */
+.nogo-list li{align-self:flex-start;max-width:100%;background:var(--ink);color:var(--paper);padding:5px 12px 3px;font:800 1.55rem/1.1 var(--font-display);text-transform:uppercase;letter-spacing:.04em;overflow-wrap:anywhere}
+.actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.3fr);gap:8px;padding:0 4px 4px 0}
+.actions .btn{min-height:68px;font-size:clamp(1.05rem,5.4vw,1.55rem);letter-spacing:.02em;padding:0 4px}
 
 /* table device: scoreboard, timer and the buzzer for the opposing team */
 #app.wide{max-width:760px}
-.tb-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0;padding:12px 0}
+.tb-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0;padding:12px 4px 12px 0}
 .tb-stage.withcard{justify-content:flex-start;align-items:stretch}
-.tb-stage.withcard .buzzer{flex:1;width:100%;min-height:110px;aspect-ratio:auto;border-radius:28px}
+.tb-stage.withcard .buzzer{flex:1;width:100%;min-height:110px;aspect-ratio:auto;border-radius:0}
 .tb-stage.withcard .band{padding:10px 16px 12px}
-.tb-stage.withcard .nogo{flex:none;padding:8px 16px 6px}
-.tb-stage.withcard .nogo-list li{font-size:clamp(1.35rem,4vw,2.4rem);padding:4px 0}
+.tb-stage.withcard .nogo{flex:none;padding:8px 16px 10px}
+.tb-stage.withcard .nogo-list{flex-direction:row;flex-wrap:wrap;justify-content:flex-start}
+.tb-stage.withcard .nogo-list li{font-size:clamp(1.25rem,3.6vw,2.2rem)}
 .tb-stage.withcard .card{order:-1}
 .tb-foot{display:flex;gap:8px}
 .tb-foot .btn{flex:1;min-height:46px;padding:0 8px;font-size:1.05rem}
@@ -175,148 +169,155 @@ button.pchip{cursor:pointer}
   #app.wide{max-width:1100px}
   .tb-stage.withcard{flex-direction:row}
   .tb-stage.withcard .card,.tb-stage.withcard .buzzer{flex:1;width:auto;min-width:0}
+  .tb-stage.withcard .nogo-list{flex-direction:column}
 }
 /* a phone as the table device: less room above the card */
 @media (max-width:480px){
   #app.wide .bigname{font-size:2.3rem}
   #app.wide .tnum{font-size:2.4rem}
   #scr-table{gap:10px}
-  .tb-stage{padding:4px 0}
-  .tb-stage.withcard .nogo-list li{font-size:1.25rem;padding:3px 0}
+  .tb-stage{padding-top:4px}
+  .tb-stage.withcard .nogo-list li{font-size:1.15rem}
 }
 .tb-stage .card{flex:none;width:100%}
-.buzzer{width:min(72vw,44vh,520px);max-width:100%;aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;touch-action:manipulation;
-  background:radial-gradient(circle at 50% 32%,#FF7FB0,var(--forbidden) 62%);color:var(--on-solid);
-  font:italic 800 clamp(2rem,10vw,4.2rem)/1 var(--font-display);text-transform:uppercase;
-  box-shadow:0 10px 0 var(--forbidden-deep),0 0 0 10px rgba(255,255,255,.08),0 0 70px rgba(255,46,126,.6)}
-.buzzer:active:not(:disabled){transform:translateY(8px);box-shadow:0 2px 0 var(--forbidden-deep),0 0 0 10px rgba(255,255,255,.08),0 0 40px rgba(255,46,126,.6)}
-.buzzer:disabled{opacity:.3;cursor:default}
+.buzzer{width:min(72vw,44vh,520px);max-width:100%;aspect-ratio:1;border-radius:50%;border:4px solid var(--ink);cursor:pointer;touch-action:manipulation;
+  background:var(--ink);color:var(--mark);font:800 clamp(2rem,10vw,4.2rem)/1 var(--font-display);text-transform:uppercase;letter-spacing:.04em;
+  box-shadow:0 0 0 8px var(--mark),0 0 0 12px var(--ink)}
+.buzzer:active:not(:disabled){background:var(--mark);color:var(--ink)}
+.buzzer:disabled{opacity:.25;cursor:default}
+.tb-stage.withcard .buzzer{box-shadow:var(--hard)}
 .tb-tools{display:flex;align-items:center;gap:6px;flex:none}
 #app.wide .tnum{font-size:clamp(3rem,10vw,5rem)}
 #app.wide .bigname{font-size:clamp(3rem,11vw,5.5rem)}
 #app.wide #tb-text{font-size:clamp(1.1rem,3.2vw,1.6rem)}
 
 /* dialogs */
-.overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#160A2C,#3A1260);
+.overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:var(--paper);
   padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
-.overlay.alarm{background:linear-gradient(160deg,#E8186E,#8E0E5A)}
-.overlay.alarm .eyebrow{color:inherit;opacity:.85}
+.overlay.alarm{background:var(--ink);color:var(--paper)}
 .dlgbox{width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px}
-.dlgbox h2{font:italic 800 clamp(2.3rem,11.5vw,3.4rem)/.92 var(--font-display);text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
+.dlgbox h2{font:800 clamp(2.3rem,11.5vw,3.4rem)/.95 var(--font-display);text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
+.overlay.alarm .dlgbox h2{color:var(--mark)}
 .dlgbox p{font-size:1.05rem}
-.dlgtime{display:flex;align-items:baseline;gap:10px;font-weight:600}
-.dlgtime .tnum{font-size:3.4rem;min-width:0}
-.overlay.alarm .btn{background:var(--ink);color:var(--forbidden-deep);border-color:var(--ink)}
-.overlay.alarm .btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
-.overlay.alarm .btn.ok{background:var(--ok);color:var(--on-solid);border-color:var(--ok)}
+.dlgtime{display:flex;align-items:baseline;gap:10px;font-weight:700}
+.dlgtime .tnum{font-size:3.4rem;min-width:0;padding:0}
+.overlay.alarm .btn{background:var(--paper);color:var(--ink);border-color:var(--paper);box-shadow:none}
+.overlay.alarm .btn.alt{background:transparent;color:var(--paper)}
+.overlay.alarm .btn.ok{background:var(--mark);border-color:var(--mark)}
+
 /* victory */
-.screen{position:relative;z-index:1}
 #rays{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 #rays::before{content:"";position:absolute;left:50%;top:36%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;
-  background:repeating-conic-gradient(from 0deg,rgba(255,210,63,.2) 0 7deg,transparent 7deg 14deg);
+  background:repeating-conic-gradient(from 0deg,var(--mark) 0 7deg,transparent 7deg 14deg);
   -webkit-mask-image:radial-gradient(circle,#000 0,transparent 58%);mask-image:radial-gradient(circle,#000 0,transparent 58%);
-  animation:spin 26s linear infinite}
+  opacity:.45;animation:spin 26s linear infinite}
 #confetti{position:fixed;inset:0;z-index:15;width:100%;height:100%;pointer-events:none}
-.bigname.winner{font-size:clamp(3.2rem,17vw,6.5rem);transform:rotate(-3deg);padding:.1em 0;
-  animation:pop .9s cubic-bezier(.2,1.6,.4,1) both,glow 1.4s ease-in-out .9s infinite alternate}
-.caption{font-size:1.45rem;min-height:2.2em;color:var(--sun-top)}
-.heroes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-.heroes li{font:italic 700 1.5rem/1.1 var(--font-display);text-transform:uppercase;overflow-wrap:anywhere;animation:rise .6s ease-out both}
-.heroes span{color:var(--sun-top)}
+.bigname.winner{font-size:clamp(3.2rem,17vw,6.5rem);transform:rotate(-3deg);padding:.1em 0;animation:pop .9s cubic-bezier(.2,1.6,.4,1) both}
+.bigname.winner span{background:var(--ink);color:var(--mark)}
+.caption{font-size:1.45rem;min-height:2.2em}
+.heroes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.heroes li{font:800 1.5rem/1.1 var(--font-display);text-transform:uppercase;overflow-wrap:anywhere;animation:rise .6s ease-out both}
+.heroes span{background:var(--ink);color:var(--paper);padding:.05em .3em 0}
 #app.wide .heroes li{font-size:clamp(1.5rem,4vw,2.4rem)}
 #app.wide .caption{font-size:clamp(1.45rem,3.6vw,2.2rem)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pop{from{transform:scale(.2) rotate(-12deg);opacity:0}}
-@keyframes glow{to{text-shadow:0 0 40px var(--team),0 0 90px rgba(255,210,63,.75)}}
 @keyframes rise{from{transform:translateY(18px);opacity:0}}
 @media (prefers-reduced-motion: reduce){#rays::before,.bigname.winner,.heroes li{animation:none}}
-@media (max-height:620px){.nogo-list li{font-size:1.3rem;padding:4px 0}.band{padding:10px 16px 12px}.actions .btn{min-height:58px}.tnum{font-size:2.4rem}.brand{min-height:120px}.brand::before{width:120px;height:120px}}
+@media (max-height:620px){.nogo-list li{font-size:1.25rem}.band{padding:10px 16px 12px}.actions .btn{min-height:58px}.tnum{font-size:2.4rem}}
 </style>
 </head>
 <body>
-<div id="app" lang="de">
+<div id="app">
   <div id="rays" hidden></div>
   <canvas id="confetti" hidden></canvas>
 
   <section id="scr-setup" class="screen">
     <header class="brand">
-      <p class="eyebrow">Spieleabend</p>
-      <h1>verbotene<span>Wörter</span></h1>
-      <p class="lede">Ein Handy geht reihum. Erklär den Begriff, ohne die verbotenen Wörter zu sagen.</p>
+      <p class="eyebrow" data-t="eyebrow"></p>
+      <h1 id="brand-name"></h1>
+      <p class="sub" data-t="sub"></p>
+      <p class="lede" data-t="lede"></p>
     </header>
 
     <div class="group">
-      <h2>Teams</h2>
-      <div class="seg" id="seg-teams" role="radiogroup" aria-label="Anzahl Teams"></div>
+      <h2 data-t="lang"></h2>
+      <div class="seg small" id="seg-lang" role="radiogroup" data-t-aria="lang"></div>
+    </div>
+
+    <div class="group">
+      <h2 data-t="teams"></h2>
+      <div class="seg" id="seg-teams" role="radiogroup" data-t-aria="teams_count"></div>
       <div class="names" id="team-names"></div>
-      <p class="hint">Spielernamen sind freiwillig. Mit Namen zeigt die App an, wer erklärt, in der Reihenfolge der Eingabe.</p>
+      <p class="hint" data-t="teams_hint"></p>
+      <button class="btn quiet" id="btn-reroll" type="button" data-t="reroll"></button>
     </div>
 
     <div class="group">
-      <h2>Zeit pro Runde</h2>
-      <div class="seg" id="seg-secs" role="radiogroup" aria-label="Zeit pro Runde"></div>
+      <h2 data-t="secs"></h2>
+      <div class="seg" id="seg-secs" role="radiogroup" data-t-aria="secs"></div>
     </div>
 
     <div class="group">
-      <h2>Runden pro Team</h2>
-      <div class="seg" id="seg-rounds" role="radiogroup" aria-label="Runden pro Team"></div>
+      <h2 data-t="rounds"></h2>
+      <div class="seg" id="seg-rounds" role="radiogroup" data-t-aria="rounds"></div>
     </div>
 
     <div class="group">
-      <h2>Verbotene Wörter pro Karte</h2>
-      <div class="seg" id="seg-words" role="radiogroup" aria-label="Verbotene Wörter pro Karte"></div>
+      <h2 data-t="words"></h2>
+      <div class="seg" id="seg-words" role="radiogroup" data-t-aria="words"></div>
     </div>
 
     <div class="group">
-      <h2>Karte überspringen</h2>
-      <div class="seg" id="seg-skip" role="radiogroup" aria-label="Karte überspringen"></div>
+      <h2 data-t="skip"></h2>
+      <div class="seg" id="seg-skip" role="radiogroup" data-t-aria="skip"></div>
     </div>
 
     <div class="group">
-      <h2>Wer spielt mit?</h2>
+      <h2 data-t="who"></h2>
       <div class="cats" id="ages"></div>
-      <p class="hint">Es kommen nur Begriffe, die alle gewählten Altersgruppen kennen.</p>
+      <p class="hint" data-t="who_hint"></p>
     </div>
 
     <div class="group">
-      <h2>Themen</h2>
+      <h2 data-t="themes"></h2>
       <div class="cats" id="cats"></div>
       <p class="hint" id="pool-count" aria-live="polite"></p>
     </div>
 
     <div class="group" id="grp-table" hidden>
-      <h2>Tischgerät</h2>
+      <h2 data-t="table"></h2>
       <div class="optbox">
-        <label class="switch" for="table-on"><input type="checkbox" id="table-on"><span>Zweites Gerät als Buzzer verwenden</span></label>
+        <label class="switch" for="table-on"><input type="checkbox" id="table-on"><span data-t="table_on"></span></label>
         <p class="hint" id="table-status"></p>
-        <button class="btn quiet" id="table-be" type="button">Dieses Gerät als Tischgerät verwenden</button>
+        <button class="btn quiet" id="table-be" type="button" data-t="table_be"></button>
       </div>
     </div>
 
     <div class="sticky-start">
-      <button class="btn primary" id="btn-start" type="button">Spiel starten</button>
+      <button class="btn primary" id="btn-start" type="button"></button>
     </div>
   </section>
 
   <section id="scr-hand" class="screen center" hidden>
     <div class="stack">
-      <p class="eyebrow" id="hand-round">Runde 1 von 4</p>
-      <h2 class="bigname" id="hand-team">Team Blau</h2>
+      <p class="eyebrow" id="hand-round"></p>
+      <h2 class="bigname"><span id="hand-team"></span></h2>
       <p class="who" id="hand-player" hidden></p>
-      <p id="hand-text">Gib das Handy der Person, die erklärt. Das eigene Team darf nicht aufs Display schauen.</p>
+      <p id="hand-text"></p>
       <div class="players" id="hand-roster" hidden></div>
     </div>
     <div class="scores big" id="hand-scores"></div>
     <div class="stack">
-      <button class="btn team" id="btn-go" type="button">Los</button>
-      <button class="btn quiet" id="btn-quit" type="button">Spiel beenden</button>
+      <button class="btn team" id="btn-go" type="button"></button>
+      <button class="btn quiet" id="btn-quit" type="button" data-t="quit"></button>
     </div>
   </section>
 
   <section id="scr-play" class="screen" hidden>
     <div class="playtop">
       <div class="scores" id="play-scores"></div>
-      <button class="iconbtn" id="btn-pause" type="button" aria-label="Pause"><i></i></button>
+      <button class="iconbtn" id="btn-pause" type="button" data-t-aria="pause"><i></i></button>
     </div>
     <div class="timer">
       <span class="tnum" id="t-num">60</span>
@@ -324,44 +325,44 @@ button.pchip{cursor:pointer}
     </div>
     <article class="card">
       <div class="band">
-        <span class="label" id="card-team">Erkläre</span>
-        <h2 id="target">Strand</h2>
+        <span class="label" id="card-team"></span>
+        <h2><span id="target"></span></h2>
       </div>
       <div class="nogo">
-        <span class="label">Verboten</span>
+        <span class="label" data-t="forbidden"></span>
         <ul id="forbidden-list" class="nogo-list"></ul>
       </div>
     </article>
     <div class="actions">
-      <button class="btn" id="btn-skip" type="button">Weiter</button>
-      <button class="btn foul" id="btn-foul" type="button">Verboten!</button>
-      <button class="btn ok" id="btn-ok" type="button">Richtig</button>
+      <button class="btn" id="btn-skip" type="button" data-t="btn_skip"></button>
+      <button class="btn foul" id="btn-foul" type="button" data-t="btn_foul"></button>
+      <button class="btn ok" id="btn-ok" type="button" data-t="btn_ok"></button>
     </div>
   </section>
 
   <section id="scr-sum" class="screen" hidden>
     <div class="stack">
-      <p class="eyebrow" id="sum-eyebrow">Zeit um</p>
-      <h2 class="bigname" id="sum-title">Team Blau +3</h2>
+      <p class="eyebrow" id="sum-eyebrow"></p>
+      <h2 class="bigname"><span id="sum-title"></span></h2>
     </div>
     <ul class="log" id="sum-list"></ul>
-    <p class="hint" id="sum-hint" hidden>Stimmt etwas nicht? Tippe auf eine Karte, um die Wertung zu ändern.</p>
+    <p class="hint" id="sum-hint" data-t="sum_hint" hidden></p>
     <div class="scores big" id="sum-scores"></div>
     <div class="grow"></div>
-    <button class="btn primary" id="btn-next" type="button">Weiter</button>
+    <div class="stack"><button class="btn primary" id="btn-next" type="button"></button></div>
   </section>
 
   <section id="scr-end" class="screen center" hidden>
     <div class="stack">
-      <p class="eyebrow" id="end-eyebrow">Gewonnen hat</p>
-      <h2 class="bigname" id="end-title">Team Blau</h2>
+      <p class="eyebrow" id="end-eyebrow"></p>
+      <h2 class="bigname" id="end-big"><span id="end-title"></span></h2>
       <ul class="heroes" id="end-heroes" hidden></ul>
       <p class="who caption" id="end-caption" hidden></p>
     </div>
     <ul class="log" id="end-list"></ul>
     <div class="stack">
-      <button class="btn primary" id="btn-again" type="button">Noch eine Partie</button>
-      <button class="btn quiet" id="btn-setup" type="button">Einstellungen ändern</button>
+      <button class="btn primary" id="btn-again" type="button" data-t="again"></button>
+      <button class="btn quiet" id="btn-setup" type="button" data-t="to_setup"></button>
     </div>
   </section>
 
@@ -369,13 +370,13 @@ button.pchip{cursor:pointer}
     <div class="playtop">
       <div class="scores" id="tb-scores"></div>
       <div class="tb-tools">
-        <button class="iconbtn" id="tb-pause" type="button" aria-label="Pause" hidden><i></i></button>
-        <button class="btn quiet" id="tb-leave" type="button">Beenden</button>
+        <button class="iconbtn" id="tb-pause" type="button" data-t-aria="pause" hidden><i></i></button>
+        <button class="btn quiet" id="tb-leave" type="button" data-t="leave"></button>
       </div>
     </div>
     <div class="stack">
-      <p class="eyebrow" id="tb-eyebrow">Tischgerät</p>
-      <h2 class="bigname" id="tb-title">Suche Spielgerät …</h2>
+      <p class="eyebrow" id="tb-eyebrow"></p>
+      <h2 class="bigname" id="tb-big"><span id="tb-title"></span></h2>
       <p id="tb-text"></p>
       <ul class="heroes" id="tb-heroes" hidden></ul>
       <p class="who caption" id="tb-caption" hidden></p>
@@ -386,14 +387,14 @@ button.pchip{cursor:pointer}
       <div class="tbar"><i id="tb-fill"></i></div>
     </div>
     <div class="tb-stage">
-      <button class="buzzer" id="tb-buzz" type="button" hidden>Verboten!</button>
+      <button class="buzzer" id="tb-buzz" type="button" data-t="btn_foul" hidden></button>
       <article class="card" id="tb-card" hidden>
-        <div class="band"><span class="label">Begriff</span><h2 id="tb-target"></h2></div>
-        <div class="nogo"><span class="label">Verboten</span><ul id="tb-list" class="nogo-list"></ul></div>
+        <div class="band"><span class="label" data-t="term"></span><h2><span id="tb-target"></span></h2></div>
+        <div class="nogo"><span class="label" data-t="forbidden"></span><ul id="tb-list" class="nogo-list"></ul></div>
       </article>
     </div>
     <div class="tb-foot">
-      <button class="btn" id="tb-peek" type="button" hidden>Karte verbergen</button>
+      <button class="btn" id="tb-peek" type="button" hidden></button>
     </div>
   </section>
 
@@ -404,13 +405,11 @@ button.pchip{cursor:pointer}
 /* The cards. No DOM in this block. */
 var GameLogic = (function(){
   'use strict';
-  var CATS = {a:'Alltag & Wissen', i:'Internet & Gaming', f:'Film, Serien & Musik', s:'Schule, Sport & Freizeit',
-              n:'Natur & Tiere', e:'Essen & Trinken', o:'Orte & Reisen', b:'Berufe & Menschen'};
-  /* who knows a term: a card carries the letters of the age groups it suits */
-  var AGES = {k:{name:'Kinder', range:'8 bis 11'}, j:{name:'Jugendliche', range:'12 bis 15'},
-              y:{name:'Junge Erwachsene', range:'16 bis 25'}, e:{name:'Erwachsene', range:'ab 26'}};
-  /* cards:begin, written by tools/cards.py from cards/*.txt */
+  var CATS = ['a','i','f','s','n','e','o','b'];   /* themes, named in the texts as cat_a ... */
+  var AGES = ['k','j','y','e'];                   /* children, teenagers, young adults, adults */
+  /* cards:begin, written by tools/cards.py from cards/<language>/*.txt */
   var RAW = {
+de:{
 a:`Strand|Sand,Meer,Urlaub,Sonne,Muschel
 Kühlschrank|kalt,Küche,Milch,Gefrierfach,Lebensmittel
 Zahnarzt|Zahn,bohren,Karies,Praxis,Spange
@@ -1802,29 +1801,1834 @@ Makler|Wohnung,Haus,verkaufen,Provision,Besichtigung|e
 Zugbegleiter|Bahn,Tickets,Durchsage,Uniform,Service|jye
 Türsteher|Club,Eingang,groß,abweisen,Ausweis|ye
 Barkeeper|Drinks,mixen,Theke,Cocktails,Nacht|ye`
+},
+en:{
+a:`Beach|sand,sea,holiday,sun,shell
+Fridge|cold,kitchen,milk,freezer,food
+Dentist|teeth,drill,filling,chair,braces
+Rainbow|colours,sun,sky,rain,arc
+Alarm clock|wake,ring,morning,snooze,sleep
+Volcano|lava,mountain,eruption,ash,fire
+Supermarket|shopping,checkout,trolley,aisle,groceries
+Birthday|cake,presents,candles,party,age
+Toothbrush|brush,teeth,paste,bathroom,bristles
+Bicycle|pedals,wheels,helmet,chain,ride
+Umbrella|rain,wet,open,dry,handle
+Key|door,lock,open,lose,ring
+Traffic light|red,green,amber,stop,junction
+Escalator|stairs,moving,shop,up,down
+Library|books,borrow,quiet,read,shelves
+Microwave|heat,kitchen,minutes,ping,warm
+Chewing gum|chew,bubble,mint,sticky,mouth
+Fire brigade|flames,hose,engine,rescue,siren
+Suitcase|travel,pack,holiday,wheels,luggage
+Washing machine|clothes,clean,drum,spin,laundry
+Letterbox|post,red,letters,door,stamp
+Compass|north,direction,needle,map,hiking
+Earthquake|shake,ground,plates,disaster,tremble
+Petrol station|fuel,car,pump,diesel,fill
+Hammock|lie,trees,swing,garden,relax
+Campfire|wood,burn,marshmallows,camping,flames
+Plug socket|electricity,wall,charge,cable,switch
+Vacuum cleaner|suck,carpet,dust,hose,noisy
+Toaster|bread,slices,crispy,pop,breakfast
+Kettle|boil,water,tea,steam,kitchen
+Remote control|television,buttons,channel,sofa,batteries
+Candle|wax,flame,wick,burn,light
+Mirror|reflection,glass,face,bathroom,look
+Wardrobe|clothes,doors,hangers,bedroom,hang
+Pillow|bed,sleep,soft,head,feathers
+Staircase|steps,up,down,banister,floor
+Doorbell|ring,press,visitor,front,chime
+Piggy bank|coins,save,slot,pink,money
+Calendar|months,days,dates,year,wall
+Wallet|money,cards,pocket,notes,pay
+Cash machine|bank,withdraw,card,notes,pin|jye
+Recycling|rubbish,sort,bins,plastic,environment|jye
+Leap year|February,extra,four,calendar,twenty-nine|jye
+Mortgage|house,bank,loan,monthly,interest|ye
+Phone box|red,coins,call,street,booth|e
+Typewriter|keys,paper,ribbon,letters,clatter|ye`,
+i:`Selfie|photo,yourself,phone,camera,face
+Password|secret,login,security,type,forget
+Wi-Fi|internet,router,wireless,connection,signal
+Emoji|smiley,face,message,yellow,symbol
+Hashtag|symbol,topic,post,trend,pound|jye
+Battery|empty,charge,percent,power,phone
+Podcast|listen,episode,talk,audio,host|jye
+Meme|funny,picture,share,joke,viral|jye
+Influencer|followers,posts,advertising,famous,brands|jye
+Streamer|live,gaming,viewers,chat,broadcast|jye
+Controller|console,buttons,play,joystick,hands
+Screenshot|screen,picture,capture,save,buttons
+Algorithm|recommend,feed,computer,calculate,rules|jye
+Fake news|false,lies,spread,headlines,trust|jye
+Voice message|record,speak,listen,microphone,chat
+Group chat|messages,class,members,write,mute
+Autocorrect|typo,keyboard,spelling,change,wrong|jye
+Charger|cable,battery,plug,power,socket
+Livestream|real time,broadcast,viewers,video,watch|jye
+Subscriber|channel,follow,bell,count,videos|jye
+Lag|slow,connection,stutter,freeze,delay|jy
+Avatar|character,profile,create,look,figure|jye
+Screen time|hours,phone,limit,parents,usage
+Tutorial|explain,guide,video,learn,steps|jye
+Artificial intelligence|computer,learn,robot,clever,machine|jye
+Flight mode|phone,off,plane,signal,network
+Virtual reality|headset,world,goggles,digital,wear|jye
+Final boss|level,defeat,last,hard,enemy
+Cheater|unfair,hack,rules,trick,game|kjy
+High score|points,record,leaderboard,best,beat
+QR code|scan,square,black,camera,pattern|jye
+Search engine|find,internet,type,results,look up|jye
+Spam|adverts,annoying,email,unwanted,junk|jye
+Hacker|computer,break in,steal,code,security
+Tablet|screen,touch,flat,swipe,bigger
+Smartwatch|wrist,steps,time,notifications,strap
+Update|new,version,install,software,restart
+Cloud|store,data,online,server,files|jye
+Keyboard|keys,type,letters,computer,write
+Laptop|computer,fold,portable,screen,lid
+Printer|paper,ink,cartridge,pages,jam
+Memory stick|store,small,files,plug,data
+Webcam|camera,video,call,laptop,film
+Power bank|charge,portable,battery,travel,cable
+Video call|camera,meeting,mute,screen,faces|jye
+Download|file,internet,save,progress,get
+Notification|phone,sound,alert,pop up,message
+Game over|lost,end,lives,finished,again
+Dial-up|modem,telephone,slow,screech,internet|e
+Floppy disk|save,computer,square,drive,old|e`,
+f:`Cinema|film,screen,popcorn,seats,ticket
+Concert|stage,live,band,music,crowd
+Drums|sticks,beat,rhythm,band,cymbals
+Zombie|undead,brains,apocalypse,bite,horror
+Rapper|rhyme,beat,microphone,lyrics,hip hop
+Musical|sing,dance,stage,theatre,show|jye
+Trailer|preview,film,short,cinema,advert|jye
+Season|series,episodes,next,finale,watch|jye
+Spoiler|reveal,ending,plot,surprise,ruin|jye
+Karaoke|sing,lyrics,microphone,screen,bar|jye
+Guitar|strings,strum,instrument,acoustic,rock
+Superhero|powers,save,cape,villain,mask
+Cartoon|drawn,animated,characters,funny,children
+Playlist|songs,list,music,shuffle,favourites|jye
+Earworm|song,head,tune,stuck,hum
+Director|film,shoot,camera,action,boss|jye
+Stunt double|dangerous,actor,jump,action,replace|jye
+Horror film|scary,fear,monster,scream,blood|jye
+Subtitles|read,text,bottom,language,translation|jye
+Chorus|song,repeat,verse,sing,catchy|jye
+Choir|sing,group,church,together,voices
+Festival|music,tents,stages,summer,mud|jye
+Vampire|blood,fangs,coffin,garlic,bat
+Pirate|ship,treasure,eye patch,sea,parrot
+Soundtrack|film,music,album,background,composer|jye
+Autograph|signature,famous,pen,sign,star
+Vinyl record|needle,black,spin,turntable,groove|jye
+Talent show|judges,sing,audition,television,winner|jye
+Cinderella|slipper,ball,stepmother,prince,midnight
+Snow White|dwarfs,apple,mirror,queen,coffin
+Sleeping Beauty|spindle,hundred,kiss,thorns,curse
+Little Red Riding Hood|wolf,grandmother,basket,forest,hunter
+Robin Hood|arrows,forest,rich,poor,sheriff
+Sherlock Holmes|detective,pipe,magnifying glass,mystery,clues
+Fairy tale|once upon a time,princess,witch,happy,ever after
+Quiz show|questions,contestant,prize,host,answer
+News|headlines,presenter,evening,reports,world|jye
+Documentary|real,animals,nature,learn,narrator|jye
+Sequel|second,part,follow,film,number|jye
+Piano|keys,black,white,play,grand
+Violin|bow,strings,chin,fiddle,orchestra
+Trumpet|blow,brass,valves,loud,golden
+Orchestra|musicians,conductor,instruments,classical,concert
+Lullaby|baby,sing,sleep,gentle,night
+National anthem|song,country,stand,sing,flag
+Encore|concert,extra,end,again,clap|jye
+Applause|clap,hands,audience,cheer,end
+Opera|sing,stage,aria,classical,loud|jye
+Ballet|dance,toes,tutu,swan,pointe
+Cassette tape|rewind,music,pencil,player,recording|e`,
+s:`School trip|coach,teacher,outing,museum,class
+Penalty|football,goal,spot,foul,shoot
+Homework|school,evening,teacher,forget,exercise
+School report|marks,term,teacher,parents,grades
+Exam|test,revise,paper,marks,nervous
+Cheat sheet|copy,test,hidden,answers,secret|jye
+Playground|break,outside,bell,play,swings
+Blackboard|chalk,write,teacher,wipe,classroom
+Calculator|maths,numbers,buttons,sums,add
+Swimming pool|water,lanes,dive,chlorine,slide
+Offside|football,rule,referee,line,flag|jye
+Marathon|run,miles,long,distance,finish
+Olympics|games,medals,torch,athletes,rings
+Basketball|hoop,dribble,bounce,court,tall
+Goalkeeper|goal,gloves,football,save,net
+Referee|whistle,rules,cards,match,decide
+Gym|weights,train,muscles,machines,membership|jye
+Trampoline|jump,bounce,net,garden,springs
+Camping|tent,sleeping bag,outdoors,pegs,fire
+Schoolbag|books,carry,rucksack,shoulders,straps
+Own goal|football,wrong,score,embarrassing,mistake
+Skateboard|wheels,board,tricks,ramp,ride
+Detention|punishment,school,stay,after,teacher
+Table tennis|bat,ball,net,ping,pong
+Chess|king,board,pieces,checkmate,queen
+Yoga|mat,stretch,relax,poses,breathe|jye
+Surfing|waves,board,sea,stand,wetsuit
+Bowling|ball,pins,lane,strike,alley
+Sleepover|friends,pyjamas,night,stay,midnight
+Red card|sent off,foul,referee,football,dismissed
+Theme park|rollercoaster,rides,queue,tickets,thrill
+Summer holidays|weeks,off,school,July,August
+Pencil case|pens,zip,school,rubber,ruler
+Timetable|lessons,days,subjects,school,periods
+Tennis|racket,net,serve,court,love
+Cricket|bat,wicket,bowler,innings,pitch
+Rugby|oval,tackle,scrum,try,posts
+Hide and seek|count,find,eyes,look,hidden
+Tug of war|rope,pull,teams,strong,line
+Jigsaw|pieces,picture,fit,corners,puzzle
+Dice|six,roll,dots,game,numbers
+Kite|wind,string,fly,sky,tail
+Funfair|rides,candyfloss,stalls,dodgems,wheel
+Fancy dress|costume,party,dress up,character,outfit
+Halloween|pumpkin,scary,trick,treat,October
+Fishing|rod,hook,bait,river,catch
+Knitting|wool,needles,stitches,scarf,jumper
+Scouts|badges,camp,knots,uniform,group
+Work experience|week,job,school,placement,office|jye
+Prom|dress,dance,limousine,school,leavers|jye`,
+n:`Dog|bark,pet,walk,lead,puppy
+Cat|meow,pet,whiskers,purr,kitten
+Horse|ride,saddle,gallop,stable,mane
+Cow|milk,moo,field,farm,calf
+Pig|pink,mud,oink,farm,bacon
+Sheep|wool,lamb,baa,flock,field
+Elephant|trunk,grey,tusks,big,ears
+Giraffe|neck,tall,spots,leaves,Africa
+Lion|mane,roar,king,pride,savannah
+Penguin|bird,ice,black,white,waddle
+Dolphin|sea,clever,jump,fin,click
+Shark|teeth,fin,sea,dangerous,jaws
+Whale|ocean,huge,mammal,spout,blue
+Bat|night,fly,cave,upside down,wings
+Owl|night,hoot,wise,eyes,bird
+Hedgehog|spikes,ball,garden,prickly,hibernate
+Squirrel|nuts,tail,tree,bushy,grey
+Fox|red,tail,sly,den,night
+Rabbit|ears,hop,carrot,burrow,fluffy
+Frog|green,jump,pond,croak,tadpole
+Snake|slither,venom,long,hiss,scales
+Spider|web,eight,legs,scary,spin
+Bee|honey,sting,buzz,hive,stripes
+Butterfly|wings,caterpillar,colourful,flutter,cocoon
+Ladybird|red,spots,beetle,fly,lucky
+Snail|shell,slow,slime,garden,trail
+Dinosaur|extinct,huge,fossils,prehistoric,bones
+Tree|leaves,trunk,branches,wood,roots
+Forest|trees,woods,walk,animals,dark
+Flower|petals,smell,garden,bloom,stem
+Mushroom|fungus,forest,cap,poisonous,pick
+Mountain|high,climb,peak,snow,summit
+River|water,flow,bank,bridge,stream
+Waterfall|water,drop,rocks,roar,spray
+Desert|sand,hot,dry,camel,dunes
+Island|sea,surrounded,beach,palm,alone
+Thunderstorm|lightning,rain,clouds,rumble,flash
+Snow|white,cold,winter,flakes,snowman
+Fog|grey,see,mist,damp,thick
+Moon|night,sky,craters,full,astronaut
+Sun|hot,shine,sky,yellow,day
+Star|night,sky,twinkle,shine,far
+Tide|sea,in,out,moon,beach
+Avalanche|snow,mountain,slide,danger,buried
+Climate change|warmer,planet,ice,carbon,weather|jye
+Photosynthesis|plants,sunlight,leaves,oxygen,green|jye`,
+e:`Pizza|Italy,cheese,dough,tomato,slice
+Chocolate|sweet,cocoa,brown,bar,milk
+Popcorn|cinema,corn,sweet,salty,pop
+Sandwich|bread,filling,lunch,slices,butter
+Chips|potato,fried,salt,vinegar,fish
+Crisps|packet,potato,crunchy,salty,flavour
+Burger|bun,beef,patty,cheese,fast food
+Pancake|flat,flip,batter,syrup,lemon
+Toast|bread,brown,breakfast,butter,slice
+Cereal|bowl,milk,breakfast,box,spoon
+Porridge|oats,warm,breakfast,bowl,bears
+Egg|shell,yolk,chicken,boil,fry
+Cheese|milk,yellow,holes,cheddar,mouse
+Butter|spread,bread,yellow,dairy,knife
+Jam|sweet,fruit,spread,jar,strawberry
+Honey|bees,sweet,golden,sticky,jar
+Apple|fruit,red,green,tree,core
+Banana|yellow,peel,monkey,fruit,curved
+Strawberry|red,seeds,fruit,cream,summer
+Lemon|sour,yellow,citrus,juice,squeeze
+Carrot|orange,vegetable,rabbit,crunchy,root
+Potato|mash,chips,vegetable,peel,ground
+Onion|cry,layers,peel,chop,tears
+Tomato|red,ketchup,salad,juicy,vine
+Rice|grains,white,boil,Asia,bowl
+Spaghetti|pasta,long,Italy,sauce,fork
+Soup|bowl,spoon,hot,liquid,starter
+Salad|lettuce,green,dressing,healthy,leaves
+Ice cream|cold,cone,scoop,melt,flavours
+Biscuit|tin,dunk,crunchy,tea,sweet
+Cake|birthday,bake,slice,candles,icing
+Sweets|sugar,bag,chew,colourful,shop
+Lollipop|stick,lick,sweet,round,suck
+Milk|cow,white,drink,glass,dairy
+Tea|cup,bag,hot,kettle,brew
+Coffee|beans,cup,caffeine,morning,black|jye
+Lemonade|fizzy,lemon,sweet,drink,bubbles
+Water|drink,tap,clear,bottle,thirsty
+Breakfast|morning,first,meal,cereal,toast
+Picnic|blanket,basket,outdoors,park,sandwiches
+Barbecue|grill,sausages,charcoal,garden,summer
+Takeaway|order,deliver,home,menu,boxes
+Recipe|ingredients,cook,steps,book,follow
+Fork|prongs,eat,cutlery,knife,metal
+Chopsticks|two,sticks,Asia,rice,hold
+Roast dinner|Sunday,gravy,potatoes,beef,oven
+Wine|grapes,red,white,bottle,cork|ye`,
+o:`London|capital,England,Thames,bridge,palace
+Paris|France,tower,capital,love,baguette
+Rome|Italy,Colosseum,capital,ancient,pope
+New York|skyscrapers,statue,America,apple,yellow
+Venice|canals,gondola,Italy,water,masks|jye
+Egypt|pyramids,Nile,pharaoh,desert,sphinx
+Australia|kangaroo,koala,Sydney,down under,outback
+China|wall,Beijing,dragon,huge,Asia
+Japan|Tokyo,sushi,island,samurai,cherry
+Africa|continent,savannah,Sahara,lions,hot
+Antarctica|south,ice,penguins,cold,pole
+North Pole|ice,cold,Arctic,polar bear,Santa
+Airport|planes,fly,terminal,luggage,gate
+Train station|trains,platform,tickets,depart,wait
+Motorway|fast,lanes,cars,drive,services
+Traffic jam|cars,stuck,wait,slow,queue
+Tunnel|dark,through,underground,mountain,light
+Bridge|river,cross,over,arch,span
+Roundabout|circle,cars,junction,exit,round
+Bus stop|wait,timetable,shelter,sign,get on
+Aeroplane|fly,wings,pilot,sky,passengers
+Helicopter|blades,hover,fly,rescue,noisy
+Hot-air balloon|basket,float,flame,sky,slow
+Ship|sea,captain,sail,harbour,deck
+Submarine|underwater,dive,periscope,navy,deep
+Taxi|driver,fare,cab,pay,ride
+Caravan|holiday,tow,sleep,campsite,wheels
+Hotel|stay,room,reception,holiday,stars
+Passport|border,photo,travel,stamp,identity
+Border|countries,control,line,cross,customs
+Rucksack|back,carry,hiking,straps,bag
+Map|paper,roads,fold,directions,find
+Globe|round,Earth,spin,countries,ball
+Souvenir|keepsake,holiday,buy,shop,bring
+Postcard|holiday,write,stamp,send,picture
+Tourist|holiday,camera,visit,foreign,sights
+Jet lag|time,tired,flight,zones,sleep|jye
+Homesick|miss,away,sad,family,cry
+Sun cream|skin,protect,summer,rub,burn
+Sandcastle|beach,build,bucket,spade,tide
+Lighthouse|coast,light,ships,tower,warn
+Castle|knights,walls,towers,moat,king
+Museum|exhibits,old,paintings,visit,history
+Zoo|animals,cages,visit,keepers,enclosures
+Playpark|swings,slide,children,climb,roundabout
+Lift|floors,button,up,down,doors
+Car park|cars,spaces,ticket,barrier,leave
+Building site|diggers,crane,helmets,noise,bricks
+Cemetery|graves,dead,headstones,quiet,flowers
+Capital city|government,country,main,biggest,London`,
+b:`Doctor|ill,surgery,medicine,stethoscope,patients
+Nurse|hospital,care,ward,uniform,patients
+Police officer|uniform,crime,arrest,handcuffs,patrol
+Firefighter|flames,hose,rescue,helmet,engine
+Teacher|school,lessons,class,marks,board
+Baker|bread,early,oven,flour,loaves
+Chef|kitchen,restaurant,cook,hat,recipe
+Hairdresser|hair,cut,scissors,salon,style
+Pilot|plane,fly,cockpit,captain,uniform
+Bus driver|route,stops,wheel,tickets,passengers
+Postal worker|letters,deliver,parcels,round,bag
+Gardener|flowers,plants,lawn,dig,grow
+Farmer|tractor,animals,fields,crops,barn
+Vet|animals,ill,pets,surgery,treat
+Lawyer|court,law,defend,client,case
+Judge|court,verdict,wig,gavel,decide
+Detective|clues,solve,case,investigate,magnifying glass
+Journalist|newspaper,write,stories,interview,report
+Photographer|camera,pictures,smile,flash,wedding
+Actor|film,role,stage,play,lines
+Singer|microphone,song,voice,stage,band
+Painter|brush,paint,walls,picture,canvas
+Author|books,write,novel,stories,pages
+Architect|buildings,design,plans,draw,houses
+Mechanic|cars,garage,repair,spanner,oil
+Electrician|wires,power,sockets,fuse,cables
+Plumber|pipes,water,leak,taps,blocked
+Builder|bricks,site,helmet,house,cement
+Scientist|laboratory,experiment,research,discover,coat
+Astronaut|space,rocket,suit,moon,float
+Lifeguard|pool,rescue,whistle,watch,drown
+Magician|tricks,hat,rabbit,wand,cards
+Clown|circus,red,nose,funny,make-up
+King|crown,throne,rule,castle,royal
+Queen|crown,throne,palace,royal,chess
+Knight|armour,sword,castle,horse,shield
+Witch|broom,spell,hat,cauldron,cat
+Ghost|haunt,white,spooky,sheet,boo
+Baby|nappy,cry,dummy,newborn,pram
+Teenager|thirteen,moody,school,phone,puberty
+Grandma|mother,old,grandchildren,gran,nan
+Twins|same,two,born,identical,siblings
+Neighbour|next door,street,live,fence,house
+Stranger|unknown,danger,talk,meet,unfamiliar
+Hero|brave,save,courage,adventure,admire
+Thief|steal,burglar,rob,loot,police
+Millionaire|rich,money,mansion,lottery,luxury
+Fan|team,cheer,support,scarf,follow
+Babysitter|children,look after,evening,parents,paid
+Landlord|rent,flat,tenant,deposit,owner|ye`
+},
+fr:{
+a:`Plage|sable,mer,vacances,soleil,coquillage
+Frigo|froid,cuisine,lait,congélateur,aliments
+Dentiste|dents,roulette,carie,fauteuil,appareil
+Arc-en-ciel|couleurs,soleil,ciel,pluie,sept
+Réveil|sonner,matin,lever,dormir,heure
+Volcan|lave,montagne,éruption,cendres,feu
+Supermarché|courses,caisse,chariot,rayons,acheter
+Anniversaire|gâteau,cadeaux,bougies,fête,âge
+Brosse à dents|laver,dentifrice,salle de bain,poils,bouche
+Vélo|pédales,roues,casque,chaîne,rouler
+Parapluie|pluie,mouillé,ouvrir,sec,baleines
+Clé|porte,serrure,ouvrir,perdre,trousseau
+Feu rouge|vert,orange,arrêt,carrefour,voitures
+Escalator|marches,mécanique,magasin,monter,descendre
+Bibliothèque|livres,emprunter,silence,lire,étagères
+Micro-ondes|chauffer,cuisine,minutes,plat,sonner
+Chewing-gum|mâcher,bulle,menthe,coller,bouche
+Pompiers|incendie,lance,camion,sauver,sirène
+Valise|voyage,bagages,vacances,roulettes,remplir
+Lave-linge|vêtements,propre,tambour,essorage,lessive
+Boîte aux lettres|courrier,jaune,facteur,poster,timbre
+Boussole|nord,direction,aiguille,carte,randonnée
+Tremblement de terre|secouer,sol,séisme,catastrophe,plaques
+Station-service|essence,voiture,pompe,plein,gazole
+Hamac|allongé,arbres,balancer,jardin,sieste
+Feu de camp|bois,brûler,guimauves,camping,flammes
+Prise électrique|courant,mur,brancher,chargeur,câble
+Aspirateur|poussière,tapis,tuyau,bruit,ménage
+Grille-pain|tartines,tranches,griller,sauter,petit-déjeuner
+Bouilloire|eau,bouillir,thé,vapeur,cuisine
+Télécommande|télévision,boutons,chaîne,canapé,piles
+Bougie|cire,flamme,mèche,brûler,lumière
+Miroir|reflet,glace,visage,regarder,salle de bain
+Armoire|vêtements,portes,cintres,chambre,ranger
+Oreiller|lit,dormir,moelleux,tête,plumes
+Escalier|marches,monter,descendre,rampe,étage
+Sonnette|sonner,appuyer,visiteur,porte,ding
+Tirelire|pièces,économiser,fente,cochon,argent
+Calendrier|mois,jours,dates,année,mur
+Portefeuille|argent,cartes,poche,billets,payer
+Distributeur de billets|banque,retirer,carte,code,argent|jye
+Recyclage|déchets,trier,poubelles,plastique,environnement|jye
+Année bissextile|février,jour,quatre,calendrier,vingt-neuf|jye
+Loyer|appartement,payer,mois,propriétaire,logement|ye
+Cabine téléphonique|pièces,appeler,rue,combiné,autrefois|e
+Annuaire|numéros,téléphone,épais,noms,chercher|e
+Machine à écrire|touches,papier,ruban,taper,lettres|ye`,
+i:`Selfie|photo,soi-même,téléphone,bras,visage
+Mot de passe|secret,connexion,sécurité,taper,oublier
+Wi-Fi|internet,box,sans fil,connexion,réseau
+Émoji|smiley,visage,message,jaune,symbole
+Hashtag|dièse,symbole,sujet,publication,tendance|jye
+Batterie|vide,charger,pourcentage,énergie,téléphone
+Podcast|écouter,épisode,parler,audio,émission|jye
+Mème|drôle,image,partager,blague,viral|jye
+Influenceur|abonnés,publications,publicité,célèbre,marques|jye
+Streamer|direct,jouer,spectateurs,tchat,diffuser|jye
+Manette|console,boutons,jouer,joystick,mains
+Capture d’écran|image,photo,enregistrer,touches,téléphone
+Algorithme|recommander,fil,ordinateur,calcul,règles|jye
+Fausse nouvelle|mensonge,infox,rumeur,partager,vérifier|jye
+Message vocal|enregistrer,parler,écouter,micro,audio
+Groupe de discussion|messages,classe,membres,écrire,notifications
+Correcteur automatique|faute,clavier,orthographe,changer,taper|jye
+Chargeur|câble,batterie,prise,brancher,courant
+Direct|temps réel,diffusion,spectateurs,vidéo,regarder|jye
+Abonné|chaîne,suivre,cloche,nombre,vidéos|jye
+Lag|ralenti,connexion,saccade,bloquer,retard|jy
+Avatar|personnage,profil,créer,apparence,figurine|jye
+Temps d’écran|heures,téléphone,limite,parents,utilisation
+Tutoriel|expliquer,guide,vidéo,apprendre,étapes|jye
+Intelligence artificielle|ordinateur,apprendre,robot,machine,réponses|jye
+Mode avion|téléphone,couper,réseau,vol,signal
+Réalité virtuelle|casque,monde,lunettes,numérique,immersion|jye
+Boss final|niveau,battre,dernier,difficile,ennemi
+Tricheur|injuste,règles,astuce,gagner,partie|kjy
+Meilleur score|points,record,classement,battre,premier
+QR code|scanner,carré,noir,appareil,motif|jye
+Moteur de recherche|trouver,internet,taper,résultats,requête|jye
+Spam|publicité,agaçant,courriel,indésirable,corbeille|jye
+Pirate informatique|ordinateur,voler,code,sécurité,données
+Tablette|écran,tactile,plate,glisser,doigt
+Montre connectée|poignet,sport,heure,notifications,bracelet
+Mise à jour|nouvelle,version,installer,logiciel,redémarrer
+Cloud|stocker,données,en ligne,serveur,fichiers|jye
+Clavier|touches,taper,lettres,ordinateur,écrire
+Ordinateur portable|écran,plier,transporter,clavier,sacoche
+Imprimante|papier,encre,cartouche,pages,bourrage
+Clé USB|stocker,petite,fichiers,brancher,données
+Webcam|caméra,vidéo,appel,filmer,écran
+Batterie externe|charger,portable,voyage,câble,secours
+Visioconférence|caméra,réunion,micro,écran,visages|jye
+Téléchargement|fichier,internet,enregistrer,barre,récupérer
+Notification|téléphone,son,alerte,message,écran
+Game over|perdu,fin,vies,terminé,recommencer
+Disquette|enregistrer,ordinateur,carrée,lecteur,ancienne|e`,
+f:`Cinéma|film,écran,pop-corn,salle,billet
+Concert|scène,direct,groupe,musique,foule
+Tambour|baguettes,rythme,frapper,fanfare,peau
+Zombie|mort-vivant,cerveau,apocalypse,mordre,horreur
+Rappeur|rimes,rythme,micro,paroles,hip-hop
+Comédie musicale|chanter,danser,scène,théâtre,spectacle|jye
+Bande-annonce|extrait,film,court,cinéma,avant|jye
+Saison|série,épisodes,suivante,final,regarder|jye
+Spoiler|révéler,fin,intrigue,surprise,gâcher|jye
+Karaoké|chanter,paroles,micro,écran,soirée|jye
+Guitare|cordes,gratter,instrument,acoustique,rock
+Super-héros|pouvoirs,sauver,cape,méchant,masque
+Dessin animé|dessiné,personnages,drôle,enfants,animation
+Liste de lecture|chansons,musique,aléatoire,favoris,écouter|jye
+Réalisateur|film,tourner,caméra,action,diriger|jye
+Cascadeur|dangereux,acteur,sauter,action,doublure|jye
+Film d’horreur|peur,monstre,crier,sang,nuit|jye
+Sous-titres|lire,texte,bas,langue,traduction|jye
+Refrain|chanson,répéter,couplet,chanter,entêtant|jye
+Chorale|chanter,groupe,église,ensemble,voix
+Festival|musique,tentes,scènes,été,boue|jye
+Vampire|sang,crocs,cercueil,ail,chauve-souris
+Pirate|bateau,trésor,bandeau,mer,perroquet
+Bande originale|film,musique,album,compositeur,fond|jye
+Autographe|signature,célèbre,stylo,signer,vedette
+Vinyle|aiguille,noir,tourner,platine,sillon|jye
+Télé-crochet|jury,chanter,audition,télévision,gagnant|jye
+Cendrillon|pantoufle,bal,belle-mère,prince,minuit
+Blanche-Neige|nains,pomme,miroir,reine,cercueil
+La Belle au bois dormant|fuseau,cent,baiser,ronces,sort
+Le Petit Chaperon rouge|loup,grand-mère,panier,forêt,galette
+Le Petit Poucet|cailloux,ogre,frères,forêt,bottes
+Les Trois Mousquetaires|épée,roi,un pour tous,cape,duel
+Conte de fées|il était une fois,princesse,sorcière,heureux,enfants
+Jeu télévisé|questions,candidat,cadeau,animateur,réponse
+Journal télévisé|informations,présentateur,soir,reportages,vingt heures|jye
+Documentaire|réel,animaux,nature,apprendre,narrateur|jye
+Suite|deuxième,partie,film,après,numéro|jye
+Piano|touches,noires,blanches,jouer,queue
+Violon|archet,cordes,menton,orchestre,aigu
+Trompette|souffler,cuivre,pistons,fort,dorée
+Accordéon|soufflet,touches,bal,musette,bretelles
+Orchestre|musiciens,chef,instruments,classique,concert
+Berceuse|bébé,chanter,dormir,douce,nuit
+Hymne national|chanson,pays,debout,chanter,drapeau
+Rappel|concert,fin,revenir,applaudir,dernier|jye
+Applaudissements|taper,mains,public,bravo,fin
+Opéra|chanter,scène,air,classique,voix|jye
+Ballet|danser,pointes,tutu,cygnes,chaussons
+Cassette|rembobiner,musique,crayon,bande,enregistrer|e`,
+s:`Sortie scolaire|car,maîtresse,visite,musée,classe
+Penalty|football,but,point,faute,tirer
+Devoirs|école,soir,cahier,oublier,exercices
+Bulletin|notes,trimestre,professeur,parents,moyenne
+Contrôle|test,réviser,copie,note,stress
+Antisèche|tricher,contrôle,cachée,réponses,copier|jye
+Cour de récréation|pause,dehors,sonnerie,jouer,marelle
+Tableau|craie,écrire,professeur,effacer,classe
+Calculatrice|maths,chiffres,touches,calcul,additionner
+Piscine|eau,longueurs,plonger,chlore,bonnet
+Hors-jeu|football,règle,arbitre,ligne,drapeau|jye
+Marathon|courir,kilomètres,long,distance,arrivée
+Jeux olympiques|médailles,flamme,athlètes,anneaux,quatre ans
+Basket|panier,dribbler,rebond,terrain,grand
+Gardien de but|cage,gants,football,arrêter,filet
+Arbitre|sifflet,règles,cartons,match,décider
+Salle de sport|haltères,muscles,machines,abonnement,transpirer|jye
+Trampoline|sauter,rebondir,filet,jardin,ressorts
+Camping|tente,sac de couchage,dehors,piquets,feu
+Cartable|livres,porter,dos,bretelles,école
+But contre son camp|football,erreur,marquer,honte,propre
+Skate|roulettes,planche,figures,rampe,rouler
+Colle|punition,collège,rester,mercredi,surveillant|jye
+Ping-pong|raquette,balle,filet,table,tennis
+Échecs|roi,plateau,pièces,mat,reine
+Yoga|tapis,étirer,détente,postures,respirer|jye
+Surf|vagues,planche,mer,debout,combinaison
+Bowling|boule,quilles,piste,strike,lancer
+Soirée pyjama|amis,nuit,dormir,matelas,rires
+Carton rouge|expulsé,faute,arbitre,football,sortir
+Parc d’attractions|manèges,montagnes russes,queue,billets,sensations
+Grandes vacances|été,juillet,août,école,repos
+Trousse|stylos,fermeture,école,gomme,crayons
+Emploi du temps|cours,jours,matières,heures,semaine
+Tennis|raquette,filet,service,court,balle
+Rugby|ovale,plaquer,mêlée,essai,poteaux
+Pétanque|boules,cochonnet,pointer,tirer,sud
+Handball|main,but,gymnase,zone,lancer
+Cache-cache|compter,trouver,yeux,chercher,caché
+Tir à la corde|tirer,équipes,force,ligne,chanvre
+Puzzle|pièces,image,assembler,coins,mille
+Dé|six,lancer,points,jeu,faces
+Cerf-volant|vent,ficelle,voler,ciel,queue
+Fête foraine|manèges,barbe à papa,stands,auto-tamponneuses,grande roue
+Déguisement|costume,carnaval,se changer,personnage,masque
+Pêche|canne,hameçon,appât,rivière,poisson
+Tricot|laine,aiguilles,mailles,écharpe,pull
+Brevet|collège,examen,troisième,diplôme,juin|jye
+Baccalauréat|lycée,examen,terminale,diplôme,mention|jye
+Stage|semaine,entreprise,troisième,observation,rapport|jye`,
+n:`Chien|aboyer,animal,promener,laisse,chiot
+Chat|miauler,animal,moustaches,ronronner,chaton
+Cheval|monter,selle,galop,écurie,crinière
+Vache|lait,meuh,pré,ferme,veau
+Cochon|rose,boue,ferme,jambon,groin
+Mouton|laine,agneau,bêler,troupeau,pré
+Éléphant|trompe,gris,défenses,énorme,oreilles
+Girafe|cou,grande,taches,feuilles,Afrique
+Lion|crinière,rugir,roi,savane,fauve
+Manchot|oiseau,glace,noir,blanc,dandiner
+Dauphin|mer,intelligent,sauter,aileron,sifflet
+Requin|dents,aileron,mer,dangereux,mâchoire
+Baleine|océan,énorme,mammifère,jet,bleue
+Chauve-souris|nuit,voler,grotte,tête en bas,ailes
+Hibou|nuit,hululer,sage,yeux,oiseau
+Hérisson|piquants,boule,jardin,hiberner,épines
+Écureuil|noisettes,queue,arbre,roux,panache
+Renard|roux,queue,rusé,terrier,poules
+Lapin|oreilles,sauter,carotte,terrier,clapier
+Grenouille|verte,sauter,mare,coasser,têtard
+Serpent|ramper,venin,long,siffler,écailles
+Araignée|toile,huit,pattes,peur,tisser
+Abeille|miel,piquer,bourdonner,ruche,rayures
+Papillon|ailes,chenille,couleurs,voler,cocon
+Coccinelle|rouge,points,insecte,voler,bonheur
+Escargot|coquille,lent,bave,jardin,cornes
+Dinosaure|disparu,énorme,fossiles,préhistoire,os
+Arbre|feuilles,tronc,branches,bois,racines
+Forêt|arbres,bois,promenade,animaux,sombre
+Fleur|pétales,parfum,jardin,bouquet,tige
+Champignon|forêt,chapeau,vénéneux,cueillir,pied
+Montagne|haute,grimper,sommet,neige,alpes
+Rivière|eau,couler,berge,pont,courant
+Cascade|eau,chute,rochers,bruit,tomber
+Désert|sable,chaud,sec,chameau,dunes
+Île|mer,entourée,plage,palmier,isolée
+Orage|éclair,pluie,nuages,tonnerre,gronder
+Neige|blanche,froid,hiver,flocons,bonhomme
+Brouillard|gris,voir,brume,humide,épais
+Lune|nuit,ciel,cratères,pleine,astronaute
+Soleil|chaud,briller,ciel,jaune,jour
+Étoile|nuit,ciel,briller,filante,loin
+Marée|mer,haute,basse,lune,plage
+Avalanche|neige,montagne,glisser,danger,ensevelir
+Réchauffement climatique|planète,chaud,glace,carbone,météo|jye
+Photosynthèse|plantes,lumière,feuilles,oxygène,vert|jye`,
+e:`Pizza|Italie,fromage,pâte,tomate,part
+Chocolat|sucré,cacao,marron,tablette,lait
+Pop-corn|cinéma,maïs,sucré,salé,éclater
+Sandwich|pain,garniture,midi,jambon,beurre
+Frites|pommes de terre,huile,sel,ketchup,cornet
+Chips|paquet,croustillant,salé,apéritif,pomme de terre
+Hamburger|pain,steak,fromage,rapide,frites
+Crêpe|fine,sauter,pâte,sucre,chandeleur
+Tartine|pain,beurre,confiture,matin,tranche
+Céréales|bol,lait,matin,boîte,cuillère
+Œuf|coquille,jaune,poule,dur,omelette
+Fromage|lait,odeur,camembert,plateau,souris
+Beurre|tartiner,pain,jaune,doux,salé
+Confiture|sucrée,fruits,tartiner,pot,fraise
+Miel|abeilles,sucré,doré,collant,pot
+Pomme|fruit,rouge,verte,arbre,pépins
+Banane|jaune,éplucher,singe,fruit,courbée
+Fraise|rouge,graines,fruit,chantilly,été
+Citron|acide,jaune,agrume,jus,presser
+Carotte|orange,légume,lapin,croquante,racine
+Pomme de terre|purée,frites,légume,éplucher,terre
+Oignon|pleurer,couches,éplucher,couper,larmes
+Tomate|rouge,ketchup,salade,juteuse,sauce
+Riz|grains,blanc,cuire,Asie,bol
+Spaghettis|pâtes,longs,Italie,sauce,fourchette
+Soupe|bol,cuillère,chaude,légumes,hiver
+Salade|laitue,verte,vinaigrette,feuilles,essorer
+Glace|froide,cornet,boule,fondre,parfums
+Biscuit|boîte,tremper,croquant,goûter,sucré
+Gâteau|anniversaire,four,part,bougies,chocolat
+Bonbons|sucre,sachet,mâcher,couleurs,boulangerie
+Sucette|bâton,lécher,sucrée,ronde,bonbon
+Lait|vache,blanc,boire,verre,brique
+Thé|tasse,sachet,chaud,bouilloire,infuser
+Café|grains,tasse,caféine,matin,noir|jye
+Limonade|bulles,citron,sucrée,boisson,pétillante
+Eau|boire,robinet,transparente,bouteille,soif
+Petit-déjeuner|matin,premier,repas,tartines,bol
+Goûter|quatre heures,après l’école,biscuits,enfants,collation
+Pique-nique|nappe,panier,dehors,parc,sandwichs
+Barbecue|grill,saucisses,charbon,jardin,été
+Recette|ingrédients,cuisiner,étapes,livre,suivre
+Fourchette|dents,manger,couverts,couteau,piquer
+Baguettes|deux,bâtons,Asie,riz,tenir
+Croissant|beurre,boulangerie,matin,feuilleté,viennoiserie
+Baguette|pain,boulangerie,longue,croûte,bras
+Raclette|fromage,fondu,pommes de terre,hiver,appareil
+Vin|raisin,rouge,blanc,bouteille,bouchon|ye`,
+o:`Paris|capitale,tour Eiffel,Seine,France,lumière
+Londres|Angleterre,capitale,Tamise,pont,palais
+Rome|Italie,Colisée,capitale,antique,pape
+New York|gratte-ciel,statue,Amérique,pomme,taxis
+Venise|canaux,gondole,Italie,eau,masques|jye
+Marseille|sud,port,calanques,savon,accent
+Égypte|pyramides,Nil,pharaon,désert,sphinx
+Australie|kangourou,koala,Sydney,loin,continent
+Chine|muraille,Pékin,dragon,immense,Asie
+Japon|Tokyo,sushi,île,samouraï,cerisiers
+Afrique|continent,savane,Sahara,lions,chaud
+Antarctique|sud,glace,manchots,froid,pôle
+Pôle Nord|glace,froid,Arctique,ours blanc,père Noël
+Aéroport|avions,voler,terminal,bagages,embarquement
+Gare|trains,quai,billets,départ,attendre
+Autoroute|rapide,voies,voitures,péage,aire
+Embouteillage|voitures,bloqué,attendre,lent,bouchon
+Tunnel|sombre,traverser,souterrain,montagne,lumière
+Pont|rivière,traverser,dessus,arche,relier
+Rond-point|cercle,voitures,carrefour,sortie,tourner
+Arrêt de bus|attendre,horaires,abri,panneau,monter
+Avion|voler,ailes,pilote,ciel,passagers
+Hélicoptère|pales,voler,secours,bruit,stationnaire
+Montgolfière|nacelle,flotter,flamme,ciel,lente
+Bateau|mer,capitaine,naviguer,port,pont
+Sous-marin|sous l’eau,plonger,périscope,marine,profond
+Métro|souterrain,ville,rames,stations,tickets
+Train à grande vitesse|rapide,rails,gare,France,trois cents
+Taxi|chauffeur,course,payer,compteur,ville
+Caravane|vacances,tracter,dormir,camping,roues
+Hôtel|dormir,chambre,réception,vacances,étoiles
+Passeport|frontière,photo,voyager,tampon,identité
+Frontière|pays,contrôle,ligne,passer,douane
+Sac à dos|dos,porter,randonnée,bretelles,école
+Carte|papier,routes,plier,directions,trouver
+Globe|rond,Terre,tourner,pays,boule
+Souvenir|vacances,acheter,boutique,rapporter,cadeau
+Carte postale|vacances,écrire,timbre,envoyer,image
+Touriste|vacances,appareil photo,visiter,étranger,monuments
+Décalage horaire|heure,fatigué,vol,fuseaux,dormir|jye
+Crème solaire|peau,protéger,été,étaler,coup de soleil
+Château de sable|plage,construire,seau,pelle,marée
+Phare|côte,lumière,bateaux,tour,signal
+Château fort|chevaliers,murailles,tours,douves,roi
+Musée|expositions,ancien,tableaux,visite,histoire
+Zoo|animaux,cages,visite,soigneurs,enclos
+Ascenseur|étages,bouton,monter,descendre,portes
+Parking|voitures,places,ticket,barrière,garer
+Chantier|pelleteuses,grue,casques,bruit,briques
+Cimetière|tombes,morts,silence,fleurs,Toussaint`,
+b:`Médecin|malade,cabinet,ordonnance,stéthoscope,patients
+Infirmier|hôpital,soigner,piqûre,blouse,patients
+Policier|uniforme,voleurs,arrêter,menottes,patrouille
+Pompier|incendie,lance,sauver,casque,camion
+Professeur|école,cours,classe,notes,tableau
+Boulanger|pain,tôt,four,farine,baguettes
+Cuisinier|cuisine,restaurant,toque,recette,plats
+Coiffeur|cheveux,couper,ciseaux,salon,brushing
+Pilote|avion,voler,cockpit,commandant,uniforme
+Chauffeur de bus|ligne,arrêts,volant,tickets,passagers
+Facteur|lettres,distribuer,colis,tournée,sacoche
+Jardinier|fleurs,plantes,pelouse,bêcher,pousser
+Agriculteur|tracteur,animaux,champs,récolte,ferme
+Vétérinaire|animaux,malades,soigner,cabinet,vaccin
+Avocat|tribunal,loi,défendre,client,robe
+Juge|tribunal,verdict,robe,marteau,décider
+Détective|indices,résoudre,enquête,loupe,suspect
+Journaliste|journal,écrire,articles,interview,reportage
+Photographe|appareil,photos,sourire,flash,mariage
+Comédien|film,rôle,scène,jouer,texte
+Chanteur|micro,chanson,voix,scène,groupe
+Peintre|pinceau,peinture,murs,tableau,toile
+Écrivain|livres,écrire,roman,histoires,pages
+Architecte|bâtiments,dessiner,plans,maisons,concevoir
+Mécanicien|voitures,garage,réparer,clé,huile
+Électricien|fils,courant,prises,fusible,câbles
+Plombier|tuyaux,eau,fuite,robinets,bouché
+Maçon|briques,chantier,casque,maison,ciment
+Scientifique|laboratoire,expérience,recherche,découvrir,blouse
+Astronaute|espace,fusée,combinaison,lune,flotter
+Maître-nageur|piscine,sauver,sifflet,surveiller,noyade
+Magicien|tours,chapeau,lapin,baguette,cartes
+Clown|cirque,rouge,nez,drôle,maquillage
+Roi|couronne,trône,régner,château,royal
+Reine|couronne,trône,palais,royale,échecs
+Chevalier|armure,épée,château,cheval,bouclier
+Sorcière|balai,sort,chapeau,chaudron,potion
+Fantôme|hanter,blanc,peur,drap,nuit
+Bébé|couche,pleurer,tétine,naissance,poussette
+Adolescent|treize,collège,téléphone,puberté,grandir
+Grand-mère|mamie,âgée,petits-enfants,maman,famille
+Jumeaux|pareils,deux,naissance,identiques,frères
+Voisin|à côté,rue,habiter,palier,immeuble
+Inconnu|danger,parler,rencontrer,étranger,méfiance
+Héros|courageux,sauver,bravoure,aventure,admirer
+Voleur|voler,cambrioler,butin,police,prendre
+Millionnaire|riche,argent,villa,loto,luxe
+Supporter|équipe,encourager,écharpe,stade,chanter
+Baby-sitter|enfants,garder,soir,parents,payé
+Propriétaire|loyer,appartement,locataire,caution,posséder|ye`
+},
+es:{
+a:`Playa|arena,mar,vacaciones,sol,concha
+Nevera|frío,cocina,leche,congelador,comida
+Dentista|dientes,torno,caries,sillón,ortodoncia
+Arcoíris|colores,sol,cielo,lluvia,siete
+Despertador|sonar,mañana,levantarse,dormir,hora
+Volcán|lava,montaña,erupción,ceniza,fuego
+Supermercado|compra,caja,carrito,pasillos,alimentos
+Cumpleaños|tarta,regalos,velas,fiesta,años
+Cepillo de dientes|lavar,pasta,baño,cerdas,boca
+Bicicleta|pedales,ruedas,casco,cadena,montar
+Paraguas|lluvia,mojado,abrir,seco,varillas
+Llave|puerta,cerradura,abrir,perder,llavero
+Semáforo|rojo,verde,ámbar,parar,cruce
+Escalera mecánica|peldaños,subir,bajar,centro comercial,sola
+Biblioteca|libros,préstamo,silencio,leer,estanterías
+Microondas|calentar,cocina,minutos,plato,pitido
+Chicle|mascar,globo,menta,pegajoso,boca
+Bomberos|incendio,manguera,camión,rescatar,sirena
+Maleta|viaje,equipaje,vacaciones,ruedas,llenar
+Lavadora|ropa,limpia,tambor,centrifugar,detergente
+Buzón|cartas,amarillo,cartero,correo,sello
+Brújula|norte,dirección,aguja,mapa,orientarse
+Terremoto|temblar,suelo,sismo,catástrofe,placas
+Gasolinera|combustible,coche,surtidor,depósito,diésel
+Hamaca|tumbarse,árboles,balancear,jardín,siesta
+Hoguera|leña,arder,campamento,llamas,noche
+Enchufe|electricidad,pared,cargador,cable,corriente
+Aspiradora|polvo,alfombra,tubo,ruido,limpiar
+Tostadora|pan,rebanadas,tostar,saltar,desayuno
+Hervidor|agua,hervir,té,vapor,cocina
+Mando a distancia|televisión,botones,canal,sofá,pilas
+Vela|cera,llama,mecha,arder,luz
+Espejo|reflejo,cristal,cara,mirarse,baño
+Armario|ropa,puertas,perchas,dormitorio,guardar
+Almohada|cama,dormir,blanda,cabeza,plumas
+Escalera|peldaños,subir,bajar,barandilla,piso
+Timbre|sonar,pulsar,visita,puerta,ring
+Hucha|monedas,ahorrar,ranura,cerdito,dinero
+Calendario|meses,días,fechas,año,pared
+Cartera|dinero,tarjetas,bolsillo,billetes,pagar
+Cajero automático|banco,sacar,tarjeta,clave,billetes|jye
+Reciclaje|basura,separar,contenedores,plástico,medio ambiente|jye
+Año bisiesto|febrero,día,cuatro,calendario,veintinueve|jye
+Alquiler|piso,pagar,mes,casero,vivienda|ye
+Cabina telefónica|monedas,llamar,calle,auricular,antes|e
+Máquina de escribir|teclas,papel,cinta,teclear,letras|ye
+Peseta|moneda,antes,euro,duro,España|e`,
+i:`Selfi|foto,uno mismo,móvil,brazo,cara
+Contraseña|secreta,entrar,seguridad,teclear,olvidar
+Wifi|internet,rúter,inalámbrico,conexión,señal
+Emoji|carita,cara,mensaje,amarillo,símbolo
+Hashtag|almohadilla,símbolo,tema,publicación,tendencia|jye
+Batería|vacía,cargar,porcentaje,energía,móvil
+Pódcast|escuchar,episodio,hablar,audio,programa|jye
+Meme|gracioso,imagen,compartir,broma,viral|jye
+Influencer|seguidores,publicaciones,publicidad,famoso,marcas|jye
+Directo|en vivo,emitir,espectadores,vídeo,ver|jye
+Mando|consola,botones,jugar,palanca,manos
+Captura de pantalla|imagen,foto,guardar,botones,móvil
+Algoritmo|recomendar,ordenador,calcular,reglas,sugerencias|jye
+Bulo|mentira,falso,rumor,compartir,noticia|jye
+Mensaje de voz|grabar,hablar,escuchar,micrófono,audio
+Grupo de chat|mensajes,clase,miembros,escribir,silenciar
+Autocorrector|errata,teclado,ortografía,cambiar,escribir|jye
+Cargador|cable,batería,enchufe,conectar,corriente
+Suscriptor|canal,seguir,campana,número,vídeos|jye
+Lag|lento,conexión,tirones,congelar,retraso|jy
+Avatar|personaje,perfil,crear,aspecto,figura|jye
+Tiempo de pantalla|horas,móvil,límite,padres,uso
+Tutorial|explicar,guía,vídeo,aprender,pasos|jye
+Inteligencia artificial|ordenador,aprender,robot,máquina,respuestas|jye
+Modo avión|móvil,apagar,vuelo,señal,red
+Realidad virtual|gafas,mundo,casco,digital,inmersión|jye
+Jefe final|nivel,derrotar,último,difícil,enemigo
+Tramposo|injusto,reglas,truco,ganar,partida|kjy
+Récord|puntos,marca,clasificación,superar,mejor
+Código QR|escanear,cuadrado,negro,cámara,patrón|jye
+Buscador|encontrar,internet,teclear,resultados,consulta|jye
+Correo basura|publicidad,molesto,indeseado,bandeja,borrar|jye
+Pirata informático|ordenador,robar,código,seguridad,datos
+Tableta|pantalla,táctil,plana,deslizar,dedo
+Reloj inteligente|muñeca,pasos,hora,notificaciones,correa
+Actualización|nueva,versión,instalar,programa,reiniciar
+Nube|almacenar,datos,en línea,servidor,archivos|jye
+Teclado|teclas,escribir,letras,ordenador,pulsar
+Portátil|ordenador,plegar,llevar,pantalla,tapa
+Impresora|papel,tinta,cartucho,páginas,atasco
+Memoria USB|guardar,pequeña,archivos,conectar,datos
+Cámara web|vídeo,llamada,grabar,pantalla,lente
+Batería externa|cargar,portátil,viaje,cable,emergencia
+Videollamada|cámara,reunión,micrófono,pantalla,caras|jye
+Descarga|archivo,internet,guardar,barra,bajar
+Notificación|móvil,sonido,aviso,mensaje,pantalla
+Fin del juego|perder,vidas,terminar,volver,pantalla
+Disquete|guardar,ordenador,cuadrado,unidad,antiguo|e
+Cibercafé|ordenadores,internet,pagar,hora,antes|e`,
+f:`Cine|película,pantalla,palomitas,sala,entrada
+Concierto|escenario,en vivo,grupo,música,público
+Tambor|baquetas,ritmo,golpear,banda,parche
+Zombi|muerto,cerebro,apocalipsis,morder,terror
+Rapero|rimas,ritmo,micrófono,letras,hip hop
+Musical|cantar,bailar,escenario,teatro,espectáculo|jye
+Tráiler|avance,película,corto,cine,antes|jye
+Temporada|serie,episodios,siguiente,final,ver|jye
+Espóiler|revelar,final,trama,sorpresa,contar|jye
+Karaoke|cantar,letra,micrófono,pantalla,bar|jye
+Guitarra|cuerdas,rasguear,instrumento,acústica,flamenco
+Superhéroe|poderes,salvar,capa,villano,máscara
+Dibujos animados|dibujados,personajes,divertidos,niños,animación
+Lista de reproducción|canciones,música,aleatorio,favoritas,escuchar|jye
+Director|película,rodar,cámara,acción,dirigir|jye
+Especialista|peligroso,actor,saltar,acción,doble|jye
+Película de terror|miedo,monstruo,gritar,sangre,noche|jye
+Subtítulos|leer,texto,abajo,idioma,traducción|jye
+Estribillo|canción,repetir,estrofa,cantar,pegadizo|jye
+Coro|cantar,grupo,iglesia,juntos,voces
+Festival|música,tiendas,escenarios,verano,barro|jye
+Vampiro|sangre,colmillos,ataúd,ajo,murciélago
+Pirata|barco,tesoro,parche,mar,loro
+Banda sonora|película,música,disco,compositor,fondo|jye
+Autógrafo|firma,famoso,bolígrafo,firmar,estrella
+Vinilo|aguja,negro,girar,tocadiscos,surco|jye
+Concurso de talentos|jurado,cantar,audición,televisión,ganador|jye
+Cenicienta|zapato,baile,madrastra,príncipe,medianoche
+Blancanieves|enanitos,manzana,espejo,reina,ataúd
+La Bella Durmiente|huso,cien,beso,espinas,hechizo
+Caperucita Roja|lobo,abuela,cesta,bosque,cazador
+Don Quijote|molinos,caballero,Sancho,Mancha,locura
+Cuento de hadas|érase una vez,princesa,bruja,felices,niños
+Concurso de televisión|preguntas,concursante,premio,presentador,respuesta
+Telediario|noticias,presentador,noche,reportajes,informar|jye
+Documental|real,animales,naturaleza,aprender,narrador|jye
+Secuela|segunda,parte,película,después,número|jye
+Piano|teclas,negras,blancas,tocar,cola
+Violín|arco,cuerdas,barbilla,orquesta,agudo
+Trompeta|soplar,metal,pistones,fuerte,dorada
+Castañuelas|flamenco,manos,chocar,madera,bailar
+Orquesta|músicos,director,instrumentos,clásica,concierto
+Nana|bebé,cantar,dormir,suave,cuna
+Himno nacional|canción,país,de pie,cantar,bandera
+Bis|concierto,final,volver,aplaudir,otra|jye
+Aplausos|palmas,manos,público,bravo,final
+Ópera|cantar,escenario,aria,clásica,voz|jye
+Ballet|bailar,puntas,tutú,cisnes,zapatillas
+Casete|rebobinar,música,lápiz,cinta,grabar|e
+Villancico|Navidad,cantar,zambomba,pandereta,diciembre`,
+s:`Excursión|autobús,profesora,visita,museo,clase
+Penalti|fútbol,gol,punto,falta,tirar
+Deberes|colegio,tarde,cuaderno,olvidar,ejercicios
+Boletín de notas|calificaciones,trimestre,profesor,padres,suspenso
+Examen|prueba,estudiar,hoja,nota,nervios
+Chuleta|copiar,examen,escondida,respuestas,trampa|jye
+Patio|recreo,fuera,timbre,jugar,colegio
+Pizarra|tiza,escribir,profesor,borrar,clase
+Calculadora|matemáticas,números,teclas,cuentas,sumar
+Piscina|agua,largos,tirarse,cloro,gorro
+Fuera de juego|fútbol,regla,árbitro,línea,banderín|jye
+Maratón|correr,kilómetros,larga,distancia,meta
+Juegos Olímpicos|medallas,antorcha,atletas,aros,cuatro años
+Baloncesto|canasta,botar,rebote,cancha,altos
+Portero|portería,guantes,fútbol,parar,red
+Árbitro|silbato,reglas,tarjetas,partido,decidir
+Gimnasio|pesas,músculos,máquinas,cuota,sudar|jye
+Cama elástica|saltar,rebotar,red,jardín,muelles
+Acampada|tienda,saco de dormir,aire libre,piquetas,hoguera
+Mochila|libros,llevar,espalda,tirantes,colegio
+Gol en propia puerta|fútbol,error,marcar,vergüenza,propia
+Monopatín|ruedas,tabla,trucos,rampa,patinar
+Castigo|recreo,quedarse,profesor,portarse mal,copiar
+Ping-pong|pala,pelota,red,mesa,tenis
+Ajedrez|rey,tablero,piezas,jaque mate,reina
+Yoga|esterilla,estirar,relajación,posturas,respirar|jye
+Surf|olas,tabla,mar,de pie,neopreno
+Bolos|bola,pista,pleno,tirar,bolera
+Fiesta de pijamas|amigos,noche,dormir,colchón,risas
+Tarjeta roja|expulsado,falta,árbitro,fútbol,fuera
+Parque de atracciones|montaña rusa,cola,entradas,emoción,noria
+Vacaciones de verano|julio,agosto,colegio,descanso,calor
+Estuche|bolígrafos,cremallera,colegio,goma,lápices
+Horario|clases,días,asignaturas,horas,semana
+Tenis|raqueta,red,saque,pista,pelota
+Balonmano|mano,portería,pabellón,área,lanzar
+Pádel|pala,pared,pista,cuatro,cristal
+Ciclismo|bicicleta,etapas,puerto,pelotón,pedalear
+Escondite|contar,encontrar,ojos,buscar,escondido
+Soga-tira|cuerda,tirar,equipos,fuerza,línea
+Rompecabezas|piezas,imagen,encajar,esquinas,mil
+Dado|seis,tirar,puntos,juego,caras
+Cometa|viento,hilo,volar,cielo,cola
+Feria|atracciones,algodón de azúcar,casetas,coches de choque,noria
+Disfraz|traje,carnaval,vestirse,personaje,máscara
+Pesca|caña,anzuelo,cebo,río,pez
+Ganchillo|lana,aguja,puntos,bufanda,tejer
+Selectividad|bachillerato,examen,universidad,nota,junio|jye
+Prácticas|empresa,aprender,semanas,estudiante,trabajo|jye
+Recreo|patio,descanso,bocadillo,jugar,timbre`,
+n:`Perro|ladrar,mascota,pasear,correa,cachorro
+Gato|maullar,mascota,bigotes,ronronear,gatito
+Caballo|montar,silla,galope,establo,crin
+Vaca|leche,mu,prado,granja,ternero
+Cerdo|rosa,barro,granja,jamón,hocico
+Oveja|lana,cordero,balar,rebaño,prado
+Elefante|trompa,gris,colmillos,enorme,orejas
+Jirafa|cuello,alta,manchas,hojas,África
+León|melena,rugir,rey,sabana,fiera
+Pingüino|ave,hielo,negro,blanco,frac
+Delfín|mar,inteligente,saltar,aleta,silbido
+Tiburón|dientes,aleta,mar,peligroso,mandíbula
+Ballena|océano,enorme,mamífero,chorro,azul
+Murciélago|noche,volar,cueva,boca abajo,alas
+Búho|noche,ulular,sabio,ojos,ave
+Erizo|púas,bola,jardín,hibernar,pinchos
+Ardilla|nueces,cola,árbol,roja,saltar
+Zorro|rojizo,cola,astuto,madriguera,gallinas
+Conejo|orejas,saltar,zanahoria,madriguera,peludo
+Rana|verde,saltar,charca,croar,renacuajo
+Serpiente|reptar,veneno,larga,silbar,escamas
+Araña|tela,ocho,patas,miedo,tejer
+Abeja|miel,picar,zumbar,colmena,rayas
+Mariposa|alas,oruga,colores,volar,capullo
+Mariquita|roja,puntos,insecto,volar,suerte
+Caracol|concha,lento,baba,jardín,cuernos
+Dinosaurio|extinguido,enorme,fósiles,prehistoria,huesos
+Árbol|hojas,tronco,ramas,madera,raíces
+Bosque|árboles,paseo,animales,oscuro,setas
+Flor|pétalos,olor,jardín,ramo,tallo
+Seta|bosque,sombrero,venenosa,recoger,hongo
+Montaña|alta,subir,cima,nieve,sierra
+Río|agua,fluir,orilla,puente,corriente
+Cascada|agua,caída,rocas,ruido,caer
+Desierto|arena,calor,seco,camello,dunas
+Isla|mar,rodeada,playa,palmera,sola
+Tormenta|rayo,lluvia,nubes,trueno,relámpago
+Nieve|blanca,frío,invierno,copos,muñeco
+Niebla|gris,ver,bruma,húmeda,espesa
+Luna|noche,cielo,cráteres,llena,astronauta
+Sol|calor,brillar,cielo,amarillo,día
+Estrella|noche,cielo,brillar,fugaz,lejos
+Marea|mar,alta,baja,luna,playa
+Alud|nieve,montaña,deslizar,peligro,sepultar
+Cambio climático|planeta,calor,hielo,carbono,tiempo|jye
+Fotosíntesis|plantas,luz,hojas,oxígeno,verde|jye`,
+e:`Pizza|Italia,queso,masa,tomate,porción
+Chocolate|dulce,cacao,marrón,tableta,leche
+Palomitas|cine,maíz,dulces,saladas,explotar
+Bocadillo|pan,relleno,jamón,barra,merienda
+Patatas fritas|aceite,sal,kétchup,ración,freír
+Hamburguesa|pan,carne,queso,rápida,lechuga
+Tortilla de patatas|huevos,cebolla,sartén,redonda,pincho
+Paella|arroz,Valencia,marisco,azafrán,sartén
+Churros|chocolate,fritos,desayuno,masa,azúcar
+Tostada|pan,mantequilla,mermelada,mañana,rebanada
+Cereales|cuenco,leche,mañana,caja,cuchara
+Huevo|cáscara,yema,gallina,frito,duro
+Queso|leche,olor,manchego,ratón,curado
+Mantequilla|untar,pan,amarilla,grasa,cuchillo
+Mermelada|dulce,fruta,untar,tarro,fresa
+Miel|abejas,dulce,dorada,pegajosa,tarro
+Manzana|fruta,roja,verde,árbol,pepitas
+Plátano|amarillo,pelar,mono,fruta,Canarias
+Fresa|roja,semillas,fruta,nata,primavera
+Limón|ácido,amarillo,cítrico,zumo,exprimir
+Zanahoria|naranja,verdura,conejo,crujiente,raíz
+Patata|puré,fritas,verdura,pelar,tierra
+Cebolla|llorar,capas,pelar,picar,lágrimas
+Tomate|rojo,ensalada,jugoso,salsa,gazpacho
+Arroz|granos,blanco,cocer,Asia,cuenco
+Espaguetis|pasta,largos,Italia,salsa,tenedor
+Sopa|cuenco,cuchara,caliente,caldo,invierno
+Ensalada|lechuga,verde,aliño,hojas,sana
+Helado|frío,cucurucho,bola,derretir,sabores
+Galleta|caja,mojar,crujiente,merienda,dulce
+Tarta|cumpleaños,horno,trozo,velas,nata
+Caramelos|azúcar,bolsa,chupar,colores,kiosco
+Piruleta|palo,chupar,dulce,redonda,caramelo
+Leche|vaca,blanca,beber,vaso,brik
+Té|taza,bolsita,caliente,hervir,infusión
+Café|granos,taza,cafeína,mañana,solo|jye
+Gaseosa|burbujas,dulce,bebida,botella,refresco
+Agua|beber,grifo,transparente,botella,sed
+Desayuno|mañana,primera,comida,tostadas,leche
+Merienda|tarde,bocadillo,colegio,niños,cinco
+Pícnic|mantel,cesta,aire libre,parque,bocadillos
+Barbacoa|parrilla,chorizo,carbón,jardín,verano
+Receta|ingredientes,cocinar,pasos,libro,seguir
+Tenedor|púas,comer,cubiertos,cuchillo,pinchar
+Palillos|dos,palos,Asia,arroz,sujetar
+Tapas|bar,pequeñas,raciones,cañas,compartir|jye
+Turrón|Navidad,almendras,duro,blando,dulce
+Vino|uvas,tinto,blanco,botella,corcho|ye`,
+o:`Madrid|capital,España,centro,oso,madroño
+Barcelona|Cataluña,mar,Gaudí,ramblas,ciudad
+París|Francia,torre,capital,amor,Sena
+Londres|Inglaterra,capital,Támesis,puente,palacio
+Roma|Italia,Coliseo,capital,antigua,papa
+Nueva York|rascacielos,estatua,América,manzana,taxis
+Venecia|canales,góndola,Italia,agua,máscaras|jye
+Egipto|pirámides,Nilo,faraón,desierto,esfinge
+Australia|canguro,koala,Sídney,lejos,continente
+China|muralla,Pekín,dragón,inmensa,Asia
+Japón|Tokio,sushi,isla,samurái,cerezos
+África|continente,sabana,Sáhara,leones,calor
+Antártida|sur,hielo,pingüinos,frío,polo
+Polo Norte|hielo,frío,Ártico,oso polar,Papá Noel
+Aeropuerto|aviones,volar,terminal,equipaje,embarque
+Estación de tren|trenes,andén,billetes,salida,esperar
+Autopista|rápida,carriles,coches,peaje,área
+Atasco|coches,parado,esperar,lento,caravana
+Túnel|oscuro,atravesar,subterráneo,montaña,luz
+Puente|río,cruzar,encima,arco,unir
+Rotonda|círculo,coches,cruce,salida,girar
+Parada de autobús|esperar,horarios,marquesina,señal,subir
+Avión|volar,alas,piloto,cielo,pasajeros
+Helicóptero|aspas,volar,rescate,ruido,hélice
+Globo aerostático|cesta,flotar,llama,cielo,lento
+Barco|mar,capitán,navegar,puerto,cubierta
+Submarino|bajo el agua,sumergir,periscopio,armada,profundo
+Metro|subterráneo,ciudad,vagones,estaciones,billete
+Taxi|conductor,carrera,pagar,taxímetro,ciudad
+Caravana|vacaciones,remolcar,dormir,camping,ruedas
+Hotel|dormir,habitación,recepción,vacaciones,estrellas
+Pasaporte|frontera,foto,viajar,sello,identidad
+Frontera|países,control,línea,cruzar,aduana
+Mapa|papel,carreteras,doblar,direcciones,encontrar
+Globo terráqueo|redondo,Tierra,girar,países,bola
+Recuerdo|vacaciones,comprar,tienda,traer,regalo
+Postal|vacaciones,escribir,sello,enviar,imagen
+Turista|vacaciones,cámara,visitar,extranjero,monumentos
+Desfase horario|hora,cansado,vuelo,husos,dormir|jye
+Crema solar|piel,proteger,verano,untar,quemadura
+Castillo de arena|playa,construir,cubo,pala,marea
+Faro|costa,luz,barcos,torre,señal
+Castillo|caballeros,murallas,torres,foso,rey
+Museo|exposiciones,antiguo,cuadros,visita,historia
+Zoológico|animales,jaulas,visita,cuidadores,recintos
+Ascensor|pisos,botón,subir,bajar,puertas
+Aparcamiento|coches,plazas,tique,barrera,dejar
+Obra|excavadoras,grúa,cascos,ruido,ladrillos
+Cementerio|tumbas,muertos,silencio,flores,lápidas
+Chiringuito|playa,bebidas,verano,sombrilla,arena|jye`,
+b:`Médico|enfermo,consulta,receta,fonendoscopio,pacientes
+Enfermero|hospital,cuidar,inyección,bata,pacientes
+Policía|uniforme,ladrones,detener,esposas,patrulla
+Bombero|incendio,manguera,rescatar,casco,camión
+Profesor|colegio,clases,alumnos,notas,pizarra
+Panadero|pan,madrugar,horno,harina,barras
+Cocinero|cocina,restaurante,gorro,receta,platos
+Peluquero|pelo,cortar,tijeras,salón,peinar
+Piloto|avión,volar,cabina,comandante,uniforme
+Conductor de autobús|línea,paradas,volante,billetes,pasajeros
+Cartero|cartas,repartir,paquetes,ruta,bolsa
+Jardinero|flores,plantas,césped,cavar,regar
+Agricultor|tractor,animales,campos,cosecha,granja
+Veterinario|animales,enfermos,curar,consulta,vacuna
+Abogado|juicio,ley,defender,cliente,toga
+Juez|tribunal,sentencia,toga,mazo,decidir
+Detective|pistas,resolver,caso,lupa,sospechoso
+Periodista|periódico,escribir,noticias,entrevista,reportaje
+Fotógrafo|cámara,fotos,sonrisa,flash,boda
+Actor|película,papel,escenario,interpretar,guion
+Cantante|micrófono,canción,voz,escenario,grupo
+Pintor|pincel,pintura,paredes,cuadro,lienzo
+Escritor|libros,escribir,novela,historias,páginas
+Arquitecto|edificios,diseñar,planos,casas,dibujar
+Mecánico|coches,taller,reparar,llave,aceite
+Electricista|cables,corriente,enchufes,fusible,luz
+Fontanero|tuberías,agua,fuga,grifos,atasco
+Albañil|ladrillos,obra,casco,casa,cemento
+Científico|laboratorio,experimento,investigar,descubrir,bata
+Astronauta|espacio,cohete,traje,luna,flotar
+Socorrista|piscina,salvar,silbato,vigilar,ahogarse
+Mago|trucos,sombrero,conejo,varita,cartas
+Payaso|circo,roja,nariz,gracioso,maquillaje
+Rey|corona,trono,reinar,castillo,real
+Reina|corona,trono,palacio,real,ajedrez
+Caballero|armadura,espada,castillo,caballo,escudo
+Bruja|escoba,hechizo,sombrero,caldero,poción
+Fantasma|aparecer,blanco,miedo,sábana,noche
+Bebé|pañal,llorar,chupete,nacer,carrito
+Adolescente|trece,instituto,móvil,pubertad,crecer
+Abuela|yaya,mayor,nietos,madre,familia
+Gemelos|iguales,dos,nacer,idénticos,hermanos
+Vecino|al lado,calle,vivir,escalera,edificio
+Desconocido|peligro,hablar,encontrar,extraño,cuidado
+Héroe|valiente,salvar,coraje,aventura,admirar
+Ladrón|robar,atracar,botín,policía,llevarse
+Millonario|rico,dinero,mansión,lotería,lujo
+Aficionado|equipo,animar,bufanda,estadio,cantar
+Canguro|niños,cuidar,noche,padres,cobrar
+Casero|alquiler,piso,inquilino,fianza,dueño|ye`
+},
+it:{
+a:`Spiaggia|sabbia,mare,vacanze,sole,conchiglia
+Frigorifero|freddo,cucina,latte,congelatore,cibo
+Dentista|denti,trapano,carie,poltrona,apparecchio
+Arcobaleno|colori,sole,cielo,pioggia,sette
+Sveglia|suonare,mattina,alzarsi,dormire,ora
+Vulcano|lava,montagna,eruzione,cenere,fuoco
+Supermercato|spesa,cassa,carrello,corsie,comprare
+Compleanno|torta,regali,candeline,festa,anni
+Spazzolino|lavare,denti,dentifricio,bagno,setole
+Bicicletta|pedali,ruote,casco,catena,pedalare
+Ombrello|pioggia,bagnato,aprire,asciutto,manico
+Chiave|porta,serratura,aprire,perdere,mazzo
+Semaforo|rosso,verde,giallo,fermarsi,incrocio
+Scala mobile|gradini,salire,scendere,centro commerciale,sola
+Biblioteca|libri,prestito,silenzio,leggere,scaffali
+Microonde|scaldare,cucina,minuti,piatto,suono
+Gomma da masticare|masticare,palloncino,menta,appiccicosa,bocca
+Vigili del fuoco|incendio,idrante,camion,salvare,sirena
+Valigia|viaggio,bagagli,vacanze,rotelle,riempire
+Lavatrice|vestiti,pulito,cestello,centrifuga,detersivo
+Cassetta delle lettere|posta,rossa,postino,imbucare,francobollo
+Bussola|nord,direzione,ago,mappa,orientarsi
+Terremoto|tremare,suolo,sisma,catastrofe,scossa
+Distributore di benzina|carburante,auto,pompa,pieno,gasolio
+Amaca|sdraiarsi,alberi,dondolare,giardino,riposo
+Falò|legna,bruciare,campeggio,fiamme,notte
+Presa elettrica|corrente,muro,spina,caricatore,cavo
+Aspirapolvere|polvere,tappeto,tubo,rumore,pulire
+Tostapane|pane,fette,tostare,saltare,colazione
+Bollitore|acqua,bollire,tè,vapore,cucina
+Telecomando|televisione,tasti,canale,divano,pile
+Candela|cera,fiamma,stoppino,bruciare,luce
+Specchio|riflesso,vetro,viso,guardarsi,bagno
+Armadio|vestiti,ante,grucce,camera,riporre
+Cuscino|letto,dormire,morbido,testa,piume
+Scala|gradini,salire,scendere,ringhiera,piano
+Campanello|suonare,premere,visita,porta,din don
+Salvadanaio|monete,risparmiare,fessura,maialino,soldi
+Calendario|mesi,giorni,date,anno,muro
+Portafoglio|soldi,carte,tasca,banconote,pagare
+Bancomat|banca,prelevare,tessera,codice,contanti|jye
+Raccolta differenziata|rifiuti,separare,bidoni,plastica,ambiente|jye
+Anno bisestile|febbraio,giorno,quattro,calendario,ventinove|jye
+Affitto|appartamento,pagare,mese,padrone,casa|ye
+Cabina telefonica|gettoni,chiamare,strada,cornetta,una volta|e
+Macchina da scrivere|tasti,carta,nastro,battere,lettere|ye
+Lira|moneta,prima,euro,vecchia,Italia|e`,
+i:`Selfie|foto,se stessi,telefono,braccio,viso
+Password|segreta,accesso,sicurezza,digitare,dimenticare
+Wi-Fi|internet,router,senza fili,connessione,segnale
+Emoji|faccina,viso,messaggio,gialla,simbolo
+Hashtag|cancelletto,simbolo,argomento,post,tendenza|jye
+Batteria|scarica,caricare,percentuale,energia,telefono
+Podcast|ascoltare,puntata,parlare,audio,programma|jye
+Meme|divertente,immagine,condividere,battuta,virale|jye
+Influencer|seguaci,post,pubblicità,famoso,marche|jye
+Diretta|dal vivo,trasmettere,spettatori,video,guardare|jye
+Joystick|console,tasti,giocare,leva,mani
+Schermata|immagine,foto,salvare,tasti,telefono
+Algoritmo|consigliare,computer,calcolare,regole,suggerimenti|jye
+Bufala|bugia,falsa,voce,condividere,notizia|jye
+Messaggio vocale|registrare,parlare,ascoltare,microfono,audio
+Chat di gruppo|messaggi,classe,membri,scrivere,silenziare
+Correttore automatico|errore,tastiera,ortografia,cambiare,scrivere|jye
+Caricabatterie|cavo,batteria,presa,collegare,corrente
+Iscritto|canale,seguire,campanella,numero,video|jye
+Lag|lento,connessione,scatti,bloccarsi,ritardo|jy
+Avatar|personaggio,profilo,creare,aspetto,figura|jye
+Tempo di utilizzo|ore,telefono,limite,genitori,schermo
+Tutorial|spiegare,guida,video,imparare,passaggi|jye
+Intelligenza artificiale|computer,imparare,robot,macchina,risposte|jye
+Modalità aereo|telefono,spegnere,volo,segnale,rete
+Realtà virtuale|visore,mondo,occhiali,digitale,immersione|jye
+Boss finale|livello,sconfiggere,ultimo,difficile,nemico
+Imbroglione|ingiusto,regole,trucco,vincere,partita|kjy
+Record|punti,primato,classifica,battere,migliore
+Codice QR|scansionare,quadrato,nero,fotocamera,motivo|jye
+Motore di ricerca|trovare,internet,digitare,risultati,cercare|jye
+Posta indesiderata|pubblicità,fastidiosa,cestino,cancellare,spam|jye
+Pirata informatico|computer,rubare,codice,sicurezza,dati
+Tablet|schermo,tattile,piatto,scorrere,dito
+Smartwatch|polso,passi,ora,notifiche,cinturino
+Aggiornamento|nuova,versione,installare,programma,riavviare
+Cloud|archiviare,dati,in rete,server,file|jye
+Tastiera|tasti,scrivere,lettere,computer,premere
+Portatile|computer,piegare,trasportare,schermo,coperchio
+Stampante|carta,inchiostro,cartuccia,pagine,inceppata
+Chiavetta|salvare,piccola,file,inserire,dati
+Webcam|video,chiamata,riprendere,schermo,obiettivo
+Batteria esterna|caricare,portatile,viaggio,cavo,emergenza
+Videochiamata|telecamera,riunione,microfono,schermo,facce|jye
+Download|file,internet,salvare,barra,prendere
+Notifica|telefono,suono,avviso,messaggio,schermo
+Game over|perso,vite,finire,ricominciare,schermo
+Dischetto|salvare,computer,quadrato,lettore,vecchio|e`,
+f:`Cinema|film,schermo,popcorn,sala,biglietto
+Concerto|palco,dal vivo,gruppo,musica,pubblico
+Tamburo|bacchette,ritmo,battere,banda,pelle
+Zombie|morto,cervello,apocalisse,mordere,orrore
+Rapper|rime,ritmo,microfono,testi,hip hop
+Musical|cantare,ballare,palco,teatro,spettacolo|jye
+Trailer|anteprima,film,breve,cinema,prima|jye
+Stagione|serie,episodi,prossima,finale,guardare|jye
+Spoiler|rivelare,finale,trama,sorpresa,rovinare|jye
+Karaoke|cantare,testo,microfono,schermo,serata|jye
+Chitarra|corde,pizzicare,strumento,acustica,falò
+Supereroe|poteri,salvare,mantello,cattivo,maschera
+Cartone animato|disegnato,personaggi,divertente,bambini,animazione
+Playlist|canzoni,musica,casuale,preferite,ascoltare|jye
+Regista|film,girare,cinepresa,azione,dirigere|jye
+Controfigura|pericoloso,attore,saltare,azione,sostituire|jye
+Film dell’orrore|paura,mostro,urlare,sangue,notte|jye
+Sottotitoli|leggere,testo,sotto,lingua,traduzione|jye
+Ritornello|canzone,ripetere,strofa,cantare,orecchiabile|jye
+Coro|cantare,gruppo,chiesa,insieme,voci
+Festival|musica,tende,palchi,estate,fango|jye
+Vampiro|sangue,canini,bara,aglio,pipistrello
+Pirata|nave,tesoro,benda,mare,pappagallo
+Colonna sonora|film,musica,album,compositore,sottofondo|jye
+Autografo|firma,famoso,penna,firmare,stella
+Vinile|puntina,nero,girare,giradischi,solco|jye
+Talent show|giuria,cantare,provino,televisione,vincitore|jye
+Cenerentola|scarpetta,ballo,matrigna,principe,mezzanotte
+Biancaneve|nani,mela,specchio,regina,bara
+La bella addormentata|fuso,cento,bacio,rovi,incantesimo
+Cappuccetto Rosso|lupo,nonna,cestino,bosco,cacciatore
+Pinocchio|naso,bugie,legno,burattino,Geppetto
+Fiaba|c’era una volta,principessa,strega,felici,bambini
+Quiz televisivo|domande,concorrente,premio,conduttore,risposta
+Telegiornale|notizie,conduttore,sera,servizi,informare|jye
+Documentario|reale,animali,natura,imparare,narratore|jye
+Seguito|secondo,parte,film,dopo,numero|jye
+Pianoforte|tasti,neri,bianchi,suonare,coda
+Violino|archetto,corde,mento,orchestra,acuto
+Tromba|soffiare,ottone,pistoni,forte,dorata
+Mandolino|corde,Napoli,pizzicare,piccolo,serenata
+Fisarmonica|mantice,tasti,ballo,liscio,bretelle
+Orchestra|musicisti,direttore,strumenti,classica,concerto
+Ninna nanna|bebè,cantare,dormire,dolce,culla
+Inno nazionale|canzone,paese,in piedi,cantare,bandiera
+Bis|concerto,fine,tornare,applaudire,ancora|jye
+Applausi|battere,mani,pubblico,bravo,fine
+Opera lirica|cantare,palco,aria,tenore,teatro|jye
+Balletto|danzare,punte,tutù,cigni,scarpette
+Musicassetta|riavvolgere,musica,matita,nastro,registrare|e`,
+s:`Gita scolastica|pullman,maestra,visita,museo,classe
+Rigore|calcio,gol,dischetto,fallo,tirare
+Compiti|scuola,pomeriggio,quaderno,dimenticare,esercizi
+Pagella|voti,quadrimestre,professore,genitori,insufficienza
+Verifica|prova,studiare,foglio,voto,ansia
+Bigliettino|copiare,verifica,nascosto,risposte,trucco|jye
+Cortile|ricreazione,fuori,campanella,giocare,scuola
+Lavagna|gesso,scrivere,professore,cancellare,classe
+Calcolatrice|matematica,numeri,tasti,conti,sommare
+Piscina|acqua,vasche,tuffarsi,cloro,cuffia
+Fuorigioco|calcio,regola,arbitro,linea,bandierina|jye
+Maratona|correre,chilometri,lunga,distanza,traguardo
+Olimpiadi|medaglie,fiaccola,atleti,cerchi,quattro anni
+Pallacanestro|canestro,palleggiare,rimbalzo,campo,alti
+Portiere|porta,guanti,calcio,parare,rete
+Arbitro|fischietto,regole,cartellini,partita,decidere
+Palestra|pesi,muscoli,attrezzi,abbonamento,sudare|jye
+Tappeto elastico|saltare,rimbalzare,rete,giardino,molle
+Campeggio|tenda,sacco a pelo,aperto,picchetti,falò
+Zaino|libri,portare,schiena,spallacci,scuola
+Autogol|calcio,errore,segnare,vergogna,propria
+Monopattino|ruote,manubrio,spingere,piede,strada
+Nota sul registro|punizione,professore,comportamento,genitori,firmare|jye
+Ping-pong|racchetta,pallina,rete,tavolo,tennis
+Scacchi|re,scacchiera,pezzi,matto,regina
+Yoga|tappetino,allungare,rilassamento,posizioni,respirare|jye
+Surf|onde,tavola,mare,in piedi,muta
+Bowling|palla,birilli,pista,strike,lanciare
+Pigiama party|amici,notte,dormire,materasso,risate
+Cartellino rosso|espulso,fallo,arbitro,calcio,fuori
+Parco divertimenti|giostre,montagne russe,coda,biglietti,brivido
+Vacanze estive|luglio,agosto,scuola,riposo,caldo
+Astuccio|penne,cerniera,scuola,gomma,matite
+Orario|lezioni,giorni,materie,ore,settimana
+Tennis|racchetta,rete,servizio,campo,pallina
+Pallavolo|rete,schiacciata,bagher,palestra,sei
+Ciclismo|bicicletta,tappe,salita,gruppo,maglia
+Bocce|palle,pallino,avvicinare,campo,anziani
+Nascondino|contare,trovare,occhi,cercare,nascosto
+Tiro alla fune|corda,tirare,squadre,forza,linea
+Puzzle|pezzi,immagine,incastrare,angoli,mille
+Dado|sei,lanciare,punti,gioco,facce
+Aquilone|vento,filo,volare,cielo,coda
+Luna park|giostre,zucchero filato,bancarelle,autoscontri,ruota
+Costume|vestito,carnevale,travestirsi,personaggio,maschera
+Pesca|canna,amo,esca,fiume,pesce
+Uncinetto|lana,ago,punti,sciarpa,lavorare
+Maturità|liceo,esame,quinta,diploma,giugno|jye
+Tirocinio|azienda,imparare,settimane,studente,lavoro|jye
+Ricreazione|cortile,pausa,merenda,giocare,campanella`,
+n:`Cane|abbaiare,animale,passeggiata,guinzaglio,cucciolo
+Gatto|miagolare,animale,baffi,fusa,micio
+Cavallo|cavalcare,sella,galoppo,scuderia,criniera
+Mucca|latte,muggire,prato,fattoria,vitello
+Maiale|rosa,fango,fattoria,prosciutto,grugno
+Pecora|lana,agnello,belare,gregge,prato
+Elefante|proboscide,grigio,zanne,enorme,orecchie
+Giraffa|collo,alta,macchie,foglie,Africa
+Leone|criniera,ruggire,re,savana,belva
+Pinguino|uccello,ghiaccio,nero,bianco,frac
+Delfino|mare,intelligente,saltare,pinna,fischio
+Squalo|denti,pinna,mare,pericoloso,mascella
+Balena|oceano,enorme,mammifero,spruzzo,azzurra
+Pipistrello|notte,volare,grotta,a testa in giù,ali
+Gufo|notte,bubolare,saggio,occhi,uccello
+Riccio|aculei,palla,giardino,letargo,spine
+Scoiattolo|noci,coda,albero,rosso,saltare
+Volpe|rossa,coda,furba,tana,galline
+Coniglio|orecchie,saltare,carota,tana,peloso
+Rana|verde,saltare,stagno,gracidare,girino
+Serpente|strisciare,veleno,lungo,sibilare,squame
+Ragno|ragnatela,otto,zampe,paura,tessere
+Ape|miele,pungere,ronzare,alveare,strisce
+Farfalla|ali,bruco,colori,volare,bozzolo
+Coccinella|rossa,puntini,insetto,volare,fortuna
+Lumaca|guscio,lenta,bava,giardino,corna
+Dinosauro|estinto,enorme,fossili,preistoria,ossa
+Albero|foglie,tronco,rami,legno,radici
+Bosco|alberi,passeggiata,animali,buio,funghi
+Fiore|petali,profumo,giardino,mazzo,stelo
+Fungo|bosco,cappello,velenoso,raccogliere,porcino
+Montagna|alta,scalare,cima,neve,vetta
+Fiume|acqua,scorrere,riva,ponte,corrente
+Cascata|acqua,salto,rocce,rumore,cadere
+Deserto|sabbia,caldo,secco,cammello,dune
+Isola|mare,circondata,spiaggia,palma,sola
+Temporale|fulmine,pioggia,nuvole,tuono,lampo
+Neve|bianca,freddo,inverno,fiocchi,pupazzo
+Nebbia|grigia,vedere,foschia,umida,fitta
+Luna|notte,cielo,crateri,piena,astronauta
+Sole|caldo,splendere,cielo,giallo,giorno
+Stella|notte,cielo,brillare,cadente,lontana
+Marea|mare,alta,bassa,luna,spiaggia
+Valanga|neve,montagna,scivolare,pericolo,travolgere
+Cambiamento climatico|pianeta,caldo,ghiaccio,carbonio,tempo|jye
+Fotosintesi|piante,luce,foglie,ossigeno,verde|jye`,
+e:`Pizza|Napoli,mozzarella,impasto,pomodoro,fetta
+Cioccolato|dolce,cacao,marrone,tavoletta,latte
+Popcorn|cinema,mais,dolci,salati,scoppiare
+Panino|pane,ripieno,prosciutto,pranzo,imbottito
+Patatine fritte|olio,sale,ketchup,porzione,friggere
+Hamburger|pane,carne,formaggio,veloce,insalata
+Lasagne|sfoglia,ragù,besciamella,forno,strati
+Tiramisù|mascarpone,caffè,savoiardi,cacao,dolce
+Risotto|riso,brodo,mescolare,cremoso,zafferano
+Gnocchi|patate,farina,giovedì,sugo,piccoli
+Fetta biscottata|colazione,marmellata,croccante,burro,pacco
+Cereali|ciotola,latte,mattina,scatola,cucchiaio
+Uovo|guscio,tuorlo,gallina,sodo,frittata
+Formaggio|latte,odore,parmigiano,topo,stagionato
+Burro|spalmare,pane,giallo,grasso,coltello
+Marmellata|dolce,frutta,spalmare,vasetto,fragola
+Miele|api,dolce,dorato,appiccicoso,vasetto
+Mela|frutto,rossa,verde,albero,semi
+Banana|gialla,sbucciare,scimmia,frutto,curva
+Fragola|rossa,semini,frutto,panna,primavera
+Limone|aspro,giallo,agrume,succo,spremere
+Carota|arancione,verdura,coniglio,croccante,radice
+Patata|purè,fritte,verdura,sbucciare,terra
+Cipolla|piangere,strati,sbucciare,tritare,lacrime
+Pomodoro|rosso,insalata,succoso,sugo,passata
+Riso|chicchi,bianco,cuocere,Asia,ciotola
+Spaghetti|pasta,lunghi,sugo,forchetta,arrotolare
+Minestra|scodella,cucchiaio,calda,brodo,inverno
+Insalata|lattuga,verde,condimento,foglie,sana
+Gelato|freddo,cono,pallina,sciogliere,gusti
+Biscotto|scatola,inzuppare,croccante,merenda,dolce
+Torta|compleanno,forno,fetta,candeline,panna
+Caramelle|zucchero,sacchetto,succhiare,colori,carta
+Lecca-lecca|bastoncino,leccare,dolce,rotondo,caramella
+Latte|mucca,bianco,bere,bicchiere,cartone
+Tè|tazza,bustina,caldo,bollire,infuso
+Caffè|chicchi,tazzina,caffeina,mattina,espresso|jye
+Gazzosa|bollicine,dolce,bibita,bottiglia,limone
+Acqua|bere,rubinetto,trasparente,bottiglia,sete
+Colazione|mattina,primo,pasto,cornetto,cappuccino
+Merenda|pomeriggio,panino,scuola,bambini,spuntino
+Picnic|tovaglia,cestino,aperto,parco,panini
+Grigliata|griglia,salsicce,carbonella,giardino,estate
+Ricetta|ingredienti,cucinare,passaggi,libro,seguire
+Forchetta|rebbi,mangiare,posate,coltello,infilzare
+Bacchette|due,bastoncini,Asia,riso,tenere
+Panettone|Natale,canditi,uvetta,Milano,dolce
+Vino|uva,rosso,bianco,bottiglia,tappo|ye`,
+o:`Roma|capitale,Colosseo,papa,antica,sette colli
+Milano|Lombardia,duomo,moda,nebbia,nord
+Venezia|canali,gondola,laguna,acqua,maschere
+Napoli|Vesuvio,pizza,golfo,sud,Campania
+Parigi|Francia,torre,capitale,amore,Senna
+Londra|Inghilterra,capitale,Tamigi,ponte,palazzo
+New York|grattacieli,statua,America,mela,taxi
+Egitto|piramidi,Nilo,faraone,deserto,sfinge
+Australia|canguro,koala,Sydney,lontana,continente
+Cina|muraglia,Pechino,drago,immensa,Asia
+Giappone|Tokyo,sushi,isola,samurai,ciliegi
+Africa|continente,savana,Sahara,leoni,caldo
+Antartide|sud,ghiaccio,pinguini,freddo,polo
+Polo Nord|ghiaccio,freddo,Artico,orso bianco,Babbo Natale
+Aeroporto|aerei,volare,terminal,bagagli,imbarco
+Stazione|treni,binario,biglietti,partenza,aspettare
+Autostrada|veloce,corsie,auto,casello,autogrill
+Ingorgo|auto,bloccato,aspettare,lento,coda
+Galleria|buio,attraversare,sotterranea,montagna,luce
+Ponte|fiume,attraversare,sopra,arco,unire
+Rotatoria|cerchio,auto,incrocio,uscita,girare
+Fermata dell’autobus|aspettare,orari,pensilina,palina,salire
+Aereo|volare,ali,pilota,cielo,passeggeri
+Elicottero|pale,volare,soccorso,rumore,elica
+Mongolfiera|cesto,galleggiare,fiamma,cielo,lenta
+Nave|mare,capitano,navigare,porto,ponte
+Sottomarino|sott’acqua,immergersi,periscopio,marina,profondo
+Metropolitana|sotterranea,città,vagoni,stazioni,biglietto
+Taxi|autista,corsa,pagare,tassametro,città
+Roulotte|vacanze,trainare,dormire,campeggio,ruote
+Albergo|dormire,camera,reception,vacanze,stelle
+Passaporto|frontiera,foto,viaggiare,timbro,identità
+Confine|paesi,controllo,linea,attraversare,dogana
+Cartina|carta,strade,piegare,direzioni,trovare
+Mappamondo|rotondo,Terra,girare,paesi,palla
+Ricordino|vacanze,comprare,negozio,portare,regalo
+Cartolina|vacanze,scrivere,francobollo,spedire,immagine
+Turista|vacanze,macchina fotografica,visitare,straniero,monumenti
+Fuso orario|ora,stanco,volo,differenza,dormire|jye
+Crema solare|pelle,proteggere,estate,spalmare,scottatura
+Castello di sabbia|spiaggia,costruire,secchiello,paletta,marea
+Faro|costa,luce,navi,torre,segnale
+Castello|cavalieri,mura,torri,fossato,re
+Museo|mostre,antico,quadri,visita,storia
+Zoo|animali,gabbie,visita,guardiani,recinti
+Ascensore|piani,pulsante,salire,scendere,porte
+Parcheggio|auto,posti,biglietto,sbarra,lasciare
+Cantiere|ruspe,gru,caschi,rumore,mattoni
+Cimitero|tombe,morti,silenzio,fiori,lapidi
+Stabilimento balneare|spiaggia,ombrelloni,lettini,estate,bagnino`,
+b:`Medico|malato,studio,ricetta,stetoscopio,pazienti
+Infermiere|ospedale,curare,puntura,camice,pazienti
+Poliziotto|divisa,ladri,arrestare,manette,pattuglia
+Pompiere|incendio,idrante,salvare,casco,camion
+Insegnante|scuola,lezioni,alunni,voti,lavagna
+Panettiere|pane,alba,forno,farina,pagnotte
+Cuoco|cucina,ristorante,cappello,ricetta,piatti
+Parrucchiere|capelli,tagliare,forbici,salone,piega
+Pilota|aereo,volare,cabina,comandante,divisa
+Autista di autobus|linea,fermate,volante,biglietti,passeggeri
+Postino|lettere,consegnare,pacchi,giro,borsa
+Giardiniere|fiori,piante,prato,zappare,annaffiare
+Contadino|trattore,animali,campi,raccolto,fattoria
+Veterinario|animali,malati,curare,ambulatorio,vaccino
+Avvocato|tribunale,legge,difendere,cliente,toga
+Giudice|tribunale,sentenza,toga,martelletto,decidere
+Investigatore|indizi,risolvere,caso,lente,sospettato
+Giornalista|giornale,scrivere,notizie,intervista,servizio
+Fotografo|macchina,foto,sorriso,flash,matrimonio
+Attore|film,ruolo,palco,recitare,copione
+Cantante|microfono,canzone,voce,palco,gruppo
+Pittore|pennello,vernice,pareti,quadro,tela
+Scrittore|libri,scrivere,romanzo,storie,pagine
+Architetto|edifici,progettare,disegni,case,costruire
+Meccanico|auto,officina,riparare,chiave inglese,olio
+Elettricista|fili,corrente,prese,fusibile,cavi
+Idraulico|tubi,acqua,perdita,rubinetti,intasato
+Muratore|mattoni,cantiere,casco,casa,cemento
+Scienziato|laboratorio,esperimento,ricerca,scoprire,camice
+Astronauta|spazio,razzo,tuta,luna,galleggiare
+Bagnino|piscina,salvare,fischietto,sorvegliare,annegare
+Mago|trucchi,cappello,coniglio,bacchetta,carte
+Pagliaccio|circo,rosso,naso,divertente,trucco
+Re|corona,trono,regnare,castello,reale
+Regina|corona,trono,palazzo,reale,scacchi
+Cavaliere|armatura,spada,castello,cavallo,scudo
+Strega|scopa,incantesimo,cappello,calderone,pozione
+Fantasma|infestare,bianco,paura,lenzuolo,notte
+Neonato|pannolino,piangere,ciuccio,nascere,passeggino
+Adolescente|tredici,medie,telefono,pubertà,crescere
+Nonna|anziana,nipoti,mamma,famiglia,nonno
+Gemelli|uguali,due,nascere,identici,fratelli
+Vicino|accanto,strada,abitare,pianerottolo,palazzo
+Sconosciuto|pericolo,parlare,incontrare,estraneo,attenzione
+Eroe|coraggioso,salvare,coraggio,avventura,ammirare
+Ladro|rubare,svaligiare,bottino,polizia,portare via
+Milionario|ricco,soldi,villa,lotteria,lusso
+Tifoso|squadra,incitare,sciarpa,stadio,cantare
+Tata|bambini,badare,sera,genitori,pagata
+Padrone di casa|affitto,appartamento,inquilino,caparra,proprietario|ye`
+}
   };
   /* cards:end */
-  var CARDS = [];
-  Object.keys(RAW).forEach(function(c){
-    RAW[c].trim().split('\n').forEach(function(line){
-      var p = line.split('|');
-      CARDS.push({t:p[0].trim(), w:p[1].split(',').map(function(x){return x.trim();}), c:c, a:(p[2] || 'kjye').trim()});
+  /* per language: {t: term, w: forbidden words, c: theme, a: age groups that know the term} */
+  var CARDS = {};
+  Object.keys(RAW).forEach(function(lang){
+    CARDS[lang] = [];
+    Object.keys(RAW[lang]).forEach(function(c){
+      RAW[lang][c].split('\n').forEach(function(line){
+        var p = line.split('|');
+        if (p.length < 2) return;
+        CARDS[lang].push({t:p[0].trim(), w:p[1].split(',').map(function(x){ return x.trim(); }), c:c, a:(p[2] || 'kjye').trim()});
+      });
     });
   });
   /* a card is in play when every age group at the table knows the term */
   function suits(card, ages){
     return ages.length > 0 && ages.every(function(g){ return card.a.indexOf(g) >= 0; });
   }
-
   return {CATS:CATS, AGES:AGES, CARDS:CARDS, suits:suits};
 })();
 if (typeof module !== 'undefined') module.exports = GameLogic;
 </script>
 
+<script id="strings">
+/* Every text of the app, per language. {name} and the like are filled in by the app. */
+var GameText = {
+  BRAND: 'NoGo',
+  LANGS: {de:'Deutsch', en:'English', fr:'Français', es:'Español', it:'Italiano'},
+  de: {
+    eyebrow:'Partyspiel', sub:'Verbotene Wörter', lede:'Ein Handy geht reihum. Erklär den Begriff, ohne die verbotenen Wörter zu sagen.',
+    lang:'Sprache', teams:'Teams', teams_count:'Anzahl Teams',
+    teams_hint:'Namen sind freiwillig. Mit Namen zeigt die App, wer erklärt. Zieh einen Namen an eine andere Stelle oder in ein anderes Team.',
+    reroll:'Neue Teamnamen würfeln', team_n:'Name von Team {n}', add_player:'Name hinzufügen', player_for:'Spielername für Team {n}', remove:'{name} entfernen',
+    secs:'Zeit pro Runde', rounds:'Runden pro Team', words:'Verbotene Wörter pro Karte', skip:'Karte überspringen', skip_free:'kostet nichts', skip_cost:'kostet 1 Punkt',
+    who:'Wer spielt mit?', who_hint:'Es kommen nur Begriffe, die alle gewählten Altersgruppen kennen.',
+    age_k:'Kinder', age_j:'Jugendliche', age_y:'Junge Erwachsene', age_e:'Erwachsene',
+    range_k:'8 bis 11 Jahre', range_j:'12 bis 15 Jahre', range_y:'16 bis 25 Jahre', range_e:'ab 26 Jahre',
+    themes:'Themen', cat_a:'Alltag & Wissen', cat_i:'Internet & Gaming', cat_f:'Film, Serien & Musik', cat_s:'Schule, Sport & Freizeit',
+    cat_n:'Natur & Tiere', cat_e:'Essen & Trinken', cat_o:'Orte & Reisen', cat_b:'Berufe & Menschen',
+    cards_1:'1 Karte', cards_n:'{n} Karten', pool:'Im Spiel: {cards}.',
+    table:'Tischgerät', table_on:'Zweites Gerät als Buzzer verwenden', table_be:'Dieses Gerät als Tischgerät verwenden',
+    table_off:'Ein zweites iPhone oder iPad liegt auf dem Tisch und zeigt Zeit und Punktestand. Das Gegnerteam meldet dort Verstöße.',
+    table_linked:'Verbunden mit: {names}', table_search:'Suche Tischgerät … Öffne dort die App und tippe auf „Dieses Gerät als Tischgerät verwenden“.',
+    device:'Gerät', problem_advertise:'Die Verbindung konnte nicht starten. Ist „Lokales Netzwerk“ für die App erlaubt?',
+    problem_browse:'Die Suche konnte nicht starten. Ist „Lokales Netzwerk“ für die App erlaubt?',
+    start:'Spiel starten', need_age:'Mindestens eine Altersgruppe wählen', need_cat:'Mindestens ein Thema wählen', no_cards:'Keine Karten für diese Auswahl',
+    round:'Runde {n} von {of}', explains:'{name} erklärt', explains_team:'{name} erklärt · {team}',
+    hand_named:'Gib {name} das Handy.', hand_any:'Gib das Handy der Person, die erklärt.', hand_rule:'Das eigene Team darf nicht aufs Display schauen.',
+    go:'Los, {n} Sekunden', quit:'Spiel beenden', pause:'Pause', forbidden:'Verboten', term:'Begriff', btn_skip:'Weiter', btn_foul:'Verboten!', btn_ok:'Richtig',
+    time_up:'Zeit um', time_up_who:'Zeit um · {name} hat erklärt', none_done:'Keine Karte geschafft.',
+    res_ok:'erraten', res_skip:'übersprungen', res_foul:'Verstoß',
+    sum_hint:'Stimmt etwas nicht? Tippe auf eine Karte, um die Wertung zu ändern.', next:'Weiter: {who}', to_result:'Zum Ergebnis',
+    final:'Endstand', victory:'Sieg! Triumph! Weltgeschichte!', tie:'Unentschieden', points_1:'{n} Punkt', points_n:'{n} Punkte',
+    again:'Noch eine Partie', to_setup:'Einstellungen ändern', left_1:'Sekunde übrig', left_n:'Sekunden übrig',
+    table_decides:'Das Gegnerteam entscheidet am Tischgerät.', buzzer:'Buzzer', buzzed:'Gebuzzert!', buzz_text:'Was war los? Entscheidet gemeinsam.',
+    buzz_wait:'Die Zeit steht. Entscheidet gemeinsam am Tischgerät.',
+    foul_of:'Verstoß von {name}: 1 Punkt Abzug', foul_any:'Verstoß: 1 Punkt Abzug', guessed:'Richtig geraten: 1 Punkt', nothing:'Nichts, weiterspielen',
+    paused:'Kurz angehalten', time_stands:'Die Zeit steht.', resume:'Weiterspielen', end_turn:'Runde beenden',
+    fix:'Wertung ändern', fix_text:'Was soll für diese Karte gelten?', fix_skip_free:'Übersprungen: kein Punkt', fix_skip_cost:'Übersprungen: 1 Punkt Abzug', fix_none:'Nichts ändern',
+    tb_search:'Suche Spielgerät …', tb_search_text:'Schalte auf dem Spielgerät in den Einstellungen „Zweites Gerät als Buzzer verwenden“ ein. Beide Geräte brauchen WLAN oder Bluetooth.',
+    tb_linked:'Verbunden', tb_wait:'Warte auf das Spielgerät …', tb_setup:'Das Spiel wird gerade eingestellt.',
+    then:'Danach: {who}', up_soon:'ist gleich dran.', up_next:'Zeit um · Als Nächstes', last_done:'Die letzte Runde ist vorbei.',
+    leave:'Beenden', hide_card:'Karte verbergen', show_card:'Karte zeigen',
+    team_names:['Die Wortakrobaten','Team Tippfehler','Die Laberbacken','Plappermäuler','Die Versprecher','Kommando Kauderwelsch','Die Besserwisser','Sprachlos & Co.',
+                'Die Silbenfresser','Team Äh','Die Dampfplauderer','Faselhasen','Die Quasselstrippen','Wortsalat','Die Schweigeminuten','Team Dingsbums',
+                'Die Umschreiber','Sabbelclub','Die Zungenbrecher','Blabla United'],
+    titles:['Legende','Wortgewalt in Person','nicht aufzuhalten','ein Naturereignis','Stolz der Nation','kennt alle Wörter','Genie des Abends','Idol einer Generation',
+            'zu gut für dieses Spiel','hat nie gezweifelt','bekommt ein Denkmal','schreibt Geschichte'],
+    captions:['Ein Sieg für die Geschichtsbücher.','Die Wörter hatten nie eine Chance.','Historiker werden diesen Abend studieren.','Unbesiegt. Unerreicht. Unfassbar.',
+              'Man wird Straßen nach ihnen benennen.','Ein Triumph von epischem Ausmaß.'],
+    ties:['Alle haben gewonnen. Niemand ist zufrieden.','Ein Duell ohne Sieger. Gewonnen haben die Wörter.','Gleichstand. Die Welt hält den Atem an.'],
+    remarks:['war ebenfalls anwesend','hat teilgenommen','Dabei sein ist alles','kommt nächstes Mal groß raus']
+  },
+  en: {
+    eyebrow:'Party game', sub:'Forbidden Words', lede:'One phone goes round. Explain the word without saying the forbidden ones.',
+    lang:'Language', teams:'Teams', teams_count:'Number of teams',
+    teams_hint:'Names are optional. With names the app shows whose turn it is to explain. Drag a name to another spot or into another team.',
+    reroll:'Roll new team names', team_n:'Name of team {n}', add_player:'Add a name', player_for:'Player name for team {n}', remove:'Remove {name}',
+    secs:'Time per turn', rounds:'Rounds per team', words:'Forbidden words per card', skip:'Skipping a card', skip_free:'costs nothing', skip_cost:'costs 1 point',
+    who:'Who is playing?', who_hint:'Only words that every chosen age group knows come up.',
+    age_k:'Children', age_j:'Teenagers', age_y:'Young adults', age_e:'Adults',
+    range_k:'8 to 11 years', range_j:'12 to 15 years', range_y:'16 to 25 years', range_e:'26 and over',
+    themes:'Themes', cat_a:'Everyday life', cat_i:'Internet & gaming', cat_f:'Film, TV & music', cat_s:'School, sport & fun',
+    cat_n:'Nature & animals', cat_e:'Food & drink', cat_o:'Places & travel', cat_b:'Jobs & people',
+    cards_1:'1 card', cards_n:'{n} cards', pool:'In play: {cards}.',
+    table:'Table device', table_on:'Use a second device as the buzzer', table_be:'Use this device as the table device',
+    table_off:'A second iPhone or iPad lies on the table and shows the time and the score. The other team reports fouls there.',
+    table_linked:'Connected to: {names}', table_search:'Looking for a table device … Open the app there and tap “Use this device as the table device”.',
+    device:'Device', problem_advertise:'The connection could not start. Is “Local Network” allowed for the app?',
+    problem_browse:'The search could not start. Is “Local Network” allowed for the app?',
+    start:'Start game', need_age:'Choose at least one age group', need_cat:'Choose at least one theme', no_cards:'No cards for this choice',
+    round:'Round {n} of {of}', explains:'{name} explains', explains_team:'{name} explains · {team}',
+    hand_named:'Hand the phone to {name}.', hand_any:'Hand the phone to the person who explains.', hand_rule:'Their own team must not look at the screen.',
+    go:'Go, {n} seconds', quit:'End game', pause:'Pause', forbidden:'Forbidden', term:'Word', btn_skip:'Skip', btn_foul:'Foul!', btn_ok:'Correct',
+    time_up:'Time is up', time_up_who:'Time is up · {name} explained', none_done:'No card done.',
+    res_ok:'guessed', res_skip:'skipped', res_foul:'foul',
+    sum_hint:'Something wrong? Tap a card to change how it counts.', next:'Next: {who}', to_result:'To the result',
+    final:'Final score', victory:'Victory! Triumph! History!', tie:'A draw', points_1:'{n} point', points_n:'{n} points',
+    again:'One more game', to_setup:'Change settings', left_1:'second left', left_n:'seconds left',
+    table_decides:'The other team decides on the table device.', buzzer:'Buzzer', buzzed:'Buzzed!', buzz_text:'What happened? Decide together.',
+    buzz_wait:'The clock is stopped. Decide together on the table device.',
+    foul_of:'Foul by {name}: minus 1 point', foul_any:'Foul: minus 1 point', guessed:'Guessed right: 1 point', nothing:'Nothing, play on',
+    paused:'Paused', time_stands:'The clock is stopped.', resume:'Play on', end_turn:'End turn',
+    fix:'Change the result', fix_text:'What should count for this card?', fix_skip_free:'Skipped: no point', fix_skip_cost:'Skipped: minus 1 point', fix_none:'Change nothing',
+    tb_search:'Looking for the game device …', tb_search_text:'On the game device, switch on “Use a second device as the buzzer” in the settings. Both devices need Wi-Fi or Bluetooth.',
+    tb_linked:'Connected', tb_wait:'Waiting for the game device …', tb_setup:'The game is being set up.',
+    then:'Then: {who}', up_soon:'is up next.', up_next:'Time is up · Next', last_done:'The last turn is over.',
+    leave:'Leave', hide_card:'Hide card', show_card:'Show card',
+    team_names:['The Word Wizards','Team Typo','The Chatterboxes','Lost for Words','The Mumblers','Gibberish Squad','The Know-It-Alls','Tongue Twisters',
+                'The Blabbermouths','Team Um','The Waffle Makers','Syllable Snackers','Thingamajig United','Word Salad','The Awkward Silences','Team Whatsit',
+                'The Ramblers','Small Talk Club','The Slip-Ups','Yada Yada FC'],
+    titles:['legend','eloquence in person','unstoppable','a force of nature','pride of the nation','knows every word','genius of the evening','idol of a generation',
+            'too good for this game','never doubted it','gets a statue','makes history'],
+    captions:['A victory for the history books.','The words never stood a chance.','Historians will study this evening.','Unbeaten. Unmatched. Unbelievable.',
+              'Streets will be named after them.','A triumph of epic proportions.'],
+    ties:['Everybody won. Nobody is happy.','A duel without a winner. The words won.','A draw. The world holds its breath.'],
+    remarks:['was also present','took part','taking part is everything','will be big next time']
+  },
+  fr: {
+    eyebrow:'Jeu d’ambiance', sub:'Mots interdits', lede:'Un téléphone passe de main en main. Fais deviner le mot sans dire les mots interdits.',
+    lang:'Langue', teams:'Équipes', teams_count:'Nombre d’équipes',
+    teams_hint:'Les prénoms sont facultatifs. Avec des prénoms, l’appli indique qui explique. Fais glisser un prénom ailleurs ou dans une autre équipe.',
+    reroll:'Tirer de nouveaux noms', team_n:'Nom de l’équipe {n}', add_player:'Ajouter un prénom', player_for:'Prénom pour l’équipe {n}', remove:'Retirer {name}',
+    secs:'Temps par manche', rounds:'Manches par équipe', words:'Mots interdits par carte', skip:'Passer une carte', skip_free:'gratuit', skip_cost:'coûte 1 point',
+    who:'Qui joue ?', who_hint:'Seuls les mots connus de toutes les tranches d’âge choisies apparaissent.',
+    age_k:'Enfants', age_j:'Ados', age_y:'Jeunes adultes', age_e:'Adultes',
+    range_k:'8 à 11 ans', range_j:'12 à 15 ans', range_y:'16 à 25 ans', range_e:'26 ans et plus',
+    themes:'Thèmes', cat_a:'Vie quotidienne', cat_i:'Internet et jeux vidéo', cat_f:'Cinéma, séries et musique', cat_s:'École, sport et loisirs',
+    cat_n:'Nature et animaux', cat_e:'Manger et boire', cat_o:'Lieux et voyages', cat_b:'Métiers et personnes',
+    cards_1:'1 carte', cards_n:'{n} cartes', pool:'En jeu : {cards}.',
+    table:'Appareil de table', table_on:'Utiliser un second appareil comme buzzer', table_be:'Utiliser cet appareil comme appareil de table',
+    table_off:'Un second iPhone ou iPad posé sur la table affiche le temps et le score. L’équipe adverse y signale les fautes.',
+    table_linked:'Connecté à : {names}', table_search:'Recherche d’un appareil de table … Ouvre l’appli dessus et touche « Utiliser cet appareil comme appareil de table ».',
+    device:'Appareil', problem_advertise:'La connexion n’a pas pu démarrer. Le « Réseau local » est-il autorisé pour l’appli ?',
+    problem_browse:'La recherche n’a pas pu démarrer. Le « Réseau local » est-il autorisé pour l’appli ?',
+    start:'Lancer la partie', need_age:'Choisis au moins une tranche d’âge', need_cat:'Choisis au moins un thème', no_cards:'Aucune carte pour ce choix',
+    round:'Manche {n} sur {of}', explains:'{name} explique', explains_team:'{name} explique · {team}',
+    hand_named:'Donne le téléphone à {name}.', hand_any:'Donne le téléphone à la personne qui explique.', hand_rule:'Son équipe ne doit pas regarder l’écran.',
+    go:'C’est parti, {n} secondes', quit:'Terminer la partie', pause:'Pause', forbidden:'Interdit', term:'Mot', btn_skip:'Passer', btn_foul:'Faute !', btn_ok:'Trouvé',
+    time_up:'Temps écoulé', time_up_who:'Temps écoulé · {name} a expliqué', none_done:'Aucune carte réussie.',
+    res_ok:'trouvé', res_skip:'passé', res_foul:'faute',
+    sum_hint:'Une erreur ? Touche une carte pour changer son résultat.', next:'Suite : {who}', to_result:'Voir le résultat',
+    final:'Score final', victory:'Victoire ! Triomphe ! Histoire !', tie:'Égalité', points_1:'{n} point', points_n:'{n} points',
+    again:'Encore une partie', to_setup:'Modifier les réglages', left_1:'seconde restante', left_n:'secondes restantes',
+    table_decides:'L’équipe adverse décide sur l’appareil de table.', buzzer:'Buzzer', buzzed:'Buzz !', buzz_text:'Que s’est-il passé ? Décidez ensemble.',
+    buzz_wait:'Le temps est arrêté. Décidez ensemble sur l’appareil de table.',
+    foul_of:'Faute de {name} : 1 point en moins', foul_any:'Faute : 1 point en moins', guessed:'Bien deviné : 1 point', nothing:'Rien, on continue',
+    paused:'Petite pause', time_stands:'Le temps est arrêté.', resume:'Continuer', end_turn:'Terminer la manche',
+    fix:'Changer le résultat', fix_text:'Que doit compter cette carte ?', fix_skip_free:'Passée : aucun point', fix_skip_cost:'Passée : 1 point en moins', fix_none:'Ne rien changer',
+    tb_search:'Recherche de l’appareil de jeu …', tb_search_text:'Sur l’appareil de jeu, active « Utiliser un second appareil comme buzzer » dans les réglages. Les deux appareils ont besoin du Wi-Fi ou du Bluetooth.',
+    tb_linked:'Connecté', tb_wait:'En attente de l’appareil de jeu …', tb_setup:'La partie est en cours de réglage.',
+    then:'Ensuite : {who}', up_soon:'c’est bientôt son tour.', up_next:'Temps écoulé · Au suivant', last_done:'La dernière manche est finie.',
+    leave:'Quitter', hide_card:'Cacher la carte', show_card:'Montrer la carte',
+    team_names:['Les Moulins à Paroles','Team Coquille','Les Pipelettes','Sans Voix','Les Bafouilleurs','Commando Charabia','Les Je-Sais-Tout','Langues de Bois',
+                'Les Bavards','Team Euh','Les Baratineurs','Croqueurs de Syllabes','Les Machins-Trucs','Salade de Mots','Les Blancs Gênants','Team Bidule',
+                'Les Jacasseurs','Club Blabla','Les Lapsus','Patati Patata FC'],
+    titles:['légende','l’éloquence incarnée','inarrêtable','une force de la nature','fierté de la nation','connaît tous les mots','génie de la soirée','idole d’une génération',
+            'trop fort pour ce jeu','n’a jamais douté','aura sa statue','écrit l’histoire'],
+    captions:['Une victoire pour les livres d’histoire.','Les mots n’avaient aucune chance.','Les historiens étudieront cette soirée.','Invaincus. Inégalés. Incroyables.',
+              'On donnera leur nom à des rues.','Un triomphe aux proportions épiques.'],
+    ties:['Tout le monde a gagné. Personne n’est content.','Un duel sans vainqueur. Les mots ont gagné.','Égalité. Le monde retient son souffle.'],
+    remarks:['était aussi présente','a participé','l’important, c’est de participer','fera mieux la prochaine fois']
+  },
+  es: {
+    eyebrow:'Juego de fiesta', sub:'Palabras prohibidas', lede:'Un móvil pasa de mano en mano. Explica la palabra sin decir las prohibidas.',
+    lang:'Idioma', teams:'Equipos', teams_count:'Número de equipos',
+    teams_hint:'Los nombres son opcionales. Con nombres, la app muestra a quién le toca explicar. Arrastra un nombre a otro sitio o a otro equipo.',
+    reroll:'Sortear nombres nuevos', team_n:'Nombre del equipo {n}', add_player:'Añadir un nombre', player_for:'Nombre para el equipo {n}', remove:'Quitar a {name}',
+    secs:'Tiempo por turno', rounds:'Rondas por equipo', words:'Palabras prohibidas por carta', skip:'Pasar una carta', skip_free:'no cuesta nada', skip_cost:'cuesta 1 punto',
+    who:'¿Quién juega?', who_hint:'Solo salen palabras que conocen todos los grupos de edad elegidos.',
+    age_k:'Niños', age_j:'Adolescentes', age_y:'Jóvenes', age_e:'Adultos',
+    range_k:'de 8 a 11 años', range_j:'de 12 a 15 años', range_y:'de 16 a 25 años', range_e:'desde 26 años',
+    themes:'Temas', cat_a:'Vida cotidiana', cat_i:'Internet y videojuegos', cat_f:'Cine, series y música', cat_s:'Escuela, deporte y ocio',
+    cat_n:'Naturaleza y animales', cat_e:'Comer y beber', cat_o:'Lugares y viajes', cat_b:'Profesiones y personas',
+    cards_1:'1 carta', cards_n:'{n} cartas', pool:'En juego: {cards}.',
+    table:'Dispositivo de mesa', table_on:'Usar un segundo dispositivo como pulsador', table_be:'Usar este dispositivo como dispositivo de mesa',
+    table_off:'Un segundo iPhone o iPad sobre la mesa muestra el tiempo y el marcador. El equipo rival avisa ahí de las faltas.',
+    table_linked:'Conectado con: {names}', table_search:'Buscando un dispositivo de mesa … Abre la app en él y toca «Usar este dispositivo como dispositivo de mesa».',
+    device:'Dispositivo', problem_advertise:'No se pudo iniciar la conexión. ¿Está permitida la «Red local» para la app?',
+    problem_browse:'No se pudo iniciar la búsqueda. ¿Está permitida la «Red local» para la app?',
+    start:'Empezar partida', need_age:'Elige al menos un grupo de edad', need_cat:'Elige al menos un tema', no_cards:'No hay cartas para esta selección',
+    round:'Ronda {n} de {of}', explains:'{name} explica', explains_team:'{name} explica · {team}',
+    hand_named:'Dale el móvil a {name}.', hand_any:'Dale el móvil a quien explica.', hand_rule:'Su equipo no puede mirar la pantalla.',
+    go:'Vamos, {n} segundos', quit:'Terminar partida', pause:'Pausa', forbidden:'Prohibido', term:'Palabra', btn_skip:'Pasar', btn_foul:'¡Falta!', btn_ok:'Acierto',
+    time_up:'Se acabó el tiempo', time_up_who:'Se acabó el tiempo · explicó {name}', none_done:'Ninguna carta conseguida.',
+    res_ok:'acertada', res_skip:'pasada', res_foul:'falta',
+    sum_hint:'¿Algo no cuadra? Toca una carta para cambiar su resultado.', next:'Sigue: {who}', to_result:'Ver el resultado',
+    final:'Marcador final', victory:'¡Victoria! ¡Triunfo! ¡Historia!', tie:'Empate', points_1:'{n} punto', points_n:'{n} puntos',
+    again:'Otra partida', to_setup:'Cambiar ajustes', left_1:'segundo restante', left_n:'segundos restantes',
+    table_decides:'El equipo rival decide en el dispositivo de mesa.', buzzer:'Pulsador', buzzed:'¡Pulsado!', buzz_text:'¿Qué ha pasado? Decididlo juntos.',
+    buzz_wait:'El tiempo está parado. Decididlo juntos en el dispositivo de mesa.',
+    foul_of:'Falta de {name}: 1 punto menos', foul_any:'Falta: 1 punto menos', guessed:'Bien adivinado: 1 punto', nothing:'Nada, seguimos',
+    paused:'En pausa', time_stands:'El tiempo está parado.', resume:'Seguir jugando', end_turn:'Terminar turno',
+    fix:'Cambiar el resultado', fix_text:'¿Qué debe contar para esta carta?', fix_skip_free:'Pasada: sin punto', fix_skip_cost:'Pasada: 1 punto menos', fix_none:'No cambiar nada',
+    tb_search:'Buscando el dispositivo de juego …', tb_search_text:'En el dispositivo de juego, activa «Usar un segundo dispositivo como pulsador» en los ajustes. Los dos necesitan wifi o Bluetooth.',
+    tb_linked:'Conectado', tb_wait:'Esperando al dispositivo de juego …', tb_setup:'Se está configurando la partida.',
+    then:'Después: {who}', up_soon:'le toca enseguida.', up_next:'Se acabó el tiempo · A continuación', last_done:'El último turno ha terminado.',
+    leave:'Salir', hide_card:'Ocultar carta', show_card:'Mostrar carta',
+    team_names:['Los Charlatanes','Equipo Errata','Las Cotorras','Sin Palabras','Los Lapsus','Comando Galimatías','Los Sabelotodo','Trabalenguas',
+                'Los Bocazas','Equipo Eh','Los Parlanchines','Comesílabas','Los Chismes','Ensalada de Palabras','Los Silencios Incómodos','Equipo Cosa',
+                'Los Enrollados','Club Blablá','Lengua Suelta','Patatín Patatán FC'],
+    titles:['leyenda','la elocuencia en persona','imparable','una fuerza de la naturaleza','orgullo de la nación','se sabe todas las palabras','genio de la noche','ídolo de una generación',
+            'demasiado para este juego','nunca dudó','tendrá una estatua','hace historia'],
+    captions:['Una victoria para los libros de historia.','Las palabras no tuvieron ninguna opción.','Los historiadores estudiarán esta noche.','Invictos. Inigualables. Increíbles.',
+              'Pondrán su nombre a las calles.','Un triunfo de proporciones épicas.'],
+    ties:['Todos han ganado. Nadie está contento.','Un duelo sin ganador. Han ganado las palabras.','Empate. El mundo contiene el aliento.'],
+    remarks:['también estuvo presente','participó','lo importante es participar','la próxima vez lo peta']
+  },
+  it: {
+    eyebrow:'Gioco di società', sub:'Parole proibite', lede:'Un telefono passa di mano in mano. Fai indovinare la parola senza dire quelle proibite.',
+    lang:'Lingua', teams:'Squadre', teams_count:'Numero di squadre',
+    teams_hint:'I nomi sono facoltativi. Con i nomi l’app mostra a chi tocca spiegare. Trascina un nome in un altro punto o in un’altra squadra.',
+    reroll:'Estrai nuovi nomi', team_n:'Nome della squadra {n}', add_player:'Aggiungi un nome', player_for:'Nome per la squadra {n}', remove:'Togli {name}',
+    secs:'Tempo per turno', rounds:'Giri per squadra', words:'Parole proibite per carta', skip:'Saltare una carta', skip_free:'non costa nulla', skip_cost:'costa 1 punto',
+    who:'Chi gioca?', who_hint:'Escono solo parole che tutte le fasce d’età scelte conoscono.',
+    age_k:'Bambini', age_j:'Ragazzi', age_y:'Giovani adulti', age_e:'Adulti',
+    range_k:'da 8 a 11 anni', range_j:'da 12 a 15 anni', range_y:'da 16 a 25 anni', range_e:'dai 26 anni',
+    themes:'Temi', cat_a:'Vita quotidiana', cat_i:'Internet e videogiochi', cat_f:'Cinema, serie e musica', cat_s:'Scuola, sport e tempo libero',
+    cat_n:'Natura e animali', cat_e:'Mangiare e bere', cat_o:'Luoghi e viaggi', cat_b:'Mestieri e persone',
+    cards_1:'1 carta', cards_n:'{n} carte', pool:'In gioco: {cards}.',
+    table:'Dispositivo da tavolo', table_on:'Usa un secondo dispositivo come pulsante', table_be:'Usa questo dispositivo come dispositivo da tavolo',
+    table_off:'Un secondo iPhone o iPad sul tavolo mostra il tempo e il punteggio. La squadra avversaria segnala lì gli errori.',
+    table_linked:'Collegato a: {names}', table_search:'Cerco un dispositivo da tavolo … Apri lì l’app e tocca «Usa questo dispositivo come dispositivo da tavolo».',
+    device:'Dispositivo', problem_advertise:'Impossibile avviare la connessione. La «Rete locale» è consentita per l’app?',
+    problem_browse:'Impossibile avviare la ricerca. La «Rete locale» è consentita per l’app?',
+    start:'Inizia la partita', need_age:'Scegli almeno una fascia d’età', need_cat:'Scegli almeno un tema', no_cards:'Nessuna carta per questa scelta',
+    round:'Giro {n} di {of}', explains:'{name} spiega', explains_team:'{name} spiega · {team}',
+    hand_named:'Dai il telefono a {name}.', hand_any:'Dai il telefono a chi spiega.', hand_rule:'La sua squadra non deve guardare lo schermo.',
+    go:'Via, {n} secondi', quit:'Termina la partita', pause:'Pausa', forbidden:'Proibito', term:'Parola', btn_skip:'Salta', btn_foul:'Errore!', btn_ok:'Giusto',
+    time_up:'Tempo scaduto', time_up_who:'Tempo scaduto · ha spiegato {name}', none_done:'Nessuna carta riuscita.',
+    res_ok:'indovinata', res_skip:'saltata', res_foul:'errore',
+    sum_hint:'Qualcosa non torna? Tocca una carta per cambiare il risultato.', next:'Tocca a: {who}', to_result:'Vai al risultato',
+    final:'Punteggio finale', victory:'Vittoria! Trionfo! Storia!', tie:'Pareggio', points_1:'{n} punto', points_n:'{n} punti',
+    again:'Un’altra partita', to_setup:'Cambia impostazioni', left_1:'secondo rimasto', left_n:'secondi rimasti',
+    table_decides:'La squadra avversaria decide sul dispositivo da tavolo.', buzzer:'Pulsante', buzzed:'Premuto!', buzz_text:'Che cosa è successo? Decidete insieme.',
+    buzz_wait:'Il tempo è fermo. Decidete insieme sul dispositivo da tavolo.',
+    foul_of:'Errore di {name}: 1 punto in meno', foul_any:'Errore: 1 punto in meno', guessed:'Indovinato: 1 punto', nothing:'Niente, si continua',
+    paused:'In pausa', time_stands:'Il tempo è fermo.', resume:'Continua', end_turn:'Termina il turno',
+    fix:'Cambia il risultato', fix_text:'Che cosa deve valere per questa carta?', fix_skip_free:'Saltata: nessun punto', fix_skip_cost:'Saltata: 1 punto in meno', fix_none:'Non cambiare nulla',
+    tb_search:'Cerco il dispositivo di gioco …', tb_search_text:'Sul dispositivo di gioco attiva «Usa un secondo dispositivo come pulsante» nelle impostazioni. Entrambi hanno bisogno di Wi-Fi o Bluetooth.',
+    tb_linked:'Collegato', tb_wait:'In attesa del dispositivo di gioco …', tb_setup:'La partita è in preparazione.',
+    then:'Poi: {who}', up_soon:'tocca tra poco.', up_next:'Tempo scaduto · Il prossimo', last_done:'L’ultimo turno è finito.',
+    leave:'Esci', hide_card:'Nascondi la carta', show_card:'Mostra la carta',
+    team_names:['I Chiacchieroni','Squadra Refuso','Le Lingue Lunghe','Senza Parole','I Lapsus','Commando Parolone','I Sapientoni','Scioglilingua',
+                'I Parolai','Squadra Ehm','I Blateroni','Mangiasillabe','I Cosi','Insalata di Parole','I Silenzi Imbarazzanti','Squadra Coso',
+                'I Logorroici','Club Blabla','Lingua Sciolta','Bla Bla United'],
+    titles:['leggenda','l’eloquenza in persona','inarrestabile','una forza della natura','orgoglio della nazione','conosce tutte le parole','genio della serata','idolo di una generazione',
+            'troppo forte per questo gioco','non ha mai dubitato','avrà una statua','fa la storia'],
+    captions:['Una vittoria da libri di storia.','Le parole non hanno mai avuto scampo.','Gli storici studieranno questa serata.','Imbattuti. Ineguagliati. Incredibili.',
+              'Intitoleranno loro delle strade.','Un trionfo di proporzioni epiche.'],
+    ties:['Hanno vinto tutti. Nessuno è contento.','Un duello senza vincitore. Hanno vinto le parole.','Pareggio. Il mondo trattiene il fiato.'],
+    remarks:['era presente anche lei','ha partecipato','l’importante è partecipare','la prossima volta spacca']
+  }
+};
+if (typeof module !== 'undefined') module.exports = GameText;
+</script>
+
 <script>
 (function(){
 'use strict';
-var L = GameLogic;
+var L = GameLogic, T = GameText;
 var $ = function(id){ return document.getElementById(id); };
 function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
@@ -1833,25 +3637,54 @@ var store = {
   set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 };
 
-var TEAM_NAMES = ['Team Blau','Team Orange','Team Türkis','Team Lila'];
-var cfg = {teams:2, names:TEAM_NAMES.slice(), secs:60, rounds:4, words:5, skip:'free', cats:Object.keys(L.CATS), ages:['j','y','e'],
+/* ---------- language ---------- */
+function deviceLang(){
+  var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+  for (var i = 0; i < list.length; i++){ var code = String(list[i]).slice(0, 2).toLowerCase(); if (T.LANGS[code]) return code; }
+  return 'en';
+}
+var cfg = {lang:deviceLang(), teams:2, secs:60, rounds:4, words:5, skip:'free', cats:L.CATS.slice(), ages:['j','y','e'],
            table:false, role:'game', players:[[],[],[],[]]};
 var MAX_PLAYERS = 12;
 (function(){
   var saved = store.get('forbiddenWords.cfg', null);
   if (saved && typeof saved === 'object') Object.keys(cfg).forEach(function(k){ if (saved[k] != null) cfg[k] = saved[k]; });
-  if (!Array.isArray(cfg.names) || cfg.names.length !== 4) cfg.names = TEAM_NAMES.slice();
-  if (!Array.isArray(cfg.cats)) cfg.cats = Object.keys(L.CATS);
+  if (!T.LANGS[cfg.lang]) cfg.lang = deviceLang();
+  if (!Array.isArray(cfg.cats)) cfg.cats = L.CATS.slice();
   /* settings saved before there were age groups: the themes added since then start switched on */
   if (saved && typeof saved === 'object' && saved.ages == null) ['n','e','o','b'].forEach(function(c){ if (cfg.cats.indexOf(c) < 0) cfg.cats.push(c); });
-  cfg.cats = cfg.cats.filter(function(c){ return L.CATS[c]; });
+  cfg.cats = L.CATS.filter(function(c){ return cfg.cats.indexOf(c) >= 0; });
   if (!Array.isArray(cfg.ages)) cfg.ages = ['j','y','e'];
-  cfg.ages = Object.keys(L.AGES).filter(function(g){ return cfg.ages.indexOf(g) >= 0; });
+  cfg.ages = L.AGES.filter(function(g){ return cfg.ages.indexOf(g) >= 0; });
   if (!Array.isArray(cfg.players)) cfg.players = [];
   for (var i = 0; i < 4; i++) if (!Array.isArray(cfg.players[i])) cfg.players[i] = [];
 })();
 function saveCfg(){ store.set('forbiddenWords.cfg', cfg); }
-function teamName(i){ return (cfg.names[i] || '').trim() || TEAM_NAMES[i]; }
+
+/* the language on screen: the chosen one, or on a table device the one of the game device */
+var LANG = cfg.lang;
+function t(key, vars){
+  var s = T[LANG][key]; if (s == null) s = T.en[key]; if (s == null) return key;
+  return String(s).replace(/\{(\w+)\}/g, function(m, k){ return vars && vars[k] != null ? vars[k] : m; });
+}
+function tn(key, n){ return t(key + (Math.abs(n) === 1 ? '_1' : '_n'), {n:n}); }
+function applyText(){
+  document.documentElement.lang = LANG;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function(e){ e.textContent = t(e.getAttribute('data-t')); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-t-aria]'), function(e){ e.setAttribute('aria-label', t(e.getAttribute('data-t-aria'))); });
+  $('brand-name').textContent = T.BRAND;
+}
+function cards(){ return L.CARDS[cfg.lang] || []; }
+
+/* ---------- team names: drawn at random on every start, funny on purpose ---------- */
+var names = ['', '', '', ''], ownName = [false, false, false, false];
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+/* gives every team a new name; a name somebody typed stays unless `all` */
+function rollNames(all){
+  var pool = shuffle(T[cfg.lang].team_names.slice());
+  for (var i = 0; i < 4; i++) if (all || !ownName[i]){ names[i] = pool[i]; ownName[i] = false; }
+}
+function teamName(i){ return names[i].trim() || T[cfg.lang].team_names[i]; }
 
 var app = $('app');
 var G = null;          // running game
@@ -1902,7 +3735,8 @@ function keepAwake(){ try { if (navigator.wakeLock) navigator.wakeLock.request('
 /* ---------- messages from the iOS app ---------- */
 if (bridge) window.NativeBridge = {
   onPeers: function(list){ link.peers = Array.isArray(list) ? list : []; if (link.peers.length) link.problem = ''; onPeersChanged(); },
-  onPeerProblem: function(note){ link.problem = String(note || ''); renderTableBox(); renderTable(); },
+  /* the app reports what failed ("advertise" or "browse"), the page says it in the player's language */
+  onPeerProblem: function(what){ link.problem = what === 'browse' ? 'problem_browse' : 'problem_advertise'; renderTableBox(); renderTable(); },
   onPeerMessage: function(id, msg){ if (msg && typeof msg === 'object') onPeerMessage(msg); }
 };
 
@@ -1917,7 +3751,8 @@ function seg(hostId, name, opts, key, after){
     l.append(i, el('span', null, o[1])); host.append(l);
   });
 }
-/* players of a team, and whose turn it is to explain: the names take turns in the order they were entered */
+function mark(i){ var d = el('span', 'dot'); d.dataset.team = i; return d; }
+/* players of a team, and whose turn it is to explain: the names take turns in the order of the tags */
 function playersOf(i){ return (cfg.players[i] || []).filter(function(n){ return typeof n === 'string' && n; }); }
 function explainerAt(turn){
   var list = playersOf(turn % cfg.teams);
@@ -1929,38 +3764,96 @@ function nextUp(){
 }
 function nextLabel(n){ return n.player ? n.player + ', ' + n.team : n.team; }
 /* the names of a team as a row of tags; `now` marks the one who explains */
-function renderRoster(host, names, now){
+function renderRoster(host, list, now){
   host.textContent = '';
-  names.forEach(function(name){ host.append(el('span', 'pchip' + (name === now ? ' now' : ''), name)); });
-  host.hidden = !names.length;
+  list.forEach(function(name){ host.append(el('span', 'pchip' + (name === now ? ' now' : ''), name)); });
+  host.hidden = !list.length;
 }
 function renderPlayers(n){
   var list = $('players-' + n); list.textContent = '';
   playersOf(n).forEach(function(name, k){
-    var chip = el('button', 'pchip'); chip.type = 'button';
-    chip.setAttribute('aria-label', name + ' entfernen');
-    chip.append(el('span', null, name), el('span', 'x', '×'));
-    chip.addEventListener('click', function(){ cfg.players[n] = playersOf(n); cfg.players[n].splice(k, 1); saveCfg(); renderPlayers(n); });
+    var chip = el('span', 'pchip'), x = el('button', 'x', '×');
+    chip.dataset.team = n; chip.dataset.index = k;
+    x.type = 'button'; x.setAttribute('aria-label', t('remove', {name:name}));
+    x.addEventListener('click', function(){ cfg.players[n] = playersOf(n); cfg.players[n].splice(k, 1); saveCfg(); renderPlayers(n); });
+    chip.append(el('span', 'nm', name), x);
+    chip.addEventListener('pointerdown', function(e){ if (e.target !== x) liftTag(e, chip, n, k); });
     list.append(chip);
   });
   list.hidden = !playersOf(n).length;
 }
+
+/* ---------- moving a player tag: to another place in its team, or into another team ---------- */
+var drag = null;
+function liftTag(e, chip, team, index){
+  if (drag || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  drag = {chip:chip, team:team, index:index, id:e.pointerId, x:e.clientX, y:e.clientY, ghost:null, to:null};
+  try { chip.setPointerCapture(e.pointerId); } catch(err){}
+  chip.addEventListener('pointermove', moveTag);
+  chip.addEventListener('pointerup', dropTag);
+  chip.addEventListener('pointercancel', dropTag);
+}
+function clearDropMarks(){
+  Array.prototype.forEach.call(document.querySelectorAll('.pchip.before,.pchip.after,.teambox.drop'), function(n){ n.classList.remove('before', 'after', 'drop'); });
+}
+function moveTag(e){
+  if (!drag || e.pointerId !== drag.id) return;
+  if (!drag.ghost){
+    if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 8) return;      // a tap, not a drag
+    drag.ghost = drag.chip.cloneNode(true); drag.ghost.classList.add('ghost');
+    document.body.append(drag.ghost); drag.chip.classList.add('lifted');
+  }
+  e.preventDefault();
+  drag.ghost.style.transform = 'translate(' + (e.clientX - drag.ghost.offsetWidth / 2) + 'px,' + (e.clientY - drag.ghost.offsetHeight - 6) + 'px)';
+  clearDropMarks(); drag.to = null;
+  var under = document.elementFromPoint(e.clientX, e.clientY);
+  var chip = under && under.closest ? under.closest('.players.edit .pchip') : null;
+  var box = under && under.closest ? under.closest('.teambox') : null;
+  if (chip && chip !== drag.chip){
+    var r = chip.getBoundingClientRect(), after = e.clientX > r.left + r.width / 2;
+    chip.classList.add(after ? 'after' : 'before');
+    drag.to = {team:+chip.dataset.team, index:+chip.dataset.index + (after ? 1 : 0)};
+  } else if (box && !chip){
+    box.classList.add('drop');
+    drag.to = {team:+box.dataset.team, index:playersOf(+box.dataset.team).length};
+  }
+}
+function dropTag(e){
+  if (!drag || e.pointerId !== drag.id) return;
+  var d = drag; drag = null;
+  d.chip.removeEventListener('pointermove', moveTag);
+  d.chip.removeEventListener('pointerup', dropTag);
+  d.chip.removeEventListener('pointercancel', dropTag);
+  if (d.ghost) d.ghost.remove();
+  d.chip.classList.remove('lifted'); clearDropMarks();
+  if (!d.ghost || !d.to || e.type === 'pointercancel') return;
+  var from = playersOf(d.team), name = from[d.index], same = d.to.team === d.team;
+  var to = same ? from : playersOf(d.to.team);
+  if (!same && (to.length >= MAX_PLAYERS || to.indexOf(name) >= 0)) return;            // full, or the name is there already
+  var at = d.to.index;
+  from.splice(d.index, 1);
+  if (same && at > d.index) at--;
+  to.splice(at, 0, name);
+  cfg.players[d.team] = from; cfg.players[d.to.team] = to;
+  saveCfg(); renderPlayers(d.team); if (!same) renderPlayers(d.to.team);
+}
+
 function renderNames(){
   var host = $('team-names'); host.textContent = '';
   for (var n = 0; n < cfg.teams; n++){
     (function(n){
-      var box = el('div', 'teambox'), head = el('label', 'teamname'), d = el('span', 'dot'), i = el('input');
-      d.style.setProperty('--c', 'var(--t' + n + ')');
-      i.type = 'text'; i.id = 'name-' + n; i.maxLength = 18; i.value = cfg.names[n] || ''; i.placeholder = TEAM_NAMES[n];
-      i.setAttribute('aria-label', 'Name von Team ' + (n + 1));
-      i.addEventListener('input', function(){ cfg.names[n] = i.value; saveCfg(); });
-      head.append(d, i);
-      var list = el('div', 'players'); list.id = 'players-' + n;
+      var box = el('div', 'teambox'), head = el('label', 'teamname'), i = el('input');
+      box.dataset.team = n;
+      i.type = 'text'; i.id = 'name-' + n; i.maxLength = 24; i.value = names[n];
+      i.setAttribute('aria-label', t('team_n', {n:n + 1}));
+      i.addEventListener('input', function(){ names[n] = i.value; ownName[n] = true; });
+      head.append(mark(n), i);
+      var list = el('div', 'players edit'); list.id = 'players-' + n;
       var form = el('form', 'addplayer'), add = el('input'), plus = el('button', null, '+');
-      add.type = 'text'; add.id = 'player-add-' + n; add.maxLength = 20; add.placeholder = 'Name hinzufügen';
+      add.type = 'text'; add.id = 'player-add-' + n; add.maxLength = 20; add.placeholder = t('add_player');
       add.autocomplete = 'off'; add.setAttribute('autocapitalize', 'words'); add.setAttribute('enterkeyhint', 'done');
-      add.setAttribute('aria-label', 'Spielername für Team ' + (n + 1));
-      plus.type = 'submit'; plus.setAttribute('aria-label', 'Name hinzufügen');
+      add.setAttribute('aria-label', t('player_for', {n:n + 1}));
+      plus.type = 'submit'; plus.setAttribute('aria-label', t('add_player'));
       form.addEventListener('submit', function(e){
         e.preventDefault();
         var name = add.value.trim().replace(/\s+/g, ' ');
@@ -1975,47 +3868,48 @@ function renderNames(){
     })(n);
   }
 }
+function tile(host, id, checked, title, note, onChange){
+  var l = el('label'), i = el('input'), s = el('span');
+  i.type = 'checkbox'; i.id = id; i.checked = checked;
+  i.addEventListener('change', onChange);
+  s.append(document.createTextNode(title), el('small', null, note));
+  l.append(i, s); host.append(l);
+}
 function renderAges(){
   var host = $('ages'); host.textContent = '';
-  Object.keys(L.AGES).forEach(function(g){
-    var l = el('label'), i = el('input'), s = el('span');
-    i.type = 'checkbox'; i.id = 'age-' + g; i.checked = cfg.ages.indexOf(g) >= 0;
-    i.addEventListener('change', function(){
-      cfg.ages = Object.keys(L.AGES).filter(function(k){ return $('age-' + k).checked; });
+  L.AGES.forEach(function(g){
+    tile(host, 'age-' + g, cfg.ages.indexOf(g) >= 0, t('age_' + g), t('range_' + g), function(){
+      cfg.ages = L.AGES.filter(function(k){ return $('age-' + k).checked; });
       saveCfg(); renderCats(); renderStart();
     });
-    s.append(document.createTextNode(L.AGES[g].name), el('small', null, L.AGES[g].range + ' Jahre'));
-    l.append(i, s); host.append(l);
   });
 }
-function cardCount(n){ return n === 1 ? '1 Karte' : n + ' Karten'; }
 function renderCats(){
   var host = $('cats'); host.textContent = '';
-  Object.keys(L.CATS).forEach(function(c){
-    var l = el('label'), i = el('input'), s = el('span');
-    var count = L.CARDS.filter(function(k){ return k.c === c && L.suits(k, cfg.ages); }).length;
-    i.type = 'checkbox'; i.id = 'cat-' + c; i.checked = cfg.cats.indexOf(c) >= 0;
-    i.addEventListener('change', function(){
-      cfg.cats = Object.keys(L.CATS).filter(function(k){ return $('cat-' + k).checked; });
+  L.CATS.forEach(function(c){
+    var count = cards().filter(function(k){ return k.c === c && L.suits(k, cfg.ages); }).length;
+    tile(host, 'cat-' + c, cfg.cats.indexOf(c) >= 0, t('cat_' + c), tn('cards', count), function(){
+      cfg.cats = L.CATS.filter(function(k){ return $('cat-' + k).checked; });
       saveCfg(); renderStart();
     });
-    s.append(document.createTextNode(L.CATS[c]), el('small', null, cardCount(count)));
-    l.append(i, s); host.append(l);
   });
 }
 function renderStart(){
-  var b = $('btn-start'), pool = L.CARDS.filter(inPlay).length;
+  var b = $('btn-start'), pool = cards().filter(inPlay).length;
   b.disabled = !pool;
-  b.textContent = !cfg.ages.length ? 'Mindestens eine Altersgruppe wählen' : !cfg.cats.length ? 'Mindestens ein Thema wählen'
-                : pool ? 'Spiel starten' : 'Keine Karten für diese Auswahl';
-  $('pool-count').textContent = pool ? 'Im Spiel: ' + cardCount(pool) + '.' : '';
+  b.textContent = t(!cfg.ages.length ? 'need_age' : !cfg.cats.length ? 'need_cat' : pool ? 'start' : 'no_cards');
+  $('pool-count').textContent = pool ? t('pool', {cards:tn('cards', pool)}) : '';
 }
 function renderSetup(){
+  applyText();
+  seg('seg-lang', 'lang', Object.keys(T.LANGS).map(function(code){ return [code, T.LANGS[code]]; }), 'lang', function(){
+    LANG = cfg.lang; rollNames(false); renderSetup();
+  });
   seg('seg-teams', 'teams', [[2,'2'],[3,'3'],[4,'4']], 'teams', renderNames);
   seg('seg-secs', 'secs', [[45,'45 s'],[60,'60 s'],[90,'90 s']], 'secs');
   seg('seg-rounds', 'rounds', [[3,'3'],[4,'4'],[5,'5'],[6,'6']], 'rounds');
   seg('seg-words', 'words', [[3,'3'],[4,'4'],[5,'5']], 'words');
-  seg('seg-skip', 'skip', [['free','kostet nichts'],['cost','kostet 1 Punkt']], 'skip');
+  seg('seg-skip', 'skip', [['free',t('skip_free')],['cost',t('skip_cost')]], 'skip');
   renderNames(); renderAges(); renderCats(); renderStart(); renderTableBox();
 }
 
@@ -2029,14 +3923,11 @@ function show(name){
   try { window.scrollTo(0, 0); } catch(e){}
   syncTable();
 }
-function setTeamColor(i){ app.style.setProperty('--team', 'var(--t' + i + ')'); }
 function renderChips(hostId, teams, current){
   var host = $(hostId); host.textContent = '';
-  teams.forEach(function(t, i){
+  teams.forEach(function(team, i){
     var c = el('span', 'chip' + (i === current ? ' on' : ''));
-    c.style.setProperty('--c', 'var(--t' + i + ')');
-    var d = el('span', 'dot');
-    c.append(d, el('span', 'nm', t.name), el('span', null, String(t.score)));
+    c.append(mark(i), el('span', 'nm', team.name), el('span', null, String(team.score)));
     host.append(c);
   });
 }
@@ -2046,15 +3937,19 @@ function renderScores(hostId, current){
 function team(){ return G.turn % cfg.teams; }
 
 /* ---------- deck ---------- */
-function shuffle(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function inPlay(c){ return cfg.cats.indexOf(c.c) >= 0 && L.suits(c, cfg.ages); }
-function usedList(){ var u = store.get('forbiddenWords.used', []); return Array.isArray(u) ? u : []; }
+function usedKey(){ return 'forbiddenWords.used.' + cfg.lang; }
+function usedList(){
+  var u = store.get(usedKey(), null);
+  if (!u && cfg.lang === 'de') u = store.get('forbiddenWords.used', []);     // the memory of the version with one language
+  return Array.isArray(u) ? u : [];
+}
 /* Cards repeat as late as possible. The device remembers the order in which cards were played:
    cards nobody has seen come first, then the ones that were played longest ago. */
 function buildDeck(){
   var when = {}, RUN = 40;
-  usedList().forEach(function(t, i){ when[t] = i + 1; });
-  var pool = L.CARDS.filter(inPlay);
+  usedList().forEach(function(title, i){ when[title] = i + 1; });
+  var pool = cards().filter(inPlay);
   var fresh = shuffle(pool.filter(function(c){ return !when[c.t]; }));
   var seen = pool.filter(function(c){ return when[c.t]; }).sort(function(x, y){ return when[x.t] - when[y.t]; });
   var order = fresh;
@@ -2065,8 +3960,8 @@ function buildDeck(){
 function draw(){
   if (!G.deck.length) buildDeck();
   var c = G.deck.pop();
-  var used = usedList().filter(function(t){ return t !== c.t; });
-  used.push(c.t); store.set('forbiddenWords.used', used);
+  var used = usedList().filter(function(title){ return title !== c.t; });
+  used.push(c.t); store.set(usedKey(), used);
   return c;
 }
 
@@ -2077,28 +3972,27 @@ function newGame(){
   buildDeck(); keepAwake(); toHand();
 }
 function toHand(){
-  var t = team(); setTeamColor(t);
-  $('hand-round').textContent = 'Runde ' + (Math.floor(G.turn / cfg.teams) + 1) + ' von ' + cfg.rounds;
-  $('hand-team').textContent = teamName(t);
-  var who = explainerAt(G.turn);
-  $('hand-player').textContent = who + ' erklärt'; $('hand-player').hidden = !who;
-  $('hand-text').textContent = (who ? 'Gib ' + who + ' das Handy.' : 'Gib das Handy der Person, die erklärt.') + ' Das eigene Team darf nicht aufs Display schauen.';
-  renderRoster($('hand-roster'), playersOf(t), who);
-  $('btn-go').textContent = 'Los, ' + cfg.secs + ' Sekunden';
-  renderScores('hand-scores', t);
+  var who = explainerAt(G.turn), now = team();
+  $('hand-round').textContent = t('round', {n:Math.floor(G.turn / cfg.teams) + 1, of:cfg.rounds});
+  $('hand-team').textContent = teamName(now);
+  $('hand-player').textContent = t('explains', {name:who}); $('hand-player').hidden = !who;
+  $('hand-text').textContent = (who ? t('hand_named', {name:who}) : t('hand_any')) + ' ' + t('hand_rule');
+  renderRoster($('hand-roster'), playersOf(now), who);
+  $('btn-go').textContent = t('go', {n:cfg.secs});
+  renderScores('hand-scores', now);
   show('hand');
 }
 function startTurn(){
   G.log = []; G.delta = 0; G.left = cfg.secs * 1000; lastS = -1;
   var who = explainerAt(G.turn);
-  $('card-team').textContent = who ? who + ' erklärt · ' + teamName(team()) : teamName(team()) + ' erklärt';
+  $('card-team').textContent = who ? t('explains_team', {name:who, team:teamName(team())}) : t('explains', {name:teamName(team())});
   show('play'); nextCard(); resume();
 }
 /* the word on the card, as large as its longest part allows */
 function showTarget(h, word){
   h.textContent = word;
   var longest = word.split(/[\s-]+/).reduce(function(m, w){ return Math.max(m, w.length); }, 0);
-  h.style.setProperty('--tsize', longest <= 7 ? '3.8rem' : longest <= 10 ? '3.2rem' : longest <= 13 ? '2.6rem' : longest <= 16 ? '2.2rem' : '1.9rem');
+  h.parentNode.style.setProperty('--tsize', longest <= 7 ? '3.8rem' : longest <= 10 ? '3.2rem' : longest <= 13 ? '2.6rem' : longest <= 16 ? '2.2rem' : '1.9rem');
 }
 function nextCard(){
   G.cur = draw();
@@ -2133,25 +4027,23 @@ function onTick(){
 function score(d){ G.scores[team()] += d; G.delta += d; }
 function correct(){ score(1); G.log.push({t:G.cur.t, r:'ok'}); sfx.ok(); nextCard(); }
 function skipCard(){ if (cfg.skip === 'cost') score(-1); G.log.push({t:G.cur.t, r:'skip'}); sfx.skip(); nextCard(); }
-function foul(word){ score(-1); G.log.push({t:G.cur.t, r:'foul', word:word}); nextCard(); }
+function foul(){ score(-1); G.log.push({t:G.cur.t, r:'foul'}); nextCard(); }
 
 function renderSummary(){
-  var t = team();
   var who = explainerAt(G.turn);
-  $('sum-eyebrow').textContent = who ? 'Zeit um · ' + who + ' hat erklärt' : 'Zeit um';
-  $('sum-title').textContent = teamName(t) + ' ' + (G.delta > 0 ? '+' : '') + G.delta;
+  $('sum-eyebrow').textContent = who ? t('time_up_who', {name:who}) : t('time_up');
+  $('sum-title').textContent = teamName(team()) + ' ' + (G.delta > 0 ? '+' : '') + G.delta;
   var ul = $('sum-list'); ul.textContent = '';
-  if (!G.log.length) ul.append(el('li', 'empty', 'Keine Karte geschafft.'));
+  if (!G.log.length) ul.append(el('li', 'empty', t('none_done')));
   G.log.forEach(function(e){
-    var li = el('li', e.r + ' edit'), row = el('button', 'logrow'), label = {ok:'erraten', skip:'übersprungen', foul:'Verstoß'}[e.r];
-    if (e.r === 'foul' && e.word) label = e.word === e.t ? 'selbst gesagt' : 'verboten: ' + e.word;
+    var li = el('li', e.r + ' edit'), row = el('button', 'logrow');
     row.type = 'button';
-    row.append(el('span', null, e.t), el('span', 'res', label));
+    row.append(el('span', null, e.t), el('span', 'res', t('res_' + e.r)));
     row.addEventListener('click', function(){ if (!dlgOpen) correctEntry(e); });
     li.append(row); ul.append(li);
   });
   $('sum-hint').hidden = !G.log.length;
-  renderScores('sum-scores', t);
+  renderScores('sum-scores', team());
 }
 function endTurn(){
   G.running = false; clearInterval(tick); tick = null;
@@ -2159,8 +4051,7 @@ function endTurn(){
   if (dlgOpen){ dlgOpen = false; $('dlg').hidden = true; }
   sfx.end();
   renderSummary();
-  var last = G.turn + 1 >= G.total;
-  $('btn-next').textContent = last ? 'Zum Ergebnis' : 'Weiter: ' + nextLabel(nextUp());
+  $('btn-next').textContent = G.turn + 1 >= G.total ? t('to_result') : t('next', {who:nextLabel(nextUp())});
   show('sum');
 }
 function nextTurn(){ G.turn++; if (G.turn >= G.total) endGame(); else toHand(); }
@@ -2171,47 +4062,40 @@ function endGame(){
   var order = G.scores.map(function(s, i){ return {i:i, s:s}; }).sort(function(a, b){ return b.s - a.s; });
   var tie = order.length > 1 && order[0].s === order[1].s;
   feast = G.turn > 0 || G.scores.some(Boolean);          // nothing to celebrate if nobody played
-  $('end-eyebrow').textContent = tie || !feast ? 'Endstand' : 'Sieg! Triumph! Weltgeschichte!';
-  $('end-title').textContent = tie ? 'Unentschieden' : teamName(order[0].i);
-  $('end-title').classList.toggle('winner', feast && !tie);
-  setTeamColor(order[0].i);
+  $('end-eyebrow').textContent = t(tie || !feast ? 'final' : 'victory');
+  $('end-title').textContent = tie ? t('tie') : teamName(order[0].i);
+  $('end-big').classList.toggle('winner', feast && !tie);
   renderHeroes($('end-heroes'), feast && !tie ? playersOf(order[0].i) : []);
-  var remarks = shuffle(REMARKS.slice());
+  var remarks = shuffle(T[LANG].remarks.slice());
   var ul = $('end-list'); ul.textContent = '';
   order.forEach(function(o, k){
-    var li = el('li'), nm = el('span');
-    var d = el('span', 'dot'); d.style.setProperty('--c', 'var(--t' + o.i + ')'); d.style.display = 'inline-block'; d.style.marginRight = '8px';
+    var li = el('li'), nm = el('span'), d = mark(o.i);
+    d.style.display = 'inline-block'; d.style.marginRight = '8px';
     nm.append(d, document.createTextNode(teamName(o.i)));
     var notes = playersOf(o.i).length ? [playersOf(o.i).join(', ')] : [];
     if (feast && !tie && k > 0) notes.push(remarks[(k - 1) % remarks.length]);
     if (notes.length) nm.append(el('small', null, notes.join(' · ')));
-    li.append(nm, el('span', null, o.s + (Math.abs(o.s) === 1 ? ' Punkt' : ' Punkte'))); ul.append(li);
+    li.append(nm, el('span', null, tn('points', o.s))); ul.append(li);
   });
   show('end');
   $('end-caption').hidden = !feast;
-  if (feast){ sfx.win(); startParty($('end-caption'), tie ? TIE_CAPTIONS : CAPTIONS, !tie); }
+  if (feast){ sfx.win(); startParty($('end-caption'), T[LANG][tie ? 'ties' : 'captions'], !tie); }
 }
 
 /* ---------- the victory, celebrated far beyond what a card game deserves ---------- */
-var TITLES = ['Legende', 'Wortgewalt in Person', 'nicht aufzuhalten', 'ein Naturereignis', 'Stolz der Nation', 'kennt alle Wörter',
-              'Genie des Abends', 'Idol einer Generation', 'zu gut für dieses Spiel', 'hat nie gezweifelt', 'bekommt ein Denkmal', 'schreibt Geschichte'];
-var CAPTIONS = ['Ein Sieg für die Geschichtsbücher.', 'Die Wörter hatten nie eine Chance.', 'Historiker werden diesen Abend studieren.',
-                'Unbesiegt. Unerreicht. Unfassbar.', 'Man wird Straßen nach ihnen benennen.', 'Ein Triumph von epischem Ausmaß.'];
-var TIE_CAPTIONS = ['Alle haben gewonnen. Niemand ist zufrieden.', 'Ein Duell ohne Sieger. Gewonnen haben die Wörter.', 'Gleichstand. Die Welt hält den Atem an.'];
-var REMARKS = ['war ebenfalls anwesend', 'hat teilgenommen', 'Dabei sein ist alles', 'kommt nächstes Mal groß raus'];
-var CONFETTI = ['#FFD23F', '#FF8A3D', '#FF3D8B', '#38D6FF', '#A8F04C', '#C58CFF', '#FFF3E6'];
+var CONFETTI = ['#0B0B0B', '#FFE600', '#FFFFFF', '#0B0B0B', '#FFE600', '#8D877A'];
 var feast = false;                                       // the last game ended with something to celebrate
 var party = {timer:null, raf:0, on:false};
-function renderHeroes(host, names){
-  var titles = shuffle(TITLES.slice());
+function renderHeroes(host, list){
+  var titles = shuffle(T[LANG].titles.slice());
   host.textContent = '';
-  names.forEach(function(name, k){
+  list.forEach(function(name, k){
     var li = el('li');
     li.style.animationDelay = (0.9 + k * 0.35) + 's';
     li.append(document.createTextNode(name + ' '), el('span', null, titles[k % titles.length]));
     host.append(li);
   });
-  host.hidden = !names.length;
+  host.hidden = !list.length;
 }
 function stopParty(){
   if (!party.on) return;
@@ -2234,7 +4118,7 @@ function startParty(captionEl, captions, big){
   var ratio = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0, parts = [];
   var began = performance.now(), last = began, nextAt = 0;
   function piece(x, y, vx, vy){
-    parts.push({x:x, y:y, vx:vx, vy:vy, w:6 + Math.random() * 8, h:4 + Math.random() * 6, turn:Math.random() * 6.28,
+    parts.push({x:x, y:y, vx:vx, vy:vy, w:8 + Math.random() * 22, h:4 + Math.random() * 5, turn:Math.random() * 6.28,
                 spin:(Math.random() - 0.5) * 0.4, color:CONFETTI[Math.floor(Math.random() * CONFETTI.length)], age:0});
   }
   function salvo(n, x, y){ for (var i = 0; i < n; i++) piece(x, y, (Math.random() - 0.5) * 15, -5 - Math.random() * 15); }
@@ -2277,7 +4161,7 @@ function openDlg(o){
   var secs = pausedSeconds();
   if (secs != null){
     var row = el('p', 'dlgtime');
-    row.append(el('span', 'tnum', String(secs)), el('span', null, secs === 1 ? 'Sekunde übrig' : 'Sekunden übrig'));
+    row.append(el('span', 'tnum', String(secs)), el('span', null, t(secs === 1 ? 'left_1' : 'left_n')));
     box.append(row);
   }
   if (o.eyebrow) box.append(el('p', 'eyebrow', o.eyebrow));
@@ -2299,7 +4183,7 @@ function ask(q){
     openDlg({alarm:q.alarm, eyebrow:q.eyebrow, title:q.title, text:q.text,
       buttons:q.buttons.map(function(b){ return {label:b.label, cls:b.cls, fn:function(){ pending = null; b.fn(); syncTable(); }}; })});
   } else {
-    openDlg({alarm:q.alarm, eyebrow:q.eyebrow, title:q.title, text:q.wait || 'Das Gegnerteam entscheidet am Tischgerät.', buttons:[]});
+    openDlg({alarm:q.alarm, eyebrow:q.eyebrow, title:q.title, text:q.wait || t('table_decides'), buttons:[]});
   }
   syncTable();
 }
@@ -2309,12 +4193,11 @@ function ask(q){
 function buzzed(){
   pause();
   var name = explainerAt(G.turn);
-  ask({alarm:true, eyebrow:'Buzzer', title:'Gebuzzert!', text:'Was war los? Entscheidet gemeinsam.',
-    wait:'Die Zeit steht. Entscheidet gemeinsam am Tischgerät.',
+  ask({alarm:true, eyebrow:t('buzzer'), title:t('buzzed'), text:t('buzz_text'), wait:t('buzz_wait'),
     buttons:[
-      {label:name ? 'Verstoß von ' + name + ': 1 Punkt Abzug' : 'Verstoß: 1 Punkt Abzug', fn:function(){ foul(''); resume(); }},
-      {label:'Richtig geraten: 1 Punkt', cls:'ok', fn:function(){ correct(); resume(); }},
-      {label:'Nichts, weiterspielen', cls:'alt', fn:resume}
+      {label:name ? t('foul_of', {name:name}) : t('foul_any'), fn:function(){ foul(); resume(); }},
+      {label:t('guessed'), cls:'ok', fn:function(){ correct(); resume(); }},
+      {label:t('nothing'), cls:'alt', fn:resume}
     ]});
 }
 function answerPending(id, index){
@@ -2328,11 +4211,11 @@ function answerPending(id, index){
 function pauseGame(){
   if (!G || !G.running || dlgOpen) return;
   pause();
-  ask({eyebrow:'Pause', title:'Kurz angehalten', text:'Die Zeit steht.', both:true,
+  ask({eyebrow:t('pause'), title:t('paused'), text:t('time_stands'), both:true,
     buttons:[
-      {label:'Weiterspielen', cls:'team', fn:resume},
-      {label:'Runde beenden', local:true, fn:endTurn},
-      {label:'Spiel beenden', cls:'quiet', local:true, fn:endGame}
+      {label:t('resume'), cls:'team', fn:resume},
+      {label:t('end_turn'), local:true, fn:endTurn},
+      {label:t('quit'), cls:'quiet', local:true, fn:endGame}
     ]});
 }
 /* At the end of a turn every decision can still be changed before the next team starts. */
@@ -2342,16 +4225,16 @@ function correctEntry(e){
     return function(){
       var diff = entryValue(r) - entryValue(e.r);
       G.scores[team()] += diff; G.delta += diff;
-      e.r = r; if (r !== 'foul') delete e.word;
+      e.r = r;
       renderSummary(); syncTable();
     };
   };
-  openDlg({eyebrow:'Wertung ändern', title:e.t, text:'Was soll für diese Karte gelten?',
+  openDlg({eyebrow:t('fix'), title:e.t, text:t('fix_text'),
     buttons:[
-      {label:'Richtig geraten: 1 Punkt', cls:'ok', fn:choose('ok')},
-      {label:'Verstoß: 1 Punkt Abzug', cls:'foul', fn:choose('foul')},
-      {label:cfg.skip === 'cost' ? 'Übersprungen: 1 Punkt Abzug' : 'Übersprungen: kein Punkt', fn:choose('skip')},
-      {label:'Nichts ändern', cls:'quiet', fn:function(){}}
+      {label:t('guessed'), cls:'ok', fn:choose('ok')},
+      {label:t('foul_any'), cls:'foul', fn:choose('foul')},
+      {label:t(cfg.skip === 'cost' ? 'fix_skip_cost' : 'fix_skip_free'), fn:choose('skip')},
+      {label:t('fix_none'), cls:'quiet', fn:function(){}}
     ]});
 }
 
@@ -2364,9 +4247,11 @@ function startLink(){
   else if (cfg.table) bridge.postMessage({cmd:'peerStart', role:'game'});
   else { bridge.postMessage({cmd:'peerStop'}); link.peers = []; link.problem = ''; onPeersChanged(); }
 }
-/* The game device sends its whole state every time, so a table device that joins late is up to date at once. */
+/* The game device sends its whole state every time, so a table device that joins late is up to date at once.
+   The texts of a question travel in the language of the game device; the table device switches to it. */
 function tableState(){
-  var s = {t:'state', phase:view, teams:[], current:0, round:1, rounds:cfg.rounds, secs:cfg.secs, left:0, running:false, card:null, prompt:null, explainer:'', next:null, feast:view === 'end' && feast};
+  var s = {t:'state', lang:cfg.lang, phase:view, teams:[], current:0, round:1, rounds:cfg.rounds, secs:cfg.secs, left:0, running:false,
+           card:null, prompt:null, explainer:'', next:null, feast:view === 'end' && feast};
   for (var i = 0; i < cfg.teams; i++) s.teams.push({name:teamName(i), score:G ? G.scores[i] : 0, players:playersOf(i)});
   if (G){
     s.current = team(); s.round = Math.floor(G.turn / cfg.teams) + 1;
@@ -2411,26 +4296,24 @@ function renderTableBox(){
   grp.hidden = !bridge;
   if (!bridge || isTable) return;
   $('table-on').checked = !!cfg.table;
-  var names = link.peers.map(function(p){ return String(p && p.name || 'Gerät'); }).join(', ');
-  $('table-status').textContent =
-    !cfg.table ? 'Ein zweites iPhone oder iPad liegt auf dem Tisch und zeigt Zeit und Punktestand. Das Gegnerteam meldet dort Verstöße.'
-    : link.peers.length ? 'Verbunden mit: ' + names
-    : link.problem ? link.problem
-    : 'Suche Tischgerät … Öffne dort die App und tippe auf „Dieses Gerät als Tischgerät verwenden“.';
+  var list = link.peers.map(function(p){ return String(p && p.name || t('device')); }).join(', ');
+  $('table-status').textContent = !cfg.table ? t('table_off') : link.peers.length ? t('table_linked', {names:list})
+                                : link.problem ? t(link.problem) : t('table_search');
   $('table-be').hidden = !!cfg.table;
 }
+
 /* ---------- table device ---------- */
 var BUTTON_CLS = {ok:1, foul:1, quiet:1, alt:1, team:1, primary:1};
 /* What arrives from the other device is data, never markup: every value is typed and cut to size. */
 function cleanState(m){
   if (!Array.isArray(m.teams) || !m.teams.length) return null;
   var text = function(v, max){ return String(v == null ? '' : v).slice(0, max); };
-  var s = {phase:text(m.phase, 10), current:m.current | 0, round:m.round | 0, rounds:m.rounds | 0, secs:Number(m.secs) || 60,
-           left:Number(m.left) || 0, running:!!m.running, card:null, prompt:null, feast:!!m.feast,
+  var s = {lang:T.LANGS[m.lang] ? String(m.lang) : '', phase:text(m.phase, 10), current:m.current | 0, round:m.round | 0, rounds:m.rounds | 0,
+           secs:Number(m.secs) || 60, left:Number(m.left) || 0, running:!!m.running, card:null, prompt:null, feast:!!m.feast,
            explainer:text(m.explainer, 20), next:null,
-           teams:m.teams.slice(0, 4).map(function(t){
-             var players = t && Array.isArray(t.players) ? t.players.slice(0, MAX_PLAYERS).map(function(n){ return text(n, 20); }) : [];
-             return {name:text(t && t.name, 30), score:Number(t && t.score) || 0, players:players.filter(Boolean)};
+           teams:m.teams.slice(0, 4).map(function(team){
+             var players = team && Array.isArray(team.players) ? team.players.slice(0, MAX_PLAYERS).map(function(n){ return text(n, 20); }) : [];
+             return {name:text(team && team.name, 30), score:Number(team && team.score) || 0, players:players.filter(Boolean)};
            })};
   if (m.next && typeof m.next === 'object') s.next = {index:Math.max(0, Math.min(3, m.next.index | 0)), team:text(m.next.team, 30), player:text(m.next.player, 20)};
   if (m.card && Array.isArray(m.card.w)) s.card = {t:text(m.card.t, 60), w:m.card.w.slice(0, 5).map(function(w){ return text(w, 40); })};
@@ -2456,68 +4339,66 @@ function leaveTable(){
   isTable = false; cfg.role = 'game'; saveCfg();
   clearInterval(table.tick); table.tick = null;
   table.state = null; table.promptId = 0; table.party = ''; link.peers = [];
-  $('tb-title').classList.remove('winner'); $('tb-caption').hidden = true; $('tb-heroes').hidden = true; stopParty();
+  $('tb-big').classList.remove('winner'); $('tb-caption').hidden = true; $('tb-heroes').hidden = true; stopParty();
   if (dlgOpen) closeDlg();
-  startLink(); setTeamColor(0); renderSetup(); show('setup');
+  LANG = cfg.lang;
+  startLink(); renderSetup(); show('setup');
 }
 function tableLive(){ return link.peers.length ? table.state : null; }
 function renderTable(){
   if (!isTable) return;
   var s = tableLive();
-  var eyebrow = 'Tischgerät', title = '', text = '', playing = false, upNext = -1, celebrate = '', heroes = [], winnerAt = -1;
+  if (s && s.lang && s.lang !== LANG){ LANG = s.lang; applyText(); }
+  var eyebrow = t('table'), title = '', text = '', playing = false, upNext = -1, celebrate = '', heroes = [], winnerAt = -1;
   if (!link.peers.length){
-    title = 'Suche Spielgerät …';
-    text = link.problem || 'Schalte auf dem Spielgerät in den Einstellungen „Zweites Gerät als Buzzer verwenden“ ein. Beide Geräte brauchen WLAN oder Bluetooth.';
+    title = t('tb_search'); text = link.problem ? t(link.problem) : t('tb_search_text');
   } else if (!s){
-    title = 'Verbunden'; text = 'Warte auf das Spielgerät …';
+    title = t('tb_linked'); text = t('tb_wait');
   } else {
     var cur = s.teams[s.current] || {name:''};
-    var round = 'Runde ' + s.round + ' von ' + s.rounds;
-    var after = s.next ? nextLabel(s.next) : '';
+    var round = t('round', {n:s.round, of:s.rounds});
     if (s.phase === 'play'){
       playing = true;
       eyebrow = s.explainer ? round + ' · ' + cur.name : round;
-      title = (s.explainer || cur.name) + ' erklärt';
-      text = after ? 'Danach: ' + after : '';
+      title = t('explains', {name:s.explainer || cur.name});
+      text = s.next ? t('then', {who:nextLabel(s.next)}) : '';
     }
     /* between the turns the headline is whoever is up next, as large as the handheld shows it */
     else if (s.phase === 'hand'){
       eyebrow = s.explainer ? round + ' · ' + cur.name : round;
-      title = s.explainer || cur.name; text = 'ist gleich dran.';
+      title = s.explainer || cur.name; text = t('up_soon');
     }
     else if (s.phase === 'sum' && s.next){
-      eyebrow = 'Zeit um · Als Nächstes'; title = s.next.player || s.next.team;
+      eyebrow = t('up_next'); title = s.next.player || s.next.team;
       text = s.next.player ? s.next.team : ''; upNext = s.next.index;
     }
-    else if (s.phase === 'sum'){ eyebrow = 'Zeit um'; title = cur.name; text = 'Die letzte Runde ist vorbei.'; }
+    else if (s.phase === 'sum'){ eyebrow = t('time_up'); title = cur.name; text = t('last_done'); }
     else if (s.phase === 'end'){
       var order = s.teams.slice().sort(function(a, b){ return b.score - a.score; });
       var tie = order.length > 1 && order[0].score === order[1].score;
-      eyebrow = tie || !s.feast ? 'Endstand' : 'Sieg! Triumph! Weltgeschichte!'; title = tie ? 'Unentschieden' : order[0].name;
+      eyebrow = t(tie || !s.feast ? 'final' : 'victory'); title = tie ? t('tie') : order[0].name;
       if (s.feast){ celebrate = tie ? 'tie' : 'win'; heroes = tie ? [] : order[0].players; }
       for (var w = 0; w < s.teams.length; w++) if (!tie && s.teams[w] === order[0]) winnerAt = w;
-    } else { title = 'Verbunden'; text = 'Das Spiel wird gerade eingestellt.'; }
+    } else { title = t('tb_linked'); text = t('tb_setup'); }
   }
   var marked = winnerAt >= 0 ? winnerAt : upNext >= 0 ? upNext : s && (s.phase === 'play' || s.phase === 'hand' || s.phase === 'sum') ? s.current : -1;
-  setTeamColor(marked >= 0 && marked < 4 ? marked : 0);
   /* the end of the game is celebrated here as well */
-  $('tb-title').classList.toggle('winner', celebrate === 'win');
+  $('tb-big').classList.toggle('winner', celebrate === 'win');
   $('tb-caption').hidden = !celebrate;
   if (celebrate !== table.party){
     table.party = celebrate;
     renderHeroes($('tb-heroes'), heroes);
-    if (celebrate) startParty($('tb-caption'), celebrate === 'tie' ? TIE_CAPTIONS : CAPTIONS, celebrate === 'win'); else stopParty();
+    if (celebrate) startParty($('tb-caption'), T[LANG][celebrate === 'tie' ? 'ties' : 'captions'], celebrate === 'win'); else stopParty();
   }
   $('tb-eyebrow').textContent = eyebrow; $('tb-title').textContent = title;
   $('tb-text').textContent = text; $('tb-text').hidden = !text;
   renderChips('tb-scores', s ? s.teams : [], marked);
   /* who plays in which team, while nobody needs the space for the buzzer */
   var roster = $('tb-roster'); roster.textContent = '';
-  if (s && !playing) s.teams.forEach(function(t, i){
-    if (!t.players.length) return;
-    var row = el('p'), d = el('span', 'dot');
-    d.style.setProperty('--c', 'var(--t' + i + ')');
-    row.append(d, el('strong', null, t.name), el('span', null, t.players.join(', ')));
+  if (s && !playing) s.teams.forEach(function(team, i){
+    if (!team.players.length) return;
+    var row = el('p');
+    row.append(mark(i), el('strong', null, team.name), el('span', null, team.players.join(', ')));
     roster.append(row);
   });
   roster.hidden = !roster.children.length;
@@ -2527,7 +4408,7 @@ function renderTable(){
   $('tb-buzz').hidden = !playing;
   $('tb-buzz').parentNode.classList.toggle('withcard', showCard);
   $('tb-peek').hidden = !playing || !s.card;
-  $('tb-peek').textContent = table.showCard ? 'Karte verbergen' : 'Karte zeigen';
+  $('tb-peek').textContent = t(table.showCard ? 'hide_card' : 'show_card');
   $('tb-pause').hidden = !playing;
   $('tb-card').hidden = !showCard;
   if (showCard){
@@ -2561,16 +4442,17 @@ function renderTableClock(){
 }
 
 /* ---------- wiring ---------- */
+$('btn-reroll').addEventListener('click', function(){ rollNames(true); renderNames(); });
 $('btn-start').addEventListener('click', function(){ unlockAudio(); newGame(); });
 $('btn-go').addEventListener('click', function(){ unlockAudio(); keepAwake(); startTurn(); });
 $('btn-quit').addEventListener('click', endGame);
 $('btn-ok').addEventListener('click', function(){ if (G && G.running) correct(); });
 $('btn-skip').addEventListener('click', function(){ if (G && G.running) skipCard(); });
-$('btn-foul').addEventListener('click', function(){ if (G && G.running){ sfx.buzz(); foul(''); } });
+$('btn-foul').addEventListener('click', function(){ if (G && G.running){ sfx.buzz(); foul(); } });
 $('btn-pause').addEventListener('click', pauseGame);
 $('btn-next').addEventListener('click', nextTurn);
 $('btn-again').addEventListener('click', function(){ unlockAudio(); newGame(); });
-$('btn-setup').addEventListener('click', function(){ G = null; setTeamColor(0); renderSetup(); show('setup'); });
+$('btn-setup').addEventListener('click', function(){ G = null; renderSetup(); show('setup'); });
 document.addEventListener('visibilitychange', function(){
   if (document.visibilityState === 'visible'){ if (G) keepAwake(); }
   else pauseGame();
@@ -2588,6 +4470,8 @@ $('tb-peek').addEventListener('click', function(){
   table.showCard = !table.showCard; store.set('forbiddenWords.tableCard', table.showCard); renderTable();
 });
 
+document.title = T.BRAND;
+rollNames(true);
 renderSetup();
 if (bridge){ if (cfg.role === 'table') enterTable(); else startLink(); }
 setInterval(syncTable, 1000);

@@ -1,0 +1,47 @@
+# Natura e animali
+Cane|abbaiare,animale,passeggiata,guinzaglio,cucciolo
+Gatto|miagolare,animale,baffi,fusa,micio
+Cavallo|cavalcare,sella,galoppo,scuderia,criniera
+Mucca|latte,muggire,prato,fattoria,vitello
+Maiale|rosa,fango,fattoria,prosciutto,grugno
+Pecora|lana,agnello,belare,gregge,prato
+Elefante|proboscide,grigio,zanne,enorme,orecchie
+Giraffa|collo,alta,macchie,foglie,Africa
+Leone|criniera,ruggire,re,savana,belva
+Pinguino|uccello,ghiaccio,nero,bianco,frac
+Delfino|mare,intelligente,saltare,pinna,fischio
+Squalo|denti,pinna,mare,pericoloso,mascella
+Balena|oceano,enorme,mammifero,spruzzo,azzurra
+Pipistrello|notte,volare,grotta,a testa in giù,ali
+Gufo|notte,bubolare,saggio,occhi,uccello
+Riccio|aculei,palla,giardino,letargo,spine
+Scoiattolo|noci,coda,albero,rosso,saltare
+Volpe|rossa,coda,furba,tana,galline
+Coniglio|orecchie,saltare,carota,tana,peloso
+Rana|verde,saltare,stagno,gracidare,girino
+Serpente|strisciare,veleno,lungo,sibilare,squame
+Ragno|ragnatela,otto,zampe,paura,tessere
+Ape|miele,pungere,ronzare,alveare,strisce
+Farfalla|ali,bruco,colori,volare,bozzolo
+Coccinella|rossa,puntini,insetto,volare,fortuna
+Lumaca|guscio,lenta,bava,giardino,corna
+Dinosauro|estinto,enorme,fossili,preistoria,ossa
+Albero|foglie,tronco,rami,legno,radici
+Bosco|alberi,passeggiata,animali,buio,funghi
+Fiore|petali,profumo,giardino,mazzo,stelo
+Fungo|bosco,cappello,velenoso,raccogliere,porcino
+Montagna|alta,scalare,cima,neve,vetta
+Fiume|acqua,scorrere,riva,ponte,corrente
+Cascata|acqua,salto,rocce,rumore,cadere
+Deserto|sabbia,caldo,secco,cammello,dune
+Isola|mare,circondata,spiaggia,palma,sola
+Temporale|fulmine,pioggia,nuvole,tuono,lampo
+Neve|bianca,freddo,inverno,fiocchi,pupazzo
+Nebbia|grigia,vedere,foschia,umida,fitta
+Luna|notte,cielo,crateri,piena,astronauta
+Sole|caldo,splendere,cielo,giallo,giorno
+Stella|notte,cielo,brillare,cadente,lontana
+Marea|mare,alta,bassa,luna,spiaggia
+Valanga|neve,montagna,scivolare,pericolo,travolgere
+Cambiamento climatico|pianeta,caldo,ghiaccio,carbonio,tempo|jye
+Fotosintesi|piante,luce,foglie,ossigeno,verde|jye

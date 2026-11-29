@@ -1,0 +1,47 @@
+# Everyday life
+Beach|sand,sea,holiday,sun,shell
+Fridge|cold,kitchen,milk,freezer,food
+Dentist|teeth,drill,filling,chair,braces
+Rainbow|colours,sun,sky,rain,arc
+Alarm clock|wake,ring,morning,snooze,sleep
+Volcano|lava,mountain,eruption,ash,fire
+Supermarket|shopping,checkout,trolley,aisle,groceries
+Birthday|cake,presents,candles,party,age
+Toothbrush|brush,teeth,paste,bathroom,bristles
+Bicycle|pedals,wheels,helmet,chain,ride
+Umbrella|rain,wet,open,dry,handle
+Key|door,lock,open,lose,ring
+Traffic light|red,green,amber,stop,junction
+Escalator|stairs,moving,shop,up,down
+Library|books,borrow,quiet,read,shelves
+Microwave|heat,kitchen,minutes,ping,warm
+Chewing gum|chew,bubble,mint,sticky,mouth
+Fire brigade|flames,hose,engine,rescue,siren
+Suitcase|travel,pack,holiday,wheels,luggage
+Washing machine|clothes,clean,drum,spin,laundry
+Letterbox|post,red,letters,door,stamp
+Compass|north,direction,needle,map,hiking
+Earthquake|shake,ground,plates,disaster,tremble
+Petrol station|fuel,car,pump,diesel,fill
+Hammock|lie,trees,swing,garden,relax
+Campfire|wood,burn,marshmallows,camping,flames
+Plug socket|electricity,wall,charge,cable,switch
+Vacuum cleaner|suck,carpet,dust,hose,noisy
+Toaster|bread,slices,crispy,pop,breakfast
+Kettle|boil,water,tea,steam,kitchen
+Remote control|television,buttons,channel,sofa,batteries
+Candle|wax,flame,wick,burn,light
+Mirror|reflection,glass,face,bathroom,look
+Wardrobe|clothes,doors,hangers,bedroom,hang
+Pillow|bed,sleep,soft,head,feathers
+Staircase|steps,up,down,banister,floor
+Doorbell|ring,press,visitor,front,chime
+Piggy bank|coins,save,slot,pink,money
+Calendar|months,days,dates,year,wall
+Wallet|money,cards,pocket,notes,pay
+Cash machine|bank,withdraw,card,notes,pin|jye
+Recycling|rubbish,sort,bins,plastic,environment|jye
+Leap year|February,extra,four,calendar,twenty-nine|jye
+Mortgage|house,bank,loan,monthly,interest|ye
+Phone box|red,coins,call,street,booth|e
+Typewriter|keys,paper,ribbon,letters,clatter|ye

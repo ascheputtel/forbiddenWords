@@ -1,0 +1,48 @@
+# Food & drink
+Pizza|Italy,cheese,dough,tomato,slice
+Chocolate|sweet,cocoa,brown,bar,milk
+Popcorn|cinema,corn,sweet,salty,pop
+Sandwich|bread,filling,lunch,slices,butter
+Chips|potato,fried,salt,vinegar,fish
+Crisps|packet,potato,crunchy,salty,flavour
+Burger|bun,beef,patty,cheese,fast food
+Pancake|flat,flip,batter,syrup,lemon
+Toast|bread,brown,breakfast,butter,slice
+Cereal|bowl,milk,breakfast,box,spoon
+Porridge|oats,warm,breakfast,bowl,bears
+Egg|shell,yolk,chicken,boil,fry
+Cheese|milk,yellow,holes,cheddar,mouse
+Butter|spread,bread,yellow,dairy,knife
+Jam|sweet,fruit,spread,jar,strawberry
+Honey|bees,sweet,golden,sticky,jar
+Apple|fruit,red,green,tree,core
+Banana|yellow,peel,monkey,fruit,curved
+Strawberry|red,seeds,fruit,cream,summer
+Lemon|sour,yellow,citrus,juice,squeeze
+Carrot|orange,vegetable,rabbit,crunchy,root
+Potato|mash,chips,vegetable,peel,ground
+Onion|cry,layers,peel,chop,tears
+Tomato|red,ketchup,salad,juicy,vine
+Rice|grains,white,boil,Asia,bowl
+Spaghetti|pasta,long,Italy,sauce,fork
+Soup|bowl,spoon,hot,liquid,starter
+Salad|lettuce,green,dressing,healthy,leaves
+Ice cream|cold,cone,scoop,melt,flavours
+Biscuit|tin,dunk,crunchy,tea,sweet
+Cake|birthday,bake,slice,candles,icing
+Sweets|sugar,bag,chew,colourful,shop
+Lollipop|stick,lick,sweet,round,suck
+Milk|cow,white,drink,glass,dairy
+Tea|cup,bag,hot,kettle,brew
+Coffee|beans,cup,caffeine,morning,black|jye
+Lemonade|fizzy,lemon,sweet,drink,bubbles
+Water|drink,tap,clear,bottle,thirsty
+Breakfast|morning,first,meal,cereal,toast
+Picnic|blanket,basket,outdoors,park,sandwiches
+Barbecue|grill,sausages,charcoal,garden,summer
+Takeaway|order,deliver,home,menu,boxes
+Recipe|ingredients,cook,steps,book,follow
+Fork|prongs,eat,cutlery,knife,metal
+Chopsticks|two,sticks,Asia,rice,hold
+Roast dinner|Sunday,gravy,potatoes,beef,oven
+Wine|grapes,red,white,bottle,cork|ye

@@ -1,0 +1,51 @@
+# Cinema, serie e musica
+Cinema|film,schermo,popcorn,sala,biglietto
+Concerto|palco,dal vivo,gruppo,musica,pubblico
+Tamburo|bacchette,ritmo,battere,banda,pelle
+Zombie|morto,cervello,apocalisse,mordere,orrore
+Rapper|rime,ritmo,microfono,testi,hip hop
+Musical|cantare,ballare,palco,teatro,spettacolo|jye
+Trailer|anteprima,film,breve,cinema,prima|jye
+Stagione|serie,episodi,prossima,finale,guardare|jye
+Spoiler|rivelare,finale,trama,sorpresa,rovinare|jye
+Karaoke|cantare,testo,microfono,schermo,serata|jye
+Chitarra|corde,pizzicare,strumento,acustica,falò
+Supereroe|poteri,salvare,mantello,cattivo,maschera
+Cartone animato|disegnato,personaggi,divertente,bambini,animazione
+Playlist|canzoni,musica,casuale,preferite,ascoltare|jye
+Regista|film,girare,cinepresa,azione,dirigere|jye
+Controfigura|pericoloso,attore,saltare,azione,sostituire|jye
+Film dell’orrore|paura,mostro,urlare,sangue,notte|jye
+Sottotitoli|leggere,testo,sotto,lingua,traduzione|jye
+Ritornello|canzone,ripetere,strofa,cantare,orecchiabile|jye
+Coro|cantare,gruppo,chiesa,insieme,voci
+Festival|musica,tende,palchi,estate,fango|jye
+Vampiro|sangue,canini,bara,aglio,pipistrello
+Pirata|nave,tesoro,benda,mare,pappagallo
+Colonna sonora|film,musica,album,compositore,sottofondo|jye
+Autografo|firma,famoso,penna,firmare,stella
+Vinile|puntina,nero,girare,giradischi,solco|jye
+Talent show|giuria,cantare,provino,televisione,vincitore|jye
+Cenerentola|scarpetta,ballo,matrigna,principe,mezzanotte
+Biancaneve|nani,mela,specchio,regina,bara
+La bella addormentata|fuso,cento,bacio,rovi,incantesimo
+Cappuccetto Rosso|lupo,nonna,cestino,bosco,cacciatore
+Pinocchio|naso,bugie,legno,burattino,Geppetto
+Fiaba|c’era una volta,principessa,strega,felici,bambini
+Quiz televisivo|domande,concorrente,premio,conduttore,risposta
+Telegiornale|notizie,conduttore,sera,servizi,informare|jye
+Documentario|reale,animali,natura,imparare,narratore|jye
+Seguito|secondo,parte,film,dopo,numero|jye
+Pianoforte|tasti,neri,bianchi,suonare,coda
+Violino|archetto,corde,mento,orchestra,acuto
+Tromba|soffiare,ottone,pistoni,forte,dorata
+Mandolino|corde,Napoli,pizzicare,piccolo,serenata
+Fisarmonica|mantice,tasti,ballo,liscio,bretelle
+Orchestra|musicisti,direttore,strumenti,classica,concerto
+Ninna nanna|bebè,cantare,dormire,dolce,culla
+Inno nazionale|canzone,paese,in piedi,cantare,bandiera
+Bis|concerto,fine,tornare,applaudire,ancora|jye
+Applausi|battere,mani,pubblico,bravo,fine
+Opera lirica|cantare,palco,aria,tenore,teatro|jye
+Balletto|danzare,punte,tutù,cigni,scarpette
+Musicassetta|riavvolgere,musica,matita,nastro,registrare|e

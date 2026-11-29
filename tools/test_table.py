@@ -76,7 +76,7 @@ async def main():
         errors = []
         pages = []
         for size in ({'width': 390, 'height': 844}, {'width': 820, 'height': 1180}):
-            ctx = await browser.new_context(viewport=size)       # separate storage per device
+            ctx = await browser.new_context(viewport=size, locale='de-DE')       # separate storage per device
             page = await ctx.new_page()
             page.on('pageerror', lambda e: errors.append(str(e)))
             await page.add_init_script(FAKE)
@@ -97,6 +97,18 @@ async def main():
             return await game.evaluate("document.getElementById('target').textContent"), \
                 await game.evaluate("[...document.querySelectorAll('#forbidden-list li')].map(l => l.textContent)")
 
+        # --- team names are drawn at random on every start; the test gives the teams fixed names
+        drawn = [await game.input_value('#name-0'), await game.input_value('#name-1')]
+        pool = await game.evaluate("GameText.de.team_names")
+        check('teams start with two different names from the list', drawn[0] in pool and drawn[1] in pool and drawn[0] != drawn[1], drawn)
+        rolled = []
+        for _ in range(4):
+            await game.click('#btn-reroll')
+            rolled.append(await game.input_value('#name-0') + '|' + await game.input_value('#name-1'))
+        check('new names can be rolled', len(set(rolled)) > 1 and all(n in pool for r in rolled for n in r.split('|')), rolled)
+        await game.fill('#name-0', 'Team Blau')
+        await game.fill('#name-1', 'Team Orange')
+
         # --- connect
         check('settings box is shown in the app', await game.is_visible('#grp-table'))
         await game.check('#table-on')
@@ -112,6 +124,32 @@ async def main():
                 await game.press(f'#player-add-{team_index}', 'Enter')
         check('names are listed in the settings',
               'Lena' in await text(game, '#players-0') and 'Tom' in await text(game, '#players-0') and 'Mia' in await text(game, '#players-1'))
+        await asyncio.sleep(1.1)
+        await relay.pump()
+        # --- a player tag can be dragged: within the team and into the other team
+        async def drag(page, source, target, side):
+            await page.locator(source).scroll_into_view_if_needed()
+            a = await page.locator(source).bounding_box()
+            b = await page.locator(target).bounding_box()
+            await page.mouse.move(a['x'] + 12, a['y'] + a['height'] / 2)
+            await page.mouse.down()
+            x = b['x'] + (b['width'] * side)
+            await page.mouse.move(x, b['y'] + b['height'] / 2, steps=8)
+            if SHOTS and side == 0.9:
+                await page.screenshot(path=str(SHOTS / 'game-drag.png'))
+            await page.mouse.up()
+
+        async def players():
+            return await game.evaluate("[0, 1].map(n => [...document.querySelectorAll('#players-' + n + ' .nm')].map(e => e.textContent))")
+
+        await drag(game, '#players-0 .pchip >> nth=1', '#players-0 .pchip >> nth=0', 0.1)
+        check('dragging changes the order in a team', await players() == [['Tom', 'Lena'], ['Mia']], await players())
+        await drag(game, '#players-0 .pchip >> nth=0', '#players-1 .pchip >> nth=0', 0.9)
+        check('a tag can move into another team', await players() == [['Lena'], ['Mia', 'Tom']], await players())
+        await drag(game, '#players-1 .pchip >> nth=1', '#players-0 .pchip >> nth=0', 0.9)
+        check('and back again', await players() == [['Lena', 'Tom'], ['Mia']], await players())
+        await game.click('#players-0 .pchip >> nth=0')
+        check('a tap alone moves nothing', await players() == [['Lena', 'Tom'], ['Mia']], await players())
         await asyncio.sleep(1.1)
         await relay.pump()
         roster = await text(table, '#tb-roster')
@@ -301,7 +339,7 @@ async def main():
         check('second turn of team Blau: second player', 'Mia erklärt' in await text(game, '#hand-player'))
 
         # --- age groups, themes and the order of the cards (one device, settings from an older version)
-        ctx = await browser.new_context(viewport={'width': 390, 'height': 844})
+        ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, locale='de-DE')
         solo = await ctx.new_page()
         solo.on('pageerror', lambda e: errors.append(str(e)))
         await solo.add_init_script(FAKE)
@@ -309,7 +347,7 @@ async def main():
                                    "localStorage.setItem('forbiddenWords.cfg',JSON.stringify({cats:['a','i']}))")
         await solo.goto(PAGE)
         stats = await solo.evaluate("""() => {
-            const L = GameLogic, count = ages => L.CARDS.filter(c => L.suits(c, ages)).length;
+            const L = GameLogic, count = ages => L.CARDS.de.filter(c => L.suits(c, ages)).length;
             return {jye: count(['j','y','e']), kjye: count(['k','j','y','e']), e: count(['e'])}; }""")
 
         async def toggle(box):
@@ -337,7 +375,7 @@ async def main():
         check('with an age group it can', await solo.is_enabled('#btn-start') and 'Spiel starten' in await text(solo, '#btn-start'))
 
         plan = await solo.evaluate("""() => {
-            const L = GameLogic, pool = L.CARDS.filter(c => L.suits(c, ['k'])).map(c => c.t);
+            const L = GameLogic, pool = L.CARDS.de.filter(c => L.suits(c, ['k'])).map(c => c.t);
             const used = pool.slice(3);
             localStorage.setItem('forbiddenWords.used', JSON.stringify(used));
             return {pool, fresh: pool.slice(0, 3), oldest: used.slice(0, 40)}; }""")
@@ -347,12 +385,49 @@ async def main():
         for _ in range(8):
             drawn.append(await solo.evaluate("document.getElementById('target').textContent"))
             await solo.click('#btn-skip')
-        memory = await solo.evaluate("JSON.parse(localStorage.getItem('forbiddenWords.used'))")
+        memory = await solo.evaluate("JSON.parse(localStorage.getItem('forbiddenWords.used.de'))")
         check('cards nobody has seen come first', sorted(drawn[:3]) == sorted(plan['fresh']), drawn)
         check('then the cards that were played longest ago', all(t in plan['oldest'] for t in drawn[3:]), drawn)
         check('no card comes twice', len(set(drawn)) == len(drawn), drawn)
         check('only cards that children know', all(t in plan['pool'] for t in drawn), drawn)
         check('played cards move to the end of the memory', memory[-9:-1] == drawn and len(set(memory)) == len(memory), memory[-9:])
+
+        # --- languages: the texts and the cards change, a device in another language starts in it
+        await solo.click('#btn-pause')
+        await solo.click('#dlg-box .btn:has-text("Spiel beenden")')
+        await solo.click('#btn-setup')
+        for group in 'jye':
+            await toggle('age-' + group)
+        seen = {}
+        for code, start, theme in (('en', 'Start game', 'Food & drink'), ('fr', 'Lancer la partie', 'Manger et boire'),
+                                   ('es', 'Empezar partida', 'Comer y beber'), ('it', 'Inizia la partita', 'Mangiare e bere')):
+            await toggle('lang-' + code)
+            pool = await solo.evaluate("c => GameLogic.CARDS[c].length", code)
+            names = await solo.evaluate("c => GameText[c].team_names", code)
+            page_text = await text(solo, '#scr-setup')
+            check('language ' + code + ': texts, themes, team names and its own cards',
+                  start in await text(solo, '#btn-start') and theme in page_text and await solo.input_value('#name-0') in names
+                  and pool >= 280 and int(re.search(r'\d+', await text(solo, '#pool-count')).group()) >= 250, (await text(solo, '#btn-start'), pool))
+            await solo.click('#btn-start')
+            await solo.click('#btn-go')
+            seen[code] = await solo.evaluate("document.getElementById('target').textContent")
+            check('language ' + code + ': a card of this language is drawn', await solo.evaluate("([c, w]) => GameLogic.CARDS[c].some(k => k.t === w)", [code, seen[code]]), seen[code])
+            if SHOTS:
+                await solo.screenshot(path=str(SHOTS / ('play-' + code + '.png')))
+            await solo.click('#btn-pause')
+            await solo.click('#dlg-box .btn >> nth=2')
+            await solo.click('#btn-setup')
+        ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, locale='fr-FR')
+        french = await ctx.new_page()
+        french.on('pageerror', lambda e: errors.append(str(e)))
+        await french.goto(PAGE)
+        check('a French device starts in French', 'Lancer la partie' in await text(french, '#btn-start') and await french.is_checked('#lang-fr'))
+        if SHOTS:
+            await french.screenshot(path=str(SHOTS / 'setup-fr.png'), full_page=True)
+        ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, locale='ja-JP')
+        other = await ctx.new_page()
+        await other.goto(PAGE)
+        check('an unknown language falls back to English', 'Start game' in await text(other, '#btn-start'))
 
         # --- the app is never asked for the microphone
         await relay.pump()

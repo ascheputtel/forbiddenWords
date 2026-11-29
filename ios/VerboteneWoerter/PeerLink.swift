@@ -13,7 +13,7 @@ final class PeerLink: NSObject {
     var onPeers: (([[String: String]]) -> Void)?
     /// a JSON message from a connected device: sender id, decoded message
     var onMessage: ((String, Any) -> Void)?
-    /// advertising or searching could not start: note for the players
+    /// advertising or searching could not start: "advertise" or "browse", the page words it for the players
     var onProblem: ((String) -> Void)?
 
     /// Also listed under NSBonjourServices in Info.plist. Without that entry iOS blocks the search.
@@ -93,7 +93,7 @@ final class PeerLink: NSObject {
         while name.utf8.count > 60 {
             name.removeLast()
         }
-        return name.isEmpty ? "Gerät" : name
+        return name.isEmpty ? "Device" : name
     }
 
     private func reportPeers() {
@@ -158,7 +158,7 @@ extension PeerLink: MCNearbyServiceAdvertiserDelegate {
 
     func advertiser(_ advertiser: MCNearbyServiceAdvertiser, didNotStartAdvertisingPeer error: Error) {
         DispatchQueue.main.async { [weak self] in
-            self?.onProblem?("Die Verbindung konnte nicht starten. Ist „Lokales Netzwerk“ für die App erlaubt?")
+            self?.onProblem?("advertise")
         }
     }
 }
@@ -178,7 +178,7 @@ extension PeerLink: MCNearbyServiceBrowserDelegate {
 
     func browser(_ browser: MCNearbyServiceBrowser, didNotStartBrowsingForPeers error: Error) {
         DispatchQueue.main.async { [weak self] in
-            self?.onProblem?("Die Suche konnte nicht starten. Ist „Lokales Netzwerk“ für die App erlaubt?")
+            self?.onProblem?("browse")
         }
     }
 }

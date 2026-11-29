@@ -54,23 +54,13 @@ for name, tones in SOUNDS.items():
         out.setframerate(RATE)
         out.writeframes(b''.join(struct.pack('<h', int(x * 32000)) for x in render(tones)))
 
-# Icon: a prohibition sign, drawn at 4x and scaled down.
-SIZE = 4096
-# Ground: the sky of the app, from night violet down to the glow on the horizon.
-STOPS = [(0.0, (22, 10, 44)), (0.45, (74, 22, 104)), (0.78, (255, 61, 139)), (1.0, (255, 138, 61))]
-column = Image.new('RGB', (1, SIZE))
-for y in range(SIZE):
-    pos = y / (SIZE - 1)
-    for (start, low), (end, high) in zip(STOPS, STOPS[1:]):
-        if start <= pos <= end:
-            part = (pos - start) / (end - start)
-            column.putpixel((0, y), tuple(round(a + (b - a) * part) for a, b in zip(low, high)))
-            break
-icon = column.resize((SIZE, SIZE))
+# Icon: a censored document. Paper, three black bars and one line marked with the highlighter.
+SIZE = 1024
+PAPER, INK, MARK = (243, 240, 232), (11, 11, 11), (255, 230, 0)
+icon = Image.new('RGB', (SIZE, SIZE), PAPER)
 draw = ImageDraw.Draw(icon)
-centre, radius, stroke = SIZE // 2, int(SIZE * 0.30), int(SIZE * 0.085)
-draw.ellipse([centre - radius, centre - radius, centre + radius, centre + radius], outline='white', width=stroke)
-reach = (radius - stroke / 2) / math.sqrt(2)
-draw.line([centre - reach, centre - reach, centre + reach, centre + reach], fill='white', width=stroke)
-icon.resize((1024, 1024), Image.LANCZOS).save(APP / 'Assets.xcassets/AppIcon.appiconset/icon.png')
-print('sounds and icon written')
+left, bar = 150, 124
+for top, right, colour in ((170, 874, INK), (350, 700, INK), (530, 874, MARK), (710, 560, INK)):
+    draw.rectangle([left, top, right, top + bar], fill=colour)
+draw.rectangle([left, 530, 874, 530 + bar], outline=INK, width=14)
+icon.save(APP / 'Assets.xcassets/AppIcon.appiconset/icon.png')

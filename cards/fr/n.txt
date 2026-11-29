@@ -1,0 +1,47 @@
+# Nature et animaux
+Chien|aboyer,animal,promener,laisse,chiot
+Chat|miauler,animal,moustaches,ronronner,chaton
+Cheval|monter,selle,galop,écurie,crinière
+Vache|lait,meuh,pré,ferme,veau
+Cochon|rose,boue,ferme,jambon,groin
+Mouton|laine,agneau,bêler,troupeau,pré
+Éléphant|trompe,gris,défenses,énorme,oreilles
+Girafe|cou,grande,taches,feuilles,Afrique
+Lion|crinière,rugir,roi,savane,fauve
+Manchot|oiseau,glace,noir,blanc,dandiner
+Dauphin|mer,intelligent,sauter,aileron,sifflet
+Requin|dents,aileron,mer,dangereux,mâchoire
+Baleine|océan,énorme,mammifère,jet,bleue
+Chauve-souris|nuit,voler,grotte,tête en bas,ailes
+Hibou|nuit,hululer,sage,yeux,oiseau
+Hérisson|piquants,boule,jardin,hiberner,épines
+Écureuil|noisettes,queue,arbre,roux,panache
+Renard|roux,queue,rusé,terrier,poules
+Lapin|oreilles,sauter,carotte,terrier,clapier
+Grenouille|verte,sauter,mare,coasser,têtard
+Serpent|ramper,venin,long,siffler,écailles
+Araignée|toile,huit,pattes,peur,tisser
+Abeille|miel,piquer,bourdonner,ruche,rayures
+Papillon|ailes,chenille,couleurs,voler,cocon
+Coccinelle|rouge,points,insecte,voler,bonheur
+Escargot|coquille,lent,bave,jardin,cornes
+Dinosaure|disparu,énorme,fossiles,préhistoire,os
+Arbre|feuilles,tronc,branches,bois,racines
+Forêt|arbres,bois,promenade,animaux,sombre
+Fleur|pétales,parfum,jardin,bouquet,tige
+Champignon|forêt,chapeau,vénéneux,cueillir,pied
+Montagne|haute,grimper,sommet,neige,alpes
+Rivière|eau,couler,berge,pont,courant
+Cascade|eau,chute,rochers,bruit,tomber
+Désert|sable,chaud,sec,chameau,dunes
+Île|mer,entourée,plage,palmier,isolée
+Orage|éclair,pluie,nuages,tonnerre,gronder
+Neige|blanche,froid,hiver,flocons,bonhomme
+Brouillard|gris,voir,brume,humide,épais
+Lune|nuit,ciel,cratères,pleine,astronaute
+Soleil|chaud,briller,ciel,jaune,jour
+Étoile|nuit,ciel,briller,filante,loin
+Marée|mer,haute,basse,lune,plage
+Avalanche|neige,montagne,glisser,danger,ensevelir
+Réchauffement climatique|planète,chaud,glace,carbone,météo|jye
+Photosynthèse|plantes,lumière,feuilles,oxygène,vert|jye

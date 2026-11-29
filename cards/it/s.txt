@@ -1,0 +1,51 @@
+# Scuola, sport e tempo libero
+Gita scolastica|pullman,maestra,visita,museo,classe
+Rigore|calcio,gol,dischetto,fallo,tirare
+Compiti|scuola,pomeriggio,quaderno,dimenticare,esercizi
+Pagella|voti,quadrimestre,professore,genitori,insufficienza
+Verifica|prova,studiare,foglio,voto,ansia
+Bigliettino|copiare,verifica,nascosto,risposte,trucco|jye
+Cortile|ricreazione,fuori,campanella,giocare,scuola
+Lavagna|gesso,scrivere,professore,cancellare,classe
+Calcolatrice|matematica,numeri,tasti,conti,sommare
+Piscina|acqua,vasche,tuffarsi,cloro,cuffia
+Fuorigioco|calcio,regola,arbitro,linea,bandierina|jye
+Maratona|correre,chilometri,lunga,distanza,traguardo
+Olimpiadi|medaglie,fiaccola,atleti,cerchi,quattro anni
+Pallacanestro|canestro,palleggiare,rimbalzo,campo,alti
+Portiere|porta,guanti,calcio,parare,rete
+Arbitro|fischietto,regole,cartellini,partita,decidere
+Palestra|pesi,muscoli,attrezzi,abbonamento,sudare|jye
+Tappeto elastico|saltare,rimbalzare,rete,giardino,molle
+Campeggio|tenda,sacco a pelo,aperto,picchetti,falò
+Zaino|libri,portare,schiena,spallacci,scuola
+Autogol|calcio,errore,segnare,vergogna,propria
+Monopattino|ruote,manubrio,spingere,piede,strada
+Nota sul registro|punizione,professore,comportamento,genitori,firmare|jye
+Ping-pong|racchetta,pallina,rete,tavolo,tennis
+Scacchi|re,scacchiera,pezzi,matto,regina
+Yoga|tappetino,allungare,rilassamento,posizioni,respirare|jye
+Surf|onde,tavola,mare,in piedi,muta
+Bowling|palla,birilli,pista,strike,lanciare
+Pigiama party|amici,notte,dormire,materasso,risate
+Cartellino rosso|espulso,fallo,arbitro,calcio,fuori
+Parco divertimenti|giostre,montagne russe,coda,biglietti,brivido
+Vacanze estive|luglio,agosto,scuola,riposo,caldo
+Astuccio|penne,cerniera,scuola,gomma,matite
+Orario|lezioni,giorni,materie,ore,settimana
+Tennis|racchetta,rete,servizio,campo,pallina
+Pallavolo|rete,schiacciata,bagher,palestra,sei
+Ciclismo|bicicletta,tappe,salita,gruppo,maglia
+Bocce|palle,pallino,avvicinare,campo,anziani
+Nascondino|contare,trovare,occhi,cercare,nascosto
+Tiro alla fune|corda,tirare,squadre,forza,linea
+Puzzle|pezzi,immagine,incastrare,angoli,mille
+Dado|sei,lanciare,punti,gioco,facce
+Aquilone|vento,filo,volare,cielo,coda
+Luna park|giostre,zucchero filato,bancarelle,autoscontri,ruota
+Costume|vestito,carnevale,travestirsi,personaggio,maschera
+Pesca|canna,amo,esca,fiume,pesce
+Uncinetto|lana,ago,punti,sciarpa,lavorare
+Maturità|liceo,esame,quinta,diploma,giugno|jye
+Tirocinio|azienda,imparare,settimane,studente,lavoro|jye
+Ricreazione|cortile,pausa,merenda,giocare,campanella

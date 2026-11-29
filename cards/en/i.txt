@@ -1,0 +1,51 @@
+# Internet & gaming
+Selfie|photo,yourself,phone,camera,face
+Password|secret,login,security,type,forget
+Wi-Fi|internet,router,wireless,connection,signal
+Emoji|smiley,face,message,yellow,symbol
+Hashtag|symbol,topic,post,trend,pound|jye
+Battery|empty,charge,percent,power,phone
+Podcast|listen,episode,talk,audio,host|jye
+Meme|funny,picture,share,joke,viral|jye
+Influencer|followers,posts,advertising,famous,brands|jye
+Streamer|live,gaming,viewers,chat,broadcast|jye
+Controller|console,buttons,play,joystick,hands
+Screenshot|screen,picture,capture,save,buttons
+Algorithm|recommend,feed,computer,calculate,rules|jye
+Fake news|false,lies,spread,headlines,trust|jye
+Voice message|record,speak,listen,microphone,chat
+Group chat|messages,class,members,write,mute
+Autocorrect|typo,keyboard,spelling,change,wrong|jye
+Charger|cable,battery,plug,power,socket
+Livestream|real time,broadcast,viewers,video,watch|jye
+Subscriber|channel,follow,bell,count,videos|jye
+Lag|slow,connection,stutter,freeze,delay|jy
+Avatar|character,profile,create,look,figure|jye
+Screen time|hours,phone,limit,parents,usage
+Tutorial|explain,guide,video,learn,steps|jye
+Artificial intelligence|computer,learn,robot,clever,machine|jye
+Flight mode|phone,off,plane,signal,network
+Virtual reality|headset,world,goggles,digital,wear|jye
+Final boss|level,defeat,last,hard,enemy
+Cheater|unfair,hack,rules,trick,game|kjy
+High score|points,record,leaderboard,best,beat
+QR code|scan,square,black,camera,pattern|jye
+Search engine|find,internet,type,results,look up|jye
+Spam|adverts,annoying,email,unwanted,junk|jye
+Hacker|computer,break in,steal,code,security
+Tablet|screen,touch,flat,swipe,bigger
+Smartwatch|wrist,steps,time,notifications,strap
+Update|new,version,install,software,restart
+Cloud|store,data,online,server,files|jye
+Keyboard|keys,type,letters,computer,write
+Laptop|computer,fold,portable,screen,lid
+Printer|paper,ink,cartridge,pages,jam
+Memory stick|store,small,files,plug,data
+Webcam|camera,video,call,laptop,film
+Power bank|charge,portable,battery,travel,cable
+Video call|camera,meeting,mute,screen,faces|jye
+Download|file,internet,save,progress,get
+Notification|phone,sound,alert,pop up,message
+Game over|lost,end,lives,finished,again
+Dial-up|modem,telephone,slow,screech,internet|e
+Floppy disk|save,computer,square,drive,old|e

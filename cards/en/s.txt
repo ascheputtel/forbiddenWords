@@ -1,0 +1,51 @@
+# School, sport & fun
+School trip|coach,teacher,outing,museum,class
+Penalty|football,goal,spot,foul,shoot
+Homework|school,evening,teacher,forget,exercise
+School report|marks,term,teacher,parents,grades
+Exam|test,revise,paper,marks,nervous
+Cheat sheet|copy,test,hidden,answers,secret|jye
+Playground|break,outside,bell,play,swings
+Blackboard|chalk,write,teacher,wipe,classroom
+Calculator|maths,numbers,buttons,sums,add
+Swimming pool|water,lanes,dive,chlorine,slide
+Offside|football,rule,referee,line,flag|jye
+Marathon|run,miles,long,distance,finish
+Olympics|games,medals,torch,athletes,rings
+Basketball|hoop,dribble,bounce,court,tall
+Goalkeeper|goal,gloves,football,save,net
+Referee|whistle,rules,cards,match,decide
+Gym|weights,train,muscles,machines,membership|jye
+Trampoline|jump,bounce,net,garden,springs
+Camping|tent,sleeping bag,outdoors,pegs,fire
+Schoolbag|books,carry,rucksack,shoulders,straps
+Own goal|football,wrong,score,embarrassing,mistake
+Skateboard|wheels,board,tricks,ramp,ride
+Detention|punishment,school,stay,after,teacher
+Table tennis|bat,ball,net,ping,pong
+Chess|king,board,pieces,checkmate,queen
+Yoga|mat,stretch,relax,poses,breathe|jye
+Surfing|waves,board,sea,stand,wetsuit
+Bowling|ball,pins,lane,strike,alley
+Sleepover|friends,pyjamas,night,stay,midnight
+Red card|sent off,foul,referee,football,dismissed
+Theme park|rollercoaster,rides,queue,tickets,thrill
+Summer holidays|weeks,off,school,July,August
+Pencil case|pens,zip,school,rubber,ruler
+Timetable|lessons,days,subjects,school,periods
+Tennis|racket,net,serve,court,love
+Cricket|bat,wicket,bowler,innings,pitch
+Rugby|oval,tackle,scrum,try,posts
+Hide and seek|count,find,eyes,look,hidden
+Tug of war|rope,pull,teams,strong,line
+Jigsaw|pieces,picture,fit,corners,puzzle
+Dice|six,roll,dots,game,numbers
+Kite|wind,string,fly,sky,tail
+Funfair|rides,candyfloss,stalls,dodgems,wheel
+Fancy dress|costume,party,dress up,character,outfit
+Halloween|pumpkin,scary,trick,treat,October
+Fishing|rod,hook,bait,river,catch
+Knitting|wool,needles,stitches,scarf,jumper
+Scouts|badges,camp,knots,uniform,group
+Work experience|week,job,school,placement,office|jye
+Prom|dress,dance,limousine,school,leavers|jye

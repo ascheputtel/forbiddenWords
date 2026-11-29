@@ -1,0 +1,47 @@
+# Naturaleza y animales
+Perro|ladrar,mascota,pasear,correa,cachorro
+Gato|maullar,mascota,bigotes,ronronear,gatito
+Caballo|montar,silla,galope,establo,crin
+Vaca|leche,mu,prado,granja,ternero
+Cerdo|rosa,barro,granja,jamón,hocico
+Oveja|lana,cordero,balar,rebaño,prado
+Elefante|trompa,gris,colmillos,enorme,orejas
+Jirafa|cuello,alta,manchas,hojas,África
+León|melena,rugir,rey,sabana,fiera
+Pingüino|ave,hielo,negro,blanco,frac
+Delfín|mar,inteligente,saltar,aleta,silbido
+Tiburón|dientes,aleta,mar,peligroso,mandíbula
+Ballena|océano,enorme,mamífero,chorro,azul
+Murciélago|noche,volar,cueva,boca abajo,alas
+Búho|noche,ulular,sabio,ojos,ave
+Erizo|púas,bola,jardín,hibernar,pinchos
+Ardilla|nueces,cola,árbol,roja,saltar
+Zorro|rojizo,cola,astuto,madriguera,gallinas
+Conejo|orejas,saltar,zanahoria,madriguera,peludo
+Rana|verde,saltar,charca,croar,renacuajo
+Serpiente|reptar,veneno,larga,silbar,escamas
+Araña|tela,ocho,patas,miedo,tejer
+Abeja|miel,picar,zumbar,colmena,rayas
+Mariposa|alas,oruga,colores,volar,capullo
+Mariquita|roja,puntos,insecto,volar,suerte
+Caracol|concha,lento,baba,jardín,cuernos
+Dinosaurio|extinguido,enorme,fósiles,prehistoria,huesos
+Árbol|hojas,tronco,ramas,madera,raíces
+Bosque|árboles,paseo,animales,oscuro,setas
+Flor|pétalos,olor,jardín,ramo,tallo
+Seta|bosque,sombrero,venenosa,recoger,hongo
+Montaña|alta,subir,cima,nieve,sierra
+Río|agua,fluir,orilla,puente,corriente
+Cascada|agua,caída,rocas,ruido,caer
+Desierto|arena,calor,seco,camello,dunas
+Isla|mar,rodeada,playa,palmera,sola
+Tormenta|rayo,lluvia,nubes,trueno,relámpago
+Nieve|blanca,frío,invierno,copos,muñeco
+Niebla|gris,ver,bruma,húmeda,espesa
+Luna|noche,cielo,cráteres,llena,astronauta
+Sol|calor,brillar,cielo,amarillo,día
+Estrella|noche,cielo,brillar,fugaz,lejos
+Marea|mar,alta,baja,luna,playa
+Alud|nieve,montaña,deslizar,peligro,sepultar
+Cambio climático|planeta,calor,hielo,carbono,tiempo|jye
+Fotosíntesis|plantas,luz,hojas,oxígeno,verde|jye

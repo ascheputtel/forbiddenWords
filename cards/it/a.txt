@@ -1,0 +1,48 @@
+# Vita quotidiana
+Spiaggia|sabbia,mare,vacanze,sole,conchiglia
+Frigorifero|freddo,cucina,latte,congelatore,cibo
+Dentista|denti,trapano,carie,poltrona,apparecchio
+Arcobaleno|colori,sole,cielo,pioggia,sette
+Sveglia|suonare,mattina,alzarsi,dormire,ora
+Vulcano|lava,montagna,eruzione,cenere,fuoco
+Supermercato|spesa,cassa,carrello,corsie,comprare
+Compleanno|torta,regali,candeline,festa,anni
+Spazzolino|lavare,denti,dentifricio,bagno,setole
+Bicicletta|pedali,ruote,casco,catena,pedalare
+Ombrello|pioggia,bagnato,aprire,asciutto,manico
+Chiave|porta,serratura,aprire,perdere,mazzo
+Semaforo|rosso,verde,giallo,fermarsi,incrocio
+Scala mobile|gradini,salire,scendere,centro commerciale,sola
+Biblioteca|libri,prestito,silenzio,leggere,scaffali
+Microonde|scaldare,cucina,minuti,piatto,suono
+Gomma da masticare|masticare,palloncino,menta,appiccicosa,bocca
+Vigili del fuoco|incendio,idrante,camion,salvare,sirena
+Valigia|viaggio,bagagli,vacanze,rotelle,riempire
+Lavatrice|vestiti,pulito,cestello,centrifuga,detersivo
+Cassetta delle lettere|posta,rossa,postino,imbucare,francobollo
+Bussola|nord,direzione,ago,mappa,orientarsi
+Terremoto|tremare,suolo,sisma,catastrofe,scossa
+Distributore di benzina|carburante,auto,pompa,pieno,gasolio
+Amaca|sdraiarsi,alberi,dondolare,giardino,riposo
+Falò|legna,bruciare,campeggio,fiamme,notte
+Presa elettrica|corrente,muro,spina,caricatore,cavo
+Aspirapolvere|polvere,tappeto,tubo,rumore,pulire
+Tostapane|pane,fette,tostare,saltare,colazione
+Bollitore|acqua,bollire,tè,vapore,cucina
+Telecomando|televisione,tasti,canale,divano,pile
+Candela|cera,fiamma,stoppino,bruciare,luce
+Specchio|riflesso,vetro,viso,guardarsi,bagno
+Armadio|vestiti,ante,grucce,camera,riporre
+Cuscino|letto,dormire,morbido,testa,piume
+Scala|gradini,salire,scendere,ringhiera,piano
+Campanello|suonare,premere,visita,porta,din don
+Salvadanaio|monete,risparmiare,fessura,maialino,soldi
+Calendario|mesi,giorni,date,anno,muro
+Portafoglio|soldi,carte,tasca,banconote,pagare
+Bancomat|banca,prelevare,tessera,codice,contanti|jye
+Raccolta differenziata|rifiuti,separare,bidoni,plastica,ambiente|jye
+Anno bisestile|febbraio,giorno,quattro,calendario,ventinove|jye
+Affitto|appartamento,pagare,mese,padrone,casa|ye
+Cabina telefonica|gettoni,chiamare,strada,cornetta,una volta|e
+Macchina da scrivere|tasti,carta,nastro,battere,lettere|ye
+Lira|moneta,prima,euro,vecchia,Italia|e

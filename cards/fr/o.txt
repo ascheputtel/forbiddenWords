@@ -1,0 +1,51 @@
+# Lieux et voyages
+Paris|capitale,tour Eiffel,Seine,France,lumière
+Londres|Angleterre,capitale,Tamise,pont,palais
+Rome|Italie,Colisée,capitale,antique,pape
+New York|gratte-ciel,statue,Amérique,pomme,taxis
+Venise|canaux,gondole,Italie,eau,masques|jye
+Marseille|sud,port,calanques,savon,accent
+Égypte|pyramides,Nil,pharaon,désert,sphinx
+Australie|kangourou,koala,Sydney,loin,continent
+Chine|muraille,Pékin,dragon,immense,Asie
+Japon|Tokyo,sushi,île,samouraï,cerisiers
+Afrique|continent,savane,Sahara,lions,chaud
+Antarctique|sud,glace,manchots,froid,pôle
+Pôle Nord|glace,froid,Arctique,ours blanc,père Noël
+Aéroport|avions,voler,terminal,bagages,embarquement
+Gare|trains,quai,billets,départ,attendre
+Autoroute|rapide,voies,voitures,péage,aire
+Embouteillage|voitures,bloqué,attendre,lent,bouchon
+Tunnel|sombre,traverser,souterrain,montagne,lumière
+Pont|rivière,traverser,dessus,arche,relier
+Rond-point|cercle,voitures,carrefour,sortie,tourner
+Arrêt de bus|attendre,horaires,abri,panneau,monter
+Avion|voler,ailes,pilote,ciel,passagers
+Hélicoptère|pales,voler,secours,bruit,stationnaire
+Montgolfière|nacelle,flotter,flamme,ciel,lente
+Bateau|mer,capitaine,naviguer,port,pont
+Sous-marin|sous l’eau,plonger,périscope,marine,profond
+Métro|souterrain,ville,rames,stations,tickets
+Train à grande vitesse|rapide,rails,gare,France,trois cents
+Taxi|chauffeur,course,payer,compteur,ville
+Caravane|vacances,tracter,dormir,camping,roues
+Hôtel|dormir,chambre,réception,vacances,étoiles
+Passeport|frontière,photo,voyager,tampon,identité
+Frontière|pays,contrôle,ligne,passer,douane
+Sac à dos|dos,porter,randonnée,bretelles,école
+Carte|papier,routes,plier,directions,trouver
+Globe|rond,Terre,tourner,pays,boule
+Souvenir|vacances,acheter,boutique,rapporter,cadeau
+Carte postale|vacances,écrire,timbre,envoyer,image
+Touriste|vacances,appareil photo,visiter,étranger,monuments
+Décalage horaire|heure,fatigué,vol,fuseaux,dormir|jye
+Crème solaire|peau,protéger,été,étaler,coup de soleil
+Château de sable|plage,construire,seau,pelle,marée
+Phare|côte,lumière,bateaux,tour,signal
+Château fort|chevaliers,murailles,tours,douves,roi
+Musée|expositions,ancien,tableaux,visite,histoire
+Zoo|animaux,cages,visite,soigneurs,enclos
+Ascenseur|étages,bouton,monter,descendre,portes
+Parking|voitures,places,ticket,barrière,garer
+Chantier|pelleteuses,grue,casques,bruit,briques
+Cimetière|tombes,morts,silence,fleurs,Toussaint

@@ -1,0 +1,51 @@
+# Mestieri e persone
+Medico|malato,studio,ricetta,stetoscopio,pazienti
+Infermiere|ospedale,curare,puntura,camice,pazienti
+Poliziotto|divisa,ladri,arrestare,manette,pattuglia
+Pompiere|incendio,idrante,salvare,casco,camion
+Insegnante|scuola,lezioni,alunni,voti,lavagna
+Panettiere|pane,alba,forno,farina,pagnotte
+Cuoco|cucina,ristorante,cappello,ricetta,piatti
+Parrucchiere|capelli,tagliare,forbici,salone,piega
+Pilota|aereo,volare,cabina,comandante,divisa
+Autista di autobus|linea,fermate,volante,biglietti,passeggeri
+Postino|lettere,consegnare,pacchi,giro,borsa
+Giardiniere|fiori,piante,prato,zappare,annaffiare
+Contadino|trattore,animali,campi,raccolto,fattoria
+Veterinario|animali,malati,curare,ambulatorio,vaccino
+Avvocato|tribunale,legge,difendere,cliente,toga
+Giudice|tribunale,sentenza,toga,martelletto,decidere
+Investigatore|indizi,risolvere,caso,lente,sospettato
+Giornalista|giornale,scrivere,notizie,intervista,servizio
+Fotografo|macchina,foto,sorriso,flash,matrimonio
+Attore|film,ruolo,palco,recitare,copione
+Cantante|microfono,canzone,voce,palco,gruppo
+Pittore|pennello,vernice,pareti,quadro,tela
+Scrittore|libri,scrivere,romanzo,storie,pagine
+Architetto|edifici,progettare,disegni,case,costruire
+Meccanico|auto,officina,riparare,chiave inglese,olio
+Elettricista|fili,corrente,prese,fusibile,cavi
+Idraulico|tubi,acqua,perdita,rubinetti,intasato
+Muratore|mattoni,cantiere,casco,casa,cemento
+Scienziato|laboratorio,esperimento,ricerca,scoprire,camice
+Astronauta|spazio,razzo,tuta,luna,galleggiare
+Bagnino|piscina,salvare,fischietto,sorvegliare,annegare
+Mago|trucchi,cappello,coniglio,bacchetta,carte
+Pagliaccio|circo,rosso,naso,divertente,trucco
+Re|corona,trono,regnare,castello,reale
+Regina|corona,trono,palazzo,reale,scacchi
+Cavaliere|armatura,spada,castello,cavallo,scudo
+Strega|scopa,incantesimo,cappello,calderone,pozione
+Fantasma|infestare,bianco,paura,lenzuolo,notte
+Neonato|pannolino,piangere,ciuccio,nascere,passeggino
+Adolescente|tredici,medie,telefono,pubertà,crescere
+Nonna|anziana,nipoti,mamma,famiglia,nonno
+Gemelli|uguali,due,nascere,identici,fratelli
+Vicino|accanto,strada,abitare,pianerottolo,palazzo
+Sconosciuto|pericolo,parlare,incontrare,estraneo,attenzione
+Eroe|coraggioso,salvare,coraggio,avventura,ammirare
+Ladro|rubare,svaligiare,bottino,polizia,portare via
+Milionario|ricco,soldi,villa,lotteria,lusso
+Tifoso|squadra,incitare,sciarpa,stadio,cantare
+Tata|bambini,badare,sera,genitori,pagata
+Padrone di casa|affitto,appartamento,inquilino,caparra,proprietario|ye

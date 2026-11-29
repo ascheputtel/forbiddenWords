@@ -1,0 +1,50 @@
+# Internet y videojuegos
+Selfi|foto,uno mismo,móvil,brazo,cara
+Contraseña|secreta,entrar,seguridad,teclear,olvidar
+Wifi|internet,rúter,inalámbrico,conexión,señal
+Emoji|carita,cara,mensaje,amarillo,símbolo
+Hashtag|almohadilla,símbolo,tema,publicación,tendencia|jye
+Batería|vacía,cargar,porcentaje,energía,móvil
+Pódcast|escuchar,episodio,hablar,audio,programa|jye
+Meme|gracioso,imagen,compartir,broma,viral|jye
+Influencer|seguidores,publicaciones,publicidad,famoso,marcas|jye
+Directo|en vivo,emitir,espectadores,vídeo,ver|jye
+Mando|consola,botones,jugar,palanca,manos
+Captura de pantalla|imagen,foto,guardar,botones,móvil
+Algoritmo|recomendar,ordenador,calcular,reglas,sugerencias|jye
+Bulo|mentira,falso,rumor,compartir,noticia|jye
+Mensaje de voz|grabar,hablar,escuchar,micrófono,audio
+Grupo de chat|mensajes,clase,miembros,escribir,silenciar
+Autocorrector|errata,teclado,ortografía,cambiar,escribir|jye
+Cargador|cable,batería,enchufe,conectar,corriente
+Suscriptor|canal,seguir,campana,número,vídeos|jye
+Lag|lento,conexión,tirones,congelar,retraso|jy
+Avatar|personaje,perfil,crear,aspecto,figura|jye
+Tiempo de pantalla|horas,móvil,límite,padres,uso
+Tutorial|explicar,guía,vídeo,aprender,pasos|jye
+Inteligencia artificial|ordenador,aprender,robot,máquina,respuestas|jye
+Modo avión|móvil,apagar,vuelo,señal,red
+Realidad virtual|gafas,mundo,casco,digital,inmersión|jye
+Jefe final|nivel,derrotar,último,difícil,enemigo
+Tramposo|injusto,reglas,truco,ganar,partida|kjy
+Récord|puntos,marca,clasificación,superar,mejor
+Código QR|escanear,cuadrado,negro,cámara,patrón|jye
+Buscador|encontrar,internet,teclear,resultados,consulta|jye
+Correo basura|publicidad,molesto,indeseado,bandeja,borrar|jye
+Pirata informático|ordenador,robar,código,seguridad,datos
+Tableta|pantalla,táctil,plana,deslizar,dedo
+Reloj inteligente|muñeca,pasos,hora,notificaciones,correa
+Actualización|nueva,versión,instalar,programa,reiniciar
+Nube|almacenar,datos,en línea,servidor,archivos|jye
+Teclado|teclas,escribir,letras,ordenador,pulsar
+Portátil|ordenador,plegar,llevar,pantalla,tapa
+Impresora|papel,tinta,cartucho,páginas,atasco
+Memoria USB|guardar,pequeña,archivos,conectar,datos
+Cámara web|vídeo,llamada,grabar,pantalla,lente
+Batería externa|cargar,portátil,viaje,cable,emergencia
+Videollamada|cámara,reunión,micrófono,pantalla,caras|jye
+Descarga|archivo,internet,guardar,barra,bajar
+Notificación|móvil,sonido,aviso,mensaje,pantalla
+Fin del juego|perder,vidas,terminar,volver,pantalla
+Disquete|guardar,ordenador,cuadrado,unidad,antiguo|e
+Cibercafé|ordenadores,internet,pagar,hora,antes|e

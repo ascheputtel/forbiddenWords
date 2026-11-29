@@ -1,0 +1,51 @@
+# Jobs & people
+Doctor|ill,surgery,medicine,stethoscope,patients
+Nurse|hospital,care,ward,uniform,patients
+Police officer|uniform,crime,arrest,handcuffs,patrol
+Firefighter|flames,hose,rescue,helmet,engine
+Teacher|school,lessons,class,marks,board
+Baker|bread,early,oven,flour,loaves
+Chef|kitchen,restaurant,cook,hat,recipe
+Hairdresser|hair,cut,scissors,salon,style
+Pilot|plane,fly,cockpit,captain,uniform
+Bus driver|route,stops,wheel,tickets,passengers
+Postal worker|letters,deliver,parcels,round,bag
+Gardener|flowers,plants,lawn,dig,grow
+Farmer|tractor,animals,fields,crops,barn
+Vet|animals,ill,pets,surgery,treat
+Lawyer|court,law,defend,client,case
+Judge|court,verdict,wig,gavel,decide
+Detective|clues,solve,case,investigate,magnifying glass
+Journalist|newspaper,write,stories,interview,report
+Photographer|camera,pictures,smile,flash,wedding
+Actor|film,role,stage,play,lines
+Singer|microphone,song,voice,stage,band
+Painter|brush,paint,walls,picture,canvas
+Author|books,write,novel,stories,pages
+Architect|buildings,design,plans,draw,houses
+Mechanic|cars,garage,repair,spanner,oil
+Electrician|wires,power,sockets,fuse,cables
+Plumber|pipes,water,leak,taps,blocked
+Builder|bricks,site,helmet,house,cement
+Scientist|laboratory,experiment,research,discover,coat
+Astronaut|space,rocket,suit,moon,float
+Lifeguard|pool,rescue,whistle,watch,drown
+Magician|tricks,hat,rabbit,wand,cards
+Clown|circus,red,nose,funny,make-up
+King|crown,throne,rule,castle,royal
+Queen|crown,throne,palace,royal,chess
+Knight|armour,sword,castle,horse,shield
+Witch|broom,spell,hat,cauldron,cat
+Ghost|haunt,white,spooky,sheet,boo
+Baby|nappy,cry,dummy,newborn,pram
+Teenager|thirteen,moody,school,phone,puberty
+Grandma|mother,old,grandchildren,gran,nan
+Twins|same,two,born,identical,siblings
+Neighbour|next door,street,live,fence,house
+Stranger|unknown,danger,talk,meet,unfamiliar
+Hero|brave,save,courage,adventure,admire
+Thief|steal,burglar,rob,loot,police
+Millionaire|rich,money,mansion,lottery,luxury
+Fan|team,cheer,support,scarf,follow
+Babysitter|children,look after,evening,parents,paid
+Landlord|rent,flat,tenant,deposit,owner|ye

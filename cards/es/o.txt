@@ -1,0 +1,51 @@
+# Lugares y viajes
+Madrid|capital,España,centro,oso,madroño
+Barcelona|Cataluña,mar,Gaudí,ramblas,ciudad
+París|Francia,torre,capital,amor,Sena
+Londres|Inglaterra,capital,Támesis,puente,palacio
+Roma|Italia,Coliseo,capital,antigua,papa
+Nueva York|rascacielos,estatua,América,manzana,taxis
+Venecia|canales,góndola,Italia,agua,máscaras|jye
+Egipto|pirámides,Nilo,faraón,desierto,esfinge
+Australia|canguro,koala,Sídney,lejos,continente
+China|muralla,Pekín,dragón,inmensa,Asia
+Japón|Tokio,sushi,isla,samurái,cerezos
+África|continente,sabana,Sáhara,leones,calor
+Antártida|sur,hielo,pingüinos,frío,polo
+Polo Norte|hielo,frío,Ártico,oso polar,Papá Noel
+Aeropuerto|aviones,volar,terminal,equipaje,embarque
+Estación de tren|trenes,andén,billetes,salida,esperar
+Autopista|rápida,carriles,coches,peaje,área
+Atasco|coches,parado,esperar,lento,caravana
+Túnel|oscuro,atravesar,subterráneo,montaña,luz
+Puente|río,cruzar,encima,arco,unir
+Rotonda|círculo,coches,cruce,salida,girar
+Parada de autobús|esperar,horarios,marquesina,señal,subir
+Avión|volar,alas,piloto,cielo,pasajeros
+Helicóptero|aspas,volar,rescate,ruido,hélice
+Globo aerostático|cesta,flotar,llama,cielo,lento
+Barco|mar,capitán,navegar,puerto,cubierta
+Submarino|bajo el agua,sumergir,periscopio,armada,profundo
+Metro|subterráneo,ciudad,vagones,estaciones,billete
+Taxi|conductor,carrera,pagar,taxímetro,ciudad
+Caravana|vacaciones,remolcar,dormir,camping,ruedas
+Hotel|dormir,habitación,recepción,vacaciones,estrellas
+Pasaporte|frontera,foto,viajar,sello,identidad
+Frontera|países,control,línea,cruzar,aduana
+Mapa|papel,carreteras,doblar,direcciones,encontrar
+Globo terráqueo|redondo,Tierra,girar,países,bola
+Recuerdo|vacaciones,comprar,tienda,traer,regalo
+Postal|vacaciones,escribir,sello,enviar,imagen
+Turista|vacaciones,cámara,visitar,extranjero,monumentos
+Desfase horario|hora,cansado,vuelo,husos,dormir|jye
+Crema solar|piel,proteger,verano,untar,quemadura
+Castillo de arena|playa,construir,cubo,pala,marea
+Faro|costa,luz,barcos,torre,señal
+Castillo|caballeros,murallas,torres,foso,rey
+Museo|exposiciones,antiguo,cuadros,visita,historia
+Zoológico|animales,jaulas,visita,cuidadores,recintos
+Ascensor|pisos,botón,subir,bajar,puertas
+Aparcamiento|coches,plazas,tique,barrera,dejar
+Obra|excavadoras,grúa,cascos,ruido,ladrillos
+Cementerio|tumbas,muertos,silencio,flores,lápidas
+Chiringuito|playa,bebidas,verano,sombrilla,arena|jye

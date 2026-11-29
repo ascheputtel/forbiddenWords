@@ -1,0 +1,47 @@
+# Nature & animals
+Dog|bark,pet,walk,lead,puppy
+Cat|meow,pet,whiskers,purr,kitten
+Horse|ride,saddle,gallop,stable,mane
+Cow|milk,moo,field,farm,calf
+Pig|pink,mud,oink,farm,bacon
+Sheep|wool,lamb,baa,flock,field
+Elephant|trunk,grey,tusks,big,ears
+Giraffe|neck,tall,spots,leaves,Africa
+Lion|mane,roar,king,pride,savannah
+Penguin|bird,ice,black,white,waddle
+Dolphin|sea,clever,jump,fin,click
+Shark|teeth,fin,sea,dangerous,jaws
+Whale|ocean,huge,mammal,spout,blue
+Bat|night,fly,cave,upside down,wings
+Owl|night,hoot,wise,eyes,bird
+Hedgehog|spikes,ball,garden,prickly,hibernate
+Squirrel|nuts,tail,tree,bushy,grey
+Fox|red,tail,sly,den,night
+Rabbit|ears,hop,carrot,burrow,fluffy
+Frog|green,jump,pond,croak,tadpole
+Snake|slither,venom,long,hiss,scales
+Spider|web,eight,legs,scary,spin
+Bee|honey,sting,buzz,hive,stripes
+Butterfly|wings,caterpillar,colourful,flutter,cocoon
+Ladybird|red,spots,beetle,fly,lucky
+Snail|shell,slow,slime,garden,trail
+Dinosaur|extinct,huge,fossils,prehistoric,bones
+Tree|leaves,trunk,branches,wood,roots
+Forest|trees,woods,walk,animals,dark
+Flower|petals,smell,garden,bloom,stem
+Mushroom|fungus,forest,cap,poisonous,pick
+Mountain|high,climb,peak,snow,summit
+River|water,flow,bank,bridge,stream
+Waterfall|water,drop,rocks,roar,spray
+Desert|sand,hot,dry,camel,dunes
+Island|sea,surrounded,beach,palm,alone
+Thunderstorm|lightning,rain,clouds,rumble,flash
+Snow|white,cold,winter,flakes,snowman
+Fog|grey,see,mist,damp,thick
+Moon|night,sky,craters,full,astronaut
+Sun|hot,shine,sky,yellow,day
+Star|night,sky,twinkle,shine,far
+Tide|sea,in,out,moon,beach
+Avalanche|snow,mountain,slide,danger,buried
+Climate change|warmer,planet,ice,carbon,weather|jye
+Photosynthesis|plants,sunlight,leaves,oxygen,green|jye

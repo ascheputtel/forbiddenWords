@@ -1,0 +1,49 @@
+# Comer y beber
+Pizza|Italia,queso,masa,tomate,porción
+Chocolate|dulce,cacao,marrón,tableta,leche
+Palomitas|cine,maíz,dulces,saladas,explotar
+Bocadillo|pan,relleno,jamón,barra,merienda
+Patatas fritas|aceite,sal,kétchup,ración,freír
+Hamburguesa|pan,carne,queso,rápida,lechuga
+Tortilla de patatas|huevos,cebolla,sartén,redonda,pincho
+Paella|arroz,Valencia,marisco,azafrán,sartén
+Churros|chocolate,fritos,desayuno,masa,azúcar
+Tostada|pan,mantequilla,mermelada,mañana,rebanada
+Cereales|cuenco,leche,mañana,caja,cuchara
+Huevo|cáscara,yema,gallina,frito,duro
+Queso|leche,olor,manchego,ratón,curado
+Mantequilla|untar,pan,amarilla,grasa,cuchillo
+Mermelada|dulce,fruta,untar,tarro,fresa
+Miel|abejas,dulce,dorada,pegajosa,tarro
+Manzana|fruta,roja,verde,árbol,pepitas
+Plátano|amarillo,pelar,mono,fruta,Canarias
+Fresa|roja,semillas,fruta,nata,primavera
+Limón|ácido,amarillo,cítrico,zumo,exprimir
+Zanahoria|naranja,verdura,conejo,crujiente,raíz
+Patata|puré,fritas,verdura,pelar,tierra
+Cebolla|llorar,capas,pelar,picar,lágrimas
+Tomate|rojo,ensalada,jugoso,salsa,gazpacho
+Arroz|granos,blanco,cocer,Asia,cuenco
+Espaguetis|pasta,largos,Italia,salsa,tenedor
+Sopa|cuenco,cuchara,caliente,caldo,invierno
+Ensalada|lechuga,verde,aliño,hojas,sana
+Helado|frío,cucurucho,bola,derretir,sabores
+Galleta|caja,mojar,crujiente,merienda,dulce
+Tarta|cumpleaños,horno,trozo,velas,nata
+Caramelos|azúcar,bolsa,chupar,colores,kiosco
+Piruleta|palo,chupar,dulce,redonda,caramelo
+Leche|vaca,blanca,beber,vaso,brik
+Té|taza,bolsita,caliente,hervir,infusión
+Café|granos,taza,cafeína,mañana,solo|jye
+Gaseosa|burbujas,dulce,bebida,botella,refresco
+Agua|beber,grifo,transparente,botella,sed
+Desayuno|mañana,primera,comida,tostadas,leche
+Merienda|tarde,bocadillo,colegio,niños,cinco
+Pícnic|mantel,cesta,aire libre,parque,bocadillos
+Barbacoa|parrilla,chorizo,carbón,jardín,verano
+Receta|ingredientes,cocinar,pasos,libro,seguir
+Tenedor|púas,comer,cubiertos,cuchillo,pinchar
+Palillos|dos,palos,Asia,arroz,sujetar
+Tapas|bar,pequeñas,raciones,cañas,compartir|jye
+Turrón|Navidad,almendras,duro,blando,dulce
+Vino|uvas,tinto,blanco,botella,corcho|ye

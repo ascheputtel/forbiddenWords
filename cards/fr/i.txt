@@ -1,0 +1,50 @@
+# Internet et jeux vidéo
+Selfie|photo,soi-même,téléphone,bras,visage
+Mot de passe|secret,connexion,sécurité,taper,oublier
+Wi-Fi|internet,box,sans fil,connexion,réseau
+Émoji|smiley,visage,message,jaune,symbole
+Hashtag|dièse,symbole,sujet,publication,tendance|jye
+Batterie|vide,charger,pourcentage,énergie,téléphone
+Podcast|écouter,épisode,parler,audio,émission|jye
+Mème|drôle,image,partager,blague,viral|jye
+Influenceur|abonnés,publications,publicité,célèbre,marques|jye
+Streamer|direct,jouer,spectateurs,tchat,diffuser|jye
+Manette|console,boutons,jouer,joystick,mains
+Capture d’écran|image,photo,enregistrer,touches,téléphone
+Algorithme|recommander,fil,ordinateur,calcul,règles|jye
+Fausse nouvelle|mensonge,infox,rumeur,partager,vérifier|jye
+Message vocal|enregistrer,parler,écouter,micro,audio
+Groupe de discussion|messages,classe,membres,écrire,notifications
+Correcteur automatique|faute,clavier,orthographe,changer,taper|jye
+Chargeur|câble,batterie,prise,brancher,courant
+Direct|temps réel,diffusion,spectateurs,vidéo,regarder|jye
+Abonné|chaîne,suivre,cloche,nombre,vidéos|jye
+Lag|ralenti,connexion,saccade,bloquer,retard|jy
+Avatar|personnage,profil,créer,apparence,figurine|jye
+Temps d’écran|heures,téléphone,limite,parents,utilisation
+Tutoriel|expliquer,guide,vidéo,apprendre,étapes|jye
+Intelligence artificielle|ordinateur,apprendre,robot,machine,réponses|jye
+Mode avion|téléphone,couper,réseau,vol,signal
+Réalité virtuelle|casque,monde,lunettes,numérique,immersion|jye
+Boss final|niveau,battre,dernier,difficile,ennemi
+Tricheur|injuste,règles,astuce,gagner,partie|kjy
+Meilleur score|points,record,classement,battre,premier
+QR code|scanner,carré,noir,appareil,motif|jye
+Moteur de recherche|trouver,internet,taper,résultats,requête|jye
+Spam|publicité,agaçant,courriel,indésirable,corbeille|jye
+Pirate informatique|ordinateur,voler,code,sécurité,données
+Tablette|écran,tactile,plate,glisser,doigt
+Montre connectée|poignet,sport,heure,notifications,bracelet
+Mise à jour|nouvelle,version,installer,logiciel,redémarrer
+Cloud|stocker,données,en ligne,serveur,fichiers|jye
+Clavier|touches,taper,lettres,ordinateur,écrire
+Ordinateur portable|écran,plier,transporter,clavier,sacoche
+Imprimante|papier,encre,cartouche,pages,bourrage
+Clé USB|stocker,petite,fichiers,brancher,données
+Webcam|caméra,vidéo,appel,filmer,écran
+Batterie externe|charger,portable,voyage,câble,secours
+Visioconférence|caméra,réunion,micro,écran,visages|jye
+Téléchargement|fichier,internet,enregistrer,barre,récupérer
+Notification|téléphone,son,alerte,message,écran
+Game over|perdu,fin,vies,terminé,recommencer
+Disquette|enregistrer,ordinateur,carrée,lecteur,ancienne|e

@@ -1,0 +1,51 @@
+# École, sport et loisirs
+Sortie scolaire|car,maîtresse,visite,musée,classe
+Penalty|football,but,point,faute,tirer
+Devoirs|école,soir,cahier,oublier,exercices
+Bulletin|notes,trimestre,professeur,parents,moyenne
+Contrôle|test,réviser,copie,note,stress
+Antisèche|tricher,contrôle,cachée,réponses,copier|jye
+Cour de récréation|pause,dehors,sonnerie,jouer,marelle
+Tableau|craie,écrire,professeur,effacer,classe
+Calculatrice|maths,chiffres,touches,calcul,additionner
+Piscine|eau,longueurs,plonger,chlore,bonnet
+Hors-jeu|football,règle,arbitre,ligne,drapeau|jye
+Marathon|courir,kilomètres,long,distance,arrivée
+Jeux olympiques|médailles,flamme,athlètes,anneaux,quatre ans
+Basket|panier,dribbler,rebond,terrain,grand
+Gardien de but|cage,gants,football,arrêter,filet
+Arbitre|sifflet,règles,cartons,match,décider
+Salle de sport|haltères,muscles,machines,abonnement,transpirer|jye
+Trampoline|sauter,rebondir,filet,jardin,ressorts
+Camping|tente,sac de couchage,dehors,piquets,feu
+Cartable|livres,porter,dos,bretelles,école
+But contre son camp|football,erreur,marquer,honte,propre
+Skate|roulettes,planche,figures,rampe,rouler
+Colle|punition,collège,rester,mercredi,surveillant|jye
+Ping-pong|raquette,balle,filet,table,tennis
+Échecs|roi,plateau,pièces,mat,reine
+Yoga|tapis,étirer,détente,postures,respirer|jye
+Surf|vagues,planche,mer,debout,combinaison
+Bowling|boule,quilles,piste,strike,lancer
+Soirée pyjama|amis,nuit,dormir,matelas,rires
+Carton rouge|expulsé,faute,arbitre,football,sortir
+Parc d’attractions|manèges,montagnes russes,queue,billets,sensations
+Grandes vacances|été,juillet,août,école,repos
+Trousse|stylos,fermeture,école,gomme,crayons
+Emploi du temps|cours,jours,matières,heures,semaine
+Tennis|raquette,filet,service,court,balle
+Rugby|ovale,plaquer,mêlée,essai,poteaux
+Pétanque|boules,cochonnet,pointer,tirer,sud
+Handball|main,but,gymnase,zone,lancer
+Cache-cache|compter,trouver,yeux,chercher,caché
+Tir à la corde|tirer,équipes,force,ligne,chanvre
+Puzzle|pièces,image,assembler,coins,mille
+Dé|six,lancer,points,jeu,faces
+Cerf-volant|vent,ficelle,voler,ciel,queue
+Fête foraine|manèges,barbe à papa,stands,auto-tamponneuses,grande roue
+Déguisement|costume,carnaval,se changer,personnage,masque
+Pêche|canne,hameçon,appât,rivière,poisson
+Tricot|laine,aiguilles,mailles,écharpe,pull
+Brevet|collège,examen,troisième,diplôme,juin|jye
+Baccalauréat|lycée,examen,terminale,diplôme,mention|jye
+Stage|semaine,entreprise,troisième,observation,rapport|jye
