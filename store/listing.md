@@ -1,6 +1,12 @@
 # App Store: Texte und Angaben
 
-Entwurf für App Store Connect. Der Name "NoGo" ist nicht auf Verfügbarkeit oder Markenrechte geprüft. Schema in allen Sprachen: "NoGo: " und dahinter die Unterzeile, das Hauptwort groß, das Adjektiv klein. Kein Text nennt ein anderes Spiel oder eine fremde Marke; das verlangt Apples Richtlinie 4.1.
+Entwurf für App Store Connect. Schema in allen Sprachen: "NoGo: " und dahinter die Unterzeile, das Hauptwort groß, das Adjektiv klein. Kein Text nennt ein anderes Spiel oder eine fremde Marke; das verlangt Apples Richtlinie 4.1.
+
+## Veröffentlichungsplan
+
+- Für die Erstveröffentlichung bleibt der Name **NoGo**. In App Store Connect unter „Pricing and Availability“ → „App Availability“ die vorgesehenen Länder einzeln auswählen und **Frankreich (FRA) ausnehmen**. Französisch bleibt als Spielsprache verfügbar. [Apple zur Verfügbarkeit nach Land](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/manage-availability-for-your-app-on-the-app-store)
+- Grund für den Ausschluss ist die französische Wortmarke **NOGO** für unter anderem herunterladbare Spielesoftware. Die abschließende Prüfung für die vorgesehenen Startmärkte steht noch aus. [Französischer Markeneintrag Nr. 5124684](https://data.inpi.fr/marques/FR5124684)
+- Bei erfolgreichem Start ist für Frankreich eine separate App unter einem eigenen französischen Namen geplant. Vor der Einreichung den neuen Namen markenrechtlich prüfen und klären, ob Apple die separate App nach Richtlinie 4.3(a) akzeptiert. [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/#spam)
 
 ## Je Sprache
 
@@ -103,7 +109,7 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
   - Español: "Todos los temas" · "Desbloquea los ocho temas. Un solo pago."
   - Italiano: "Tutti i temi" · "Sblocca tutti gli otto temi. Paghi una volta."
 - **Datenschutz ("App Privacy"):** Die App erhebt keine Daten. Sie hat kein Konto, kein Tracking, keine Werbung und keine Netzwerkzugriffe außer der direkten Verbindung zum Tischgerät und dem Kauf über Apples App Store. Spielernamen bleiben auf dem Gerät.
-- **Datenschutzerklärung:** Apple verlangt eine öffentlich erreichbare Adresse. Die Seite fehlt noch.
+- **Datenschutzerklärung und Impressum** [HTTPS-Adressen für alle fünf Sprachen](legal-deployment.md#öffentliche-urls).
 - **Support-Adresse:** Pflichtfeld, fehlt noch.
 - **Verschlüsselung (Exportangabe):** Die App nutzt nur die Verschlüsselung des Betriebssystems (MultipeerConnectivity). Die Antwort auf Apples Frage dazu ist deine Entscheidung.
 - **Altersfreigabe:** Der Fragebogen in App Store Connect entscheidet. Die deutschen Karten enthalten einzelne Begriffe zu Alkohol (nur für Erwachsenengruppen freigeschaltet).
@@ -112,10 +118,10 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
 ## Offen vor der Einreichung
 
-1. Name festlegen und auf Verfügbarkeit und Markenrechte prüfen lassen.
+1. Verfügbarkeit und Markenrechte für NoGo in den vorgesehenen Startmärkten abschließend prüfen lassen. In App Store Connect kontrollieren, dass Frankreich abgewählt ist.
 2. Deutsche Karten: Marken und Werktitel herausnehmen oder rechtlich klären.
 3. Karten der vier neuen Sprachen von Muttersprachlern gegenlesen lassen.
-4. Datenschutzerklärung und Support-Seite veröffentlichen.
+4. Die lokalisierte Datenschutz-URL in App Store Connect je Sprache eintragen. Support-Seite veröffentlichen.
 5. Bundle-ID und App-Name in Xcode und App Store Connect angleichen.
 6. In-App-Kauf in App Store Connect anlegen und auf einem Gerät mit einem Sandbox-Konto testen: kaufen, abbrechen, wiederherstellen, erstatten.
 7. Die Store-Beschreibungen nennen noch nicht, dass ein Thema gratis ist und die anderen einen Kauf brauchen. Das gehört vor der Einreichung hinein.

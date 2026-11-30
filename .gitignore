@@ -1,6 +1,7 @@
 .DS_Store
 __pycache__/
 node_modules/
+store/deploy.env
 
 # Xcode
 xcuserdata/
