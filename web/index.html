@@ -107,6 +107,11 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 /* the settings behind a tile */
 .group{display:flex;flex-direction:column;gap:0.5rem}
 .group h2{font-size:1rem;font-weight:600;color:var(--muted)}
+/* a settings sheet: each group has a heading of its own, with air between the groups */
+#sheet .dlgbox{gap:1.875rem}
+#sheet .group{gap:0.75rem}
+#sheet .group h2{font-size:1.5rem;line-height:1.15;font-weight:700}
+#sheet .group .hint{margin-top:-0.125rem}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0.25rem;padding:0.25rem;background:var(--tile);border-radius:1.125rem}
 .seg label{position:relative;display:block}
 .seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
