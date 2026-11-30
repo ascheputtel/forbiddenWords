@@ -15737,7 +15737,10 @@ function startTable(){
 }
 function knownTables(){
   var list = store.get('forbiddenWords.tables', []), now = Date.now();
-  return (Array.isArray(list) ? list : []).filter(function(k){ return k && typeof k.id === 'string' && now >= k.at && now - k.at < KNOWN_FOR; });
+  if (!Array.isArray(list)) list = [];
+  var fresh = list.filter(function(k){ return k && typeof k.id === 'string' && now >= k.at && now - k.at < KNOWN_FOR; });
+  if (fresh.length !== list.length) store.set('forbiddenWords.tables', fresh);     /* what is too old is deleted, not just ignored */
+  return fresh;
 }
 function answerRequest(id, accept){ bridge.postMessage({cmd:'peerAnswer', id:id, accept:accept}); }
 /* What arrives here comes from a device nobody has confirmed yet: every value is checked before it is used. */
@@ -16018,6 +16021,7 @@ if (window.ResizeObserver){
 }
 if (navigator.devicePosture && navigator.devicePosture.addEventListener) navigator.devicePosture.addEventListener('change', applyShape);
 applyShape();
+if (bridge) knownTables();
 if (bridge){ bridge.postMessage({cmd:'foldInfo'}); bridge.postMessage({cmd:'storeInfo'}); if (cfg.role === 'table') enterTable(); else startLink(); }
 setInterval(syncTable, 1000);
 })();

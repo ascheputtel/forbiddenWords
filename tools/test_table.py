@@ -621,7 +621,9 @@ async def main():
         await joiner.evaluate("""() => { const list = JSON.parse(localStorage.getItem('forbiddenWords.tables'));
             list[0].at = Date.now() - 13 * 3600 * 1000; localStorage.setItem('forbiddenWords.tables', JSON.stringify(list)); }""")
         await knock({'id': 'r4', 'code': '0002', 'token': token})
-        check('after twelve hours the game device asks again', await joiner.is_visible('#dlg') and '0002' in await text(joiner, '#dlg-box') and len(await answers()) == 2)
+        check('after twelve hours the game device asks again, and the old entry is deleted',
+              await joiner.is_visible('#dlg') and '0002' in await text(joiner, '#dlg-box') and len(await answers()) == 2
+              and await joiner.evaluate("localStorage.getItem('forbiddenWords.tables')") == '[]')
 
         # --- free and premium: a taster of every theme is free, a purchase in the app opens all cards
         ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, locale='de-DE')

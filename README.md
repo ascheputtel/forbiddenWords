@@ -107,7 +107,7 @@ Wer beitreten darf, entscheidet die Seite (`onPeerRequest()`, `askJoin()` in `sr
 
 - Die Verschlüsselung schützt die Verbindung, sagt aber nicht, wer am anderen Ende ist. Dafür ist der Code da: Das Tischgerät schickt ihn mit seiner Anfrage, die Runde vergleicht ihn. Das ist eine Bestätigung durch die Spielenden, keine kryptografische Prüfung.
 - Es ist immer nur ein Tischgerät verbunden. Weitere Anfragen lehnt das Spielgerät ab.
-- Ein bestätigtes Tischgerät ist dem Spielgerät zwölf Stunden lang bekannt (`forbiddenWords.tables`, bis zu vier Geräte) und kommt nach einer Unterbrechung ohne Frage zurück, auch mitten in einer Runde. Erkannt wird es an einer zufälligen Kennung, die das Tischgerät einmal erzeugt (`forbiddenWords.tableId`) und mit der Anfrage schickt. Der Code ist bei jedem Start des Tischgeräts neu.
+- Ein bestätigtes Tischgerät ist dem Spielgerät zwölf Stunden lang bekannt (`forbiddenWords.tables`, bis zu vier Geräte; ältere Einträge werden beim nächsten Start oder der nächsten Anfrage gelöscht) und kommt nach einer Unterbrechung ohne Frage zurück, auch mitten in einer Runde. Erkannt wird es an einer zufälligen Kennung, die das Tischgerät einmal erzeugt (`forbiddenWords.tableId`) und mit der Anfrage schickt. Der Code ist bei jedem Start des Tischgeräts neu.
 - Mitten in einer laufenden Runde wird niemand gefragt; die Frage kommt, sobald die Runde vorbei ist.
 - Ein abgelehntes Gerät bleibt draußen, seine weiteren Anfragen sieht niemand. Erst wenn "Zweites Gerät als Buzzer verwenden" aus- und wieder eingeschaltet wird, fragt das Spielgerät erneut.
 - Was mit einer Anfrage ankommt, wird wie jede fremde Eingabe geprüft (vier Ziffern, eine hexadezimale Kennung), in Swift und auf der Seite.
