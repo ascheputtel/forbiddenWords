@@ -583,20 +583,30 @@ async def main():
         # --- telling others: a button on the result screen once the app has an address in the App Store
         with tempfile.TemporaryDirectory() as folder:
             source = pathlib.Path(PAGE[len('file://'):]).read_text(encoding='utf-8')
-            check('the page has the place for the address in the App Store', source.count("var SHARE_URL = '';") == 1)
+            target = re.findall(r"var SHARE_URL = '([^']*)';", source)
+            check('the page has the place for the address in the App Store, empty or the page of the app',
+                  len(target) == 1 and re.fullmatch(r'(https://apps\.apple\.com/app/id\d{6,12})?', target[0]) is not None, target)
+            constant = "var SHARE_URL = '%s';" % (target[0] if target else '')
+            none = pathlib.Path(folder, 'none.html')
+            none.write_text(source.replace(constant, "var SHARE_URL = '';"), encoding='utf-8')
             path = pathlib.Path(folder, 'share.html')
-            path.write_text(source.replace("var SHARE_URL = '';", "var SHARE_URL = 'https://apps.apple.com/app/id0000000000';"), encoding='utf-8')
+            path.write_text(source.replace(constant, "var SHARE_URL = 'https://apps.apple.com/app/id0000000000';"), encoding='utf-8')
             ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, locale='de-DE', device_scale_factor=2)
             teller = await ctx.new_page()
             teller.on('pageerror', lambda e: errors.append(str(e)))
             await teller.add_init_script(FAKE)
-            await teller.goto(path.as_uri())
-            await teller.wait_for_timeout(150)
-            await teller.click('#btn-start')
-            await teller.click('#btn-go')
-            await teller.click('#btn-ok')
-            await teller.click('#btn-pause')
-            await teller.click('#dlg-box .btn:has-text("Spiel beenden")')
+            async def to_result(address):
+                await teller.goto(address)
+                await teller.wait_for_timeout(150)
+                await teller.click('#btn-start')
+                await teller.click('#btn-go')
+                await teller.click('#btn-ok')
+                await teller.click('#btn-pause')
+                await teller.click('#dlg-box .btn:has-text("Spiel beenden")')
+
+            await to_result(none.as_uri())
+            check('without an address there is no button to tell others', await teller.is_visible('#btn-setup') and await teller.is_hidden('#btn-share'))
+            await to_result(path.as_uri())
             row = await teller.evaluate("""() => { const r = id => document.getElementById(id).getBoundingClientRect();
                 return [r('btn-setup').top, r('btn-share').top, r('btn-setup').right, r('btn-share').left, r('btn-share').right, r('btn-share').bottom, innerWidth, innerHeight]; }""")
             check('the result screen offers to tell others, next to the way back to the settings',
@@ -756,7 +766,6 @@ async def main():
         check('the first game ends without a word about buying', await free.is_visible('#scr-end') and await free.is_hidden('#end-offer'))
         await one_game(2)
         check('so does the second', await free.is_hidden('#end-offer') and await free.evaluate("localStorage.getItem('forbiddenWords.games')") == '2')
-        check('without an address for the App Store there is no button to tell others', await free.is_hidden('#btn-share'))
         asked = await free.evaluate("window.__out.filter(m => m.cmd === 'askReview').length")
         await free.wait_for_timeout(2700)
         check('after the second game the app asks Apple for the question for stars, once, a moment after the result',
