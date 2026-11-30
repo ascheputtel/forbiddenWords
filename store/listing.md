@@ -10,22 +10,23 @@ Entwurf für App Store Connect. Schema in allen Sprachen: "NoGo: " und dahinter 
 
 ## Je Sprache
 
-Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch Komma getrennt, ohne Leerzeichen).
+Der Name und der Untertitel dürfen je 30 Zeichen lang sein, der Werbetext 170 Zeichen. Für Suchbegriffe stehen insgesamt 100 Byte zur Verfügung. Kommas trennen die Begriffe.
 
 ### Deutsch
 
 - **Name:** NoGo: verbotene Wörter
 - **Untertitel:** Das Erklärspiel für die Runde
-- **Werbetext:** Erklär den Begriff, ohne die verbotenen Wörter zu sagen. Ein Handy geht reihum, ein zweites wird zum Buzzer.
+- **Werbetext:** Ein Handy zum Erklären, ein zweites zum Buzzern. Fällt ein verbotenes Wort, stoppt ein Druck auf den Buzzer die Zeit. Dann entscheidet die Runde.
 - **Suchbegriffe:** partyspiel,erklären,raten,wörter,begriffe,team,gruppe,familie,spieleabend,buzzer,offline
 - **Beschreibung:**
 
-  Ein Handy geht reihum. Wer dran ist, erklärt seinem Team einen Begriff und darf dabei die fünf verbotenen Wörter auf der Karte nicht sagen. Die anderen passen auf.
+  Erklär deinem Team den Begriff auf der Karte, ohne die verbotenen Wörter zu sagen. Errät dein Team den Begriff, bekommt es einen Punkt. Fällt ein verbotenes Wort, verliert es einen. Das Spielgerät geht reihum.
+
+  Mit dem optionalen Buzzer-Modus wird ein zweites iPhone oder iPad zum Tischgerät. Es zeigt die Zeit und den Punktestand. Ein Druck auf den Buzzer stoppt die Uhr. Dann entscheidet ihr gemeinsam: Verstoß, richtig geraten oder einfach weiterspielen? Die Geräte verbinden sich direkt über WLAN oder Bluetooth.
 
   - 2.985 Begriffe mit 14.925 verbotenen Wörtern in acht Themen
   - Gratis zum Ausprobieren: 160 Begriffe aus allen acht Themen. Ein einmaliger Kauf schaltet alle frei, ohne Abo
   - Altersgruppen: Es kommen nur Begriffe, die alle am Tisch kennen, ab 8 Jahren
-  - Zweites iPhone oder iPad als Buzzer auf dem Tisch
   - 2 bis 4 Teams, mit Namen, die die App selbst würfelt
   - Karten wiederholen sich so spät wie möglich
   - Funktioniert ohne Internet, ohne Konto, ohne Werbung
@@ -34,16 +35,17 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
 - **Name:** NoGo: forbidden Words
 - **Subtitle:** The explaining game for groups
-- **Promotional text:** Explain the word without saying the forbidden ones. One phone goes round, a second one becomes the buzzer.
-- **Keywords:** party,game,explain,guess,words,team,group,family,buzzer,offline,describe,charades
+- **Promotional text:** One phone for clues, a second for the buzzer. Hear a forbidden word? Hit the buzzer to stop the clock and let the group decide what happened.
+- **Keywords:** party,game,explain,guess,word,team,group,family,buzzer,offline,describe
 - **Description:**
 
-  One phone goes round. Whoever holds it explains a word to their team and must not say the five forbidden words on the card. Everybody else keeps watch.
+  Describe the word on the card to your team without saying any of the forbidden words. A correct guess earns a point. Saying a forbidden word costs a point. Pass the phone around as you take turns.
+
+  In optional buzzer mode, a second iPhone or iPad on the table shows the timer and scores. Hit the buzzer to stop the clock. Then decide together: was it a foul, a correct guess or time to play on? The devices connect directly over Wi-Fi or Bluetooth.
 
   - 2,721 cards with 13,605 forbidden words in eight themes
   - Free to try: 160 cards from all eight themes. A one-time purchase unlocks them all, no subscription
   - Age groups: only words that everyone at the table knows, from age 8
-  - A second iPhone or iPad on the table as the buzzer
   - 2 to 4 teams, with names the app rolls for you
   - Cards repeat as late as possible
   - Works without internet, without an account, without ads
@@ -52,16 +54,17 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
 - **Nom :** NoGo: Mots interdits
 - **Sous-titre :** Le jeu où l’on explique tout
-- **Texte promotionnel :** Fais deviner le mot sans dire les mots interdits. Un téléphone passe de main en main, un second sert de buzzer.
+- **Texte promotionnel :** Un téléphone pour faire deviner, un second pour buzzer. Un mot interdit a été prononcé ? Appuyez sur le buzzer pour arrêter le chrono et décider ensemble.
 - **Mots-clés :** jeu,soirée,deviner,expliquer,mots,équipe,groupe,famille,buzzer,hors ligne,ambiance
 - **Description :**
 
-  Un téléphone passe de main en main. Celui qui le tient fait deviner un mot à son équipe sans prononcer les cinq mots interdits de la carte. Les autres surveillent.
+  Fais deviner le mot de la carte à ton équipe sans prononcer les mots interdits. Une bonne réponse rapporte un point. Un mot interdit en fait perdre un. Passez le téléphone à chaque tour.
+
+  En mode buzzer, un second iPhone ou iPad posé sur la table affiche le chrono et les scores. Appuyez sur le buzzer pour arrêter le chrono. Décidez ensuite ensemble : faute, bonne réponse ou on continue ? Les appareils se connectent directement en Wi-Fi ou en Bluetooth.
 
   - 2 733 cartes et 13 665 mots interdits dans huit thèmes
   - Gratuit pour essayer : 160 cartes des huit thèmes. Un achat unique débloque toutes les cartes, sans abonnement
   - Tranches d’âge : seuls les mots connus de toute la table apparaissent, dès 8 ans
-  - Un second iPhone ou iPad sur la table sert de buzzer
   - 2 à 4 équipes, avec des noms tirés au sort par l’appli
   - Les cartes reviennent le plus tard possible
   - Fonctionne sans internet, sans compte, sans publicité
@@ -70,16 +73,17 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
 - **Nombre:** NoGo: Palabras prohibidas
 - **Subtítulo:** El juego de explicar en grupo
-- **Texto promocional:** Explica la palabra sin decir las prohibidas. Un móvil pasa de mano en mano y otro hace de pulsador.
+- **Texto promocional:** Un móvil para dar pistas y otro como pulsador. ¿Alguien ha dicho una palabra prohibida? Pulsad para parar el reloj y decidir qué ha pasado.
 - **Palabras clave:** juego,fiesta,adivinar,explicar,palabras,equipo,grupo,familia,pulsador,sin conexión
 - **Descripción:**
 
-  Un móvil pasa de mano en mano. Quien lo tiene explica una palabra a su equipo sin decir las cinco palabras prohibidas de la carta. Los demás vigilan.
+  Haz que tu equipo adivine la palabra de la carta sin decir las prohibidas. Si acertáis, ganáis un punto. Si dices una palabra prohibida, perdéis un punto. Pasaos el móvil al cambiar de turno.
+
+  En el modo pulsador, un segundo iPhone o iPad en la mesa muestra el tiempo y el marcador. Pulsad para detener el reloj y decidid juntos: ¿falta, acierto o seguimos jugando? Los dispositivos se conectan directamente por Wi-Fi o Bluetooth.
 
   - 2.750 cartas con 13.750 palabras prohibidas en ocho temas
   - Gratis para probar: 160 cartas de los ocho temas. Una sola compra las desbloquea todas, sin suscripción
   - Grupos de edad: solo salen palabras que conoce toda la mesa, desde 8 años
-  - Un segundo iPhone o iPad sobre la mesa hace de pulsador
   - De 2 a 4 equipos, con nombres que sortea la app
   - Las cartas se repiten lo más tarde posible
   - Funciona sin internet, sin cuenta y sin anuncios
@@ -88,16 +92,17 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
 - **Nome:** NoGo: Parole proibite
 - **Sottotitolo:** Il gioco in cui spieghi tutto
-- **Testo promozionale:** Fai indovinare la parola senza dire quelle proibite. Un telefono passa di mano in mano, un secondo fa da pulsante.
+- **Testo promozionale:** Un telefono per dare indizi, un secondo fa da pulsante. Qualcuno dice una parola proibita? Premete per fermare il tempo e decidere insieme.
 - **Parole chiave:** gioco,festa,indovinare,spiegare,parole,squadra,gruppo,famiglia,pulsante,offline
 - **Descrizione:**
 
-  Un telefono passa di mano in mano. Chi lo tiene fa indovinare una parola alla propria squadra senza dire le cinque parole proibite della carta. Gli altri controllano.
+  Fai indovinare alla tua squadra la parola sulla carta senza dire quelle proibite. Una risposta esatta vale un punto. Una parola proibita ne fa perdere uno. Passatevi il telefono a ogni turno.
+
+  In modalità pulsante, un secondo iPhone o iPad sul tavolo mostra il timer e i punteggi. Premete per fermare il tempo e decidete insieme: errore, risposta esatta o si continua? I dispositivi si collegano direttamente via Wi-Fi o Bluetooth.
 
   - 2.801 carte con 14.005 parole proibite in otto temi
   - Gratis per provare: 160 carte da tutti gli otto temi. Un solo acquisto le sblocca tutte, senza abbonamento
   - Fasce d’età: escono solo parole che tutto il tavolo conosce, dagli 8 anni
-  - Un secondo iPhone o iPad sul tavolo fa da pulsante
   - Da 2 a 4 squadre, con nomi estratti dall’app
   - Le carte si ripetono il più tardi possibile
   - Funziona senza internet, senza account, senza pubblicità
@@ -119,7 +124,7 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 - **Support-URL** [https://foxley.eu/nogo/support.html](https://foxley.eu/nogo/support.html). Die [lokalisierten Support-URLs](legal-deployment.md#öffentliche-urls) stehen im Deployment-Leitfaden.
 - **Verschlüsselung (Exportangabe):** Die App nutzt nur die Verschlüsselung des Betriebssystems (MultipeerConnectivity). Die Antwort auf Apples Frage dazu ist deine Entscheidung.
 - **Altersfreigabe:** Der Fragebogen in App Store Connect entscheidet. Die deutschen Karten enthalten einzelne Begriffe zu Alkohol (nur für Erwachsenengruppen freigeschaltet).
-- **Bildschirmfotos:** fehlen noch, je Sprache für iPhone und iPad.
+- **Bildschirmfotos:** Das Buzzer-Motiv mit Spielgerät und Tischgerät liegt in [screenshots/](screenshots/), je Sprache als iPhone-PNG (1320 × 2868) und iPad-PNG (2752 × 2064).
 - **Hinweis für App Review:** For the optional buzzer mode, open NoGo on two nearby iPhones or iPads. Allow local network access when prompted. On the game device, open “Language, table device and more” and turn on “Use a second device as the buzzer”. On the second device, select “Use this device as the table device”. Compare the four-digit code on the second device with the code in the prompt on the game device, then tap “Connect” on the game device. Start a round and press the buzzer on the table device to pause the countdown and show the three choices: foul, correct guess or play on. You can also play the full game using the on-screen buttons on a single device.
 
 ## Offen vor der Einreichung
@@ -127,6 +132,6 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 1. Verfügbarkeit und Markenrechte für NoGo in den vorgesehenen Startmärkten abschließend prüfen lassen. In App Store Connect kontrollieren, dass Frankreich abgewählt ist.
 2. Deutsche Karten: Marken und Werktitel herausnehmen oder rechtlich klären.
 3. Karten der vier neuen Sprachen von Muttersprachlern gegenlesen lassen.
-4. Die lokalisierte Datenschutz-URL in App Store Connect je Sprache eintragen. Support-Seite veröffentlichen.
+4. Die lokalisierten Datenschutz- und Support-URLs in App Store Connect je Sprache eintragen.
 5. Bundle-ID und App-Name in Xcode und App Store Connect angleichen.
 6. In-App-Kauf in App Store Connect anlegen und auf einem Gerät mit einem Sandbox-Konto testen: kaufen, abbrechen, wiederherstellen, erstatten.
