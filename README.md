@@ -63,7 +63,7 @@ Die Karten vermeiden Fremdbezeichnungen für Völker, abwertende Wörter für Me
 
 ## Teams und Spielernamen
 
-Jedes Team bekommt bei jedem Start der App einen zufälligen Namen aus einer Liste der gewählten Sprache. "Neue Teamnamen würfeln" zieht neue, und jeder Name lässt sich überschreiben.
+Jedes Team bekommt bei jedem Start der App einen zufälligen Namen aus einer Liste der gewählten Sprache. Jeder Name lässt sich überschreiben.
 
 Pro Team lassen sich Namen eintragen (freiwillig, bis zu zwölf). Mit Namen zeigt die App, wer erklärt: Die Namen eines Teams wechseln sich in der Reihenfolge der Schildchen ab. Ein Schildchen lässt sich ziehen: an eine andere Stelle im Team oder in ein anderes Team. Das × entfernt es.
 

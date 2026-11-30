@@ -107,11 +107,7 @@ async def main():
         drawn = [await game.input_value('#name-0'), await game.input_value('#name-1')]
         pool = await game.evaluate("GameText.de.team_names")
         check('teams start with two different names from the list', drawn[0] in pool and drawn[1] in pool and drawn[0] != drawn[1], drawn)
-        rolled = []
-        for _ in range(4):
-            await game.click('#btn-reroll')
-            rolled.append(await game.input_value('#name-0') + '|' + await game.input_value('#name-1'))
-        check('new names can be rolled', len(set(rolled)) > 1 and all(n in pool for r in rolled for n in r.split('|')), rolled)
+        check('there is no button to roll new names; a name is changed by typing', await game.locator('#btn-reroll').count() == 0)
         await game.fill('#name-0', 'Team Blau')
         await game.fill('#name-1', 'Team Orange')
 

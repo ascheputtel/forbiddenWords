@@ -247,7 +247,6 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       <p class="sub" data-t="sub"></p>
     </header>
     <div class="names" id="team-names"></div>
-    <button class="btn quiet" id="btn-reroll" type="button" data-t="reroll"></button>
     <div class="tiles">
       <button class="tile" id="tile-time" type="button"><span data-t="tile_time"></span><b id="val-time"></b></button>
       <button class="tile" id="tile-rounds" type="button"><span data-t="tile_rounds"></span><b id="val-rounds"></b></button>
@@ -14455,7 +14454,7 @@ var GameText = {
     eyebrow:'Partyspiel', sub:'verbotene Wörter', lede:'Ein Handy geht reihum. Erklär den Begriff, ohne die verbotenen Wörter zu sagen.',
     lang:'Sprache', teams:'Teams', teams_count:'Anzahl Teams',
     teams_hint:'Namen sind freiwillig. Mit Namen zeigt die App, wer erklärt. Zieh einen Namen an eine andere Stelle oder in ein anderes Team.',
-    reroll:'Neue Teamnamen würfeln', team_n:'Name von Team {n}', add_player:'Name hinzufügen', name_ph:'Name', player_for:'Spielername für Team {n}', remove:'{name} entfernen',
+    team_n:'Name von Team {n}', add_player:'Name hinzufügen', name_ph:'Name', player_for:'Spielername für Team {n}', remove:'{name} entfernen',
     secs:'Zeit pro Runde', rounds:'Runden pro Team', words:'Verbotene Wörter pro Karte',
     who:'Wer spielt mit?', who_hint:'Es kommen nur Begriffe, die alle gewählten Altersgruppen kennen.',
     age_k:'Kinder', age_j:'Jugendliche', age_y:'Junge Erwachsene', age_e:'Erwachsene',
@@ -14500,7 +14499,7 @@ var GameText = {
     eyebrow:'Party game', sub:'forbidden Words', lede:'One phone goes round. Explain the word without saying the forbidden ones.',
     lang:'Language', teams:'Teams', teams_count:'Number of teams',
     teams_hint:'Names are optional. With names the app shows whose turn it is to explain. Drag a name to another spot or into another team.',
-    reroll:'Roll new team names', team_n:'Name of team {n}', add_player:'Add a name', name_ph:'Name', player_for:'Player name for team {n}', remove:'Remove {name}',
+    team_n:'Name of team {n}', add_player:'Add a name', name_ph:'Name', player_for:'Player name for team {n}', remove:'Remove {name}',
     secs:'Time per turn', rounds:'Rounds per team', words:'Forbidden words per card',
     who:'Who is playing?', who_hint:'Only words that every chosen age group knows come up.',
     age_k:'Children', age_j:'Teenagers', age_y:'Young adults', age_e:'Adults',
@@ -14545,7 +14544,7 @@ var GameText = {
     eyebrow:'Jeu d’ambiance', sub:'Mots interdits', lede:'Un téléphone passe de main en main. Fais deviner le mot sans dire les mots interdits.',
     lang:'Langue', teams:'Équipes', teams_count:'Nombre d’équipes',
     teams_hint:'Les prénoms sont facultatifs. Avec des prénoms, l’appli indique qui explique. Fais glisser un prénom ailleurs ou dans une autre équipe.',
-    reroll:'Tirer de nouveaux noms', team_n:'Nom de l’équipe {n}', add_player:'Ajouter un prénom', name_ph:'Prénom', player_for:'Prénom pour l’équipe {n}', remove:'Retirer {name}',
+    team_n:'Nom de l’équipe {n}', add_player:'Ajouter un prénom', name_ph:'Prénom', player_for:'Prénom pour l’équipe {n}', remove:'Retirer {name}',
     secs:'Temps par manche', rounds:'Manches par équipe', words:'Mots interdits par carte',
     who:'Qui joue ?', who_hint:'Seuls les mots connus de toutes les tranches d’âge choisies apparaissent.',
     age_k:'Enfants', age_j:'Ados', age_y:'Jeunes adultes', age_e:'Adultes',
@@ -14590,7 +14589,7 @@ var GameText = {
     eyebrow:'Juego de fiesta', sub:'Palabras prohibidas', lede:'Un móvil pasa de mano en mano. Explica la palabra sin decir las prohibidas.',
     lang:'Idioma', teams:'Equipos', teams_count:'Número de equipos',
     teams_hint:'Los nombres son opcionales. Con nombres, la app muestra a quién le toca explicar. Arrastra un nombre a otro sitio o a otro equipo.',
-    reroll:'Sortear nombres nuevos', team_n:'Nombre del equipo {n}', add_player:'Añadir un nombre', name_ph:'Nombre', player_for:'Nombre para el equipo {n}', remove:'Quitar a {name}',
+    team_n:'Nombre del equipo {n}', add_player:'Añadir un nombre', name_ph:'Nombre', player_for:'Nombre para el equipo {n}', remove:'Quitar a {name}',
     secs:'Tiempo por turno', rounds:'Rondas por equipo', words:'Palabras prohibidas por carta',
     who:'¿Quién juega?', who_hint:'Solo salen palabras que conocen todos los grupos de edad elegidos.',
     age_k:'Niños', age_j:'Adolescentes', age_y:'Jóvenes', age_e:'Adultos',
@@ -14635,7 +14634,7 @@ var GameText = {
     eyebrow:'Gioco di società', sub:'Parole proibite', lede:'Un telefono passa di mano in mano. Fai indovinare la parola senza dire quelle proibite.',
     lang:'Lingua', teams:'Squadre', teams_count:'Numero di squadre',
     teams_hint:'I nomi sono facoltativi. Con i nomi l’app mostra a chi tocca spiegare. Trascina un nome in un altro punto o in un’altra squadra.',
-    reroll:'Estrai nuovi nomi', team_n:'Nome della squadra {n}', add_player:'Aggiungi un nome', name_ph:'Nome', player_for:'Nome per la squadra {n}', remove:'Togli {name}',
+    team_n:'Nome della squadra {n}', add_player:'Aggiungi un nome', name_ph:'Nome', player_for:'Nome per la squadra {n}', remove:'Togli {name}',
     secs:'Tempo per turno', rounds:'Giri per squadra', words:'Parole proibite per carta',
     who:'Chi gioca?', who_hint:'Escono solo parole che tutte le fasce d’età scelte conoscono.',
     age_k:'Bambini', age_j:'Ragazzi', age_y:'Giovani adulti', age_e:'Adulti',
@@ -15643,7 +15642,6 @@ function renderTableClock(){
 }
 
 /* ---------- wiring ---------- */
-$('btn-reroll').addEventListener('click', function(){ rollNames(true); renderNames(); });
 ['time', 'rounds', 'ages', 'themes', 'more'].forEach(function(name){ $('tile-' + name).addEventListener('click', function(){ openSheet(name); }); });
 $('sheet-done').addEventListener('click', closeSheet);
 $('btn-rules').addEventListener('click', function(){ showInfo('rules', false); });
