@@ -14,6 +14,7 @@
 		7A0000000000000000000A08 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000B08 /* Store.swift */; };
 		7A0000000000000000000A04 /* Web in Resources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000B04 /* Web */; };
 		7A0000000000000000000A05 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000B05 /* Assets.xcassets */; };
+		7A0000000000000000000A09 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000B09 /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -26,6 +27,11 @@
 		7A0000000000000000000B07 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		7A0000000000000000000B04 /* Web */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Web; sourceTree = "<group>"; };
 		7A0000000000000000000B05 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7A0000000000000000000B10 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		7A0000000000000000000B11 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		7A0000000000000000000B12 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		7A0000000000000000000B13 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		7A0000000000000000000B14 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -58,6 +64,7 @@
 				7A0000000000000000000B04 /* Web */,
 				7A0000000000000000000B05 /* Assets.xcassets */,
 				7A0000000000000000000B07 /* Info.plist */,
+				7A0000000000000000000B09 /* InfoPlist.strings */,
 			);
 			path = VerboteneWoerter;
 			sourceTree = "<group>";
@@ -112,6 +119,9 @@
 			knownRegions = (
 				de,
 				en,
+				fr,
+				es,
+				it,
 				Base,
 			);
 			mainGroup = 7A0000000000000000000D00;
@@ -131,6 +141,7 @@
 			files = (
 				7A0000000000000000000A04 /* Web in Resources */,
 				7A0000000000000000000A05 /* Assets.xcassets in Resources */,
+				7A0000000000000000000A09 /* InfoPlist.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -150,6 +161,21 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		7A0000000000000000000B09 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				7A0000000000000000000B10 /* de */,
+				7A0000000000000000000B11 /* en */,
+				7A0000000000000000000B12 /* fr */,
+				7A0000000000000000000B13 /* es */,
+				7A0000000000000000000B14 /* it */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		7A0000000000000000001000 /* Debug */ = {

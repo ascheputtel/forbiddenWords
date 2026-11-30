@@ -1,0 +1,2 @@
+/* What iOS shows when it asks for access to the local network (table device). */
+"NSLocalNetworkUsageDescription" = "Collega il dispositivo di gioco a un secondo dispositivo sul tavolo che fa da pulsante.";

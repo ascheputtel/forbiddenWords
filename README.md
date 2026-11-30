@@ -77,7 +77,7 @@ Die Spielernamen bleiben auf dem Gerät gespeichert. Ist ein Tischgerät verbund
 
 Am Mac `ios/VerboteneWoerter.xcodeproj` in Xcode öffnen, unter "Signing & Capabilities" das Team wählen, iPhone anschließen und starten. Die App braucht weder Mikrofon noch Internet (nur der Kauf und das Wiederherstellen brauchen den App Store). Nur für ein Tischgerät fragt sie nach dem Zugriff auf das lokale Netzwerk.
 
-Die App zeigt das Spiel in einer Web-Ansicht (`GameView.swift`), die den ganzen Bildschirm füllt. Abstand zu Statusleiste und Home-Balken hält die Seite selbst, über `--safe-top` und `--safe-bottom`, die `tools/build.py` in die gebaute Seite schreibt. Töne und Vibration sind nativ (`SoundBox.swift`) und auch bei stummgeschaltetem iPhone zu hören. Die Verbindung zu einem zweiten Gerät liegt in `PeerLink.swift`, der Kauf in `Store.swift`. Die fünf Sprachen sind in `Info.plist` eingetragen (`CFBundleLocalizations`).
+Die App zeigt das Spiel in einer Web-Ansicht (`GameView.swift`), die den ganzen Bildschirm füllt. Abstand zu Statusleiste und Home-Balken hält die Seite selbst, über `--safe-top` und `--safe-bottom`, die `tools/build.py` in die gebaute Seite schreibt. Töne und Vibration sind nativ (`SoundBox.swift`) und auch bei stummgeschaltetem iPhone zu hören. Die Verbindung zu einem zweiten Gerät liegt in `PeerLink.swift`, der Kauf in `Store.swift`. Die fünf Sprachen sind in `Info.plist` eingetragen (`CFBundleLocalizations`). Den Satz, mit dem iOS nach dem Zugriff auf das lokale Netzwerk fragt, gibt es je Sprache in `ios/VerboteneWoerter/<Sprache>.lproj/InfoPlist.strings`.
 
 ## Breite Bildschirme und faltbare iPhones
 
@@ -145,4 +145,4 @@ Die Altersangaben sind eine Einschätzung, keine erhobenen Daten.
 
 ### Texte und Sprachen
 
-Alle Texte stehen in `src/game.html` im Block `GameText`, je Sprache ein Abschnitt mit denselben Schlüsseln. Eine neue Sprache braucht dort einen Abschnitt, einen Eintrag in `LANGS`, einen Kartenordner, einen Eintrag in `LANGUAGES` in `tools/cards.py` und in `CFBundleLocalizations` in `Info.plist`.
+Alle Texte stehen in `src/game.html` im Block `GameText`, je Sprache ein Abschnitt mit denselben Schlüsseln. Eine neue Sprache braucht dort einen Abschnitt, einen Eintrag in `LANGS`, einen Kartenordner, einen Eintrag in `LANGUAGES` in `tools/cards.py` und in `CFBundleLocalizations` in `Info.plist`, dazu eine `InfoPlist.strings` (in Xcode zum Projekt hinzufügen).

@@ -1,0 +1,2 @@
+/* What iOS shows when it asks for access to the local network (table device). */
+"NSLocalNetworkUsageDescription" = "Verbindet das Spielgerät mit einem zweiten Gerät auf dem Tisch, das als Buzzer dient.";

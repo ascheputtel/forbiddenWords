@@ -1,0 +1,2 @@
+/* What iOS shows when it asks for access to the local network (table device). */
+"NSLocalNetworkUsageDescription" = "Connects the game device with a second device on the table that serves as the buzzer.";
