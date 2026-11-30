@@ -711,7 +711,8 @@ async def main():
                     taste: taste.length, total: L.CARDS.de.length, per: L.CATS.map(c => L.CARDS.de.filter(k => k.c === c).length),
                     themes: L.CATS.map(c => taste.filter(k => k.c === c).length),
                     a: [taste.filter(c => c.c === 'a' && ok(c)).length, L.CARDS.de.filter(c => c.c === 'a' && ok(c)).length],
-                    again: L.taster('de', 20).map(c => c.t).join() === taste.map(c => c.t).join()}; }""")
+                    again: L.taster('de', 20).map(c => c.t).join() === taste.map(c => c.t).join(),
+                    sizes: Object.keys(L.CARDS).map(l => [['k','j','y','e'], ['j','y','e'], ['y','e'], ['e'], ['k']].map(g => L.taster(l, 20).filter(c => L.suits(c, g)).length))}; }""")
 
         def de(n):
             return '{:,}'.format(n).replace(',', '.')
@@ -724,6 +725,8 @@ async def main():
 
         check('the taster holds twenty cards of each theme, the same ones every time',
               counts['themes'] == [20] * 8 and counts['taste'] == 160 and counts['again'], counts['themes'])
+        check('the taster is the same size whoever plays, in every language: 160 cards that all age groups know',
+              all(row == [160] * 5 for row in counts['sizes']) and len(counts['sizes']) == 5 and counts['free'] == 160, counts['sizes'])
         check('without the purchase every theme is in play', 'alle 8' in await text(free, '#val-themes'), await text(free, '#val-themes'))
         await free.click('#tile-themes')
         check('only the cards of the taster count', 'Kostprobe: %d Karten im Spiel' % counts['free'] in await pool(), await pool())

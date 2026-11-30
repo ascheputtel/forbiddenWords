@@ -14571,11 +14571,14 @@ Chierichetto|chiesa,candele,messa,aiutare,campanello|jye`
   function suits(card, ages){
     return ages.length > 0 && ages.every(function(g){ return card.a.indexOf(g) >= 0; });
   }
-  /* the taster of the free version: the same cards on every device, spread evenly over each theme */
+  /* The taster of the free version: the same cards on every device, spread evenly over each theme.
+     It only holds cards that every age group knows, so it has the same size whoever plays. */
   function taster(lang, perTheme){
     var out = [];
     CATS.forEach(function(c){
-      var list = (CARDS[lang] || []).filter(function(k){ return k.c === c; }), n = list.length;
+      var theme = (CARDS[lang] || []).filter(function(k){ return k.c === c; });
+      var known = theme.filter(function(k){ return suits(k, AGES); });
+      var list = known.length >= perTheme ? known : theme, n = list.length;
       list.forEach(function(k, j){ if (!j || Math.floor(j * perTheme / n) !== Math.floor((j - 1) * perTheme / n)) out.push(k); });
     });
     return out;
