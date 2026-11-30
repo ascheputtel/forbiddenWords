@@ -1,16 +1,16 @@
-# Rechtsseiten auf Hetzner
+# Rechts- und Supportseiten auf Hetzner
 
 ## Öffentliche URLs
 
-| Sprache | Impressum | Datenschutzerklärung |
-| --- | --- | --- |
-| Deutsch | [Impressum](https://foxley.eu/nogo/impressum.html) | [Datenschutzerklärung](https://foxley.eu/nogo/datenschutz.html) |
-| English | [Legal notice](https://foxley.eu/nogo/impressum-en.html) | [Privacy policy](https://foxley.eu/nogo/datenschutz-en.html) |
-| Français | [Mentions légales](https://foxley.eu/nogo/impressum-fr.html) | [Politique de confidentialité](https://foxley.eu/nogo/datenschutz-fr.html) |
-| Español | [Aviso legal](https://foxley.eu/nogo/impressum-es.html) | [Política de privacidad](https://foxley.eu/nogo/datenschutz-es.html) |
-| Italiano | [Note legali](https://foxley.eu/nogo/impressum-it.html) | [Informativa sulla privacy](https://foxley.eu/nogo/datenschutz-it.html) |
+| Sprache | Impressum | Datenschutzerklärung | Support |
+| --- | --- | --- | --- |
+| Deutsch | [Impressum](https://foxley.eu/nogo/impressum.html) | [Datenschutzerklärung](https://foxley.eu/nogo/datenschutz.html) | [Support](https://foxley.eu/nogo/support.html) |
+| English | [Legal notice](https://foxley.eu/nogo/impressum-en.html) | [Privacy policy](https://foxley.eu/nogo/datenschutz-en.html) | [Support](https://foxley.eu/nogo/support-en.html) |
+| Français | [Mentions légales](https://foxley.eu/nogo/impressum-fr.html) | [Politique de confidentialité](https://foxley.eu/nogo/datenschutz-fr.html) | [Assistance](https://foxley.eu/nogo/support-fr.html) |
+| Español | [Aviso legal](https://foxley.eu/nogo/impressum-es.html) | [Política de privacidad](https://foxley.eu/nogo/datenschutz-es.html) | [Ayuda](https://foxley.eu/nogo/support-es.html) |
+| Italiano | [Note legali](https://foxley.eu/nogo/impressum-it.html) | [Informativa sulla privacy](https://foxley.eu/nogo/datenschutz-it.html) | [Assistenza](https://foxley.eu/nogo/support-it.html) |
 
-Die Quelldateien liegen unter `web/`. Das Deploy-Skript überträgt die zehn Rechtsseiten und `legal.css` per rsync und SSH. SSH-Ziel und Port stammen von der RTFM-Website.
+Die Quelldateien liegen unter `web/`. Das Deploy-Skript überträgt die Rechts- und Supportseiten und `legal.css` per rsync und SSH. SSH-Ziel und Port stammen von der RTFM-Website.
 
 ## Vorbereitung in konsoleH
 
@@ -32,4 +32,4 @@ for file in $(tools/deploy_legal.sh --check); do
 done
 ```
 
-Die App verwendet die HTTPS-Adressen aus `LINKS` in `src/game.html` passend zur gewählten Sprache. Bei einer Änderung der URLs `python3 tools/build.py` ausführen. Für die Einreichung in App Store Connect die jeweilige Datenschutz-URL pro Sprache hinterlegen. [Apple zu lokalisierten Datenschutz-URLs](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/)
+Die App verwendet die URLs der Rechtsseiten aus `LINKS` in `src/game.html` passend zur gewählten Sprache. Die Rechtsseiten verlinken die jeweiligen Supportseiten. Bei einer Änderung der App-Links `python3 tools/build.py` ausführen. Für die Einreichung in App Store Connect die jeweilige Datenschutz- und Support-URL pro Sprache hinterlegen. [Apple zu Datenschutz-URLs](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/), [Apple zu Support-URLs](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information)

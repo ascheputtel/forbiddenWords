@@ -12,9 +12,9 @@ if [ "$#" -gt 1 ]; then
   exit 2
 fi
 
-set -- web/impressum.html web/datenschutz.html web/legal.css
+set -- web/impressum.html web/datenschutz.html web/support.html web/legal.css
 for lang in en fr es it; do
-  set -- "$@" "web/impressum-$lang.html" "web/datenschutz-$lang.html"
+  set -- "$@" "web/impressum-$lang.html" "web/datenschutz-$lang.html" "web/support-$lang.html"
 done
 for file do
   if [ ! -s "$file" ]; then

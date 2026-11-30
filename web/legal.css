@@ -55,6 +55,19 @@ nav a {
   font-weight: 650;
 }
 
+@media (max-width: 36rem) {
+  .site-header-inner {
+    column-gap: 0.75rem;
+  }
+
+  .site-header nav {
+    flex: 1;
+    justify-content: flex-end;
+    column-gap: 0.625rem;
+    font-size: 0.875rem;
+  }
+}
+
 main {
   padding-block: 0.5rem 4rem;
 }
@@ -107,6 +120,30 @@ section {
   margin-top: 2rem;
   padding-top: 1.5rem;
   border-top: 1px solid #ded4ea;
+}
+
+.support-contact {
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid #ded4ea;
+  border-radius: 1rem;
+  background: #f2ebfb;
+}
+
+.support-email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  max-width: 100%;
+  font-weight: 650;
+}
+
+ol {
+  margin: 0 0 0.75rem;
+  padding-inline-start: 1.5rem;
+}
+
+li + li {
+  margin-top: 0.5rem;
 }
 
 address {
