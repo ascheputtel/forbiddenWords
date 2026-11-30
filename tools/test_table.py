@@ -23,6 +23,8 @@ FAKE = ("try{localStorage.setItem('forbiddenWords.intro','true');"
         "if(m.cmd==='sfx')window.__sfx.push(m.name);window.__out.push(JSON.parse(JSON.stringify(m)));"
         "if(m.cmd==='storeInfo')setTimeout(function(){window.NativeBridge&&window.NativeBridge.onStore("
         "{owned:!window.__locked,price:'6,99\u00a0€',ready:true})},0)}}}};")
+# true when the forbidden words of a card lie inside the card, below its band
+INSIDE = "(card => { var c = document.querySelector(card), box = c.querySelector('.nogo').getBoundingClientRect(), band = c.querySelector('.band').getBoundingClientRect(), label = c.querySelector('.nogo .label').getBoundingClientRect(), items = [...c.querySelectorAll('.nogo-list li')].map(l => l.getBoundingClientRect()); return items.length > 0 && label.top >= band.bottom - 1 && items.every(r => r.top >= label.bottom - 1 && r.bottom <= box.bottom + 1 && r.right <= box.right + 1); })"
 failed = []
 
 
@@ -257,6 +259,16 @@ async def main():
         check('table device standing like a laptop: score, time and card above the fold, the buzzer fills the half below',
               card_box[3] <= 488 and time_box[3] <= 488 and buzz_box[1] >= 512 and buzz_box[3] <= 1000 and buzz_box[3] - buzz_box[1] > 300, (card_box, time_box, buzz_box))
         await shot(table, 'table-laptop')
+        # a lower upper half, and a card with long words: nothing is cut off, the words are set smaller
+        await table.set_viewport_size({'width': 620, 'height': 700})
+        await table.evaluate("window.NativeBridge.onFold({posture:'half', fold:[0, 338, 620, 24]})")
+        await table.evaluate("(() => { var ul = document.getElementById('tb-list'); ul.textContent = '';"
+                             " ['heiß', 'Bauchschmerzen', 'Gummi', 'Bett', 'Wasser'].forEach(w => { var li = document.createElement('li'); li.textContent = w; ul.append(li); });"
+                             " document.getElementById('tb-target').textContent = 'Wärmflasche'; window.dispatchEvent(new Event('resize')); })()")
+        check('a card on a low half is not cut off: every forbidden word is inside it, below the term',
+              await table.evaluate(INSIDE + "('#tb-card')"), await table.evaluate("document.getElementById('tb-list').style.zoom"))
+        await shot(table, 'table-laptop-low')
+        await table.set_viewport_size({'width': 700, 'height': 1000})
         await table.evaluate("window.NativeBridge.onFold({posture:'open', fold:null})")
         await table.set_viewport_size({'width': 820, 'height': 1180})
         check('opened flat and upright again, the table device is one column',
@@ -637,6 +649,17 @@ async def main():
               card_box[3] <= 490 and time_box[1] >= 512 and actions_box[1] >= 512 and 940 <= actions_box[3] <= 1000, (card_box, time_box, actions_box))
         if SHOTS:
             await duo.screenshot(path=str(SHOTS / 'duo-play-laptop.png'))
+        await duo.set_viewport_size({'width': 620, 'height': 620})
+        await duo.evaluate("window.NativeBridge.onFold({posture:'half', fold:[0, 298, 620, 24]})")
+        await duo.evaluate("(() => { var ul = document.getElementById('forbidden-list'); ul.textContent = '';"
+                           " ['Bauchschmerzen', 'Kirschkernkissen', 'Wärmeempfinden', 'Gummiverschluss', 'Wasserkocher'].forEach(w => { var li = document.createElement('li'); li.textContent = w; ul.append(li); });"
+                           " window.dispatchEvent(new Event('resize')); })()")
+        check('the card of a turn on a low half is not cut off either', await duo.evaluate(INSIDE + "('#scr-play .card')"),
+              await duo.evaluate("document.getElementById('forbidden-list').style.zoom"))
+        if SHOTS:
+            await duo.screenshot(path=str(SHOTS / 'duo-play-laptop-low.png'))
+        await duo.set_viewport_size({'width': 700, 'height': 1000})
+        await duo.evaluate("window.NativeBridge.onFold({posture:'half', fold:[0, 488, 700, 24]})")
         await duo.evaluate("window.NativeBridge.onFold({posture:'closed', fold:null})")
         await duo.set_viewport_size({'width': 390, 'height': 560})
         order = [(await rect(s))[1] for s in ('#scr-play .playtop', '#scr-play .timer', '#scr-play .card', '#scr-play .actions')]

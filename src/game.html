@@ -175,7 +175,9 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .card{flex:1;display:flex;flex-direction:column;min-height:0;background:var(--paper);color:var(--dark);border-radius:34px;overflow:hidden;box-shadow:0 10px 0 var(--foul);transform:rotate(-1.5deg);margin:0 2px 10px}
 .band{background:var(--sun);padding:18px 24px 20px}
 .band h2{font-size:var(--tsize,2.6rem);line-height:1;font-weight:700;margin-top:2px;overflow-wrap:anywhere;text-wrap:balance}
-.nogo{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:16px 22px;min-height:0}
+.nogo{flex:1;display:flex;flex-direction:column;gap:10px;padding:16px 22px;min-height:0;overflow:hidden}
+.nogo>.label{margin-top:auto}
+.nogo>.nogo-list{margin-bottom:auto}
 .nogo .label{color:var(--foul-deep)}
 .nogo-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .nogo-list li{background:var(--pill);border-radius:999px;padding:7px 18px;font-size:1.6rem;font-weight:600;line-height:1.15;overflow-wrap:anywhere}
@@ -247,7 +249,11 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #app.rows #scr-table .pane.a>.stack,#app.rows #tb-timer{grid-column:1}
 #app.rows #tb-timer{align-self:start}
 #app.rows #tb-card{grid-column:2;grid-row:2/span 2;margin:0;min-height:0}
-#app.rows #tb-card .nogo{flex:1}
+#app.rows #tb-card .nogo{flex:1;padding:12px 18px}
+#app.rows #tb-card .band{padding:12px 18px 14px}
+#app.rows #tb-card .band h2{font-size:min(var(--tsize,2.6rem),2.2rem)}
+#app.rows #tb-card .nogo-list{gap:8px}
+#app.rows #tb-card .nogo-list li{font-size:1.25rem;padding:5px 14px}
 #app.rows #scr-table .pane.a:has(#tb-card[hidden])>.stack,#app.rows #scr-table .pane.a:has(#tb-card[hidden]) #tb-timer{grid-column:1/-1}
 #app.rows.wide .bigname{font-size:clamp(2rem,6vw,3rem)}
 #app.cols.wide .bigname{font-size:clamp(2rem,4.4vw,3rem)}
@@ -15185,13 +15191,14 @@ function applyShape(){
   var mode = f ? (upright ? 'cols' : 'rows') : (w >= 700 && h >= 500 && w > h ? 'cols' : '');
   app.classList.toggle('cols', mode === 'cols'); app.classList.toggle('rows', mode === 'rows'); app.classList.toggle('folded', !!f);
   ['--pane-a', '--fold-gap', '--fold-b'].forEach(function(name){ app.style.removeProperty(name); });
-  if (!f) return;
+  if (!f){ fitCards(); return; }
   /* the first pane ends where the fold begins; the gap is the fold itself, and at least a finger wide */
   var css = getComputedStyle(app), start = parseFloat(upright ? css.paddingLeft : css.paddingTop) || 0;
   var at = upright ? f.x : f.y, size = upright ? f.w : f.h, gap = Math.max(size, 20), first = at - (gap - size) / 2 - start;
   app.style.setProperty('--pane-a', Math.max(first, 0) + 'px');
   app.style.setProperty('--fold-gap', gap + 'px');
   app.style.setProperty('--fold-b', (at + size) + 'px');
+  fitCards();
 }
 /* On the first start the app shows what the game is: a card with an example, then the rules.
    The rules can be opened again from the start screen. */
@@ -15324,8 +15331,18 @@ function nextCard(){
   var skip = $('btn-skip'), left = MAX_SKIPS - G.skips;
   skip.textContent = ''; skip.append(t('btn_skip'), el('small', null, t('skips_left', {n:left})));
   skip.disabled = left <= 0;
+  fitCard($('scr-play'));
   syncTable();
 }
+/* A card never cuts off its words: where they do not fit, they are set smaller. */
+function fitCard(host){
+  var card = host.querySelector('.card'), box = card && card.querySelector('.nogo'), list = box && box.querySelector('.nogo-list');
+  if (!list) return;
+  list.style.zoom = '';
+  if (card.hidden || !box.clientHeight) return;
+  for (var k = 1; k > .5 && box.scrollHeight > box.clientHeight + 1; k -= .05) list.style.zoom = String(k - .05);
+}
+function fitCards(){ fitCard($('scr-play')); fitCard($('scr-table')); }
 function resume(){
   G.endAt = performance.now() + G.left; G.running = true;
   if (!tick) tick = setInterval(onTick, 100);
@@ -15739,6 +15756,7 @@ function renderTable(){
     showTarget($('tb-target'), s.card.t);
     var ul = $('tb-list'); ul.textContent = '';
     s.card.w.forEach(function(w){ ul.append(el('li', null, w)); });
+    fitCard($('scr-table'));
   }
   /* a question from the game device */
   var p = s && s.prompt;
