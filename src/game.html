@@ -261,8 +261,10 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #app.cols #tb-card{flex:0 1 auto;min-height:0}
 #app.cols:not(.folded) #scr-table:has(#tb-buzz[hidden]) .pane.a{grid-column:1/-1}
 #app.cols:not(.folded) #scr-table:has(#tb-buzz[hidden]) .pane.b{display:none}
-/* a dialog never lies across the fold: it takes the pane that is easier to reach */
-#app.folded.rows .overlay{padding-top:calc(var(--fold-b) + 16px)}
+/* a dialog never lies across the fold: it takes the pane that is easier to reach.
+   A sheet is longer than half a screen: standing like a laptop it runs from the top, and flowSheets() starts
+   whatever would lie across the fold below it. */
+#app.folded.rows .overlay:not(.sheet){padding-top:calc(var(--fold-b) + 16px)}
 #app.folded.cols .overlay{padding-left:calc(var(--fold-b) + 20px)}
 
 /* dialogs */
@@ -14812,7 +14814,12 @@ function tn(key, n){ return t(key + (Math.abs(n) === 1 ? '_1' : '_n'), {n:n}); }
 /* Where the legal pages live. A target is one web address (https), or one per language:
    {de:'https://…', en:'https://…'}. A language without its own address gets the English one,
    then the German one. A link without a target is not shown. */
-var LINKS = { privacy: '', imprint: '' };
+var LINKS = {
+  privacy: { de:'https://foxley.eu/nogo/datenschutz.html', en:'https://foxley.eu/nogo/datenschutz-en.html', fr:'https://foxley.eu/nogo/datenschutz-fr.html',
+             es:'https://foxley.eu/nogo/datenschutz-es.html', it:'https://foxley.eu/nogo/datenschutz-it.html' },
+  imprint: { de:'https://foxley.eu/nogo/impressum.html', en:'https://foxley.eu/nogo/impressum-en.html', fr:'https://foxley.eu/nogo/impressum-fr.html',
+             es:'https://foxley.eu/nogo/impressum-es.html', it:'https://foxley.eu/nogo/impressum-it.html' }
+};
 function linkTarget(key){
   var v = LINKS[key];
   if (v && typeof v === 'object') v = v[LANG] || v.en || v.de || '';
@@ -15191,14 +15198,36 @@ function applyShape(){
   var mode = f ? (upright ? 'cols' : 'rows') : (w >= 700 && h >= 500 && w > h ? 'cols' : '');
   app.classList.toggle('cols', mode === 'cols'); app.classList.toggle('rows', mode === 'rows'); app.classList.toggle('folded', !!f);
   ['--pane-a', '--fold-gap', '--fold-b'].forEach(function(name){ app.style.removeProperty(name); });
-  if (!f){ fitCards(); return; }
+  lying = f && !upright ? f : null;
+  if (!f){ fitCards(); flowSheets(); return; }
   /* the first pane ends where the fold begins; the gap is the fold itself, and at least a finger wide */
   var css = getComputedStyle(app), start = parseFloat(upright ? css.paddingLeft : css.paddingTop) || 0;
   var at = upright ? f.x : f.y, size = upright ? f.w : f.h, gap = Math.max(size, 20), first = at - (gap - size) / 2 - start;
   app.style.setProperty('--pane-a', Math.max(first, 0) + 'px');
   app.style.setProperty('--fold-gap', gap + 'px');
   app.style.setProperty('--fold-b', (at + size) + 'px');
-  fitCards();
+  fitCards(); flowSheets();
+}
+/* A sheet (settings, rules, the offer) on a phone standing half open: nothing lies across the fold.
+   What would, starts below it; a group or a grid is taken apart rather than moved as a whole. */
+var lying = null;    // the fold while it runs from side to side
+function flowSheets(){
+  Array.prototype.forEach.call(document.querySelectorAll('.overlay.sheet'), function(sheet){
+    Array.prototype.forEach.call(sheet.querySelectorAll('[data-pushed]'), function(e){ e.style.marginTop = ''; e.removeAttribute('data-pushed'); });
+    if (!lying || sheet.hidden) return;
+    var from = lying.y - 6, to = lying.y + lying.h + 8;
+    (function flow(box){
+      Array.prototype.forEach.call(box.children, function(c){
+        var r = c.getBoundingClientRect(), top = r.top + sheet.scrollTop;
+        if (!r.height || top + r.height <= from || top >= to) return;
+        if (c.matches('.dlgbox,.group,.cats,.rules,.perks') && c.children.length > 1) return flow(c);
+        /* a heading goes along with what it heads */
+        var head = c.previousElementSibling;
+        if (head && head.matches('h2') && !head.hidden){ c = head; top = c.getBoundingClientRect().top + sheet.scrollTop; }
+        c.style.marginTop = ((parseFloat(getComputedStyle(c).marginTop) || 0) + to - top) + 'px'; c.setAttribute('data-pushed', '');
+      });
+    })(sheet);
+  });
 }
 /* On the first start the app shows what the game is: a card with an example, then the rules.
    The rules can be opened again from the start screen. */
@@ -15825,6 +15854,11 @@ rollNames(true);
 renderSetup();
 if (cfg.role !== 'table' && !store.get('forbiddenWords.intro', false)) showInfo('intro');
 window.addEventListener('resize', applyShape);
+/* a sheet that opens, or whose content changes, is laid around the fold again */
+if (window.ResizeObserver){
+  var sheetWatch = new ResizeObserver(flowSheets);
+  Array.prototype.forEach.call(document.querySelectorAll('.overlay.sheet .dlgbox'), function(box){ sheetWatch.observe(box); });
+}
 if (navigator.devicePosture && navigator.devicePosture.addEventListener) navigator.devicePosture.addEventListener('change', applyShape);
 applyShape();
 if (bridge){ bridge.postMessage({cmd:'foldInfo'}); bridge.postMessage({cmd:'storeInfo'}); if (cfg.role === 'table') enterTable(); else startLink(); }

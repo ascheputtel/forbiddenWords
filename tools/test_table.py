@@ -567,11 +567,16 @@ async def main():
         legal.on('pageerror', lambda e: errors.append(str(e)))
         await legal.add_init_script(FAKE)
         await legal.goto(PAGE)
-        check('no legal links without a target', await legal.is_hidden('#legal'))
-        # the targets are constants in the page, so the test fills them in a copy
+        # the targets are constants in the page, so the test changes them in a copy
         source = pathlib.Path(PAGE[len('file://'):]).read_text(encoding='utf-8')
-        empty = "var LINKS = { privacy: '', imprint: '' };"
-        check('the page has the place for the targets', source.count(empty) == 1)
+        found = re.findall(r'var LINKS = \{.*?\n\};', source, re.S)
+        check('the page has the place for the targets', len(found) == 1)
+        empty = found[0] if found else ''
+        own = await legal.evaluate("[document.getElementById('link-privacy').href, document.getElementById('link-imprint').href]")
+        check('the app links to its own privacy policy and legal notice, in German on a German phone',
+              own == ['https://foxley.eu/nogo/datenschutz.html', 'https://foxley.eu/nogo/impressum.html'] and await legal.is_visible('#legal'), own)
+        check('there is a page for each of the five languages',
+              all(found[0].count('-%s.html' % lang) == 2 for lang in ('en', 'fr', 'es', 'it')) and found[0].count('https://foxley.eu/nogo/') == 10 if found else False)
         check('the page keeps the screen edges clear once, not twice',
               '--safe-top:env(safe-area-inset-top' in source and 'padding:env(safe-area-inset-top' not in source)
         with tempfile.TemporaryDirectory() as folder:
@@ -579,6 +584,8 @@ async def main():
                 path = pathlib.Path(folder, name)
                 path.write_text(source.replace(empty, 'var LINKS = ' + links + ';'), encoding='utf-8')
                 return path.as_uri()
+            await legal.goto(copy('none.html', "{ privacy: '', imprint: '' }"))
+            check('no legal links without a target', await legal.is_hidden('#legal'))
             with_links = copy('links.html', "{ privacy: {de:'https://example.com/datenschutz', en:'https://example.com/privacy'},"
                                             " imprint: 'https://example.com/impressum' }")
             await legal.goto(with_links)
@@ -649,6 +656,31 @@ async def main():
               card_box[3] <= 490 and time_box[1] >= 512 and actions_box[1] >= 512 and 940 <= actions_box[3] <= 1000, (card_box, time_box, actions_box))
         if SHOTS:
             await duo.screenshot(path=str(SHOTS / 'duo-play-laptop.png'))
+        # a sheet is longer than half a screen: it starts at the top, and nothing in it lies across the fold
+        ACROSS = ("(id => [...document.querySelectorAll(id + ' :is(h2, .seg, .optbox, .cats > *, .rules > li, .btn, p)')]"
+                  ".map(e => e.getBoundingClientRect()).filter(r => r.height && r.top < 512 && r.bottom > 488).length)")
+        await duo.evaluate("document.getElementById('btn-pause').click()")
+        await duo.evaluate("[...document.querySelectorAll('#dlg-box .btn')].pop().click()")      # end the game
+        if await duo.is_visible('#dlg'):
+            await duo.evaluate("document.querySelector('#dlg-box .btn').click()")
+        await duo.click('#btn-setup')
+        for tile, name in (('#tile-more', 'more'), ('#tile-themes', 'themes')):
+            await duo.click(tile)
+            await duo.wait_for_timeout(120)
+            first = await rect('#sheet .group:not([hidden])')
+            check('standing like a laptop, the sheet "%s" starts in the upper half and keeps the fold clear' % name,
+                  first[1] < 200 and await duo.evaluate(ACROSS + "('#sheet')") == 0, (first, await duo.evaluate(ACROSS + "('#sheet')")))
+            if SHOTS:
+                await duo.screenshot(path=str(SHOTS / ('duo-sheet-%s-laptop.png' % name)))
+            await duo.click('#sheet-done')
+        await duo.click('#btn-rules')
+        await duo.wait_for_timeout(120)
+        check('the rules keep the fold clear as well', await duo.evaluate(ACROSS + "('#info')") == 0 and (await rect('#info-box h2'))[1] < 200)
+        if SHOTS:
+            await duo.screenshot(path=str(SHOTS / 'duo-rules-laptop.png'))
+        await duo.click('#info-box .btn')
+        await duo.click('#btn-start')
+        await duo.click('#btn-go')
         await duo.set_viewport_size({'width': 620, 'height': 620})
         await duo.evaluate("window.NativeBridge.onFold({posture:'half', fold:[0, 298, 620, 24]})")
         await duo.evaluate("(() => { var ul = document.getElementById('forbidden-list'); ul.textContent = '';"
