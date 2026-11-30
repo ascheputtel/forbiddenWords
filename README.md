@@ -71,7 +71,7 @@ Jedes Team bekommt bei jedem Start der App einen zufälligen Namen aus einer Lis
 
 Pro Team lassen sich Namen eintragen (freiwillig, bis zu zwölf). Ab drei Namen erscheint zwischen den ersten beiden Teamkarten ein runder Knopf, der alle Namen zufällig und gleichmäßig auf die Teams verteilt (`mixTeams()`): auch die Reihenfolge im Team, jedes Mal mit anderen Gruppen als zuvor, und ein paar Sekunden lang mit "Rückgängig". Am schnellsten: alle Namen in ein Team tippen, dann mischen. Mit Namen zeigt die App, wer erklärt: Die Namen eines Teams wechseln sich in der Reihenfolge der Schildchen ab. Ein Schildchen lässt sich ziehen: an eine andere Stelle im Team oder in ein anderes Team. Das × entfernt es.
 
-Die Spielernamen bleiben auf dem Gerät gespeichert und gehen sonst nur über die verschlüsselte Verbindung an das Tischgerät.
+Die Spielernamen bleiben auf dem Gerät gespeichert. Ist ein Tischgerät verbunden, gehen über die verschlüsselte Verbindung genau die Namen dorthin, die es anzeigt: wer gerade erklärt, wer als Nächstes dran ist und am Ende das Siegerteam. Die vollständigen Teamlisten verlassen das Spielgerät nicht.
 
 ## iOS-App
 
@@ -101,7 +101,18 @@ Ein zweites iPhone oder iPad liegt auf dem Tisch und dient als Buzzer. Es zeigt 
 
 Das ratende Team darf das Tischgerät nicht einsehen. Liegt es für alle sichtbar, blendet "Karte verbergen" die Karte aus.
 
-Einrichten: Auf dem Spielgerät "Zweites Gerät als Buzzer verwenden" einschalten. Auf dem zweiten Gerät die App öffnen und "Dieses Gerät als Tischgerät verwenden" antippen. Die Geräte verbinden sich direkt über MultipeerConnectivity (WLAN oder Bluetooth), verschlüsselt, ohne Internet und ohne Server. Jedes Gerät in der Nähe, das die App als Tischgerät startet, kann beitreten.
+Einrichten: Auf dem Spielgerät "Zweites Gerät als Buzzer verwenden" einschalten. Auf dem zweiten Gerät die App öffnen und "Dieses Gerät als Tischgerät verwenden" antippen. Das Tischgerät zeigt einen vierstelligen Code, das Spielgerät fragt "Tischgerät 4821 verbinden?". Erst nach "Verbinden" bekommt das Tischgerät Daten. Die Geräte verbinden sich direkt über MultipeerConnectivity (WLAN oder Bluetooth), verschlüsselt, ohne Internet und ohne Server.
+
+Wer beitreten darf, entscheidet die Seite (`onPeerRequest()`, `askJoin()` in `src/game.html`), `PeerLink.swift` hält die Anfrage so lange offen:
+
+- Die Verschlüsselung schützt die Verbindung, sagt aber nicht, wer am anderen Ende ist. Dafür ist der Code da: Das Tischgerät schickt ihn mit seiner Anfrage, die Runde vergleicht ihn. Das ist eine Bestätigung durch die Spielenden, keine kryptografische Prüfung.
+- Es ist immer nur ein Tischgerät verbunden. Weitere Anfragen lehnt das Spielgerät ab.
+- Ein bestätigtes Tischgerät ist dem Spielgerät zwölf Stunden lang bekannt (`forbiddenWords.tables`, bis zu vier Geräte) und kommt nach einer Unterbrechung ohne Frage zurück, auch mitten in einer Runde. Erkannt wird es an einer zufälligen Kennung, die das Tischgerät einmal erzeugt (`forbiddenWords.tableId`) und mit der Anfrage schickt. Der Code ist bei jedem Start des Tischgeräts neu.
+- Mitten in einer laufenden Runde wird niemand gefragt; die Frage kommt, sobald die Runde vorbei ist.
+- Ein abgelehntes Gerät bleibt draußen, seine weiteren Anfragen sieht niemand. Erst wenn "Zweites Gerät als Buzzer verwenden" aus- und wieder eingeschaltet wird, fragt das Spielgerät erneut.
+- Was mit einer Anfrage ankommt, wird wie jede fremde Eingabe geprüft (vier Ziffern, eine hexadezimale Kennung), in Swift und auf der Seite.
+
+Getestet ist das im Browser mit nachgestelltem Verbindungsteil (`tools/test_table.py`), nicht mit zwei echten Geräten.
 
 ## Rundenende und Spielende
 

@@ -7,6 +7,7 @@ this checks the game's own behaviour, not the iOS code. Needs Playwright.
 Run from anywhere:  python3 tools/test_table.py [screenshot-directory]
 """
 import asyncio
+import json
 import pathlib
 import tempfile
 import re
@@ -46,7 +47,7 @@ def check(name, ok, detail=''):
 
 
 class Relay:
-    """Stands in for PeerLink.swift."""
+    """Stands in for PeerLink.swift: a table device asks to join, and the game device has to say yes."""
 
     def __init__(self, game, table):
         self.pages = {'game': game, 'table': table}
@@ -54,6 +55,11 @@ class Relay:
         self.linked = False
         self.hold = False       # keeps the connection down for a test step
         self.commands = set()   # every kind of command the pages sent to the app
+        self.card = {}          # what the table device sent with its last start: code and token
+        self.asked = None       # id of the request the game device has not answered
+        self.requests = 0       # how often the table device asked
+        self.answers = []       # what the game device answered
+        self.states = []        # every state the game device sent to the table device
 
     async def pump(self, rounds=4):
         for _ in range(rounds):
@@ -64,13 +70,29 @@ class Relay:
                     self.commands.add(cmd)
                     if cmd == 'peerStart':
                         self.roles[name] = msg['role']
+                        self.asked = None
+                        if name == 'table':
+                            self.card = {'code': msg.get('code'), 'token': msg.get('token')}
                     elif cmd == 'peerStop':
                         self.roles.pop(name, None)
+                        self.asked = None
+                    elif cmd == 'peerAnswer' and name == 'game':
+                        self.answers.append(msg.get('accept'))
+                        if msg.get('id') == self.asked:
+                            self.asked = None
+                            if msg.get('accept') is True and not self.hold:
+                                await self.link(True)
                     elif cmd == 'peerSend' and self.linked:
+                        if name == 'game' and msg['data'].get('t') == 'state':
+                            self.states.append(msg['data'])
                         await other.evaluate("m => window.NativeBridge.onPeerMessage('peer', m)", msg['data'])
             want = self.roles.get('game') == 'game' and self.roles.get('table') == 'table'
-            if want != self.linked and not self.hold:
-                await self.link(want)
+            if self.linked and not want:
+                await self.link(False)
+            elif want and not self.linked and not self.hold and self.asked is None:
+                self.requests += 1
+                self.asked = 'request-%d' % self.requests
+                await self.pages['game'].evaluate("r => window.NativeBridge.onPeerRequest(r)", dict(self.card, id=self.asked))
 
     async def link(self, on):
         self.linked = on
@@ -120,6 +142,21 @@ async def main():
         await table.click('#tile-more')
         await table.click('#table-be')
         await relay.pump()
+        # --- the table device shows a code; nothing reaches it before the game device has said yes
+        code = await text(table, '#tb-code')
+        check('the table device shows a four-digit code and says what to do with it',
+              re.fullmatch(r'\d{4}', code) is not None and 'bestätige dort diesen Code' in await text(table, '#tb-text'), code)
+        question = await text(game, '#dlg-box')
+        check('the game device asks before it lets the table device in, with that code',
+              await game.is_visible('#dlg') and ('Tischgerät %s verbinden?' % code) in question and 'Vergleiche den Code' in question, question)
+        check('until then the two are not connected and nothing was sent',
+              not relay.linked and not relay.states and relay.answers == [] and 'Suche Spielgerät' in await text(table, '#tb-title'))
+        await shot(game, 'game-join')
+        await shot(table, 'table-code')
+        await game.click('#dlg-box .btn:has-text("Verbinden")')
+        await relay.pump()
+        check('a yes connects the two, and the code leaves the screen',
+              relay.linked and relay.answers == [True] and await table.is_hidden('#tb-code'))
         check('game device shows the connection', 'Verbunden mit: iPad' in await text(game, '#table-status'))
         await game.click('#sheet-done')
         check('the settings close again', await game.is_hidden('#sheet') and await game.is_visible('#btn-start'))
@@ -160,8 +197,9 @@ async def main():
         check('a tap alone moves nothing', await players() == [['Lena', 'Tom'], ['Mia']], await players())
         await asyncio.sleep(1.1)
         await relay.pump()
-        roster = await text(table, '#tb-roster')
-        check('table lists the teams with their players', 'Lena, Tom' in roster and 'Mia' in roster, roster)
+        sent = json.dumps(relay.states[-1] if relay.states else {}, ensure_ascii=False)
+        check('before a game no player name leaves the game device',
+              relay.states and not any(n in sent for n in ('Lena', 'Tom', 'Mia')) and await table.locator('#tb-roster').count() == 0, sent)
         await shot(game, 'game-names')
         await shot(table, 'table-waiting')
 
@@ -179,6 +217,9 @@ async def main():
         await relay.pump()
         check('table shows the running turn', 'Lena erklärt' in await text(table, '#tb-title'))
         check('table shows who follows', 'Danach: Mia, Team Orange' in await text(table, '#tb-text'), await text(table, '#tb-text'))
+        sent = json.dumps(relay.states[-1], ensure_ascii=False)
+        check('of the names the table device gets who explains and who is next, nobody else',
+              'Lena' in sent and 'Mia' in sent and 'Tom' not in sent and 'players' not in sent, sent)
         check('card names the explainer', 'Lena erklärt · Team Blau' in await text(game, '#card-team'))
         check('buzzer is enabled', await table.is_enabled('#tb-buzz'))
         await shot(table, 'table-play')
@@ -291,6 +332,12 @@ async def main():
         relay.hold = False
         await relay.pump()
         check('table is back in the turn', 'erklärt' in await text(table, '#tb-title') and await table.is_hidden('#dlg'))
+        check('a table device that was confirmed comes back without a question, even in a turn',
+              relay.requests == 2 and relay.answers == [True, True] and await game.is_hidden('#dlg'), (relay.requests, relay.answers))
+        await game.evaluate("window.NativeBridge.onPeerRequest({id:'second', code:'1234', token:'ab'.repeat(16)})")
+        await relay.pump()
+        check('a second table device is turned away while one is connected',
+              relay.answers == [True, True, False] and await game.is_hidden('#dlg') and relay.linked, relay.answers)
 
         # --- timers agree
         left_game = int(await text(game, '#t-num'))
@@ -352,6 +399,8 @@ async def main():
         check('table device celebrates too',
               winner in await text(table, '#tb-title') and await table.is_visible('#confetti') and all(h in named for h in heroes),
               await text(table, '#scr-table'))
+        check('at the end the table device gets the names of the winners, no others',
+              relay.states[-1].get('heroes') == heroes and not any('players' in team for team in relay.states[-1]['teams']), relay.states[-1])
         await shot(game, 'game-win')
         await shot(table, 'table-win')
         await game.click('#btn-setup')
@@ -363,6 +412,35 @@ async def main():
         await relay.pump()
         check('table device returns to the settings', await table.is_visible('#scr-setup'))
         check('game device searches for a table device again', 'Suche Tischgerät' in Text(await game.text_content('#table-status')), await game.text_content('#table-status'))
+
+        # --- a device nobody knows: the game device may say no, and is then left alone
+        first_code = code
+        await table.evaluate("localStorage.setItem('forbiddenWords.tableId', 'c'.repeat(32))")
+        await table.click('#tile-more')
+        await table.click('#table-be')
+        asked, answered = relay.requests, len(relay.answers)
+        await relay.pump()
+        code = await text(table, '#tb-code')
+        check('an unknown table device is asked about again, with a new code',
+              await game.is_visible('#dlg') and code in await text(game, '#dlg-box') and code != first_code and not relay.linked, await text(game, '#dlg-box'))
+        await game.click('#dlg-box .btn:has-text("Ablehnen")')
+        await relay.pump()
+        await relay.pump()
+        await game.wait_for_timeout(400)
+        check('a no keeps it out, and its next requests bother nobody',
+              not relay.linked and relay.answers[answered:] == [False] and relay.requests > asked + 1 and await game.is_hidden('#dlg')
+              and 'Suche Spielgerät' in await text(table, '#tb-title'), (relay.requests - asked, relay.answers[answered:]))
+        await game.click('#tile-more')
+        await game.uncheck('#table-on')
+        await game.check('#table-on')
+        await relay.pump()
+        check('switching the table device off and on asks again', await game.is_visible('#dlg') and code in await text(game, '#dlg-box'))
+        await game.click('#dlg-box .btn:has-text("Verbinden")')
+        await relay.pump()
+        check('and a yes lets it in', relay.linked and 'Verbunden mit: iPad' in await text(game, '#table-status'))
+        await game.click('#sheet-done')
+        await table.click('#tb-leave')
+        await relay.pump()
 
 
         # --- the players of a team take turns
@@ -499,6 +577,51 @@ async def main():
         other = await ctx.new_page()
         await other.goto(PAGE)
         check('an unknown language falls back to English', 'Start game' in await text(other, '#btn-start'))
+
+        # --- who may join: never a question in the middle of a turn, and only requests that look like one
+        ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, locale='de-DE')
+        joiner = await ctx.new_page()
+        joiner.on('pageerror', lambda e: errors.append(str(e)))
+        await joiner.add_init_script("try{localStorage.setItem('forbiddenWords.cfg',JSON.stringify({table:true}))}catch(e){}")
+        await joiner.add_init_script(FAKE)
+        await joiner.goto(PAGE)
+        await joiner.wait_for_timeout(150)
+
+        async def knock(request):
+            await joiner.evaluate("r => window.NativeBridge.onPeerRequest(r)", request)
+
+        async def answers():
+            return await joiner.evaluate("window.__out.filter(m => m.cmd === 'peerAnswer').map(m => [m.id, m.accept])")
+
+        token = 'ab' * 16
+        for bad in ({'id': 'a', 'code': '12', 'token': token}, {'id': 'b', 'code': '12a4', 'token': token},
+                    {'id': 'c', 'code': '1234', 'token': '<b>x</b>'}, {'id': '', 'code': '1234', 'token': token}, None, 'x'):
+            await knock(bad)
+        check('a request that does not look like one is ignored', await joiner.is_hidden('#dlg') and await answers() == [], await answers())
+        await joiner.click('#btn-start')
+        await joiner.click('#btn-go')
+        await knock({'id': 'r1', 'code': '4821', 'token': token})
+        await joiner.wait_for_timeout(450)
+        check('nobody is asked in the middle of a turn', await joiner.is_hidden('#dlg') and await answers() == [])
+        await joiner.click('#btn-pause')
+        await joiner.click('#dlg-box .btn:has-text("Runde beenden")')
+        await joiner.wait_for_timeout(450)
+        check('the question comes once the turn is over',
+              await joiner.is_visible('#dlg') and 'Tischgerät 4821 verbinden?' in await text(joiner, '#dlg-box'), await text(joiner, '#dlg-box'))
+        await knock({'id': 'r2', 'code': '7777', 'token': 'cd' * 16})
+        check('while the question is open, another device cannot slip in under the code on screen',
+              '4821' in await text(joiner, '#dlg-box') and '7777' not in await text(joiner, '#dlg-box'))
+        await joiner.click('#dlg-box .btn:has-text("Verbinden")')
+        known = await joiner.evaluate("JSON.parse(localStorage.getItem('forbiddenWords.tables') || '[]').map(k => k.id)")
+        check('the yes goes to the device whose code was on screen, and the game device remembers it',
+              await answers() == [['r1', True]] and known == [token], (await answers(), known))
+        await joiner.wait_for_timeout(450)
+        await knock({'id': 'r3', 'code': '0001', 'token': token})
+        check('a known device gets in without a question', await answers() == [['r1', True], ['r3', True]] and await joiner.is_hidden('#dlg'), await answers())
+        await joiner.evaluate("""() => { const list = JSON.parse(localStorage.getItem('forbiddenWords.tables'));
+            list[0].at = Date.now() - 13 * 3600 * 1000; localStorage.setItem('forbiddenWords.tables', JSON.stringify(list)); }""")
+        await knock({'id': 'r4', 'code': '0002', 'token': token})
+        check('after twelve hours the game device asks again', await joiner.is_visible('#dlg') and '0002' in await text(joiner, '#dlg-box') and len(await answers()) == 2)
 
         # --- free and premium: a taster of every theme is free, a purchase in the app opens all cards
         ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, locale='de-DE')
@@ -835,7 +958,7 @@ async def main():
         await relay.pump()
         sent = relay.commands | set(await solo.evaluate("window.__out.map(m => m.cmd)")) | set(await to_app())
         check('only sound, connection, store, fold and link commands go to the app',
-              sent <= {'sfx', 'peerStart', 'peerStop', 'peerSend', 'storeInfo', 'storeBuy', 'storeRestore', 'foldInfo', 'openLink'} and 'sfx' in sent, sent)
+              sent <= {'sfx', 'peerStart', 'peerStop', 'peerSend', 'peerAnswer', 'storeInfo', 'storeBuy', 'storeRestore', 'foldInfo', 'openLink'} and 'sfx' in sent, sent)
 
         check('no script errors', not errors, errors)
         await browser.close()

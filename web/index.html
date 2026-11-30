@@ -96,10 +96,8 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .tile{border:0;border-radius:1.25rem;background:var(--tile);color:var(--ink);padding:0.625rem 0.875rem;text-align:left;min-height:3.875rem;font:600 .88rem/1.2 var(--font);cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:0.125rem}
 .tile b{font-size:1.3rem;font-weight:700;line-height:1.1}
 .who{font-size:1.7rem;font-weight:700;line-height:1.1}
-.rosters{display:flex;flex-direction:column;gap:0.375rem}
-.rosters p{display:flex;align-items:baseline;gap:0.5rem;min-width:0;overflow-wrap:anywhere;font-size:1.1rem}
-.rosters .dot{align-self:center}
-.rosters span:last-child{color:var(--muted)}
+/* the code a table device shows until the game device has confirmed it */
+.code{margin:0.375rem 0 0.25rem;font-size:clamp(2.75rem,13vw,4.5rem);font-weight:700;line-height:1;letter-spacing:.14em;font-variant-numeric:tabular-nums;color:#FFD23F}
 .log small{display:block;font-weight:500;font-size:.88rem;opacity:.75}
 .dot{flex:none;width:0.875rem;height:0.875rem;border-radius:50%;background:var(--t0)}
 .dot[data-team="1"]{background:var(--t1)} .dot[data-team="2"]{background:var(--t2)} .dot[data-team="3"]{background:var(--t3)}
@@ -511,10 +509,10 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <div class="stack">
       <p class="eyebrow" id="tb-eyebrow"></p>
       <h2 class="bigname" id="tb-big"><span id="tb-title"></span></h2>
+      <p class="code" id="tb-code" hidden></p>
       <p id="tb-text"></p>
       <ul class="heroes" id="tb-heroes" hidden></ul>
       <p class="who caption" id="tb-caption" hidden></p>
-      <div class="rosters" id="tb-roster" hidden></div>
     </div>
     <div class="timer" id="tb-timer" hidden>
       <span class="tnum" id="tb-num">60</span>
@@ -14597,7 +14595,7 @@ var GameText = {
     cards_1:'1 Karte', cards_n:'{n} Karten', pool:'Im Spiel: {cards}.',
     table:'Tischgerät', table_on:'Zweites Gerät als Buzzer verwenden', table_be:'Dieses Gerät als Tischgerät verwenden',
     table_off:'Ein zweites iPhone oder iPad liegt auf dem Tisch und zeigt Zeit und Punktestand. Das Gegnerteam meldet dort Verstöße.',
-    table_linked:'Verbunden mit: {names}', table_search:'Suche Tischgerät … Öffne dort die App und tippe auf „Dieses Gerät als Tischgerät verwenden“.',
+    table_linked:'Verbunden mit: {names}', table_search:'Suche Tischgerät … Öffne dort die App und tippe auf „Dieses Gerät als Tischgerät verwenden“. Es zeigt einen Code, den du hier bestätigst.', join_title:'Tischgerät {code} verbinden?', join_text:'Vergleiche den Code mit dem auf dem Tischgerät. Es zeigt Karten, Zeit und Punktestand und darf buzzern.', join_yes:'Verbinden', join_no:'Ablehnen', code:'Code {code}',
     device:'Gerät', problem_advertise:'Die Verbindung konnte nicht starten. Ist „Lokales Netzwerk“ für die App erlaubt?',
     problem_browse:'Die Suche konnte nicht starten. Ist „Lokales Netzwerk“ für die App erlaubt?',
     start:'Spiel starten', need_age:'Mindestens eine Altersgruppe wählen', need_cat:'Mindestens ein Thema wählen', no_cards:'Keine Karten für diese Auswahl',
@@ -14614,7 +14612,7 @@ var GameText = {
     foul_of:'Verstoß von {name}: 1 Punkt Abzug', foul_any:'Verstoß: 1 Punkt Abzug', guessed:'Richtig geraten: 1 Punkt', nothing:'Nichts, weiterspielen',
     paused:'Kurz angehalten', time_stands:'Die Zeit steht.', resume:'Weiterspielen', end_turn:'Runde beenden',
     fix:'Wertung ändern', fix_text:'Was soll für diese Karte gelten?', fix_skip:'Übersprungen: kein Punkt', fix_none:'Nichts ändern',
-    tb_search:'Suche Spielgerät …', tb_search_text:'Schalte auf dem Spielgerät in den Einstellungen „Zweites Gerät als Buzzer verwenden“ ein. Beide Geräte brauchen WLAN oder Bluetooth.',
+    tb_search:'Suche Spielgerät …', tb_search_text:'Schalte auf dem Spielgerät in den Einstellungen „Zweites Gerät als Buzzer verwenden“ ein und bestätige dort diesen Code. Beide Geräte brauchen WLAN oder Bluetooth.',
     tb_linked:'Verbunden', tb_wait:'Warte auf das Spielgerät …', tb_setup:'Das Spiel wird gerade eingestellt.',
     then:'Danach: {who}', up_soon:'ist gleich dran.', up_next:'Zeit um · Als Nächstes', last_done:'Die letzte Runde ist vorbei.',
     leave:'Beenden', hide_card:'Karte verbergen', show_card:'Karte zeigen',
@@ -14642,7 +14640,7 @@ var GameText = {
     cards_1:'1 card', cards_n:'{n} cards', pool:'In play: {cards}.',
     table:'Table device', table_on:'Use a second device as the buzzer', table_be:'Use this device as the table device',
     table_off:'A second iPhone or iPad lies on the table and shows the time and the score. The other team reports fouls there.',
-    table_linked:'Connected to: {names}', table_search:'Looking for a table device … Open the app there and tap “Use this device as the table device”.',
+    table_linked:'Connected to: {names}', table_search:'Looking for a table device … Open the app there and tap “Use this device as the table device”. It shows a code that you confirm here.', join_title:'Connect table device {code}?', join_text:'Compare the code with the one on the table device. It shows cards, time and score and may buzz.', join_yes:'Connect', join_no:'Decline', code:'Code {code}',
     device:'Device', problem_advertise:'The connection could not start. Is “Local Network” allowed for the app?',
     problem_browse:'The search could not start. Is “Local Network” allowed for the app?',
     start:'Start game', need_age:'Choose at least one age group', need_cat:'Choose at least one theme', no_cards:'No cards for this choice',
@@ -14659,7 +14657,7 @@ var GameText = {
     foul_of:'Foul by {name}: minus 1 point', foul_any:'Foul: minus 1 point', guessed:'Guessed right: 1 point', nothing:'Nothing, play on',
     paused:'Paused', time_stands:'The clock is stopped.', resume:'Play on', end_turn:'End turn',
     fix:'Change the result', fix_text:'What should count for this card?', fix_skip:'Skipped: no point', fix_none:'Change nothing',
-    tb_search:'Looking for the game device …', tb_search_text:'On the game device, switch on “Use a second device as the buzzer” in the settings. Both devices need Wi-Fi or Bluetooth.',
+    tb_search:'Looking for the game device …', tb_search_text:'On the game device, switch on “Use a second device as the buzzer” in the settings and confirm this code there. Both devices need Wi-Fi or Bluetooth.',
     tb_linked:'Connected', tb_wait:'Waiting for the game device …', tb_setup:'The game is being set up.',
     then:'Then: {who}', up_soon:'is up next.', up_next:'Time is up · Next', last_done:'The last turn is over.',
     leave:'Leave', hide_card:'Hide card', show_card:'Show card',
@@ -14687,7 +14685,7 @@ var GameText = {
     cards_1:'1 carte', cards_n:'{n} cartes', pool:'En jeu : {cards}.',
     table:'Appareil de table', table_on:'Utiliser un second appareil comme buzzer', table_be:'Utiliser cet appareil comme appareil de table',
     table_off:'Un second iPhone ou iPad posé sur la table affiche le temps et le score. L’équipe adverse y signale les fautes.',
-    table_linked:'Connecté à : {names}', table_search:'Recherche d’un appareil de table … Ouvre l’appli dessus et touche « Utiliser cet appareil comme appareil de table ».',
+    table_linked:'Connecté à : {names}', table_search:'Recherche d’un appareil de table … Ouvre l’appli dessus et touche « Utiliser cet appareil comme appareil de table ». Il affiche un code que tu confirmes ici.', join_title:'Connecter l’appareil de table {code} ?', join_text:'Compare le code avec celui de l’appareil de table. Il affiche les cartes, le temps et le score et peut buzzer.', join_yes:'Connecter', join_no:'Refuser', code:'Code {code}',
     device:'Appareil', problem_advertise:'La connexion n’a pas pu démarrer. Le « Réseau local » est-il autorisé pour l’appli ?',
     problem_browse:'La recherche n’a pas pu démarrer. Le « Réseau local » est-il autorisé pour l’appli ?',
     start:'Lancer la partie', need_age:'Choisis au moins une tranche d’âge', need_cat:'Choisis au moins un thème', no_cards:'Aucune carte pour ce choix',
@@ -14704,7 +14702,7 @@ var GameText = {
     foul_of:'Faute de {name} : 1 point en moins', foul_any:'Faute : 1 point en moins', guessed:'Bien deviné : 1 point', nothing:'Rien, on continue',
     paused:'Petite pause', time_stands:'Le temps est arrêté.', resume:'Continuer', end_turn:'Terminer la manche',
     fix:'Changer le résultat', fix_text:'Que doit compter cette carte ?', fix_skip:'Passée : aucun point', fix_none:'Ne rien changer',
-    tb_search:'Recherche de l’appareil de jeu …', tb_search_text:'Sur l’appareil de jeu, active « Utiliser un second appareil comme buzzer » dans les réglages. Les deux appareils ont besoin du Wi-Fi ou du Bluetooth.',
+    tb_search:'Recherche de l’appareil de jeu …', tb_search_text:'Sur l’appareil de jeu, active « Utiliser un second appareil comme buzzer » dans les réglages et confirme ce code. Les deux appareils ont besoin du Wi-Fi ou du Bluetooth.',
     tb_linked:'Connecté', tb_wait:'En attente de l’appareil de jeu …', tb_setup:'La partie est en cours de réglage.',
     then:'Ensuite : {who}', up_soon:'c’est bientôt son tour.', up_next:'Temps écoulé · Au suivant', last_done:'La dernière manche est finie.',
     leave:'Quitter', hide_card:'Cacher la carte', show_card:'Montrer la carte',
@@ -14732,7 +14730,7 @@ var GameText = {
     cards_1:'1 carta', cards_n:'{n} cartas', pool:'En juego: {cards}.',
     table:'Dispositivo de mesa', table_on:'Usar un segundo dispositivo como pulsador', table_be:'Usar este dispositivo como dispositivo de mesa',
     table_off:'Un segundo iPhone o iPad sobre la mesa muestra el tiempo y el marcador. El equipo rival avisa ahí de las faltas.',
-    table_linked:'Conectado con: {names}', table_search:'Buscando un dispositivo de mesa … Abre la app en él y toca «Usar este dispositivo como dispositivo de mesa».',
+    table_linked:'Conectado con: {names}', table_search:'Buscando un dispositivo de mesa … Abre la app en él y toca «Usar este dispositivo como dispositivo de mesa». Muestra un código que confirmas aquí.', join_title:'¿Conectar el dispositivo de mesa {code}?', join_text:'Compara el código con el del dispositivo de mesa. Muestra las cartas, el tiempo y el marcador y puede pulsar.', join_yes:'Conectar', join_no:'Rechazar', code:'Código {code}',
     device:'Dispositivo', problem_advertise:'No se pudo iniciar la conexión. ¿Está permitida la «Red local» para la app?',
     problem_browse:'No se pudo iniciar la búsqueda. ¿Está permitida la «Red local» para la app?',
     start:'Empezar partida', need_age:'Elige al menos un grupo de edad', need_cat:'Elige al menos un tema', no_cards:'No hay cartas para esta selección',
@@ -14749,7 +14747,7 @@ var GameText = {
     foul_of:'Falta de {name}: 1 punto menos', foul_any:'Falta: 1 punto menos', guessed:'Bien adivinado: 1 punto', nothing:'Nada, seguimos',
     paused:'En pausa', time_stands:'El tiempo está parado.', resume:'Seguir jugando', end_turn:'Terminar turno',
     fix:'Cambiar el resultado', fix_text:'¿Qué debe contar para esta carta?', fix_skip:'Pasada: sin punto', fix_none:'No cambiar nada',
-    tb_search:'Buscando el dispositivo de juego …', tb_search_text:'En el dispositivo de juego, activa «Usar un segundo dispositivo como pulsador» en los ajustes. Los dos necesitan wifi o Bluetooth.',
+    tb_search:'Buscando el dispositivo de juego …', tb_search_text:'En el dispositivo de juego, activa «Usar un segundo dispositivo como pulsador» en los ajustes y confirma allí este código. Los dos necesitan wifi o Bluetooth.',
     tb_linked:'Conectado', tb_wait:'Esperando al dispositivo de juego …', tb_setup:'Se está configurando la partida.',
     then:'Después: {who}', up_soon:'le toca enseguida.', up_next:'Se acabó el tiempo · A continuación', last_done:'El último turno ha terminado.',
     leave:'Salir', hide_card:'Ocultar carta', show_card:'Mostrar carta',
@@ -14777,7 +14775,7 @@ var GameText = {
     cards_1:'1 carta', cards_n:'{n} carte', pool:'In gioco: {cards}.',
     table:'Dispositivo da tavolo', table_on:'Usa un secondo dispositivo come pulsante', table_be:'Usa questo dispositivo come dispositivo da tavolo',
     table_off:'Un secondo iPhone o iPad sul tavolo mostra il tempo e il punteggio. La squadra avversaria segnala lì gli errori.',
-    table_linked:'Collegato a: {names}', table_search:'Cerco un dispositivo da tavolo … Apri lì l’app e tocca «Usa questo dispositivo come dispositivo da tavolo».',
+    table_linked:'Collegato a: {names}', table_search:'Cerco un dispositivo da tavolo … Apri lì l’app e tocca «Usa questo dispositivo come dispositivo da tavolo». Mostra un codice che confermi qui.', join_title:'Collegare il dispositivo da tavolo {code}?', join_text:'Confronta il codice con quello sul dispositivo da tavolo. Mostra carte, tempo e punteggio e può premere il pulsante.', join_yes:'Collega', join_no:'Rifiuta', code:'Codice {code}',
     device:'Dispositivo', problem_advertise:'Impossibile avviare la connessione. La «Rete locale» è consentita per l’app?',
     problem_browse:'Impossibile avviare la ricerca. La «Rete locale» è consentita per l’app?',
     start:'Inizia la partita', need_age:'Scegli almeno una fascia d’età', need_cat:'Scegli almeno un tema', no_cards:'Nessuna carta per questa scelta',
@@ -14794,7 +14792,7 @@ var GameText = {
     foul_of:'Errore di {name}: 1 punto in meno', foul_any:'Errore: 1 punto in meno', guessed:'Indovinato: 1 punto', nothing:'Niente, si continua',
     paused:'In pausa', time_stands:'Il tempo è fermo.', resume:'Continua', end_turn:'Termina il turno',
     fix:'Cambia il risultato', fix_text:'Che cosa deve valere per questa carta?', fix_skip:'Saltata: nessun punto', fix_none:'Non cambiare nulla',
-    tb_search:'Cerco il dispositivo di gioco …', tb_search_text:'Sul dispositivo di gioco attiva «Usa un secondo dispositivo come pulsante» nelle impostazioni. Entrambi hanno bisogno di Wi-Fi o Bluetooth.',
+    tb_search:'Cerco il dispositivo di gioco …', tb_search_text:'Sul dispositivo di gioco attiva «Usa un secondo dispositivo come pulsante» nelle impostazioni e conferma lì questo codice. Entrambi hanno bisogno di Wi-Fi o Bluetooth.',
     tb_linked:'Collegato', tb_wait:'In attesa del dispositivo di gioco …', tb_setup:'La partita è in preparazione.',
     then:'Poi: {who}', up_soon:'tocca tra poco.', up_next:'Tempo scaduto · Il prossimo', last_done:'L’ultimo turno è finito.',
     leave:'Esci', hide_card:'Nascondi la carta', show_card:'Mostra la carta',
@@ -14904,7 +14902,7 @@ var tick = null, lastS = -1;
 /* second device on the table (iOS app only) */
 var view = 'setup';                       // screen that is showing
 var isTable = false;                      // this device is the table device
-var link = {peers:[], problem:''};        // connected devices
+var link = {peers:[], problem:'', code:'', request:null, refused:{}};   // connected devices; on a table device its code; on the game device who asks to join
 var pending = null;                       // question that the table device has to answer
 var seq = 0, lastBuzz = 0;
 var table = {state:null, at:0, promptId:0, showCard:store.get('forbiddenWords.tableCard', true) !== false, buzzLock:0, tick:null, party:''};
@@ -14950,6 +14948,8 @@ if (bridge) window.NativeBridge = {
   /* the app reports what failed ("advertise" or "browse"), the page says it in the player's language */
   onPeerProblem: function(what){ link.problem = what === 'browse' ? 'problem_browse' : 'problem_advertise'; renderTableBox(); renderTable(); },
   onPeerMessage: function(id, msg){ if (msg && typeof msg === 'object') onPeerMessage(msg); },
+  /* a table device asks to join: {id, code, token}. Nothing reaches it before the game device has said yes. */
+  onPeerRequest: function(request){ onPeerRequest(request); },
   /* the store: what is owned and what the purchase costs. What the app says here is the truth. */
   onStore: function(info){
     info = info && typeof info === 'object' ? info : {};
@@ -15376,7 +15376,7 @@ function show(name){
   applyShape();
   if (name !== 'end' && name !== 'table') stopParty();
   try { window.scrollTo(0, 0); } catch(e){}
-  syncTable();
+  syncTable(); askJoin();
 }
 function renderChips(hostId, teams, current){
   var host = $(hostId); host.textContent = '';
@@ -15625,7 +15625,7 @@ function startParty(captionEl, captions, big){
 }
 
 /* ---------- dialogs ---------- */
-function closeDlg(){ dlgOpen = false; $('dlg').hidden = true; }
+function closeDlg(){ dlgOpen = false; $('dlg').hidden = true; if (link.request) setTimeout(askJoin, 300); }
 /* the time that is left while a turn is stopped, or null outside a turn */
 function pausedSeconds(){
   if (isTable){ var s = tableLive(); return s && s.phase === 'play' ? Math.ceil(s.left / 1000) : null; }
@@ -15721,16 +15721,79 @@ function peerSend(msg, lossy){ if (bridge && link.peers.length) bridge.postMessa
 function hasTable(){ return !!bridge && !isTable && !!cfg.table && link.peers.length > 0; }
 function startLink(){
   if (!bridge) return;
-  if (isTable) bridge.postMessage({cmd:'peerStart', role:'table'});
+  link.request = null; link.refused = {}; if (joinOpen){ joinOpen = false; closeDlg(); }
+  if (isTable) startTable();
   else if (cfg.table) bridge.postMessage({cmd:'peerStart', role:'game'});
   else { bridge.postMessage({cmd:'peerStop'}); link.peers = []; link.problem = ''; onPeersChanged(); }
+}
+/* ---------- second device: who may join ----------
+   A table device shows a four-digit code and sends it along when it asks to join. The game device asks once
+   whether the device with this code belongs to the round. After a yes it knows the device for the evening and
+   lets it back in without a question, so a lost connection does not interrupt a turn. One table device at a time. */
+var KNOWN_FOR = 12 * 3600 * 1000, REQUEST_LIVES = 50 * 1000, joinOpen = false;
+function randomHex(bytes){
+  var a = new Uint8Array(bytes); crypto.getRandomValues(a);
+  return Array.prototype.map.call(a, function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
+}
+function startTable(){
+  var token = store.get('forbiddenWords.tableId', '');
+  if (!/^[a-f0-9]{32}$/.test(token)){ token = randomHex(16); store.set('forbiddenWords.tableId', token); }
+  var n = new Uint32Array(1); crypto.getRandomValues(n);
+  link.code = ('000' + n[0] % 10000).slice(-4);              /* a new code every time the search starts */
+  bridge.postMessage({cmd:'peerStart', role:'table', code:link.code, token:token});
+}
+function knownTables(){
+  var list = store.get('forbiddenWords.tables', []), now = Date.now();
+  return (Array.isArray(list) ? list : []).filter(function(k){ return k && typeof k.id === 'string' && now >= k.at && now - k.at < KNOWN_FOR; });
+}
+function answerRequest(id, accept){ bridge.postMessage({cmd:'peerAnswer', id:id, accept:accept}); }
+/* What arrives here comes from a device nobody has confirmed yet: every value is checked before it is used. */
+function onPeerRequest(req){
+  if (isTable || !cfg.table || !req || typeof req !== 'object') return;
+  var id = String(req.id || '').slice(0, 40), code = String(req.code || ''), token = String(req.token || '');
+  if (!id || !/^\d{4}$/.test(code) || !/^[a-f0-9]{16,64}$/.test(token)) return;
+  if (link.peers.length){ answerRequest(id, false); return; }
+  if (link.refused[token]) return;                           /* no answer: it asks again much later, and nobody is bothered */
+  if (knownTables().some(function(k){ return k.id === token; })){ answerRequest(id, true); return; }
+  /* while the question is open for one device, another one has to wait: the answer must go to the code on screen */
+  if (joinOpen && link.request && link.request.token !== token) return;
+  var changed = !link.request || link.request.code !== code;
+  link.request = {id:id, code:code, token:token, at:Date.now()};
+  if (joinOpen && changed){ joinOpen = false; dlgOpen = false; }
+  askJoin();
+}
+function askJoin(){
+  var r = link.request;
+  if (!r || isTable || joinOpen) return;
+  if (Date.now() - r.at > REQUEST_LIVES || link.peers.length){ link.request = null; return; }
+  if ((G && G.running) || dlgOpen) return;                   /* never in the middle of a turn; show() and closeDlg() come back here */
+  joinOpen = true;
+  openDlg({eyebrow:t('table'), title:t('join_title', {code:r.code}), text:t('join_text'), buttons:[
+    {label:t('join_yes'), cls:'ok', fn:function(){ joinDecided(r.token, true); }},
+    {label:t('join_no'), cls:'quiet', fn:function(){ joinDecided(r.token, false); }}
+  ]});
+}
+function joinDecided(token, accept){
+  joinOpen = false;
+  var r = link.request; link.request = null;
+  if (!r || r.token !== token) return;
+  if (accept){
+    var list = knownTables().filter(function(k){ return k.id !== token; });
+    list.push({id:token, at:Date.now()}); store.set('forbiddenWords.tables', list.slice(-4));
+  } else link.refused[token] = true;
+  answerRequest(r.id, accept);
 }
 /* The game device sends its whole state every time, so a table device that joins late is up to date at once.
    The texts of a question travel in the language of the game device; the table device switches to it. */
 function tableState(){
   var s = {t:'state', lang:cfg.lang, phase:view, teams:[], current:0, round:1, rounds:cfg.rounds, secs:cfg.secs, left:0, running:false,
-           card:null, prompt:null, explainer:'', next:null, feast:view === 'end' && feast};
-  for (var i = 0; i < cfg.teams; i++) s.teams.push({name:teamName(i), score:G ? G.scores[i] : 0, players:playersOf(i)});
+           card:null, prompt:null, explainer:'', next:null, feast:view === 'end' && feast, heroes:[]};
+  /* of the player names the table device gets what it shows: who explains, who is next, and the winners at the end */
+  for (var i = 0; i < cfg.teams; i++) s.teams.push({name:teamName(i), score:G ? G.scores[i] : 0});
+  if (G && s.feast){
+    var order = G.scores.map(function(sc, k){ return {i:k, s:sc}; }).sort(function(x, y){ return y.s - x.s; });
+    if (order.length < 2 || order[0].s !== order[1].s) s.heroes = playersOf(order[0].i);
+  }
   if (G){
     s.current = team(); s.round = Math.floor(G.turn / cfg.teams) + 1;
     if (view !== 'end'){ s.explainer = explainerAt(G.turn); s.next = nextUp(); }
@@ -15789,10 +15852,8 @@ function cleanState(m){
   var s = {lang:T.LANGS[m.lang] ? String(m.lang) : '', phase:text(m.phase, 10), current:m.current | 0, round:m.round | 0, rounds:m.rounds | 0,
            secs:Number(m.secs) || 60, left:Number(m.left) || 0, running:!!m.running, card:null, prompt:null, feast:!!m.feast,
            explainer:text(m.explainer, 20), next:null,
-           teams:m.teams.slice(0, 4).map(function(team){
-             var players = team && Array.isArray(team.players) ? team.players.slice(0, MAX_PLAYERS).map(function(n){ return text(n, 20); }) : [];
-             return {name:text(team && team.name, 30), score:Number(team && team.score) || 0, players:players.filter(Boolean)};
-           })};
+           heroes:(Array.isArray(m.heroes) ? m.heroes : []).slice(0, MAX_PLAYERS).map(function(n){ return text(n, 20); }).filter(Boolean),
+           teams:m.teams.slice(0, 4).map(function(team){ return {name:text(team && team.name, 30), score:Number(team && team.score) || 0}; })};
   if (m.next && typeof m.next === 'object') s.next = {index:Math.max(0, Math.min(3, m.next.index | 0)), team:text(m.next.team, 30), player:text(m.next.player, 20)};
   if (m.card && Array.isArray(m.card.w)) s.card = {t:text(m.card.t, 60), w:m.card.w.slice(0, 5).map(function(w){ return text(w, 40); })};
   if (m.prompt && Array.isArray(m.prompt.buttons)){
@@ -15809,7 +15870,7 @@ function enterTable(){
   if (!bridge) return;
   isTable = true; cfg.role = 'table'; saveCfg();
   G = null; link.peers = []; link.problem = ''; table.state = null;
-  bridge.postMessage({cmd:'peerStart', role:'table'});
+  startTable();
   show('table'); renderTable();
   if (!table.tick) table.tick = setInterval(renderTableClock, 100);
 }
@@ -15855,7 +15916,7 @@ function renderTable(){
       var order = s.teams.slice().sort(function(a, b){ return b.score - a.score; });
       var tie = order.length > 1 && order[0].score === order[1].score;
       eyebrow = t(tie || !s.feast ? 'final' : 'victory'); title = tie ? t('tie') : order[0].name;
-      if (s.feast){ celebrate = tie ? 'tie' : 'win'; heroes = tie ? [] : order[0].players; }
+      if (s.feast){ celebrate = tie ? 'tie' : 'win'; heroes = tie ? [] : s.heroes; }
       for (var w = 0; w < s.teams.length; w++) if (!tie && s.teams[w] === order[0]) winnerAt = w;
     } else { title = t('tb_linked'); text = t('tb_setup'); }
   }
@@ -15871,15 +15932,9 @@ function renderTable(){
   $('tb-eyebrow').textContent = eyebrow; $('tb-title').textContent = title;
   $('tb-text').textContent = text; $('tb-text').hidden = !text;
   renderChips('tb-scores', s ? s.teams : [], marked);
-  /* who plays in which team, while nobody needs the space for the buzzer */
-  var roster = $('tb-roster'); roster.textContent = '';
-  if (s && !playing) s.teams.forEach(function(team, i){
-    if (!team.players.length) return;
-    var row = el('p');
-    row.append(mark(i), el('strong', null, team.name), el('span', null, team.players.join(', ')));
-    roster.append(row);
-  });
-  roster.hidden = !roster.children.length;
+  /* until the game device has said yes, the code is the largest thing on screen */
+  var code = $('tb-code'); code.hidden = !!link.peers.length || !link.code;
+  code.textContent = link.code; code.setAttribute('aria-label', t('code', {code:link.code}));
   $('tb-timer').hidden = !playing;
   /* the card stays on screen for the team that watches; it can be hidden if the device lies in everybody's view */
   var showCard = playing && table.showCard && !!s.card;

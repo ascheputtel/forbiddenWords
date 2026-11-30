@@ -112,7 +112,8 @@ final class GameWebView: WKWebView {
 
 /// Receives messages from the page and reports back through window.NativeBridge.
 ///
-/// Commands: "sfx" (sound), "peerStart", "peerStop", "peerSend" (second device),
+/// Commands: "sfx" (sound), "peerStart", "peerStop", "peerSend", "peerAnswer" (second device; the page
+/// decides whether a table device that asks may join),
 /// "storeInfo", "storeBuy", "storeRestore" (the purchase that opens all themes),
 /// "openLink" (a legal page, opened in the browser), "foldInfo" (where the fold of a folding iPhone is).
 final class GameCoordinator: NSObject, WKScriptMessageHandler {
@@ -133,6 +134,9 @@ final class GameCoordinator: NSObject, WKScriptMessageHandler {
         }
         peers.onProblem = { [weak self] note in
             self?.callPage("onPeerProblem", [note])
+        }
+        peers.onRequest = { [weak self] request in
+            self?.callPage("onPeerRequest", [request])
         }
 
         store.onChange = { [weak self] owned, price, ready in
@@ -166,9 +170,17 @@ final class GameCoordinator: NSObject, WKScriptMessageHandler {
         case "sfx":
             sounds.play(body["name"] as? String ?? "")
         case "peerStart":
-            peers.start(role: body["role"] as? String ?? "game")
+            peers.start(
+                role: body["role"] as? String ?? "game",
+                code: body["code"] as? String ?? "",
+                token: body["token"] as? String ?? ""
+            )
         case "peerStop":
             peers.stop()
+        case "peerAnswer":
+            if let id = body["id"] as? String {
+                peers.answer(id: id, accept: body["accept"] as? Bool ?? false)
+            }
         case "peerSend":
             if let data = body["data"] {
                 peers.send(data, reliable: body["reliable"] as? Bool ?? true)
