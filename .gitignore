@@ -8,3 +8,6 @@ xcuserdata/
 *.xcuserstate
 DerivedData/
 build/
+
+# Screenshots and files that Claude saves into the folder
+Claude outputs/
