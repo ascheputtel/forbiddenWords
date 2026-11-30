@@ -358,8 +358,28 @@ async def main():
         check('buzz with a correct guess gives a point and a new card', after == before + 1 and target != (await on_card())[0], (before, after))
 
         # --- end of the turn: the table shows who is up next, large
+        in_play = (await on_card())[0]
         await game.click('#btn-pause')
         await game.click('#dlg-box .btn:has-text("Runde beenden")')
+        await relay.pump()
+        # --- the card that was in play when the turn ended is listed, uncounted, and can still be settled
+        read = lambda t: int(re.search(r'Team Blau (-?\d+)', t.replace('\n', ' ')).group(1))
+        before = read(await text(game, '#sum-scores'))
+        last = await text(game, '#sum-list li >> nth=-1')
+        check('the card in play at the end of the turn is listed as open',
+              in_play in last and 'offen' in last and await game.locator('#sum-list li.open').count() == 1, last)
+        await game.click('#sum-list li.open .logrow')
+        choices = await text(game, '#dlg-box')
+        check('it can be settled: guessed, a foul, or left open',
+              in_play in choices and 'Richtig geraten' in choices and 'Verstoß' in choices and 'Offen: kein Punkt' in choices and 'Übersprungen' not in choices, choices)
+        await game.click('#dlg-box .btn:has-text("Richtig geraten")')
+        check('guessed in the last second is worth a point', read(await text(game, '#sum-scores')) == before + 1 and 'erraten' in await text(game, '#sum-list li >> nth=-1'))
+        await game.click('#sum-list li >> nth=-1 >> .logrow')
+        await game.click('#dlg-box .btn:has-text("Verstoß")')
+        check('a forbidden word in the last second costs one', read(await text(game, '#sum-scores')) == before - 1)
+        await game.click('#sum-list li >> nth=-1 >> .logrow')
+        await game.click('#dlg-box .btn:has-text("Offen: kein Punkt")')
+        check('and it can be left open again', read(await text(game, '#sum-scores')) == before and await game.locator('#sum-list li.open').count() == 1)
         await relay.pump()
         # --- before the next team starts, a decision of the turn can be corrected
         read = lambda t: int(re.search(r'Team Blau (-?\d+)', t.replace('\n', ' ')).group(1))

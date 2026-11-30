@@ -122,7 +122,7 @@ Getestet ist das im Browser mit nachgestelltem Verbindungsteil (`tools/test_tabl
 
 ## Rundenende und Spielende
 
-Am Ende jeder Runde zeigt das Spielgerät alle Karten der Runde. Ein Tipp auf eine Karte ändert ihre Wertung. Am Ende feiert die App das Siegerteam absichtlich maßlos, das Tischgerät feiert mit. Wer "Bewegung reduzieren" eingeschaltet hat, sieht das Ergebnis ohne Animation.
+Am Ende jeder Runde zeigt das Spielgerät alle Karten der Runde. Ein Tipp auf eine Karte ändert ihre Wertung. Die Karte, die beim Ablauf der Zeit gerade dran war, steht als letzte in der Liste: "offen", ohne Punkt. Wurde sie in letzter Sekunde noch erraten oder fiel ein verbotenes Wort, lässt sich das dort nachtragen. Am Ende feiert die App das Siegerteam absichtlich maßlos, das Tischgerät feiert mit. Wer "Bewegung reduzieren" eingeschaltet hat, sieht das Ergebnis ohne Animation.
 
 ## Entwickeln
 
