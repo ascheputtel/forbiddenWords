@@ -537,6 +537,8 @@ async def main():
         source = pathlib.Path(PAGE[len('file://'):]).read_text(encoding='utf-8')
         empty = "var LINKS = { privacy: '', imprint: '' };"
         check('the page has the place for the targets', source.count(empty) == 1)
+        check('the page keeps the screen edges clear once, not twice',
+              '--safe-top:env(safe-area-inset-top' in source and 'padding:env(safe-area-inset-top' not in source)
         with tempfile.TemporaryDirectory() as folder:
             def copy(name, links):
                 path = pathlib.Path(folder, name)

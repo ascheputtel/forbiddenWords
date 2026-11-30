@@ -10,7 +10,9 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RESET = (':root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}'
+# The page keeps clear of the status bar and the home indicator itself, through these two variables.
+# So the header can run up to the top edge of the screen.
+RESET = (':root{color-scheme:light;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}'
          'body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}')
 
 src = (ROOT / 'src/game.html').read_text(encoding='utf-8')

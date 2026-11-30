@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{color-scheme:light;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>NoGo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
@@ -25,7 +25,9 @@ html{box-sizing:border-box;height:100%}
 body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:500;font-size:16px;line-height:1.35;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input{-webkit-user-select:text;user-select:text}
 #app{min-height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;
-  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:14px}
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));
+  /* --safe-top and --safe-bottom come from the built page (tools/build.py). In the preview they are not set: there the frame keeps the edges clear. */
+  padding-top:calc(var(--safe-top,0px) + 14px);padding-bottom:calc(var(--safe-bottom,0px) + 14px)}
 .screen{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;gap:16px;min-height:0}
 h1,h2,h3,p{margin:0}
 button,input{font:inherit;color:inherit}
@@ -47,13 +49,13 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 /* start */
 #scr-setup{gap:14px}
-.brand{position:relative;margin:-14px -20px 0;padding:calc(env(safe-area-inset-top,0px) + 34px) 24px 30px;border-radius:0 0 44px 44px;background:var(--sun);color:var(--dark);display:flex;flex-direction:column;align-items:flex-start}
-.brand .help{position:absolute;right:26px;top:calc(env(safe-area-inset-top,0px) + 30px);width:64px;height:64px;border:0;border-radius:50%;background:var(--t0);color:var(--dark);font:inherit;font-size:2.5rem;font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.brand{position:relative;margin:calc(-14px - var(--safe-top,0px)) -20px 0;padding:calc(var(--safe-top,0px) + 16px) 24px 22px;border-radius:0 0 40px 40px;background:var(--sun);color:var(--dark);display:flex;flex-direction:column;align-items:flex-start}
+.brand .help{position:absolute;right:24px;top:calc(var(--safe-top,0px) + 14px);width:60px;height:60px;border:0;border-radius:50%;background:var(--t0);color:var(--dark);font:inherit;font-size:2.3rem;font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .brand .help:active{transform:scale(.94)}
 .brand .help:focus-visible{outline-color:var(--dark)}
-.brand::after{content:"";position:absolute;right:74px;top:calc(env(safe-area-inset-top,0px) + 76px);width:34px;height:34px;border-radius:10px;background:var(--ok);transform:rotate(18deg);pointer-events:none}
-.brand h1{font-size:5.2rem;line-height:.9;font-weight:700;letter-spacing:-2px}
-.brand .sub{margin-top:10px;background:var(--bg);color:var(--ink);padding:6px 16px;border-radius:999px;font-size:1.25rem;font-weight:600}
+.brand::after{content:"";position:absolute;right:70px;top:calc(var(--safe-top,0px) + 58px);width:30px;height:30px;border-radius:9px;background:var(--ok);transform:rotate(18deg);pointer-events:none}
+.brand h1{font-size:4.6rem;line-height:.9;font-weight:700;letter-spacing:-2px}
+.brand .sub{margin-top:8px;background:var(--bg);color:var(--ink);padding:5px 15px;border-radius:999px;font-size:1.15rem;font-weight:600}
 .names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:6px}
 .teambox{display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--dark);border-radius:26px;padding:14px 14px 10px;background:var(--t0);transform:rotate(-2deg)}
 .teambox:nth-child(even){transform:rotate(2deg)}
@@ -90,7 +92,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .log small{display:block;font-weight:500;font-size:.88rem;opacity:.75}
 .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--t0)}
 .dot[data-team="1"]{background:var(--t1)} .dot[data-team="2"]{background:var(--t2)} .dot[data-team="3"]{background:var(--t3)}
-.sticky-start{position:sticky;bottom:0;margin-top:auto;display:flex;flex-direction:column;padding:10px 0 calc(env(safe-area-inset-bottom,0px) + 14px);pointer-events:none}
+.sticky-start{position:sticky;bottom:0;margin-top:auto;margin-bottom:calc(-14px - var(--safe-bottom,0px));display:flex;flex-direction:column;padding:10px 0 calc(var(--safe-bottom,0px) + 14px);pointer-events:none}
 .sticky-start .btn{pointer-events:auto}
 
 /* the settings behind a tile */
@@ -242,7 +244,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @keyframes pop{from{transform:scale(.2) rotate(-12deg);opacity:0}}
 @keyframes rise{from{transform:translateY(18px);opacity:0}}
 @media (prefers-reduced-motion: reduce){#rays::before,.bigname.winner,.heroes li{animation:none}}
-@media (max-height:700px){.brand h1{font-size:4rem}.brand{padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:20px}.nogo-list li{font-size:1.3rem;padding:5px 14px}.band{padding:12px 20px 14px}.actions .btn{min-height:62px}.tnum{width:66px;height:66px;font-size:1.7rem;border-width:6px}}
+@media (max-height:700px){.brand h1{font-size:3.6rem}.brand{padding-top:calc(var(--safe-top,0px) + 10px);padding-bottom:14px;border-radius:0 0 32px 32px}.brand .sub{margin-top:6px;font-size:1rem;padding:4px 13px}.brand .help{top:calc(var(--safe-top,0px) + 10px);width:50px;height:50px;font-size:1.9rem}.brand::after{right:62px;top:calc(var(--safe-top,0px) + 46px);width:26px;height:26px;border-radius:8px}.nogo-list li{font-size:1.3rem;padding:5px 14px}.band{padding:12px 20px 14px}.actions .btn{min-height:62px}.tnum{width:66px;height:66px;font-size:1.7rem;border-width:6px}}
 </style>
 </head>
 <body>
