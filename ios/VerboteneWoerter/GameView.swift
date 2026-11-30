@@ -38,7 +38,8 @@ struct GameView: UIViewRepresentable {
 /// Receives messages from the page and reports back through window.NativeBridge.
 ///
 /// Commands: "sfx" (sound), "peerStart", "peerStop", "peerSend" (second device),
-/// "storeInfo", "storeBuy", "storeRestore" (the purchase that opens all themes).
+/// "storeInfo", "storeBuy", "storeRestore" (the purchase that opens all themes),
+/// "openLink" (a legal page, opened in the browser).
 final class GameCoordinator: NSObject, WKScriptMessageHandler {
     private weak var web: WKWebView?
     private let sounds = SoundBox()
@@ -98,6 +99,11 @@ final class GameCoordinator: NSObject, WKScriptMessageHandler {
             store.buy()
         case "storeRestore":
             store.restore()
+        case "openLink":
+            // The legal pages open in the browser, the game stays where it is.
+            if let text = body["url"] as? String, let url = URL(string: text), url.scheme == "https" {
+                UIApplication.shared.open(url)
+            }
         default:
             break
         }

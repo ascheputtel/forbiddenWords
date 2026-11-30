@@ -41,6 +41,10 @@ Welche Themen gratis sind, steht in `FREE_CATS` in `src/game.html`. Den Kauf erl
 
 Zum Testen ohne App Store Connect: in Xcode eine StoreKit-Konfigurationsdatei anlegen (File > New > File > StoreKit Configuration File), darin ein Non-Consumable mit der Produkt-ID oben, und sie im Schema unter Run > Options > StoreKit Configuration auswählen.
 
+## Datenschutz und Impressum
+
+Auf der Startseite stehen unter den Einstellungen zwei Links: "Datenschutz" und "Impressum". Die Ziele stehen in `LINKS` in `src/game.html`: entweder eine Adresse für alle Sprachen oder je Sprache eine (`{de:'https://…', en:'https://…'}`; eine Sprache ohne eigene Adresse bekommt die englische, sonst die deutsche). Ein Link ohne Ziel wird nicht angezeigt, und nur Adressen mit `https://` gelten. In der App öffnet der Link den Browser (Befehl `openLink` in `GameView.swift`), das Spiel bleibt, wo es ist.
+
 ## Sprachen
 
 Die App startet in der Sprache des Geräts, sonst auf Englisch. In den Einstellungen lässt sie sich umstellen. Mit der Sprache wechseln Texte, Themen, Teamnamen und Karten. Ein Tischgerät zeigt die Sprache des Spielgeräts.

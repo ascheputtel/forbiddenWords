@@ -8,6 +8,7 @@ Run from anywhere:  python3 tools/test_table.py [screenshot-directory]
 """
 import asyncio
 import pathlib
+import tempfile
 import re
 import sys
 
@@ -525,6 +526,44 @@ async def main():
             drawn.append(str(await free.text_content('#target')))
             await free.click('#btn-ok')
         check('a free game draws from the free theme only', all(term in counts['terms'] for term in drawn), drawn)
+
+        # --- legal pages: no link without a target; in the app a link goes to the browser
+        ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, locale='de-DE', device_scale_factor=2)
+        legal = await ctx.new_page()
+        legal.on('pageerror', lambda e: errors.append(str(e)))
+        await legal.add_init_script(FAKE)
+        await legal.goto(PAGE)
+        check('no legal links without a target', await legal.is_hidden('#legal'))
+        # the targets are constants in the page, so the test fills them in a copy
+        source = pathlib.Path(PAGE[len('file://'):]).read_text(encoding='utf-8')
+        empty = "var LINKS = { privacy: '', imprint: '' };"
+        check('the page has the place for the targets', source.count(empty) == 1)
+        with tempfile.TemporaryDirectory() as folder:
+            def copy(name, links):
+                path = pathlib.Path(folder, name)
+                path.write_text(source.replace(empty, 'var LINKS = ' + links + ';'), encoding='utf-8')
+                return path.as_uri()
+            with_links = copy('links.html', "{ privacy: {de:'https://example.com/datenschutz', en:'https://example.com/privacy'},"
+                                            " imprint: 'https://example.com/impressum' }")
+            await legal.goto(with_links)
+            check('legal links show once they have a target',
+                  await legal.is_visible('#link-privacy') and await legal.is_visible('#link-imprint')
+                  and (await text(legal, '#legal')).split() == ['Datenschutz', 'Impressum'], await text(legal, '#legal'))
+            if SHOTS:
+                await legal.screenshot(path=str(SHOTS / 'legal-links.png'))
+            await legal.evaluate("window.__out.length = 0")
+            await legal.click('#link-privacy')
+            opened = await legal.evaluate("window.__out.filter(m => m.cmd === 'openLink').map(m => m.url)")
+            check('in the app a legal link opens in the browser, in the language on screen',
+                  opened == ['https://example.com/datenschutz'] and 'example.com' not in legal.url, opened)
+            await french.goto(with_links)
+            check('on the web a legal link is a plain link, with the English page as the fallback',
+                  await french.get_attribute('#link-privacy', 'href') == 'https://example.com/privacy'
+                  and await french.get_attribute('#link-privacy', 'target') == '_blank'
+                  and (await text(french, '#legal')).split() == ['Confidentialité', 'Mentions', 'légales'], await text(french, '#legal'))
+            await legal.goto(copy('unsafe.html', "{ privacy: 'https://example.com/privacy', imprint: 'javascript:alert(1)' }"))
+            check('a target that is not https is not shown',
+                  await legal.is_visible('#link-privacy') and await legal.is_hidden('#link-imprint'))
 
         # --- the app is never asked for the microphone
         await relay.pump()
