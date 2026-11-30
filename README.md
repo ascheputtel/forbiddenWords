@@ -75,6 +75,20 @@ Am Mac `ios/VerboteneWoerter.xcodeproj` in Xcode öffnen, unter "Signing & Capab
 
 Die App zeigt das Spiel in einer Web-Ansicht (`GameView.swift`), die den ganzen Bildschirm füllt. Abstand zu Statusleiste und Home-Balken hält die Seite selbst, über `--safe-top` und `--safe-bottom`, die `tools/build.py` in die gebaute Seite schreibt. Töne und Vibration sind nativ (`SoundBox.swift`) und auch bei stummgeschaltetem iPhone zu hören. Die Verbindung zu einem zweiten Gerät liegt in `PeerLink.swift`, der Kauf in `Store.swift`. Die fünf Sprachen sind in `Info.plist` eingetragen (`CFBundleLocalizations`).
 
+## Breite Bildschirme und faltbare iPhones
+
+Jeder Bildschirm des Spiels besteht aus zwei Bereichen (`.pane.a`, `.pane.b`). Auf einem Handy merkt man davon nichts, dort ist alles eine Spalte. `applyShape()` in `src/game.html` entscheidet nach Größe und Falz:
+
+- **Breit und quer** (iPad quer, aufgeklapptes iPhone Duo; ab 700 Punkten Breite): die Bereiche stehen nebeneinander (`#app.cols`). Start: Teams links, Einstellungen und Startknopf rechts. Runde: Karte links, Zeit und Knöpfe rechts. Tischgerät: Anzeige links, Buzzer rechts.
+- **Halb aufgeklappt wie ein Buch** (Falz senkrecht): dasselbe, aber die Bereiche enden genau an der Falz (`#app.folded`).
+- **Halb aufgeklappt wie ein Laptop** (Falz waagerecht): ein Bereich über der Falz, einer darunter (`#app.rows`). Als Tischgerät zeigt die obere Hälfte Punktestand, Zeit und Karte, die untere ist der Buzzer. Beim Erklären steht die Karte oben, Zeit und Knöpfe liegen unten.
+
+Dialoge liegen bei aktiver Falz nie quer darüber, sie nehmen die rechte oder die untere Hälfte.
+
+Wo die Falz ist, sagt die App: `GameWebView` in `GameView.swift` liest das Scharnier (`UIHingeInteraction`) und den Falz-Bereich (`reservedRegions(kind: .division)`, beides ab iOS 27.1) und meldet es über `NativeBridge.onFold({posture, fold})`. Die Seite fragt beim Start mit `foldInfo` danach. Ein Gerät wird nirgends am Namen erkannt. Damit die App auf dem iPhone Duo beide Displays füllt, muss sie mit Xcode 27.1 oder neuer gebaut sein; ältere Builds laufen dort in iPhone-Größe.
+
+Getestet ist das nur im Browser mit nachgestellter Falz (`tools/test_table.py`), nicht auf einem iPhone Duo.
+
 ## Tischgerät
 
 Ein zweites iPhone oder iPad liegt auf dem Tisch und dient als Buzzer. Es zeigt Zeit, Punktestand und die Karte der Runde. Drückt jemand den Buzzer, bleibt die Zeit stehen und der Tisch entscheidet gemeinsam: ein Verstoß (ein Punkt Abzug), richtig geraten (ein Punkt) oder nichts (weiterspielen). Das Tischgerät hat außerdem einen Pause-Knopf. Runde oder Spiel beenden kann nur das Spielgerät.

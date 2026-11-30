@@ -239,6 +239,29 @@ async def main():
         await table.click('#tb-peek')
         check('and shown again', await table.is_visible('#tb-card') and 'Karte verbergen' in await text(table, '#tb-peek'))
 
+        # --- the table device on a wide screen and on a folding phone that is half open
+        async def box(page, selector):
+            return await page.evaluate("s => { var r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }", selector)
+        await table.set_viewport_size({'width': 1000, 'height': 700})
+        await table.wait_for_function("document.getElementById('app').classList.contains('cols')")
+        card_box, buzz_box = await box(table, '#tb-card'), await box(table, '#tb-buzz')
+        check('wide table device: the card on the left, the buzzer on the right', card_box[2] <= buzz_box[0] and buzz_box[2] - buzz_box[0] > 400, (card_box, buzz_box))
+        await shot(table, 'table-wide')
+        await table.evaluate("window.NativeBridge.onFold({posture:'half', fold:[488, 0, 24, 700]})")
+        card_box, buzz_box = await box(table, '#tb-card'), await box(table, '#tb-buzz')
+        check('table device held like a book: nothing lies across the fold', card_box[2] <= 488 and buzz_box[0] >= 512, (card_box, buzz_box))
+        await shot(table, 'table-book')
+        await table.set_viewport_size({'width': 700, 'height': 1000})
+        await table.evaluate("window.NativeBridge.onFold({posture:'half', fold:[0, 488, 700, 24]})")
+        card_box, buzz_box, time_box = await box(table, '#tb-card'), await box(table, '#tb-buzz'), await box(table, '#tb-timer')
+        check('table device standing like a laptop: score, time and card above the fold, the buzzer fills the half below',
+              card_box[3] <= 488 and time_box[3] <= 488 and buzz_box[1] >= 512 and buzz_box[3] <= 1000 and buzz_box[3] - buzz_box[1] > 300, (card_box, time_box, buzz_box))
+        await shot(table, 'table-laptop')
+        await table.evaluate("window.NativeBridge.onFold({posture:'open', fold:null})")
+        await table.set_viewport_size({'width': 820, 'height': 1180})
+        check('opened flat and upright again, the table device is one column',
+              await table.evaluate("!/cols|rows|folded/.test(document.getElementById('app').className)"))
+
         # --- an open question: the buzzer was pressed
         await asyncio.sleep(0.9)                # the buzzer is locked for a moment after the last press
         await table.click('#tb-buzz')
@@ -583,10 +606,53 @@ async def main():
         if SHOTS:
             await narrow.screenshot(path=str(SHOTS / 'hand-narrow.png'))
 
+        # --- the game device on a wide screen and on a folding phone that is half open
+        ctx = await browser.new_context(viewport={'width': 1000, 'height': 700}, locale='de-DE')
+        duo = await ctx.new_page()
+        duo.on('pageerror', lambda e: errors.append(str(e)))
+        await duo.add_init_script(FAKE)
+        await duo.goto(PAGE)
+        async def rect(selector):
+            return await duo.evaluate("s => { var r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }", selector)
+        names_box, start_box = await rect('#team-names'), await rect('#btn-start')
+        check('wide start screen: the teams on the left, settings and start on the right',
+              names_box[2] <= start_box[0] and (await rect('#tile-time'))[0] >= names_box[2], (names_box, start_box))
+        check('the app is asked where the fold is', 'foldInfo' in await duo.evaluate("window.__out.map(m => m.cmd)"))
+        if SHOTS:
+            await duo.screenshot(path=str(SHOTS / 'duo-start-wide.png'))
+        await duo.evaluate("window.NativeBridge.onFold({posture:'half', fold:[488, 0, 24, 700]})")
+        await duo.click('#tile-themes')
+        check('held like a book: a dialog stays on one side of the fold', (await rect('#sheet .dlgbox'))[0] >= 512, await rect('#sheet .dlgbox'))
+        await duo.click('#sheet-done')
+        await duo.click('#btn-start')
+        await duo.click('#btn-go')
+        card_box, actions_box = await rect('#scr-play .card'), await rect('#scr-play .actions')
+        check('held like a book: the card on one side of the fold, the buttons on the other', card_box[2] <= 490 and actions_box[0] >= 512, (card_box, actions_box))
+        if SHOTS:
+            await duo.screenshot(path=str(SHOTS / 'duo-play-book.png'))
+        await duo.set_viewport_size({'width': 700, 'height': 1000})
+        await duo.evaluate("window.NativeBridge.onFold({posture:'half', fold:[0, 488, 700, 24]})")
+        card_box, actions_box, time_box = await rect('#scr-play .card'), await rect('#scr-play .actions'), await rect('#scr-play .timer')
+        check('standing like a laptop: the card above the fold; time and buttons below, down to the edge',
+              card_box[3] <= 490 and time_box[1] >= 512 and actions_box[1] >= 512 and 940 <= actions_box[3] <= 1000, (card_box, time_box, actions_box))
+        if SHOTS:
+            await duo.screenshot(path=str(SHOTS / 'duo-play-laptop.png'))
+        await duo.evaluate("window.NativeBridge.onFold({posture:'closed', fold:null})")
+        await duo.set_viewport_size({'width': 390, 'height': 560})
+        order = [(await rect(s))[1] for s in ('#scr-play .playtop', '#scr-play .timer', '#scr-play .card', '#scr-play .actions')]
+        check('closed, on the small outer screen: one column again, in the order score, time, card, buttons',
+              order == sorted(order) and await duo.evaluate("!/cols|rows|folded/.test(document.getElementById('app').className)"), order)
+        check('a fold report that makes no sense is ignored',
+              await duo.evaluate("(() => { window.NativeBridge.onFold({posture:'half', fold:['x', 0, 1, 2]}); window.NativeBridge.onFold({posture:'half'}); window.NativeBridge.onFold(null);"
+                                 " return !/folded/.test(document.getElementById('app').className); })()"))
+        if SHOTS:
+            await duo.screenshot(path=str(SHOTS / 'duo-play-closed.png'))
+
+        # --- the app is never asked for the microphone
         await relay.pump()
         sent = relay.commands | set(await solo.evaluate("window.__out.map(m => m.cmd)")) | set(await to_app())
-        check('only sound, connection and store commands go to the app',
-              sent <= {'sfx', 'peerStart', 'peerStop', 'peerSend', 'storeInfo', 'storeBuy', 'storeRestore'} and 'sfx' in sent, sent)
+        check('only sound, connection, store, fold and link commands go to the app',
+              sent <= {'sfx', 'peerStart', 'peerStop', 'peerSend', 'storeInfo', 'storeBuy', 'storeRestore', 'foldInfo', 'openLink'} and 'sfx' in sent, sent)
 
         check('no script errors', not errors, errors)
         await browser.close()

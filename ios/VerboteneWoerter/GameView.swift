@@ -16,7 +16,7 @@ struct GameView: UIViewRepresentable {
         // the night violet of the page (--bg in Web/game.html)
         let pageBackground = UIColor(red: 22 / 255, green: 10 / 255, blue: 44 / 255, alpha: 1)
 
-        let web = WKWebView(frame: .zero, configuration: config)
+        let web = GameWebView(frame: .zero, configuration: config)
         web.isOpaque = false
         web.backgroundColor = pageBackground
         web.scrollView.backgroundColor = pageBackground
@@ -35,11 +35,80 @@ struct GameView: UIViewRepresentable {
     func updateUIView(_ uiView: WKWebView, context: Context) {}
 }
 
+/// The web view of the game. On a folding iPhone it also knows how far the device is open
+/// and where the fold runs through the page, and says so whenever that changes.
+///
+/// The fold is a "division" among the reserved regions of the view (iOS 27.1). It is there
+/// only while the device is half open: held like a book it runs from top to bottom, standing
+/// like a laptop from side to side. The frame is in the coordinates of the view, in points,
+/// and the page fills the view, so the numbers are the page's own.
+final class GameWebView: WKWebView {
+    /// "closed", "half", "open" or "none" (no hinge); the fold while half open, else nil
+    var onFold: ((String, CGRect?) -> Void)?
+
+    private var posture = "none"
+    private var lastReport = ""
+    private var watching = false
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        guard window != nil, !watching else { return }
+        #if compiler(>=6.4)
+        if #available(iOS 27.1, *) {
+            watching = true
+            addInteraction(UIHingeInteraction { [weak self] _, update in
+                guard let self else { return }
+                if let hinge = update.hinge {
+                    switch hinge.status {
+                    case .closed: self.posture = "closed"
+                    case .partiallyOpen: self.posture = "half"
+                    case .fullyOpen: self.posture = "open"
+                    default: self.posture = "none"
+                    }
+                } else {
+                    self.posture = "none"
+                }
+                self.setNeedsUpdateConstraints()
+                // the fold becomes active or inactive together with the hinge, possibly a moment later
+                DispatchQueue.main.async { self.reportFold() }
+            })
+        }
+        #endif
+        setNeedsUpdateConstraints()
+    }
+
+    /// UIKit runs this again whenever the reserved regions read in it change.
+    override func updateConstraints() {
+        reportFold()
+        super.updateConstraints()
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        reportFold()
+    }
+
+    /// Tells the page, but only when something is different from the last time.
+    func reportFold(force: Bool = false) {
+        var fold: CGRect?
+        #if compiler(>=6.4)
+        if #available(iOS 27.1, *) {
+            fold = reservedRegions(kind: .division).first?.frame
+        }
+        #endif
+        let foldText = fold.map { NSCoder.string(for: $0) } ?? "-"
+        let key = posture + " " + foldText + " " + NSCoder.string(for: bounds.size)
+        guard force || key != lastReport else { return }
+        lastReport = key
+        onFold?(posture, fold)
+    }
+}
+
 /// Receives messages from the page and reports back through window.NativeBridge.
 ///
 /// Commands: "sfx" (sound), "peerStart", "peerStop", "peerSend" (second device),
 /// "storeInfo", "storeBuy", "storeRestore" (the purchase that opens all themes),
-/// "openLink" (a legal page, opened in the browser).
+/// "openLink" (a legal page, opened in the browser), "foldInfo" (where the fold of a folding iPhone is).
 final class GameCoordinator: NSObject, WKScriptMessageHandler {
     private weak var web: WKWebView?
     private let sounds = SoundBox()
@@ -65,6 +134,11 @@ final class GameCoordinator: NSObject, WKScriptMessageHandler {
         }
         store.onProblem = { [weak self] code in
             self?.callPage("onStoreProblem", [code])
+        }
+
+        (web as? GameWebView)?.onFold = { [weak self] posture, fold in
+            let frame: Any = fold.map { [Double($0.minX), Double($0.minY), Double($0.width), Double($0.height)] } ?? NSNull()
+            self?.callPage("onFold", [["posture": posture, "fold": frame]])
         }
 
         NotificationCenter.default.addObserver(
@@ -99,6 +173,8 @@ final class GameCoordinator: NSObject, WKScriptMessageHandler {
             store.buy()
         case "storeRestore":
             store.restore()
+        case "foldInfo":
+            (web as? GameWebView)?.reportFold(force: true)
         case "openLink":
             // The legal pages open in the browser, the game stays where it is.
             if let text = body["url"] as? String, let url = URL(string: text), url.scheme == "https" {

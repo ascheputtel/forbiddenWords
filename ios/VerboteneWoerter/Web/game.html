@@ -49,11 +49,11 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 /* start */
 #scr-setup{gap:14px}
-.brand{position:relative;margin:calc(-14px - var(--safe-top,0px)) -20px 0;padding:calc(var(--safe-top,0px) + 16px) 24px 22px;border-radius:0 0 40px 40px;background:var(--sun);color:var(--dark);display:flex;flex-direction:column;align-items:flex-start}
-.brand .help{position:absolute;right:24px;top:calc(var(--safe-top,0px) + 14px);width:60px;height:60px;border:0;border-radius:50%;background:var(--t0);color:var(--dark);font:inherit;font-size:2.3rem;font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.brand{--bt:var(--safe-top,0px);position:relative;margin:calc(-14px - var(--bt)) -20px 0;padding:calc(var(--bt) + 16px) 24px 22px;border-radius:0 0 40px 40px;background:var(--sun);color:var(--dark);display:flex;flex-direction:column;align-items:flex-start}
+.brand .help{position:absolute;right:24px;top:calc(var(--bt) + 14px);width:60px;height:60px;border:0;border-radius:50%;background:var(--t0);color:var(--dark);font:inherit;font-size:2.3rem;font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .brand .help:active{transform:scale(.94)}
 .brand .help:focus-visible{outline-color:var(--dark)}
-.brand::after{content:"";position:absolute;right:70px;top:calc(var(--safe-top,0px) + 58px);width:30px;height:30px;border-radius:9px;background:var(--ok);transform:rotate(18deg);pointer-events:none}
+.brand::after{content:"";position:absolute;right:70px;top:calc(var(--bt) + 58px);width:30px;height:30px;border-radius:9px;background:var(--ok);transform:rotate(18deg);pointer-events:none}
 .brand h1{font-size:4.6rem;line-height:.9;font-weight:700;letter-spacing:-2px}
 .brand .sub{margin-top:8px;background:var(--bg);color:var(--ink);padding:5px 15px;border-radius:999px;font-size:1.15rem;font-weight:600}
 .names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:6px}
@@ -169,6 +169,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .grow{flex:1}
 
 /* play */
+#scr-play .playtop{order:1} #scr-play .timer{order:2} #scr-play .card{order:3} #scr-play .actions{order:4}
 .playtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .iconbtn{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--tile);display:grid;place-items:center;cursor:pointer}
 .iconbtn i{display:block;width:15px;height:16px;border-left:5px solid var(--ink);border-right:5px solid var(--ink);border-radius:2px}
@@ -193,25 +194,18 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .tb-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:0;padding:12px 0}
 .tb-stage.withcard{justify-content:flex-start;align-items:stretch}
 .tb-stage.withcard .buzzer{flex:1;width:100%;min-height:110px;aspect-ratio:auto;border-radius:34px}
-.tb-stage.withcard .card{order:-1;flex:none;transform:none;margin:0 0 10px}
-.tb-stage.withcard .nogo{flex:none}
-.tb-stage.withcard .nogo-list li{font-size:clamp(1.3rem,3.6vw,2.2rem)}
+#tb-card{flex:none;transform:none;margin:0 0 10px}
+#tb-card .nogo{flex:none}
+#tb-card .nogo-list li{font-size:clamp(1.3rem,3.6vw,2.2rem)}
 .tb-foot{display:flex;gap:8px}
 .tb-foot .btn{flex:1;min-height:48px;padding:0 8px;font-size:1.05rem}
-/* a tablet lying sideways: card on the left, buzzer on the right */
-@media (orientation:landscape) and (min-width:900px){
-  #app.wide{max-width:1100px}
-  .tb-stage.withcard{flex-direction:row}
-  .tb-stage.withcard .card,.tb-stage.withcard .buzzer{flex:1;width:auto;min-width:0}
-}
 /* a phone as the table device: less room above the card */
 @media (max-width:480px){
   #app.wide .bigname{font-size:2.2rem}
   #scr-table{gap:10px}
   .tb-stage{padding-top:4px}
-  .tb-stage.withcard .nogo-list li{font-size:1.15rem;padding:5px 14px}
+  #tb-card .nogo-list li{font-size:1.15rem;padding:5px 14px}
 }
-.tb-stage .card{width:100%}
 .buzzer{width:min(72vw,44vh,520px);max-width:100%;aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;touch-action:manipulation;
   background:var(--foul);color:var(--dark);font:700 clamp(2rem,10vw,4rem)/1 var(--font);box-shadow:0 12px 0 var(--foul-deep)}
 .buzzer:active:not(:disabled){transform:translateY(8px);box-shadow:0 4px 0 var(--foul-deep)}
@@ -219,6 +213,57 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .tb-tools{display:flex;align-items:center;gap:6px;flex:none}
 #app.wide .bigname{font-size:clamp(2.8rem,10vw,5rem)}
 #app.wide #tb-text{font-size:clamp(1.1rem,3.2vw,1.6rem)}
+
+/* ---------- two panes ----------
+   Every screen has two panes. On a phone they are not there (display:contents) and the screen is one column.
+   #app.cols: wide and lying sideways (a tablet, an open folding phone): the panes sit side by side.
+   #app.rows: a folding phone standing half open like a laptop: one pane above the fold, one below.
+   #app.folded: the device says where its fold is (--pane-a, --fold-gap, --fold-b), the panes keep clear of it. */
+.pane{display:contents}
+#app.cols .pane,#app.rows .pane{display:flex;flex-direction:column;gap:16px;min-width:0;min-height:0}
+#app.cols{max-width:1080px}
+#app.wide.cols{max-width:1100px}
+#app.folded{max-width:none}
+#app.cols .screen{display:grid;grid-template-columns:var(--pane-a,minmax(0,1fr)) minmax(0,1fr);column-gap:var(--fold-gap,36px)}
+#app.rows{height:100%}
+#app.rows .screen{display:grid;grid-template-rows:var(--pane-a,minmax(0,1fr)) minmax(0,1fr);row-gap:var(--fold-gap,28px)}
+#app.rows :is(#scr-setup,#scr-hand,#scr-sum,#scr-end) .pane{overflow:auto}
+/* start: the header is a card in its pane, the start button rests at the bottom of the other */
+#app.cols .brand,#app.rows .brand{--bt:0px;margin:0;border-radius:34px;flex:none}
+#app.rows .sticky-start{position:static;margin-bottom:0;padding:10px 0}
+#app.cols #scr-setup .pane.b,#app.rows #scr-setup .pane.b{gap:14px}
+/* handover and the end: what to read in one pane, what to press in the other */
+#app.cols #scr-hand .pane.b,#app.rows #scr-hand .pane.b,#app.cols #scr-end .pane,#app.rows #scr-end .pane{justify-content:center}
+#app.cols #btn-go,#app.rows #btn-go{min-height:120px}
+/* a turn: the card fills one pane; score, time and the three buttons fill the other */
+#app.cols #scr-play .card,#app.rows #scr-play .card{margin-bottom:12px}
+#app.folded #scr-play .card{transform:none;margin:0 0 14px}
+#app.cols #scr-play .band h2,#app.rows #scr-play .band h2{font-size:calc(var(--tsize,2.6rem)*1.25)}
+#app.cols #scr-play .nogo-list li,#app.rows #scr-play .nogo-list li{font-size:2rem;padding:9px 22px}
+#app.cols #scr-play .actions{flex:1;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr)}
+#app.rows #scr-play .actions{flex:1;grid-template-rows:minmax(0,1fr)}
+#app.cols #scr-play .actions .btn,#app.rows #scr-play .actions .btn{font-size:1.7rem}
+/* the table device: what everybody reads in one pane, the buzzer fills the other */
+#app.cols .tb-stage,#app.rows .tb-stage{padding:0}
+#app.cols .tb-stage .buzzer,#app.rows .tb-stage .buzzer{flex:1;width:100%;min-height:110px;aspect-ratio:auto;border-radius:34px;margin-bottom:12px}
+#app.cols #tb-timer .tnum,#app.rows #tb-timer .tnum{width:116px;height:116px;font-size:3rem}
+/* standing like a laptop, the upper half is short and wide: headline and time on the left, the card on the right */
+#app.rows #scr-table .pane.a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:12px 20px}
+#app.rows #scr-table .playtop{grid-column:1/-1}
+#app.rows #scr-table .pane.a>.stack,#app.rows #tb-timer{grid-column:1}
+#app.rows #tb-timer{align-self:start}
+#app.rows #tb-card{grid-column:2;grid-row:2/span 2;margin:0;min-height:0}
+#app.rows #tb-card .nogo{flex:1}
+#app.rows #scr-table .pane.a:has(#tb-card[hidden])>.stack,#app.rows #scr-table .pane.a:has(#tb-card[hidden]) #tb-timer{grid-column:1/-1}
+#app.rows.wide .bigname{font-size:clamp(2rem,6vw,3rem)}
+#app.cols.wide .bigname{font-size:clamp(2rem,4.4vw,3rem)}
+#app.cols #tb-card .nogo-list li{font-size:1.4rem}
+#app.cols #tb-card{flex:0 1 auto;min-height:0}
+#app.cols:not(.folded) #scr-table:has(#tb-buzz[hidden]) .pane.a{grid-column:1/-1}
+#app.cols:not(.folded) #scr-table:has(#tb-buzz[hidden]) .pane.b{display:none}
+/* a dialog never lies across the fold: it takes the pane that is easier to reach */
+#app.folded.rows .overlay{padding-top:calc(var(--fold-b) + 16px)}
+#app.folded.cols .overlay{padding-left:calc(var(--fold-b) + 20px)}
 
 /* dialogs */
 .overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:var(--bg);
@@ -252,7 +297,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @keyframes pop{from{transform:scale(.2) rotate(-12deg);opacity:0}}
 @keyframes rise{from{transform:translateY(18px);opacity:0}}
 @media (prefers-reduced-motion: reduce){#rays::before,.bigname.winner,.heroes li{animation:none}}
-@media (max-height:700px){.brand h1{font-size:3.6rem}.brand{padding-top:calc(var(--safe-top,0px) + 10px);padding-bottom:14px;border-radius:0 0 32px 32px}.brand .sub{margin-top:6px;font-size:1rem;padding:4px 13px}.brand .help{top:calc(var(--safe-top,0px) + 10px);width:50px;height:50px;font-size:1.9rem}.brand::after{right:62px;top:calc(var(--safe-top,0px) + 46px);width:26px;height:26px;border-radius:8px}.nogo-list li{font-size:1.3rem;padding:5px 14px}.band{padding:12px 20px 14px}.actions .btn{min-height:62px}.tnum{width:66px;height:66px;font-size:1.7rem;border-width:6px}}
+@media (max-height:700px){.brand h1{font-size:3.6rem}.brand{padding-top:calc(var(--bt) + 10px);padding-bottom:14px;border-radius:0 0 32px 32px}.brand .sub{margin-top:6px;font-size:1rem;padding:4px 13px}.brand .help{top:calc(var(--bt) + 10px);width:50px;height:50px;font-size:1.9rem}.brand::after{right:62px;top:calc(var(--bt) + 46px);width:26px;height:26px;border-radius:8px}.nogo-list li{font-size:1.3rem;padding:5px 14px}.band{padding:12px 20px 14px}.actions .btn{min-height:62px}.tnum{width:66px;height:66px;font-size:1.7rem;border-width:6px}}
 </style>
 </head>
 <body>
@@ -261,12 +306,15 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   <canvas id="confetti" hidden></canvas>
 
   <section id="scr-setup" class="screen">
+    <div class="pane a">
     <header class="brand">
       <h1 id="brand-name"></h1>
       <p class="sub" data-t="sub"></p>
       <button class="help" id="btn-rules" type="button" data-t-aria="rules">?</button>
     </header>
     <div class="names" id="team-names"></div>
+    </div>
+    <div class="pane b">
     <div class="tiles">
       <button class="tile" id="tile-time" type="button"><span data-t="tile_time"></span><b id="val-time"></b></button>
       <button class="tile" id="tile-rounds" type="button"><span data-t="tile_rounds"></span><b id="val-rounds"></b></button>
@@ -282,6 +330,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     </nav>
     <div class="sticky-start">
       <button class="btn primary" id="btn-start" type="button"></button>
+    </div>
     </div>
   </section>
 
@@ -332,6 +381,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   <div class="overlay sheet" id="info" hidden><div class="dlgbox sheetbox" id="info-box"></div></div>
 
   <section id="scr-hand" class="screen" hidden>
+    <div class="pane a">
     <div class="scores board" id="hand-scores"></div>
     <div class="stack mid">
       <p class="eyebrow" id="hand-round"></p>
@@ -340,21 +390,17 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       <p id="hand-text"></p>
       <div class="players" id="hand-roster" hidden></div>
     </div>
+    </div>
+    <div class="pane b">
     <div class="stack">
       <button class="btn team" id="btn-go" type="button"></button>
       <button class="btn quiet" id="btn-quit" type="button" data-t="quit"></button>
     </div>
+    </div>
   </section>
 
   <section id="scr-play" class="screen" hidden>
-    <div class="playtop">
-      <div class="scores" id="play-scores"></div>
-      <button class="iconbtn" id="btn-pause" type="button" data-t-aria="pause"><i></i></button>
-    </div>
-    <div class="timer">
-      <span class="tnum" id="t-num">60</span>
-      <div class="tbar"><i id="t-fill"></i></div>
-    </div>
+    <div class="pane a">
     <article class="card">
       <div class="band">
         <span class="label" id="card-team"></span>
@@ -365,40 +411,60 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
         <ul id="forbidden-list" class="nogo-list"></ul>
       </div>
     </article>
+    </div>
+    <div class="pane b">
+    <div class="playtop">
+      <div class="scores" id="play-scores"></div>
+      <button class="iconbtn" id="btn-pause" type="button" data-t-aria="pause"><i></i></button>
+    </div>
+    <div class="timer">
+      <span class="tnum" id="t-num">60</span>
+      <div class="tbar"><i id="t-fill"></i></div>
+    </div>
     <div class="actions">
       <button class="btn" id="btn-skip" type="button"></button>
       <button class="btn foul" id="btn-foul" type="button" data-t="btn_foul"></button>
       <button class="btn ok" id="btn-ok" type="button" data-t="btn_ok"></button>
     </div>
+    </div>
   </section>
 
   <section id="scr-sum" class="screen" hidden>
+    <div class="pane a">
     <div class="stack">
       <p class="eyebrow" id="sum-eyebrow"></p>
       <h2 class="bigname"><span id="sum-title"></span></h2>
     </div>
     <ul class="log" id="sum-list"></ul>
     <p class="hint" id="sum-hint" data-t="sum_hint" hidden></p>
+    </div>
+    <div class="pane b">
     <div class="scores big" id="sum-scores"></div>
     <div class="grow"></div>
     <div class="stack"><button class="btn primary" id="btn-next" type="button"></button></div>
+    </div>
   </section>
 
   <section id="scr-end" class="screen center" hidden>
+    <div class="pane a">
     <div class="stack">
       <p class="eyebrow" id="end-eyebrow"></p>
       <h2 class="bigname" id="end-big"><span id="end-title"></span></h2>
       <ul class="heroes" id="end-heroes" hidden></ul>
       <p class="who caption" id="end-caption" hidden></p>
     </div>
+    </div>
+    <div class="pane b">
     <ul class="log" id="end-list"></ul>
     <div class="stack">
       <button class="btn primary" id="btn-again" type="button" data-t="again"></button>
       <button class="btn quiet" id="btn-setup" type="button" data-t="to_setup"></button>
     </div>
+    </div>
   </section>
 
   <section id="scr-table" class="screen" hidden>
+    <div class="pane a">
     <div class="playtop">
       <div class="scores" id="tb-scores"></div>
       <div class="tb-tools">
@@ -418,15 +484,18 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       <span class="tnum" id="tb-num">60</span>
       <div class="tbar"><i id="tb-fill"></i></div>
     </div>
+    <article class="card" id="tb-card" hidden>
+      <div class="band"><span class="label" data-t="term"></span><h2><span id="tb-target"></span></h2></div>
+      <div class="nogo"><span class="label" data-t="forbidden"></span><ul id="tb-list" class="nogo-list"></ul></div>
+    </article>
+    </div>
+    <div class="pane b">
     <div class="tb-stage">
       <button class="buzzer" id="tb-buzz" type="button" data-t="btn_foul" hidden></button>
-      <article class="card" id="tb-card" hidden>
-        <div class="band"><span class="label" data-t="term"></span><h2><span id="tb-target"></span></h2></div>
-        <div class="nogo"><span class="label" data-t="forbidden"></span><ul id="tb-list" class="nogo-list"></ul></div>
-      </article>
     </div>
     <div class="tb-foot">
       <button class="btn" id="tb-peek" type="button" hidden></button>
+    </div>
     </div>
   </section>
 
@@ -14825,6 +14894,8 @@ function keepAwake(){ try { if (navigator.wakeLock) navigator.wakeLock.request('
 
 /* ---------- messages from the iOS app ---------- */
 if (bridge) window.NativeBridge = {
+  /* a folding phone: how far it is open, and where the fold runs through the page while it is half open */
+  onFold: function(info){ setFold(info); },
   onPeers: function(list){ link.peers = Array.isArray(list) ? list : []; if (link.peers.length) link.problem = ''; onPeersChanged(); },
   /* the app reports what failed ("advertise" or "browse"), the page says it in the player's language */
   onPeerProblem: function(what){ link.problem = what === 'browse' ? 'problem_browse' : 'problem_advertise'; renderTableBox(); renderTable(); },
@@ -15096,6 +15167,39 @@ function openSheet(name){
   $('sheet').hidden = false; $('sheet').scrollTop = 0;
 }
 function closeSheet(){ sheetName = ''; $('sheet').hidden = true; }
+/* ---------- the shape of the screen ----------
+   One column on a phone. Two panes side by side where the screen is wide and lies sideways.
+   A folding phone that is half open has a fold through the page: then the panes sit on either side of it,
+   side by side (held like a book) or one above the other (standing like a laptop).
+   The app tells where the fold is. A browser that knows viewport segments is asked as well. */
+var fold = null;     // {x, y, w, h} in CSS pixels while the device is half open
+function setFold(info){
+  var f = info && typeof info === 'object' ? info.fold : null, ok = Array.isArray(f) && f.length === 4 && f.every(function(n){ return typeof n === 'number' && isFinite(n); });
+  fold = ok && info.posture === 'half' && f[2] >= 0 && f[3] >= 0 && (f[2] > 0 || f[3] > 0) ? {x:f[0], y:f[1], w:f[2], h:f[3]} : null;
+  applyShape();
+}
+function webFold(){
+  var view = window.viewport || window.visualViewport, segs = view && view.segments;
+  if (!segs || segs.length !== 2) return null;
+  if (navigator.devicePosture && navigator.devicePosture.type !== 'folded') return null;
+  var a = segs[0], b = segs[1];
+  if (b.left >= a.right) return {x:a.right, y:0, w:b.left - a.right, h:window.innerHeight};
+  if (b.top >= a.bottom) return {x:0, y:a.bottom, w:window.innerWidth, h:b.top - a.bottom};
+  return null;
+}
+function applyShape(){
+  var w = window.innerWidth, h = window.innerHeight, f = fold || webFold(), upright = f && f.h > f.w;
+  var mode = f ? (upright ? 'cols' : 'rows') : (w >= 700 && h >= 500 && w > h ? 'cols' : '');
+  app.classList.toggle('cols', mode === 'cols'); app.classList.toggle('rows', mode === 'rows'); app.classList.toggle('folded', !!f);
+  ['--pane-a', '--fold-gap', '--fold-b'].forEach(function(name){ app.style.removeProperty(name); });
+  if (!f) return;
+  /* the first pane ends where the fold begins; the gap is the fold itself, and at least a finger wide */
+  var css = getComputedStyle(app), start = parseFloat(upright ? css.paddingLeft : css.paddingTop) || 0;
+  var at = upright ? f.x : f.y, size = upright ? f.w : f.h, gap = Math.max(size, 20), first = at - (gap - size) / 2 - start;
+  app.style.setProperty('--pane-a', Math.max(first, 0) + 'px');
+  app.style.setProperty('--fold-gap', gap + 'px');
+  app.style.setProperty('--fold-b', (at + size) + 'px');
+}
 /* On the first start the app shows what the game is: a card with an example, then the rules.
    The rules can be opened again from the start screen. */
 function showInfo(step, first){
@@ -15709,7 +15813,10 @@ document.title = T.BRAND;
 rollNames(true);
 renderSetup();
 if (cfg.role !== 'table' && !store.get('forbiddenWords.intro', false)) showInfo('intro');
-if (bridge){ bridge.postMessage({cmd:'storeInfo'}); if (cfg.role === 'table') enterTable(); else startLink(); }
+window.addEventListener('resize', applyShape);
+if (navigator.devicePosture && navigator.devicePosture.addEventListener) navigator.devicePosture.addEventListener('change', applyShape);
+applyShape();
+if (bridge){ bridge.postMessage({cmd:'foldInfo'}); bridge.postMessage({cmd:'storeInfo'}); if (cfg.role === 'table') enterTable(); else startLink(); }
 setInterval(syncTable, 1000);
 })();
 </script>
