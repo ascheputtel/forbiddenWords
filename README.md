@@ -37,7 +37,7 @@ Jedes Thema hat in der Themenauswahl eine kleine Strichzeichnung. Die Pfade steh
 
 Gratis ist eine Kostprobe: 20 Karten aus jedem der acht Themen, zusammen 160. Alle anderen Karten öffnet ein einmaliger In-App-Kauf (kein Abo, keine Werbung). In der Gratis-Version sind alle Themen wählbar; die Themenauswahl sagt je Thema, wie viele Karten die Kostprobe davon enthält ("20 von 380 Karten"), darunter steht "Alle Karten freischalten".
 
-Der Kaufbildschirm (`renderShop()`) stellt Kostprobe und Vollversion nebeneinander, gezählt in Begriffen, und nennt die Zahl der verbotenen Wörter (fünf je Karte). Alle Zahlen rechnet die Seite aus den Karten der gewählten Sprache aus. Im Spiel selbst heißt die Einheit weiter "Karte".
+Der Kaufbildschirm (`renderShop()`) stellt Kostprobe und Vollversion nebeneinander, gezählt in Begriffen, und zeigt darunter jedes Thema mit der Zahl aller seiner Karten. Alle Zahlen rechnet die Seite aus den Karten der gewählten Sprache aus. Im Spiel selbst heißt die Einheit weiter "Karte".
 
 Der Kaufhinweis kommt auf dem Ergebnisbildschirm (`renderOffer()`): ab der dritten beendeten Partie (`OFFER_AFTER`), oder sofort, wenn alle freien Karten der aktuellen Auswahl gespielt sind und sich ab jetzt wiederholen. Ein Tipp darauf öffnet den Kaufbildschirm. Die Zahl der beendeten Partien steht im lokalen Speicher unter `forbiddenWords.games`; gezählt wird nur ohne Kauf und nur, wenn wirklich gespielt wurde.
 

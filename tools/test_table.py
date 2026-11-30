@@ -708,7 +708,7 @@ async def main():
         await free.wait_for_timeout(150)
         counts = await free.evaluate("""() => { const L = GameLogic, ok = c => L.suits(c, ['j','y','e']), taste = L.taster('de', 20);
             return {free: taste.filter(ok).length, all: L.CARDS.de.filter(ok).length, terms: taste.map(c => c.t),
-                    taste: taste.length, total: L.CARDS.de.length, words: L.CARDS.de.reduce((n, c) => n + c.w.length, 0),
+                    taste: taste.length, total: L.CARDS.de.length, per: L.CATS.map(c => L.CARDS.de.filter(k => k.c === c).length),
                     themes: L.CATS.map(c => taste.filter(k => k.c === c).length),
                     a: [taste.filter(c => c.c === 'a' && ok(c)).length, L.CARDS.de.filter(c => c.c === 'a' && ok(c)).length],
                     again: L.taster('de', 20).map(c => c.t).join() === taste.map(c => c.t).join()}; }""")
@@ -737,10 +737,11 @@ async def main():
         offer = await text(free, '#info-box')
         check('the offer shows the price of the store and all eight themes',
               await free.is_visible('#info') and '9,99' in await text(free, '#shop-buy') and await free.locator('#info-box .perks li').count() == 8, offer)
-        check('the offer counts terms and forbidden words, taster against full game',
+        shown = await free.evaluate("[...document.querySelectorAll('#info-box .perks li small')].map(e => parseInt(e.textContent, 10))")
+        check('the offer counts terms, taster against full game, and shows every theme with all its cards',
               (await text(free, '#shop-versus')).split()[0] == '160' and de(counts['total']) in await text(free, '#shop-versus')
-              and de(counts['words']) + ' verbotene Wörter' in await text(free, '#shop-words') and counts['words'] == counts['total'] * 5
-              and 'kein Abo' in offer, offer)
+              and shown == counts['per'] and sum(shown) == counts['total'] and ' von ' not in await text(free, '#info-box .perks')
+              and 'verbotene' not in offer and 'kein Abo' in offer, (shown, offer))
         if SHOTS:
             await free.screenshot(path=str(SHOTS / 'shop.png'), full_page=True)
         await free.click('#shop-later')
