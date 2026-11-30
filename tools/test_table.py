@@ -500,7 +500,7 @@ async def main():
         await other.goto(PAGE)
         check('an unknown language falls back to English', 'Start game' in await text(other, '#btn-start'))
 
-        # --- free and premium: one theme is free, a purchase in the app opens the others
+        # --- free and premium: a taster of every theme is free, a purchase in the app opens all cards
         ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, locale='de-DE')
         free = await ctx.new_page()
         free.on('pageerror', lambda e: errors.append(str(e)))
@@ -508,9 +508,15 @@ async def main():
         await free.add_init_script(FAKE)
         await free.goto(PAGE)
         await free.wait_for_timeout(150)
-        counts = await free.evaluate("""() => { const L = GameLogic, ok = c => L.suits(c, ['j','y','e']);
-            return {free: L.CARDS.de.filter(c => c.c === 'a' && ok(c)).length, all: L.CARDS.de.filter(ok).length,
-                    terms: L.CARDS.de.filter(c => c.c === 'a').map(c => c.t)}; }""")
+        counts = await free.evaluate("""() => { const L = GameLogic, ok = c => L.suits(c, ['j','y','e']), taste = L.taster('de', 20);
+            return {free: taste.filter(ok).length, all: L.CARDS.de.filter(ok).length, terms: taste.map(c => c.t),
+                    taste: taste.length, total: L.CARDS.de.length, words: L.CARDS.de.reduce((n, c) => n + c.w.length, 0),
+                    themes: L.CATS.map(c => taste.filter(k => k.c === c).length),
+                    a: [taste.filter(c => c.c === 'a' && ok(c)).length, L.CARDS.de.filter(c => c.c === 'a' && ok(c)).length],
+                    again: L.taster('de', 20).map(c => c.t).join() === taste.map(c => c.t).join()}; }""")
+
+        def de(n):
+            return '{:,}'.format(n).replace(',', '.')
 
         async def pool():
             return Text(await free.text_content('#pool-count'))
@@ -518,20 +524,27 @@ async def main():
         async def to_app():
             return await free.evaluate("window.__out.map(m => m.cmd)")
 
-        check('without the purchase one theme is in play', '1 von 8' in await text(free, '#val-themes'), await text(free, '#val-themes'))
+        check('the taster holds twenty cards of each theme, the same ones every time',
+              counts['themes'] == [20] * 8 and counts['taste'] == 160 and counts['again'], counts['themes'])
+        check('without the purchase every theme is in play', 'alle 8' in await text(free, '#val-themes'), await text(free, '#val-themes'))
         await free.click('#tile-themes')
-        check('only the cards of the free theme count', 'Im Spiel: %d Karten' % counts['free'] in await pool(), await pool())
-        check('seven themes are locked, the free one is fixed',
-              await free.locator('#cats button.locked').count() == 7 and await free.locator('#cats .lock').count() == 7
-              and await free.is_disabled('#cat-a') and await free.is_checked('#cat-a') and await free.is_visible('#btn-unlock'))
+        check('only the cards of the taster count', 'Kostprobe: %d Karten im Spiel' % counts['free'] in await pool(), await pool())
+        check('a theme says how much of it the taster holds, and none is locked',
+              '%d von %d Karten' % tuple(counts['a']) in await text(free, '#cats label:has(#cat-a)')
+              and await free.locator('#cats button').count() == 0 and await free.is_enabled('#cat-a') and await free.is_visible('#btn-unlock'),
+              await text(free, '#cats'))
         if SHOTS:
-            await free.screenshot(path=str(SHOTS / 'themes-locked.png'))
-        await free.click('#cat-f')
-        check('a locked theme opens the offer with the price of the store',
-              await free.is_visible('#info') and '6,99' in await text(free, '#shop-buy') and await free.locator('#info-box .perks li').count() == 7,
-              await text(free, '#info-box'))
+            await free.screenshot(path=str(SHOTS / 'themes-taster.png'))
+        await free.click('#btn-unlock')
+        offer = await text(free, '#info-box')
+        check('the offer shows the price of the store and all eight themes',
+              await free.is_visible('#info') and '6,99' in await text(free, '#shop-buy') and await free.locator('#info-box .perks li').count() == 8, offer)
+        check('the offer counts terms and forbidden words, taster against full game',
+              (await text(free, '#shop-versus')).split()[0] == '160' and de(counts['total']) in await text(free, '#shop-versus')
+              and de(counts['words']) + ' verbotene Wörter' in await text(free, '#shop-words') and counts['words'] == counts['total'] * 5
+              and 'kein Abo' in offer, offer)
         if SHOTS:
-            await free.screenshot(path=str(SHOTS / 'shop.png'))
+            await free.screenshot(path=str(SHOTS / 'shop.png'), full_page=True)
         await free.click('#shop-later')
         check('the offer can be put off', await free.is_hidden('#info'))
         await free.click('#btn-unlock')
@@ -547,19 +560,60 @@ async def main():
         check('a cancelled purchase needs no words', await free.locator('#shop-note').count() == 0 and await free.is_enabled('#shop-buy'))
         await free.click('#shop-buy')
         await free.evaluate("window.NativeBridge.onStore({owned:true, price:'6,99 €', ready:true})")
-        check('after the purchase every theme is open',
-              await free.is_hidden('#info') and await free.locator('#cats button.locked').count() == 0 and await free.is_hidden('#btn-unlock')
-              and 'Im Spiel: %d Karten' % counts['all'] in await pool(), await pool())
+        check('after the purchase every card is open',
+              await free.is_hidden('#info') and await free.is_hidden('#btn-unlock')
+              and 'Im Spiel: %d Karten' % counts['all'] in await pool()
+              and '%d Karten' % counts['a'][1] in await text(free, '#cats label:has(#cat-a)') and 'von' not in await text(free, '#cats'), await pool())
         await free.reload()
         await free.wait_for_timeout(150)
-        check('the app has the last word: without the purchase the themes lock again', '1 von 8' in await text(free, '#val-themes'))
-        await free.click('#btn-start')
-        await free.click('#btn-go')
-        drawn = []
-        for _ in range(4):
-            drawn.append(str(await free.text_content('#target')))
-            await free.click('#btn-ok')
-        check('a free game draws from the free theme only', all(term in counts['terms'] for term in drawn), drawn)
+        await free.click('#tile-themes')
+        check('the app has the last word: without the purchase the taster is back', 'Kostprobe: %d Karten' % counts['free'] in await pool(), await pool())
+        await free.click('#sheet-done')
+
+        async def one_game(cards=4):
+            drawn = []
+            await free.click('#btn-start' if await free.is_visible('#btn-start') else '#btn-again')
+            await free.click('#btn-go')
+            for _ in range(cards):
+                drawn.append(str(await free.text_content('#target')))
+                await free.click('#btn-ok')
+            await free.click('#btn-pause')
+            await free.click('#dlg-box .btn:has-text("Runde beenden")')
+            await free.click('#btn-next')
+            await free.click('#btn-quit')
+            return drawn
+
+        drawn = await one_game()
+        check('a free game draws from the taster only', all(term in counts['terms'] for term in drawn), drawn)
+        check('the first game ends without a word about buying', await free.is_visible('#scr-end') and await free.is_hidden('#end-offer'))
+        await one_game(2)
+        check('so does the second', await free.is_hidden('#end-offer') and await free.evaluate("localStorage.getItem('forbiddenWords.games')") == '2')
+        await one_game(2)
+        hint = await text(free, '#end-offer')
+        check('the third game ends with a pointer to the full game',
+              await free.is_visible('#end-offer') and de(counts['total'] - 160) + ' weitere Begriffe' in hint and 'kein Abo' in hint, hint)
+        if SHOTS:
+            await free.wait_for_timeout(600)
+            await free.screenshot(path=str(SHOTS / 'end-offer.png'))
+        box = await free.evaluate("""() => { const r = id => document.getElementById(id).getBoundingClientRect();
+            return [r('end-list').bottom, r('end-offer').top, r('end-offer').bottom, r('btn-again').top, r('btn-setup').bottom, innerHeight]; }""")
+        check('the pointer sits between the result and the buttons, all on screen',
+              box[0] <= box[1] and box[2] <= box[3] and box[4] <= box[5], box)
+        await free.click('#end-offer')
+        check('the pointer opens the offer', await free.is_visible('#info') and '6,99' in await text(free, '#shop-buy'))
+        await free.click('#shop-later')
+        # every card of the taster has been played: the next result says that they repeat from now on
+        await free.evaluate("""() => { localStorage.setItem('forbiddenWords.games', '0');
+            localStorage.setItem('forbiddenWords.used.de', JSON.stringify(GameLogic.taster('de', 20).map(c => c.t))); }""")
+        await one_game(2)
+        check('once the taster is played through, the pointer comes at once and says so',
+              await free.is_visible('#end-offer') and 'wiederholen' in await text(free, '#end-offer'), await text(free, '#end-offer'))
+        await free.click('#end-offer')
+        await free.click('#shop-buy')
+        await free.evaluate("window.NativeBridge.onStore({owned:true, price:'6,99 €', ready:true})")
+        check('bought from the result screen, the pointer is gone', await free.is_hidden('#info') and await free.is_hidden('#end-offer'))
+        await one_game(2)
+        check('the full game never points to the store', await free.is_hidden('#end-offer'))
 
         # --- legal pages: no link without a target; in the app a link goes to the browser
         ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, locale='de-DE', device_scale_factor=2)

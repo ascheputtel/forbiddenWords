@@ -35,9 +35,13 @@ Jedes Thema hat in der Themenauswahl eine kleine Strichzeichnung. Die Pfade steh
 
 ## Gratis und Premium
 
-Das Thema "Alltag & Wissen" ist gratis. Die sieben anderen Themen öffnet ein einmaliger In-App-Kauf (kein Abo, keine Werbung). Gesperrte Themen stehen mit Schloss in der Themenauswahl; ein Tipp darauf zeigt das Angebot mit dem Preis aus dem Store und "Kauf wiederherstellen".
+Gratis ist eine Kostprobe: 20 Karten aus jedem der acht Themen, zusammen 160. Alle anderen Karten öffnet ein einmaliger In-App-Kauf (kein Abo, keine Werbung). In der Gratis-Version sind alle Themen wählbar; die Themenauswahl sagt je Thema, wie viele Karten die Kostprobe davon enthält ("20 von 380 Karten"), darunter steht "Alle Karten freischalten".
 
-Welche Themen gratis sind, steht in `FREE_CATS` in `src/game.html`. Den Kauf erledigt `Store.swift` (StoreKit 2) mit dem Produkt `de.foxley.verbotenewoerter.premium` (Typ "Non-Consumable"). Den Preis legt App Store Connect fest, nicht der Code. Die Seite fragt bei jedem Start über `storeInfo`, was gekauft ist; die Antwort der App gilt, der lokale Merker `forbiddenWords.premium` überbrückt nur die ersten Millisekunden. Außerhalb der iOS-App (Web-Seite, Vorschau) gibt es keinen Store, dort ist nichts gesperrt.
+Der Kaufbildschirm (`renderShop()`) stellt Kostprobe und Vollversion nebeneinander, gezählt in Begriffen, und nennt die Zahl der verbotenen Wörter (fünf je Karte). Alle Zahlen rechnet die Seite aus den Karten der gewählten Sprache aus. Im Spiel selbst heißt die Einheit weiter "Karte".
+
+Der Kaufhinweis kommt auf dem Ergebnisbildschirm (`renderOffer()`): ab der dritten beendeten Partie (`OFFER_AFTER`), oder sofort, wenn alle freien Karten der aktuellen Auswahl gespielt sind und sich ab jetzt wiederholen. Ein Tipp darauf öffnet den Kaufbildschirm. Die Zahl der beendeten Partien steht im lokalen Speicher unter `forbiddenWords.games`; gezählt wird nur ohne Kauf und nur, wenn wirklich gespielt wurde.
+
+Welche Karten zur Kostprobe gehören, bestimmt `GameLogic.taster(lang, perTheme)`: gleichmäßig über die Kartendatei jedes Themas verteilt, auf jedem Gerät dieselben. Die Größe steht in `FREE_PER_THEME` in `src/game.html`. Kommen Karten dazu, verschiebt sich die Auswahl. Den Kauf erledigt `Store.swift` (StoreKit 2) mit dem Produkt `de.foxley.verbotenewoerter.premium` (Typ "Non-Consumable"). Den Preis legt App Store Connect fest, nicht der Code. Die Seite fragt bei jedem Start über `storeInfo`, was gekauft ist; die Antwort der App gilt, der lokale Merker `forbiddenWords.premium` überbrückt nur die ersten Millisekunden. Außerhalb der iOS-App (Web-Seite, Vorschau) gibt es keinen Store, dort ist nichts gesperrt.
 
 Zum Testen ohne App Store Connect: in Xcode eine StoreKit-Konfigurationsdatei anlegen (File > New > File > StoreKit Configuration File), darin ein Non-Consumable mit der Produkt-ID oben, und sie im Schema unter Run > Options > StoreKit Configuration auswählen.
 

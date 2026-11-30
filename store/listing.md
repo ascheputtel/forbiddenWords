@@ -22,7 +22,8 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
   Ein Handy geht reihum. Wer dran ist, erklärt seinem Team einen Begriff und darf dabei die fünf verbotenen Wörter auf der Karte nicht sagen. Die anderen passen auf.
 
-  - 2.985 Karten in acht Themen
+  - 2.985 Begriffe mit 14.925 verbotenen Wörtern in acht Themen
+  - Gratis zum Ausprobieren: 160 Begriffe aus allen acht Themen. Ein einmaliger Kauf schaltet alle frei, ohne Abo
   - Altersgruppen: Es kommen nur Begriffe, die alle am Tisch kennen, ab 8 Jahren
   - Zweites iPhone oder iPad als Buzzer auf dem Tisch
   - 2 bis 4 Teams, mit Namen, die die App selbst würfelt
@@ -39,7 +40,8 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
   One phone goes round. Whoever holds it explains a word to their team and must not say the five forbidden words on the card. Everybody else keeps watch.
 
-  - 2,721 cards in eight themes
+  - 2,721 cards with 13,605 forbidden words in eight themes
+  - Free to try: 160 cards from all eight themes. A one-time purchase unlocks them all, no subscription
   - Age groups: only words that everyone at the table knows, from age 8
   - A second iPhone or iPad on the table as the buzzer
   - 2 to 4 teams, with names the app rolls for you
@@ -56,7 +58,8 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
   Un téléphone passe de main en main. Celui qui le tient fait deviner un mot à son équipe sans prononcer les cinq mots interdits de la carte. Les autres surveillent.
 
-  - 2 733 cartes dans huit thèmes
+  - 2 733 cartes et 13 665 mots interdits dans huit thèmes
+  - Gratuit pour essayer : 160 cartes des huit thèmes. Un achat unique débloque toutes les cartes, sans abonnement
   - Tranches d’âge : seuls les mots connus de toute la table apparaissent, dès 8 ans
   - Un second iPhone ou iPad sur la table sert de buzzer
   - 2 à 4 équipes, avec des noms tirés au sort par l’appli
@@ -73,7 +76,8 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
   Un móvil pasa de mano en mano. Quien lo tiene explica una palabra a su equipo sin decir las cinco palabras prohibidas de la carta. Los demás vigilan.
 
-  - 2.750 cartas en ocho temas
+  - 2.750 cartas con 13.750 palabras prohibidas en ocho temas
+  - Gratis para probar: 160 cartas de los ocho temas. Una sola compra las desbloquea todas, sin suscripción
   - Grupos de edad: solo salen palabras que conoce toda la mesa, desde 8 años
   - Un segundo iPhone o iPad sobre la mesa hace de pulsador
   - De 2 a 4 equipos, con nombres que sortea la app
@@ -90,7 +94,8 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
   Un telefono passa di mano in mano. Chi lo tiene fa indovinare una parola alla propria squadra senza dire le cinque parole proibite della carta. Gli altri controllano.
 
-  - 2.801 carte in otto temi
+  - 2.801 carte con 14.005 parole proibite in otto temi
+  - Gratis per provare: 160 carte da tutti gli otto temi. Un solo acquisto le sblocca tutte, senza abbonamento
   - Fasce d’età: escono solo parole che tutto il tavolo conosce, dagli 8 anni
   - Un secondo iPhone o iPad sul tavolo fa da pulsante
   - Da 2 a 4 squadre, con nomi estratti dall’app
@@ -100,14 +105,15 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 ## Angaben, die App Store Connect abfragt
 
 - **Kategorie:** Spiele, Unterkategorien Wort und Familie.
-- **Preis:** Die App ist gratis. Das Thema "Alltag & Wissen" ist frei, alle anderen Themen öffnet ein einmaliger In-App-Kauf.
+- **Preis:** Die App ist gratis. Aus jedem der acht Themen sind 20 Karten frei (die Kostprobe, 160 Karten), alle anderen öffnet ein einmaliger In-App-Kauf.
 - **In-App-Kauf:** Typ "Non-Consumable", Produkt-ID `de.foxley.verbotenewoerter.premium`, Preis 6,99 € (die Preise der anderen Länder schlägt App Store Connect vor). Der Kauf wird zusammen mit der App-Version zur Prüfung eingereicht und braucht ein Bildschirmfoto des Angebots. Voraussetzung ist der unterschriebene Vertrag für kostenpflichtige Apps mit Bank- und Steuerangaben.
 - **Anzeigename und Beschreibung des Kaufs:**
-  - Deutsch: "Alle Themen" · "Schaltet alle acht Themen frei. Einmal zahlen."
-  - English: "All themes" · "Unlocks all eight themes. Pay once."
-  - Français: "Tous les thèmes" · "Débloque les huit thèmes. Un seul paiement."
-  - Español: "Todos los temas" · "Desbloquea los ocho temas. Un solo pago."
-  - Italiano: "Tutti i temi" · "Sblocca tutti gli otto temi. Paghi una volta."
+  - Deutsch: "Vollversion" · "Schaltet alle Karten frei. Einmal zahlen."
+  - English: "Full game" · "Unlocks all cards. Pay once."
+  - Français: "Version complète" · "Débloque toutes les cartes. Un seul paiement."
+  - Español: "Versión completa" · "Desbloquea todas las cartas. Un solo pago."
+  - Italiano: "Versione completa" · "Sblocca tutte le carte. Paghi una volta."
+- **Zahlen in den Texten:** Die Beschreibungen zählen Begriffe (eine Karte, ein Begriff) und verbotene Wörter (fünf je Karte). Die Zahlen stammen aus den Kartendateien; nach jeder Änderung an den Karten neu zählen. Der Kaufbildschirm in der App rechnet sie selbst aus.
 - **Datenschutz ("App Privacy"):** Die App erhebt keine Daten. Sie hat kein Konto, kein Tracking, keine Werbung und keine Netzwerkzugriffe außer der direkten Verbindung zum Tischgerät und dem Kauf über Apples App Store. Spielernamen bleiben auf dem Gerät.
 - **Datenschutzerklärung und Impressum** [HTTPS-Adressen für alle fünf Sprachen](legal-deployment.md#öffentliche-urls).
 - **Support-Adresse:** Pflichtfeld, fehlt noch.
@@ -124,4 +130,3 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 4. Die lokalisierte Datenschutz-URL in App Store Connect je Sprache eintragen. Support-Seite veröffentlichen.
 5. Bundle-ID und App-Name in Xcode und App Store Connect angleichen.
 6. In-App-Kauf in App Store Connect anlegen und auf einem Gerät mit einem Sandbox-Konto testen: kaufen, abbrechen, wiederherstellen, erstatten.
-7. Die Store-Beschreibungen nennen noch nicht, dass ein Thema gratis ist und die anderen einen Kauf brauchen. Das gehört vor der Einreichung hinein.
