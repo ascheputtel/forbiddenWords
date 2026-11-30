@@ -637,6 +637,25 @@ async def main():
         check('wide start screen: the teams on the left, settings and start on the right',
               names_box[2] <= start_box[0] and (await rect('#tile-time'))[0] >= names_box[2], (names_box, start_box))
         check('the app is asked where the fold is', 'foldInfo' in await duo.evaluate("window.__out.map(m => m.cmd)"))
+        # a tablet shows the same picture, larger; a phone and a folded phone stay as they are
+        ROOT = "parseFloat(getComputedStyle(document.documentElement).fontSize)"
+        check('a screen of 1000 by 700 is not enlarged', await duo.evaluate(ROOT) == 16)
+        await duo.set_viewport_size({'width': 1366, 'height': 1024})
+        await duo.wait_for_function(ROOT + " > 16")
+        big = await duo.evaluate(ROOT)
+        names_box, start_box = await rect('#team-names'), await rect('#btn-start')
+        check('a tablet lying sideways: two panes, everything about a third larger, and the content uses the width',
+              21 < big < 23 and names_box[2] <= start_box[0] and start_box[2] > 1250 and names_box[0] < 60, (big, names_box, start_box))
+        if SHOTS:
+            await duo.screenshot(path=str(SHOTS / 'ipad-start-landscape.png'))
+        await duo.set_viewport_size({'width': 1024, 'height': 1366})
+        await duo.wait_for_function("!document.getElementById('app').classList.contains('cols')")
+        big, start_box = await duo.evaluate(ROOT), await rect('#btn-start')
+        check('a tablet standing upright: one column, larger, and wider than a phone', 24 < big <= 25.6 and start_box[2] - start_box[0] > 700, (big, start_box))
+        if SHOTS:
+            await duo.screenshot(path=str(SHOTS / 'ipad-start-portrait.png'))
+        await duo.set_viewport_size({'width': 1000, 'height': 700})
+        await duo.wait_for_function(ROOT + " == 16")
         if SHOTS:
             await duo.screenshot(path=str(SHOTS / 'duo-start-wide.png'))
         await duo.evaluate("window.NativeBridge.onFold({posture:'half', fold:[488, 0, 24, 700]})")

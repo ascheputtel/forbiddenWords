@@ -83,6 +83,8 @@ Jeder Bildschirm des Spiels besteht aus zwei Bereichen (`.pane.a`, `.pane.b`). A
 - **Halb aufgeklappt wie ein Buch** (Falz senkrecht): dasselbe, aber die Bereiche enden genau an der Falz (`#app.folded`).
 - **Halb aufgeklappt wie ein Laptop** (Falz waagerecht): ein Bereich über der Falz, einer darunter (`#app.rows`). Als Tischgerät zeigt die obere Hälfte Punktestand, Zeit und Karte, die untere ist der Buzzer. Beim Erklären steht die Karte oben, Zeit und Knöpfe liegen unten.
 
+Auf großen Bildschirmen (iPad) wird dasselbe Bild größer gezeigt: Alle Maße im Stylesheet stehen in `rem`, und `applyShape()` setzt die Schriftgröße der Wurzel passend zur Fläche (höchstens das 1,6-Fache; bei aktiver Falz nie). Im Querformat ohne Falz stehen beide Bereiche der Startseite mittig.
+
 Dialoge liegen bei aktiver Falz nie quer darüber, sie nehmen die rechte oder die untere Hälfte. Längere Blätter (Einstellungen, Spielregeln, Angebot) beginnen in Laptop-Haltung oben; was quer über der Falz läge, rutscht darunter (`flowSheets()`). Passen die verbotenen Wörter nicht auf eine Karte, werden sie kleiner gesetzt (`fitCard()`).
 
 Wo die Falz ist, sagt die App: `GameWebView` in `GameView.swift` liest das Scharnier (`UIHingeInteraction`) und den Falz-Bereich (`reservedRegions(kind: .division)`, beides ab iOS 27.1) und meldet es über `NativeBridge.onFold({posture, fold})`. Die Seite fragt beim Start mit `foldInfo` danach. Ein Gerät wird nirgends am Namen erkannt. Damit die App auf dem iPhone Duo beide Displays füllt, muss sie mit Xcode 27.1 oder neuer gebaut sein; ältere Builds laufen dort in iPhone-Größe.

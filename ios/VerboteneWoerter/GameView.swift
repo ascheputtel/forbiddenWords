@@ -22,6 +22,12 @@ struct GameView: UIViewRepresentable {
         web.scrollView.backgroundColor = pageBackground
         web.scrollView.contentInsetAdjustmentBehavior = .never
         web.scrollView.bounces = false
+        #if compiler(>=6.2)
+        if #available(iOS 26.0, *) {
+            // The page draws up to the top edge itself: no blur over it under the status bar.
+            web.scrollView.topEdgeEffect.isHidden = true
+        }
+        #endif
         web.allowsLinkPreview = false
 
         context.coordinator.attach(to: web)
