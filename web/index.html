@@ -56,7 +56,18 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .brand::after{content:"";position:absolute;right:4.375rem;top:calc(var(--bt) + 3.625rem);width:1.875rem;height:1.875rem;border-radius:0.5625rem;background:var(--ok);transform:rotate(18deg);pointer-events:none}
 .brand h1{font-size:4.6rem;line-height:.9;font-weight:700;letter-spacing:-0.125rem}
 .brand .sub{margin-top:0.5rem;background:var(--bg);color:var(--ink);padding:0.3125rem 0.9375rem;border-radius:62.4375rem;font-size:1.15rem;font-weight:600}
-.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.75rem;padding-top:0.375rem}
+.names{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.75rem;padding-top:0.375rem}
+/* shuffle the players over the teams: a round button on the seam between the first two team cards, there once three names are in */
+.names:has(.mix:not([hidden])){padding-top:1.25rem}
+.mix{position:absolute;left:50%;top:1.25rem;transform:translate(-50%,-66%);z-index:2;width:3rem;height:3rem;padding:0;border-radius:50%;border:0.3125rem solid var(--bg);background:var(--paper);color:var(--dark);display:grid;place-items:center;cursor:pointer}
+.mix svg{width:1.375rem;height:1.375rem;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mix:active{transform:translate(-50%,-66%) scale(.92)}
+.mix:focus-visible{outline-offset:0}
+.mix.spin svg{animation:mixspin .45s ease-out}
+.pchip.dealt{animation:rise .35s ease-out both}
+/* a short note with one way back, above the start button */
+.toast{position:fixed;left:1.25rem;right:1.25rem;bottom:calc(var(--safe-bottom,0px) + 7.25rem);z-index:12;max-width:27.5rem;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;background:var(--paper);color:var(--dark);border-radius:999px;padding:0.25rem 0.375rem 0.25rem 1.375rem;font-weight:600;box-shadow:0 0.375rem 0 rgba(0,0,0,.4)}
+.toast .btn.quiet{color:var(--dark);font-weight:700;padding:0 0.875rem}
 .teambox{display:flex;flex-direction:column;gap:0.375rem;min-width:0;color:var(--dark);border-radius:1.625rem;padding:0.875rem 0.875rem 0.625rem;background:var(--t0);transform:rotate(-2deg)}
 .teambox:nth-child(even){transform:rotate(2deg)}
 .teambox[data-team="1"]{background:var(--t1)} .teambox[data-team="2"]{background:var(--t2)} .teambox[data-team="3"]{background:var(--t3)}
@@ -275,6 +286,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
    whatever would lie across the fold below it. */
 #app.folded.rows .overlay:not(.sheet){padding-top:calc(var(--fold-b) + 1rem)}
 #app.folded.cols .overlay{padding-left:calc(var(--fold-b) + 1.25rem)}
+#app.folded.cols .toast{left:calc(var(--fold-b) + 1.25rem)}
 
 /* dialogs */
 .overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:var(--bg);
@@ -305,9 +317,10 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #app.wide .heroes li{font-size:clamp(1.4rem,4vw,2.3rem)}
 #app.wide .caption{font-size:clamp(1.4rem,3.6vw,2.1rem)}
 @keyframes spin{to{transform:rotate(360deg)}}
+@keyframes mixspin{from{transform:rotate(-180deg) scale(.7)}}
 @keyframes pop{from{transform:scale(.2) rotate(-12deg);opacity:0}}
 @keyframes rise{from{transform:translateY(1.125rem);opacity:0}}
-@media (prefers-reduced-motion: reduce){#rays::before,.bigname.winner,.heroes li{animation:none}}
+@media (prefers-reduced-motion: reduce){#rays::before,.bigname.winner,.heroes li,.mix.spin svg,.pchip.dealt{animation:none}}
 @media (max-height:700px){.brand h1{font-size:3.6rem}.brand{padding-top:calc(var(--bt) + 0.625rem);padding-bottom:0.875rem;border-radius:0 0 2rem 2rem}.brand .sub{margin-top:0.375rem;font-size:1rem;padding:0.25rem 0.8125rem}.brand .help{top:calc(var(--bt) + 0.625rem);width:3.125rem;height:3.125rem;font-size:1.9rem}.brand::after{right:3.875rem;top:calc(var(--bt) + 2.875rem);width:1.625rem;height:1.625rem;border-radius:0.5rem}.nogo-list li{font-size:1.3rem;padding:0.3125rem 0.875rem}.band{padding:0.75rem 1.25rem 0.875rem}.actions .btn{min-height:3.875rem}.tnum{width:4.125rem;height:4.125rem;font-size:1.7rem;border-width:0.375rem}}
 </style>
 </head>
@@ -344,6 +357,8 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     </div>
     </div>
   </section>
+
+  <div class="toast" id="toast" role="status" hidden><span id="toast-text"></span><button class="btn quiet" id="toast-act" type="button"></button></div>
 
   <div class="overlay sheet" id="sheet" hidden><div class="dlgbox sheetbox">
     <div class="group" data-sheet="time">
@@ -14553,7 +14568,7 @@ var GameText = {
     eyebrow:'Partyspiel', sub:'verbotene Wörter', lede:'Ein Handy geht reihum. Erklär den Begriff, ohne die verbotenen Wörter zu sagen.',
     lang:'Sprache', teams:'Teams', teams_count:'Anzahl Teams',
     teams_hint:'Namen sind freiwillig. Mit Namen zeigt die App, wer erklärt. Zieh einen Namen an eine andere Stelle oder in ein anderes Team.',
-    team_n:'Name von Team {n}', add_player:'Name hinzufügen', name_ph:'Name', player_for:'Spielername für Team {n}', remove:'{name} entfernen',
+    team_n:'Name von Team {n}', add_player:'Name hinzufügen', mix:'Teams mischen', mixed:'Teams neu gemischt', undo:'Rückgängig', name_ph:'Name', player_for:'Spielername für Team {n}', remove:'{name} entfernen',
     secs:'Zeit pro Runde', rounds:'Runden pro Team', words:'Verbotene Wörter pro Karte',
     who:'Wer spielt mit?', who_hint:'Es kommen nur Begriffe, die alle gewählten Altersgruppen kennen.',
     age_k:'Kinder', age_j:'Jugendliche', age_y:'Junge Erwachsene', age_e:'Erwachsene',
@@ -14598,7 +14613,7 @@ var GameText = {
     eyebrow:'Party game', sub:'forbidden Words', lede:'One phone goes round. Explain the word without saying the forbidden ones.',
     lang:'Language', teams:'Teams', teams_count:'Number of teams',
     teams_hint:'Names are optional. With names the app shows whose turn it is to explain. Drag a name to another spot or into another team.',
-    team_n:'Name of team {n}', add_player:'Add a name', name_ph:'Name', player_for:'Player name for team {n}', remove:'Remove {name}',
+    team_n:'Name of team {n}', add_player:'Add a name', mix:'Shuffle the teams', mixed:'Teams shuffled', undo:'Undo', name_ph:'Name', player_for:'Player name for team {n}', remove:'Remove {name}',
     secs:'Time per turn', rounds:'Rounds per team', words:'Forbidden words per card',
     who:'Who is playing?', who_hint:'Only words that every chosen age group knows come up.',
     age_k:'Children', age_j:'Teenagers', age_y:'Young adults', age_e:'Adults',
@@ -14643,7 +14658,7 @@ var GameText = {
     eyebrow:'Jeu d’ambiance', sub:'Mots interdits', lede:'Un téléphone passe de main en main. Fais deviner le mot sans dire les mots interdits.',
     lang:'Langue', teams:'Équipes', teams_count:'Nombre d’équipes',
     teams_hint:'Les prénoms sont facultatifs. Avec des prénoms, l’appli indique qui explique. Fais glisser un prénom ailleurs ou dans une autre équipe.',
-    team_n:'Nom de l’équipe {n}', add_player:'Ajouter un prénom', name_ph:'Prénom', player_for:'Prénom pour l’équipe {n}', remove:'Retirer {name}',
+    team_n:'Nom de l’équipe {n}', add_player:'Ajouter un prénom', mix:'Mélanger les équipes', mixed:'Équipes mélangées', undo:'Annuler', name_ph:'Prénom', player_for:'Prénom pour l’équipe {n}', remove:'Retirer {name}',
     secs:'Temps par manche', rounds:'Manches par équipe', words:'Mots interdits par carte',
     who:'Qui joue ?', who_hint:'Seuls les mots connus de toutes les tranches d’âge choisies apparaissent.',
     age_k:'Enfants', age_j:'Ados', age_y:'Jeunes adultes', age_e:'Adultes',
@@ -14688,7 +14703,7 @@ var GameText = {
     eyebrow:'Juego de fiesta', sub:'Palabras prohibidas', lede:'Un móvil pasa de mano en mano. Explica la palabra sin decir las prohibidas.',
     lang:'Idioma', teams:'Equipos', teams_count:'Número de equipos',
     teams_hint:'Los nombres son opcionales. Con nombres, la app muestra a quién le toca explicar. Arrastra un nombre a otro sitio o a otro equipo.',
-    team_n:'Nombre del equipo {n}', add_player:'Añadir un nombre', name_ph:'Nombre', player_for:'Nombre para el equipo {n}', remove:'Quitar a {name}',
+    team_n:'Nombre del equipo {n}', add_player:'Añadir un nombre', mix:'Mezclar los equipos', mixed:'Equipos mezclados', undo:'Deshacer', name_ph:'Nombre', player_for:'Nombre para el equipo {n}', remove:'Quitar a {name}',
     secs:'Tiempo por turno', rounds:'Rondas por equipo', words:'Palabras prohibidas por carta',
     who:'¿Quién juega?', who_hint:'Solo salen palabras que conocen todos los grupos de edad elegidos.',
     age_k:'Niños', age_j:'Adolescentes', age_y:'Jóvenes', age_e:'Adultos',
@@ -14733,7 +14748,7 @@ var GameText = {
     eyebrow:'Gioco di società', sub:'Parole proibite', lede:'Un telefono passa di mano in mano. Fai indovinare la parola senza dire quelle proibite.',
     lang:'Lingua', teams:'Squadre', teams_count:'Numero di squadre',
     teams_hint:'I nomi sono facoltativi. Con i nomi l’app mostra a chi tocca spiegare. Trascina un nome in un altro punto o in un’altra squadra.',
-    team_n:'Nome della squadra {n}', add_player:'Aggiungi un nome', name_ph:'Nome', player_for:'Nome per la squadra {n}', remove:'Togli {name}',
+    team_n:'Nome della squadra {n}', add_player:'Aggiungi un nome', mix:'Mescola le squadre', mixed:'Squadre mescolate', undo:'Annulla', name_ph:'Nome', player_for:'Nome per la squadra {n}', remove:'Togli {name}',
     secs:'Tempo per turno', rounds:'Giri per squadra', words:'Parole proibite per carta',
     who:'Chi gioca?', who_hint:'Escono solo parole che tutte le fasce d’età scelte conoscono.',
     age_k:'Bambini', age_j:'Ragazzi', age_y:'Giovani adulti', age_e:'Adulti',
@@ -14970,11 +14985,12 @@ function renderPlayers(n){
     var chip = el('span', 'pchip'), x = el('button', 'x', '×');
     chip.dataset.team = n; chip.dataset.index = k;
     x.type = 'button'; x.setAttribute('aria-label', t('remove', {name:name}));
-    x.addEventListener('click', function(){ cfg.players[n] = playersOf(n); cfg.players[n].splice(k, 1); saveCfg(); renderPlayers(n); });
+    x.addEventListener('click', function(){ cfg.players[n] = playersOf(n); cfg.players[n].splice(k, 1); saveCfg(); hideToast(); renderPlayers(n); });
     chip.append(el('span', 'nm', name), x);
     chip.addEventListener('pointerdown', function(e){ if (e.target !== x) liftTag(e, chip, n, k); });
     list.append(chip);
   });
+  renderMix();
   list.hidden = !playersOf(n).length;
 }
 
@@ -15030,7 +15046,7 @@ function dropTag(e){
   if (same && at > d.index) at--;
   to.splice(at, 0, name);
   cfg.players[d.team] = from; cfg.players[d.to.team] = to;
-  saveCfg(); renderPlayers(d.team); if (!same) renderPlayers(d.to.team);
+  saveCfg(); hideToast(); renderPlayers(d.team); if (!same) renderPlayers(d.to.team);
 }
 
 function renderNames(){
@@ -15057,7 +15073,7 @@ function renderNames(){
         var name = add.value.trim().replace(/\s+/g, ' ');
         if (!name) return;
         cfg.players[n] = playersOf(n);
-        if (cfg.players[n].length < MAX_PLAYERS && cfg.players[n].indexOf(name) < 0){ cfg.players[n].push(name); saveCfg(); renderPlayers(n); }
+        if (cfg.players[n].length < MAX_PLAYERS && cfg.players[n].indexOf(name) < 0){ cfg.players[n].push(name); saveCfg(); hideToast(); renderPlayers(n); }
         add.value = ''; add.focus();
       });
       form.append(add, plus);
@@ -15065,7 +15081,48 @@ function renderNames(){
       renderPlayers(n);
     })(n);
   }
+  var mix = el('button', 'mix'); mix.type = 'button'; mix.id = 'btn-mix'; mix.setAttribute('aria-label', t('mix'));
+  mix.append(icon('M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5'));
+  mix.addEventListener('click', mixTeams);
+  host.append(mix); renderMix();
 }
+/* ---------- shuffle the players over the teams ----------
+   Every name goes to a random team, as evenly as it can be done; the order inside a team is random as well,
+   because it says who explains when. The quickest way to the teams: type all names into one team, then shuffle.
+   For a few seconds the note at the bottom brings the teams back as they were. */
+function seated(){ var all = []; for (var n = 0; n < cfg.teams; n++) all.push(playersOf(n)); return all; }
+function renderMix(){
+  var mix = $('btn-mix'); if (!mix) return;
+  mix.hidden = seated().reduce(function(sum, list){ return sum + list.length; }, 0) < 3;
+}
+function mixTeams(){
+  var before = seated(), all = [].concat.apply([], before), key = function(teams){ return teams.map(function(list){ return list.slice().sort().join('|'); }).sort().join('||'); };
+  if (all.length < 3) return;
+  var next, tries = 0;
+  do {
+    /* deal the shuffled names round the teams; the teams are shuffled too, so the odd player lands anywhere */
+    var seats = shuffle(before.map(function(list, n){ return n; }));
+    next = before.map(function(){ return []; });
+    shuffle(all.slice()).forEach(function(name, i){ next[seats[i % seats.length]].push(name); });
+  } while (key(next) === key(before) && ++tries < 30);
+  seat(next);
+  Array.prototype.forEach.call(document.querySelectorAll('#team-names .pchip'), function(chip, i){ chip.classList.add('dealt'); chip.style.animationDelay = (i * 30) + 'ms'; });
+  var mix = $('btn-mix'); mix.classList.remove('spin'); void mix.offsetWidth; mix.classList.add('spin');
+  sfx.skip();
+  toast(t('mixed'), t('undo'), function(){ seat(before); });
+}
+function seat(teams){
+  teams.forEach(function(list, n){ cfg.players[n] = list.slice(0, MAX_PLAYERS); });
+  saveCfg(); teams.forEach(function(list, n){ renderPlayers(n); });
+}
+var toastTimer = null;
+function toast(text, label, act){
+  var box = $('toast'), btn = $('toast-act');
+  $('toast-text').textContent = text; btn.textContent = label;
+  btn.onclick = function(){ hideToast(); act(); };
+  box.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, 6000);
+}
+function hideToast(){ clearTimeout(toastTimer); $('toast').hidden = true; }
 /* ---------- free and premium: one theme is free, a one-time purchase in the app opens the others ---------- */
 var FREE_CATS = ['a'];
 var LOCK = 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3';
@@ -15269,7 +15326,7 @@ function renderSetup(){
   seg('seg-lang', 'lang', Object.keys(T.LANGS).map(function(code){ return [code, T.LANGS[code]]; }), 'lang', function(){
     LANG = cfg.lang; rollNames(false); renderSetup();
   });
-  seg('seg-teams', 'teams', [[2,'2'],[3,'3'],[4,'4']], 'teams', function(){ renderNames(); renderTiles(); });
+  seg('seg-teams', 'teams', [[2,'2'],[3,'3'],[4,'4']], 'teams', function(){ hideToast(); renderNames(); renderTiles(); });
   seg('seg-secs', 'secs', [[45,'45 s'],[60,'60 s'],[90,'90 s']], 'secs', renderTiles);
   seg('seg-rounds', 'rounds', [[3,'3'],[4,'4'],[5,'5'],[6,'6']], 'rounds', renderTiles);
   seg('seg-words', 'words', [[3,'3'],[4,'4'],[5,'5']], 'words');
@@ -15279,7 +15336,7 @@ function renderSetup(){
 /* ---------- screens ---------- */
 var SCREENS = ['setup','hand','play','sum','end','table'];
 function show(name){
-  view = name; closeSheet();
+  view = name; closeSheet(); hideToast();
   SCREENS.forEach(function(s){ $('scr-' + s).hidden = s !== name; });
   app.classList.toggle('wide', name === 'table');
   applyShape();

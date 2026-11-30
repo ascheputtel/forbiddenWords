@@ -625,6 +625,60 @@ async def main():
         if SHOTS:
             await narrow.screenshot(path=str(SHOTS / 'hand-narrow.png'))
 
+        # --- shuffle the players over the teams
+        ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, locale='de-DE', device_scale_factor=2)
+        mixer = await ctx.new_page()
+        mixer.on('pageerror', lambda e: errors.append(str(e)))
+        await mixer.add_init_script(FAKE)
+        await mixer.goto(PAGE)
+        async def teams():
+            return await mixer.evaluate("[...document.querySelectorAll('#team-names .players')].map(l => [...l.querySelectorAll('.pchip .nm')].map(c => c.textContent))")
+        crowd = ['Nadin', 'Nana', 'Lian', 'Robert', 'Vinci']
+        for i, name in enumerate(crowd):
+            await mixer.fill('#player-add-0', name)
+            await mixer.press('#player-add-0', 'Enter')
+            if i == 1:
+                check('with two names there is nothing to shuffle', await mixer.is_hidden('#btn-mix'))
+        check('from three names on the shuffle button is there, named for screen readers',
+              await mixer.is_visible('#btn-mix') and await mixer.get_attribute('#btn-mix', 'aria-label') == 'Teams mischen')
+        if SHOTS:
+            await mixer.screenshot(path=str(SHOTS / 'mix-before.png'))
+        await mixer.click('#btn-mix')
+        first = await teams()
+        check('shuffling deals all names evenly to the teams',
+              sorted(len(l) for l in first) == [2, 3] and sorted(n for l in first for n in l) == sorted(crowd), first)
+        check('a note offers the way back', await mixer.is_visible('#toast') and (await text(mixer, '#toast')).split() == ['Teams', 'neu', 'gemischt', 'Rückgängig'], await text(mixer, '#toast'))
+        if SHOTS:
+            await mixer.wait_for_timeout(600)
+            await mixer.screenshot(path=str(SHOTS / 'mix-after.png'))
+        seen = set()
+        for _ in range(6):
+            before = await teams()
+            await mixer.click('#btn-mix')
+            after = await teams()
+            seen.add(tuple(sorted(after[0])) != tuple(sorted(before[0])))
+        check('every further shuffle gives other teams than before', seen == {True}, seen)
+        last = await teams()
+        await mixer.click('#btn-mix')
+        await mixer.click('#toast-act')
+        check('undo brings back the teams as they were, and the note goes', await teams() == last and await mixer.is_hidden('#toast'), (await teams(), last))
+        # (the test browser sometimes drops the storage of a file page on reload, so the storage is read directly)
+        stored = await mixer.evaluate("JSON.parse(localStorage.getItem('forbiddenWords.cfg')).players.slice(0, 2)")
+        check('the teams are saved as they stand', stored == last, (stored, last))
+        await mixer.click('#btn-mix')
+        await mixer.fill('#player-add-1', 'Horst')
+        await mixer.press('#player-add-1', 'Enter')
+        check('after a change by hand there is nothing to undo any more', await mixer.is_hidden('#toast') and sum(len(l) for l in await teams()) == 6)
+        await mixer.click('#tile-rounds')
+        await mixer.evaluate("document.getElementById('teams-3').click()")
+        await mixer.click('#sheet-done')
+        await mixer.click('#btn-mix')
+        three = await teams()
+        check('with three teams every team gets two of six', [len(l) for l in three] == [2, 2, 2], three)
+        if SHOTS:
+            await mixer.wait_for_timeout(600)
+            await mixer.screenshot(path=str(SHOTS / 'mix-three.png'))
+
         # --- the game device on a wide screen and on a folding phone that is half open
         ctx = await browser.new_context(viewport={'width': 1000, 'height': 700}, locale='de-DE')
         duo = await ctx.new_page()
@@ -704,6 +758,7 @@ async def main():
         await duo.evaluate("window.NativeBridge.onFold({posture:'half', fold:[0, 298, 620, 24]})")
         await duo.evaluate("(() => { var ul = document.getElementById('forbidden-list'); ul.textContent = '';"
                            " ['Bauchschmerzen', 'Kirschkernkissen', 'Wärmeempfinden', 'Gummiverschluss', 'Wasserkocher'].forEach(w => { var li = document.createElement('li'); li.textContent = w; ul.append(li); });"
+                           " document.getElementById('target').textContent = 'Wärmflasche';"
                            " window.dispatchEvent(new Event('resize')); })()")
         check('the card of a turn on a low half is not cut off either', await duo.evaluate(INSIDE + "('#scr-play .card')"),
               await duo.evaluate("document.getElementById('forbidden-list').style.zoom"))

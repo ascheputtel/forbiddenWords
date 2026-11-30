@@ -65,7 +65,7 @@ Die Karten vermeiden Fremdbezeichnungen für Völker, abwertende Wörter für Me
 
 Jedes Team bekommt bei jedem Start der App einen zufälligen Namen aus einer Liste der gewählten Sprache. Jeder Name lässt sich überschreiben.
 
-Pro Team lassen sich Namen eintragen (freiwillig, bis zu zwölf). Mit Namen zeigt die App, wer erklärt: Die Namen eines Teams wechseln sich in der Reihenfolge der Schildchen ab. Ein Schildchen lässt sich ziehen: an eine andere Stelle im Team oder in ein anderes Team. Das × entfernt es.
+Pro Team lassen sich Namen eintragen (freiwillig, bis zu zwölf). Ab drei Namen erscheint zwischen den ersten beiden Teamkarten ein runder Knopf, der alle Namen zufällig und gleichmäßig auf die Teams verteilt (`mixTeams()`): auch die Reihenfolge im Team, jedes Mal mit anderen Gruppen als zuvor, und ein paar Sekunden lang mit "Rückgängig". Am schnellsten: alle Namen in ein Team tippen, dann mischen. Mit Namen zeigt die App, wer erklärt: Die Namen eines Teams wechseln sich in der Reihenfolge der Schildchen ab. Ein Schildchen lässt sich ziehen: an eine andere Stelle im Team oder in ein anderes Team. Das × entfernt es.
 
 Die Spielernamen bleiben auf dem Gerät gespeichert und gehen sonst nur über die verschlüsselte Verbindung an das Tischgerät.
 
