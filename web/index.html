@@ -148,6 +148,14 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .bigname{font-size:clamp(2.3rem,11.5vw,3.2rem);line-height:1;font-weight:700;overflow-wrap:anywhere;text-wrap:balance}
 .bigname span{background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stack{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+/* handover: the score on top (where it stays while playing), who is next in the middle, the start at the bottom */
+.stack.mid{margin-block:auto;gap:12px}
+.scores.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.scores.board .chip{padding:10px 16px;font-size:1rem}
+.scores.board .chip .nm{flex:1;max-width:none}
+.scores.board .chip span:last-child{font-weight:700}
+#hand-text{color:var(--muted);font-size:1.05rem}
+#hand-roster{margin-top:4px}
 .log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;background:var(--paper);color:var(--dark);border-radius:26px;overflow:hidden}
 .log li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 16px;border-top:2px dashed var(--pill);font-weight:600}
 .log li:first-child{border-top:0}
@@ -323,15 +331,15 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
   <div class="overlay sheet" id="info" hidden><div class="dlgbox sheetbox" id="info-box"></div></div>
 
-  <section id="scr-hand" class="screen center" hidden>
-    <div class="stack">
+  <section id="scr-hand" class="screen" hidden>
+    <div class="scores board" id="hand-scores"></div>
+    <div class="stack mid">
       <p class="eyebrow" id="hand-round"></p>
       <h2 class="bigname"><span id="hand-team"></span></h2>
       <p class="who" id="hand-player" hidden></p>
       <p id="hand-text"></p>
       <div class="players" id="hand-roster" hidden></div>
     </div>
-    <div class="scores big" id="hand-scores"></div>
     <div class="stack">
       <button class="btn team" id="btn-go" type="button"></button>
       <button class="btn quiet" id="btn-quit" type="button" data-t="quit"></button>
@@ -15189,6 +15197,14 @@ function toHand(){
   $('btn-go').textContent = t('go', {n:cfg.secs});
   renderScores('hand-scores', now);
   show('hand');
+  fitName($('hand-team').parentNode);
+}
+/* A long word in a team name gets smaller type instead of a break in the middle of the word. */
+function fitName(h){
+  h.style.fontSize = ''; h.style.overflowWrap = 'normal';
+  var size = parseFloat(getComputedStyle(h).fontSize), least = size * .55;
+  while (h.scrollWidth > h.clientWidth + 1 && size > least){ size -= 2; h.style.fontSize = size + 'px'; }
+  h.style.overflowWrap = '';
 }
 function startTurn(){
   G.log = []; G.delta = 0; G.skips = 0; G.left = cfg.secs * 1000; lastS = -1;

@@ -566,7 +566,23 @@ async def main():
             check('a target that is not https is not shown',
                   await legal.is_visible('#link-privacy') and await legal.is_hidden('#link-imprint'))
 
-        # --- the app is never asked for the microphone
+        # --- handover on a narrow phone: a long word in the team name is not broken
+        ctx = await browser.new_context(viewport={'width': 320, 'height': 568}, locale='de-DE')
+        narrow = await ctx.new_page()
+        narrow.on('pageerror', lambda e: errors.append(str(e)))
+        await narrow.add_init_script(FAKE)
+        await narrow.goto(PAGE)
+        await narrow.fill('#name-0', 'Die Schweigeminuten')
+        await narrow.click('#btn-start')
+        fits = await narrow.evaluate("(() => { var h = document.querySelector('#scr-hand .bigname'); h.style.overflowWrap = 'normal';"
+                                     " var ok = h.scrollWidth <= h.clientWidth + 1; h.style.overflowWrap = ''; return ok; })()")
+        check('a long team name fits the handover without a break inside a word', fits)
+        check('the handover shows the score on top and the start at the bottom',
+              await narrow.evaluate("(() => { var top = id => document.getElementById(id).getBoundingClientRect().top;"
+                                    " return top('hand-scores') < top('hand-team') && top('hand-team') < top('btn-go'); })()"))
+        if SHOTS:
+            await narrow.screenshot(path=str(SHOTS / 'hand-narrow.png'))
+
         await relay.pump()
         sent = relay.commands | set(await solo.evaluate("window.__out.map(m => m.cmd)")) | set(await to_app())
         check('only sound, connection and store commands go to the app',
