@@ -11,7 +11,8 @@
   <header class="site-header">
     <div class="site-header-inner">
       <span class="wordmark">NoGo</span>
-      <nav aria-label="Informations légales">
+      <nav aria-label="Informations sur NoGo">
+        <a href="support-fr.html">Assistance</a>
         <a href="impressum-fr.html">Mentions légales</a>
         <a href="datenschutz-fr.html" aria-current="page">Confidentialité</a>
       </nav>
@@ -49,8 +50,11 @@
 
     <section aria-labelledby="table-device">
       <h2 id="table-device">Appareil-buzzer facultatif</h2>
-      <p>Si vous configurez un deuxième appareil comme buzzer, iOS demande l’accès à votre réseau local. Les appareils se reconnaissent par leur nom et se connectent en Wi-Fi ou en Bluetooth. La connexion directe entre les appareils est chiffrée.</p>
-      <p>L’appareil principal envoie aux buzzers connectés l’état actuel de la partie, dont les noms des équipes et des joueurs, les cartes et le temps restant. Ces appareils conservent l’état de la partie en mémoire pendant la connexion. Tant que la fonctionnalité est active, un appareil proche sur lequel NoGo est lancé en mode buzzer peut se joindre à la partie. Vous pouvez désactiver cette fonctionnalité dans NoGo ou retirer l’autorisation dans les réglages iOS. Les bases juridiques sont les mêmes que pour le jeu.</p>
+      <p>Si vous configurez un second appareil comme buzzer, iOS demande l’accès à votre réseau local. Lors de la recherche d’appareils à proximité, MultipeerConnectivity échange les noms des appareils. L’appareil de table affiche un code à quatre chiffres et l’envoie à l’appareil de jeu dans sa demande de connexion, avec un identifiant d’appareil généré aléatoirement. À la première connexion, les joueurs comparent le code sur les deux écrans et touchent « Connecter » sur l’appareil de jeu. Les données de la partie sont échangées une fois la connexion établie.</p>
+      <p>L’appareil de table conserve son identifiant aléatoire localement jusqu’à la suppression de l’application. L’appareil de jeu conserve localement l’identifiant et la date et l’heure de confirmation de chaque appareil de table accepté, dans la limite de quatre appareils. Un appareil déjà accepté peut se reconnecter sans nouvelle vérification du code pendant les douze heures qui suivent la confirmation. Passé ce délai, l’appareil de jeu supprime l’entrée au prochain démarrage de l’application ou lors de la prochaine vérification d’une demande de connexion. Un seul appareil de table peut être connecté à la fois.</p>
+      <p>Une fois la connexion établie, NoGo exige une session MultipeerConnectivity chiffrée. La connexion est directe, en Wi-Fi ou en Bluetooth. Le chiffrement de la demande de connexion qui contient le code et l’identifiant reste à vérifier.</p>
+      <p>L’appareil de jeu transmet à l’appareil de table connecté la langue de la partie, les noms des équipes, les scores, la manche, le temps restant et la carte en cours. La connexion sert aussi à échanger les questions et les réponses liées au buzzer et à la mise en pause. Parmi les noms saisis, seuls sont transmis pour l’affichage ceux de la personne qui fait deviner le mot, de la prochaine personne à jouer et, pendant la célébration de la victoire, des membres de l’équipe gagnante. La liste complète de toutes les équipes et de leurs joueurs reste sur l’appareil de jeu. L’appareil de table conserve l’état de la partie uniquement en mémoire vive pendant la connexion.</p>
+      <p>Vous pouvez désactiver cette fonction dans NoGo ou retirer l’autorisation d’accès au réseau local dans les réglages de votre appareil. Les bases juridiques sont les mêmes que pour le jeu.</p>
     </section>
 
     <section aria-labelledby="purchases">

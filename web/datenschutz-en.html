@@ -11,7 +11,8 @@
   <header class="site-header">
     <div class="site-header-inner">
       <span class="wordmark">NoGo</span>
-      <nav aria-label="Legal information">
+      <nav aria-label="NoGo information">
+        <a href="support-en.html">Support</a>
         <a href="impressum-en.html">Legal notice</a>
         <a href="datenschutz-en.html" aria-current="page">Privacy</a>
       </nav>
@@ -49,8 +50,11 @@
 
     <section aria-labelledby="table-device">
       <h2 id="table-device">Optional buzzer device</h2>
-      <p>If you set up a second device as a buzzer, iOS asks for access to your local network. The devices identify each other by their device names and connect over Wi-Fi or Bluetooth. The connection is encrypted and runs directly between the devices.</p>
-      <p>The main device sends the current game state, including team and player names, cards and time remaining, to connected buzzer devices. Those devices keep the current game state in memory while connected. A nearby device running NoGo as a buzzer can join while the feature is active. You can turn it off in NoGo or revoke access in iOS settings. The same legal bases apply as for playing the game.</p>
+      <p>If you set up a second device as a buzzer, iOS asks for access to your local network. MultipeerConnectivity exchanges device names when looking for devices nearby. The table device displays a four-digit code and sends it with a randomly generated device identifier to the game device in its join request. The first time the devices connect, the players compare the code on both screens and tap “Connect” on the game device. Game data is shared once the connection is established.</p>
+      <p>The table device stores its own random identifier locally until the app is deleted. The game device stores the identifier and the time of approval for each approved table device locally, with up to four entries. An approved table device can reconnect without another code check for twelve hours after approval. Once the twelve hours have passed, the game device deletes the entry the next time the app starts or checks a join request. One table device can be connected at a time.</p>
+      <p>Once the connection is established, NoGo requires an encrypted MultipeerConnectivity session. The devices connect directly over Wi-Fi or Bluetooth. Encryption of the join request containing the code and identifier has yet to be verified.</p>
+      <p>The game device sends the game language, team names, scores, round, time remaining and current card to the connected table device. The connection also carries buzzer and pause prompts and responses. The table device receives and displays only the names of the current clue-giver, the next player and, during the victory celebration, the members of the winning team. The full overview of teams and their players stays on the game device. The table device holds the game state only in working memory while connected.</p>
+      <p>You can turn off the feature in NoGo or revoke local network access in your device settings. The same legal bases apply as for playing the game.</p>
     </section>
 
     <section aria-labelledby="purchases">

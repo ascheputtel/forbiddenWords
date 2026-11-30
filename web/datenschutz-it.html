@@ -11,7 +11,8 @@
   <header class="site-header">
     <div class="site-header-inner">
       <span class="wordmark">NoGo</span>
-      <nav aria-label="Informazioni legali">
+      <nav aria-label="Informazioni su NoGo">
+        <a href="support-it.html">Assistenza</a>
         <a href="impressum-it.html">Note legali</a>
         <a href="datenschutz-it.html" aria-current="page">Privacy</a>
       </nav>
@@ -49,8 +50,11 @@
 
     <section aria-labelledby="table-device">
       <h2 id="table-device">Dispositivo facoltativo come pulsante</h2>
-      <p>Se configuri un secondo dispositivo come pulsante, iOS chiede l’accesso alla rete locale. I dispositivi si riconoscono tramite il loro nome e si connettono via Wi-Fi o Bluetooth. La connessione è diretta e cifrata.</p>
-      <p>Il dispositivo principale invia lo stato attuale della partita, con i nomi delle squadre e dei giocatori, le carte e il tempo rimanente, ai dispositivi collegati come pulsanti. Questi dispositivi conservano lo stato della partita in memoria per la durata della connessione. Finché la funzione è attiva, un dispositivo nelle vicinanze su cui NoGo è in modalità pulsante può unirsi alla partita. Puoi disattivare la funzione in NoGo o revocare l’accesso nelle impostazioni di iOS. Si applicano le stesse basi giuridiche previste per il gioco.</p>
+      <p>Se configuri un secondo dispositivo come pulsante, iOS chiede il permesso di accedere alla rete locale. Durante la ricerca di dispositivi nelle vicinanze, MultipeerConnectivity ne scambia i nomi. Il dispositivo da tavolo mostra un codice di quattro cifre e lo invia al dispositivo di gioco nella richiesta di collegamento, insieme a un identificativo del dispositivo generato casualmente. Al primo collegamento, i giocatori confrontano il codice sui due schermi e toccano «Collega» sul dispositivo di gioco. I dati della partita vengono scambiati una volta stabilita la connessione.</p>
+      <p>Il dispositivo da tavolo conserva localmente il proprio identificativo casuale fino all’eliminazione dell’app. Il dispositivo di gioco salva localmente l’identificativo e la data e l’ora della conferma di ciascun dispositivo da tavolo approvato, fino a un massimo di quattro. Un dispositivo già approvato può riconnettersi senza un nuovo controllo del codice per dodici ore dalla conferma. Trascorso questo periodo, il dispositivo di gioco elimina la voce al successivo avvio dell’app o al successivo controllo di una richiesta di collegamento. Si può collegare un solo dispositivo da tavolo per volta.</p>
+      <p>Una volta stabilita la connessione, NoGo richiede una sessione MultipeerConnectivity cifrata. Il collegamento è diretto tra i dispositivi tramite Wi-Fi o Bluetooth. Resta da verificare se sia cifrata anche la richiesta di collegamento che contiene il codice e l’identificativo.</p>
+      <p>Il dispositivo di gioco invia al dispositivo da tavolo collegato la lingua della partita, i nomi delle squadre, i punteggi, il giro, il tempo rimanente e la carta in corso. La connessione serve anche a scambiare domande e risposte quando si preme il pulsante o si mette in pausa. Dei nomi inseriti vengono trasmessi per la visualizzazione quello di chi sta dando gli indizi, quello della prossima persona a giocare e, durante i festeggiamenti, quelli dei membri della squadra vincitrice. L’elenco completo di tutte le squadre e dei loro giocatori resta sul dispositivo di gioco. Il dispositivo da tavolo conserva lo stato della partita solo nella RAM durante il collegamento.</p>
+      <p>Puoi disattivare la funzione in NoGo o revocare il permesso di accedere alla rete locale nelle impostazioni del dispositivo. Si applicano le stesse basi giuridiche previste per il gioco.</p>
     </section>
 
     <section aria-labelledby="purchases">

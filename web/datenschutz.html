@@ -11,7 +11,8 @@
   <header class="site-header">
     <div class="site-header-inner">
       <span class="wordmark">NoGo</span>
-      <nav aria-label="Rechtliche Informationen">
+      <nav aria-label="Informationen zu NoGo">
+        <a href="support.html">Support</a>
         <a href="impressum.html">Impressum</a>
         <a href="datenschutz.html" aria-current="page">Datenschutz</a>
       </nav>
@@ -49,8 +50,11 @@
 
     <section aria-labelledby="tischgeraet">
       <h2 id="tischgeraet">Optionales Tischgerät</h2>
-      <p>Wenn du ein zweites Gerät als Buzzer einrichtest, fragt iOS nach Zugriff auf das lokale Netzwerk. Die Geräte erkennen sich anhand ihrer Gerätenamen und verbinden sich über WLAN oder Bluetooth. Die Verbindung ist verschlüsselt und läuft direkt zwischen den Geräten.</p>
-      <p>Das Spielgerät überträgt den aktuellen Spielstand einschließlich Team- und Spielernamen, Karten und verbleibender Zeit an die verbundenen Tischgeräte. Der aktuelle Spielstand wird dort während der Verbindung im Arbeitsspeicher gehalten. Ein Gerät in der Nähe, auf dem NoGo als Tischgerät gestartet wird, kann beitreten, solange die Funktion aktiv ist. Du kannst sie in NoGo ausschalten oder den Zugriff in den iOS-Einstellungen entziehen. Es gelten dieselben Rechtsgrundlagen wie für das Spielen.</p>
+      <p>Wenn du ein zweites Gerät als Buzzer einrichtest, fragt iOS nach Zugriff auf das lokale Netzwerk. Bei der Suche nach Geräten in der Nähe tauscht MultipeerConnectivity Gerätenamen aus. Das Tischgerät zeigt einen vierstelligen Code an und sendet ihn mit einer zufällig erzeugten Gerätekennung in der Beitrittsanfrage an das Spielgerät. Bei der ersten Verbindung vergleichen die Spielenden den Code auf beiden Bildschirmen und tippen am Spielgerät auf „Verbinden“. Spieldaten werden erst nach dem Verbindungsaufbau übertragen.</p>
+      <p>Das Tischgerät speichert seine eigene zufällige Kennung dauerhaft lokal, bis die App gelöscht wird. Das Spielgerät speichert die Kennung je bestätigtem Tischgerät zusammen mit dem Bestätigungszeitpunkt lokal. Es merkt sich bis zu vier Kennungen. Innerhalb von zwölf Stunden nach der Bestätigung kann sich ein bekanntes Tischgerät ohne erneuten Codevergleich verbinden. Danach wird die Kennung beim nächsten App-Start oder bei der nächsten Prüfung einer Beitrittsanfrage gelöscht. Es kann jeweils ein Tischgerät verbunden sein.</p>
+      <p>Für die aufgebaute Verbindung verlangt NoGo eine verschlüsselte MultipeerConnectivity-Sitzung. Die Verbindung läuft direkt zwischen den Geräten über WLAN oder Bluetooth. Ob auch die Beitrittsanfrage mit Code und Kennung verschlüsselt übertragen wird, ist nicht verifiziert.</p>
+      <p>Das Spielgerät sendet an das verbundene Tischgerät die Spielsprache, Teamnamen, Punkte, Runde, verbleibende Zeit und die aktuelle Karte. Über die Verbindung laufen auch Rückfragen und Antworten beim Buzzern und Pausieren. Von den eingetragenen Spielernamen werden der Name der Person, die gerade erklärt, der Name der nächsten Person und bei der Siegesfeier die Namen des Siegerteams angezeigt und dafür übertragen. Die vollständige Übersicht der Teams mit ihren Spielernamen bleibt auf dem Spielgerät. Das Tischgerät hält den Spielstand während der Verbindung nur im Arbeitsspeicher.</p>
+      <p>Du kannst die Funktion in NoGo ausschalten oder die Berechtigung für das lokale Netzwerk in den Geräteeinstellungen entziehen. Es gelten dieselben Rechtsgrundlagen wie für das Spielen.</p>
     </section>
 
     <section aria-labelledby="kaeufe">

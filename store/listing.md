@@ -114,13 +114,13 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
   - Español: "Versión completa" · "Desbloquea todas las cartas. Un solo pago."
   - Italiano: "Versione completa" · "Sblocca tutte le carte. Paghi una volta."
 - **Zahlen in den Texten:** Die Beschreibungen zählen Begriffe (eine Karte, ein Begriff) und verbotene Wörter (fünf je Karte). Die Zahlen stammen aus den Kartendateien; nach jeder Änderung an den Karten neu zählen. Der Kaufbildschirm in der App rechnet sie selbst aus.
-- **Datenschutz ("App Privacy"):** Die App erhebt keine Daten. Sie hat kein Konto, kein Tracking, keine Werbung und keine Netzwerkzugriffe außer der direkten Verbindung zum Tischgerät und dem Kauf über Apples App Store. Spielernamen bleiben auf dem Gerät.
+- **Datenschutz („App Privacy“):** Aus dem Spiel- und Buzzer-Modus erhalten weder der Betreiber noch seine Dienstleister Spieldaten. NoGo hat kein Konto, kein Tracking und keine Werbung. Nach bestätigtem Beitritt überträgt das Spielgerät den Spielstand und die dafür vorgesehenen Spielernamen direkt an ein Tischgerät. Das sind die Namen der gerade erklärenden und der als Nächstes spielenden Person sowie bei der Siegesfeier die Namen des Siegerteams. Die vollständige Teamübersicht bleibt auf dem Spielgerät. Das Tischgerät hält den Spielstand nur im Arbeitsspeicher. Die Apple-Käufe laufen separat über StoreKit. [Apple zur Angabe der Datenerhebung](https://developer.apple.com/app-store/app-privacy-details/)
 - **Datenschutzerklärung und Impressum** [HTTPS-Adressen für alle fünf Sprachen](legal-deployment.md#öffentliche-urls).
-- **Support-Adresse:** Pflichtfeld, fehlt noch.
+- **Support-URL** [https://foxley.eu/nogo/support.html](https://foxley.eu/nogo/support.html). Die [lokalisierten Support-URLs](legal-deployment.md#öffentliche-urls) stehen im Deployment-Leitfaden.
 - **Verschlüsselung (Exportangabe):** Die App nutzt nur die Verschlüsselung des Betriebssystems (MultipeerConnectivity). Die Antwort auf Apples Frage dazu ist deine Entscheidung.
 - **Altersfreigabe:** Der Fragebogen in App Store Connect entscheidet. Die deutschen Karten enthalten einzelne Begriffe zu Alkohol (nur für Erwachsenengruppen freigeschaltet).
 - **Bildschirmfotos:** fehlen noch, je Sprache für iPhone und iPad.
-- **Hinweis für die Prüfung:** Der Buzzer braucht zwei Geräte im selben Raum. Ohne zweites Gerät lässt sich alles über die Knöpfe auf dem Spielgerät spielen.
+- **Hinweis für App Review:** For the optional buzzer mode, open NoGo on two nearby iPhones or iPads. Allow local network access when prompted. On the game device, open “Language, table device and more” and turn on “Use a second device as the buzzer”. On the second device, select “Use this device as the table device”. Compare the four-digit code on the second device with the code in the prompt on the game device, then tap “Connect” on the game device. Start a round and press the buzzer on the table device to pause the countdown and show the three choices: foul, correct guess or play on. You can also play the full game using the on-screen buttons on a single device.
 
 ## Offen vor der Einreichung
 
