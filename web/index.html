@@ -48,8 +48,10 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 /* start */
 #scr-setup{gap:14px}
 .brand{position:relative;margin:-14px -20px 0;padding:calc(env(safe-area-inset-top,0px) + 34px) 24px 30px;border-radius:0 0 44px 44px;background:var(--sun);color:var(--dark);display:flex;flex-direction:column;align-items:flex-start}
-.brand::before{content:"";position:absolute;right:26px;top:calc(env(safe-area-inset-top,0px) + 30px);width:64px;height:64px;border-radius:50%;background:var(--t0)}
-.brand::after{content:"";position:absolute;right:74px;top:calc(env(safe-area-inset-top,0px) + 76px);width:34px;height:34px;border-radius:10px;background:var(--ok);transform:rotate(18deg)}
+.brand .help{position:absolute;right:26px;top:calc(env(safe-area-inset-top,0px) + 30px);width:64px;height:64px;border:0;border-radius:50%;background:var(--t0);color:var(--dark);font:inherit;font-size:2.5rem;font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.brand .help:active{transform:scale(.94)}
+.brand .help:focus-visible{outline-color:var(--dark)}
+.brand::after{content:"";position:absolute;right:74px;top:calc(env(safe-area-inset-top,0px) + 76px);width:34px;height:34px;border-radius:10px;background:var(--ok);transform:rotate(18deg);pointer-events:none}
 .brand h1{font-size:5.2rem;line-height:.9;font-weight:700;letter-spacing:-2px}
 .brand .sub{margin-top:10px;background:var(--bg);color:var(--ink);padding:6px 16px;border-radius:999px;font-size:1.25rem;font-weight:600}
 .names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:6px}
@@ -252,6 +254,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <header class="brand">
       <h1 id="brand-name"></h1>
       <p class="sub" data-t="sub"></p>
+      <button class="help" id="btn-rules" type="button" data-t-aria="rules">?</button>
     </header>
     <div class="names" id="team-names"></div>
     <div class="tiles">
@@ -261,7 +264,6 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       <button class="tile" id="tile-themes" type="button"><span data-t="themes"></span><b id="val-themes"></b></button>
     </div>
     <div class="links">
-      <button class="btn quiet" id="btn-rules" type="button" data-t="rules"></button>
       <button class="btn quiet" id="tile-more" type="button" data-t="more"></button>
     </div>
     <nav class="legal" id="legal" hidden>

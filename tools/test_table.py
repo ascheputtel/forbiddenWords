@@ -446,6 +446,9 @@ async def main():
         check('and the start screen', await french.is_hidden('#info') and await french.is_visible('#btn-start'))
         await french.reload()
         check('the introduction comes only once', await french.is_hidden('#info'))
+        check('the rules button sits in the header, named for screen readers',
+              await french.locator('.brand #btn-rules').count() == 1 and await french.get_attribute('#btn-rules', 'aria-label') == 'Règles du jeu',
+              await french.get_attribute('#btn-rules', 'aria-label'))
         await french.click('#btn-rules')
         check('the rules can be opened from the start screen', await french.is_visible('#info') and 'Règles du jeu' in await text(french, '#info-box'))
         await french.click('#info-box .btn')

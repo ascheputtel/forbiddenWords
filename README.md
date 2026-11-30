@@ -29,7 +29,7 @@ Eine Runde darf drei Karten überspringen ("Weiter"). Das kostet nichts, danach 
 
 ## Einführung und Spielregeln
 
-Beim ersten Start zeigt die App, worum es geht: eine Beispielkarte ("Pizza") mit einem Beispielsatz, danach sechs Regeln. Ob die Einführung schon gezeigt wurde, steht im lokalen Speicher unter `forbiddenWords.intro`; das Tischgerät zeigt sie nicht. Die Regeln lassen sich jederzeit über "Spielregeln" auf der Startseite öffnen. Die Texte stehen wie alle anderen in `GameText` (`intro_*`, `rule_1` bis `rule_6`), die Anzeige baut `showInfo()`.
+Beim ersten Start zeigt die App, worum es geht: eine Beispielkarte ("Pizza") mit einem Beispielsatz, danach sechs Regeln. Ob die Einführung schon gezeigt wurde, steht im lokalen Speicher unter `forbiddenWords.intro`; das Tischgerät zeigt sie nicht. Die Regeln lassen sich jederzeit über das Fragezeichen oben rechts auf der Startseite öffnen. Die Texte stehen wie alle anderen in `GameText` (`intro_*`, `rule_1` bis `rule_6`), die Anzeige baut `showInfo()`.
 
 Jedes Thema hat in der Themenauswahl eine kleine Strichzeichnung. Die Pfade stehen in `ICONS` in `src/game.html`, gezeichnet auf 24 × 24.
 
