@@ -15,7 +15,7 @@ Der Name folgt in allen Sprachen dem Schema "NoGo: verbotene Wörter" (Hauptwort
 | `web/index.html` | Erzeugt. Eigenständige Seite für einen beliebigen HTTPS-Server. |
 | `ios/` | Xcode-Projekt der iOS-App. `ios/VerboteneWoerter/Web/game.html` ist erzeugt. |
 | `store/listing.md` | Texte und Angaben für die Einreichung im App Store. |
-| `tools/` | Kartenprüfung, Build-Skript, Test, Erzeugung von Tönen und Icon. |
+| `tools/` | Kartenprüfung, Build-Skript, Test und Erzeugung der Töne. |
 
 Die Schrift Fredoka liegt für die App in `ios/VerboteneWoerter/Web/fonts/` (SIL Open Font License, Lizenztext dort). Die Web-Seite lädt sie von Google Fonts.
 
@@ -126,8 +126,10 @@ Alle Befehle im Mac-Terminal im Repo-Ordner:
 python3 tools/cards.py        # Karten aus cards/ prüfen und in src/game.html schreiben
 python3 tools/build.py        # web/index.html und die App-Kopie neu erzeugen
 python3 tools/test_table.py   # Spielgerät und Tischgerät im Browser simulieren (braucht Playwright)
-python3 tools/make_assets.py  # Töne und App-Icon neu erzeugen (braucht Pillow)
+python3 tools/make_assets.py  # Töne neu erzeugen
 ```
+
+Das App-Icon liegt im [Xcode-Asset-Katalog](ios/VerboteneWoerter/Assets.xcassets/AppIcon.appiconset/icon.png).
 
 ### Karten ergänzen
 
