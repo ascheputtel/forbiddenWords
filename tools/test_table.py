@@ -22,6 +22,8 @@ FAKE = ("try{localStorage.setItem('forbiddenWords.intro','true');"
         "if(!window.__locked)localStorage.setItem('forbiddenWords.premium','true')}catch(e){}"
         "window.__out=[];window.__sfx=[];window.webkit={messageHandlers:{game:{postMessage:function(m){"
         "if(m.cmd==='sfx')window.__sfx.push(m.name);window.__out.push(JSON.parse(JSON.stringify(m)));"
+        "if(m.cmd==='qrCode')setTimeout(function(){window.NativeBridge&&window.NativeBridge.onQrCode("
+        "'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==')},0);"
         "if(m.cmd==='storeInfo')setTimeout(function(){window.NativeBridge&&window.NativeBridge.onStore("
         "{owned:!window.__locked,price:'9,99\u00a0€',ready:true})},0)}}}};")
 # true when the forbidden words of a card lie inside the card, below its band
@@ -578,6 +580,47 @@ async def main():
         await other.goto(PAGE)
         check('an unknown language falls back to English', 'Start game' in await text(other, '#btn-start'))
 
+        # --- telling others: a button on the result screen once the app has an address in the App Store
+        with tempfile.TemporaryDirectory() as folder:
+            source = pathlib.Path(PAGE[len('file://'):]).read_text(encoding='utf-8')
+            check('the page has the place for the address in the App Store', source.count("var SHARE_URL = '';") == 1)
+            path = pathlib.Path(folder, 'share.html')
+            path.write_text(source.replace("var SHARE_URL = '';", "var SHARE_URL = 'https://apps.apple.com/app/id0000000000';"), encoding='utf-8')
+            ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, locale='de-DE', device_scale_factor=2)
+            teller = await ctx.new_page()
+            teller.on('pageerror', lambda e: errors.append(str(e)))
+            await teller.add_init_script(FAKE)
+            await teller.goto(path.as_uri())
+            await teller.wait_for_timeout(150)
+            await teller.click('#btn-start')
+            await teller.click('#btn-go')
+            await teller.click('#btn-ok')
+            await teller.click('#btn-pause')
+            await teller.click('#dlg-box .btn:has-text("Spiel beenden")')
+            row = await teller.evaluate("""() => { const r = id => document.getElementById(id).getBoundingClientRect();
+                return [r('btn-setup').top, r('btn-share').top, r('btn-setup').right, r('btn-share').left, r('btn-share').right, r('btn-share').bottom, innerWidth, innerHeight]; }""")
+            check('the result screen offers to tell others, next to the way back to the settings',
+                  await teller.is_visible('#btn-share') and 'Weitersagen' in await text(teller, '#btn-share')
+                  and abs(row[0] - row[1]) < 2 and row[2] <= row[3] and row[4] <= row[6] and row[5] <= row[7], row)
+            if SHOTS:
+                await teller.wait_for_timeout(600)
+                await teller.screenshot(path=str(SHOTS / 'end-share.png'))
+            await teller.click('#btn-share')
+            await teller.wait_for_timeout(100)
+            sent = await teller.evaluate("window.__out.filter(m => m.cmd === 'qrCode').map(m => m.text)")
+            check('the app draws the code for the address, and the page shows it with a word about scanning',
+                  sent == ['https://apps.apple.com/app/id0000000000'] and await teller.is_visible('#share-qr img')
+                  and (await teller.get_attribute('#share-qr img', 'src')).startswith('data:image/png;base64,')
+                  and 'NoGo weitersagen' in await text(teller, '#info-box') and 'Kamera' in await text(teller, '#info-box'), await text(teller, '#info-box'))
+            await teller.evaluate("window.NativeBridge.onQrCode('javascript:alert(1)'); window.NativeBridge.onQrCode('data:image/svg+xml;base64,AAAA')")
+            check('only a PNG from the app becomes the code', (await teller.get_attribute('#share-qr img', 'src')).startswith('data:image/png;base64,iVBOR'))
+            await teller.click('#share-link')
+            shared = await teller.evaluate("window.__out.filter(m => m.cmd === 'share')")
+            check('sharing the link is the business of the app: the address and one sentence about the game',
+                  len(shared) == 1 and shared[0]['url'] == 'https://apps.apple.com/app/id0000000000' and 'verbotenen Wörter' in shared[0]['text'], shared)
+            await teller.click('#share-done')
+            check('the sheet closes again', await teller.is_hidden('#info') and await teller.is_visible('#btn-again'))
+
         # --- who may join: never a question in the middle of a turn, and only requests that look like one
         ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, locale='de-DE')
         joiner = await ctx.new_page()
@@ -713,6 +756,12 @@ async def main():
         check('the first game ends without a word about buying', await free.is_visible('#scr-end') and await free.is_hidden('#end-offer'))
         await one_game(2)
         check('so does the second', await free.is_hidden('#end-offer') and await free.evaluate("localStorage.getItem('forbiddenWords.games')") == '2')
+        check('without an address for the App Store there is no button to tell others', await free.is_hidden('#btn-share'))
+        asked = await free.evaluate("window.__out.filter(m => m.cmd === 'askReview').length")
+        await free.wait_for_timeout(2700)
+        check('after the second game the app asks Apple for the question for stars, once, a moment after the result',
+              asked == 0 and await free.evaluate("window.__out.filter(m => m.cmd === 'askReview').length") == 1
+              and await free.evaluate("localStorage.getItem('forbiddenWords.played')") == '2')
         await one_game(2)
         hint = await text(free, '#end-offer')
         check('the third game ends with a pointer to the full game',
@@ -960,7 +1009,7 @@ async def main():
         await relay.pump()
         sent = relay.commands | set(await solo.evaluate("window.__out.map(m => m.cmd)")) | set(await to_app())
         check('only sound, connection, store, fold and link commands go to the app',
-              sent <= {'sfx', 'peerStart', 'peerStop', 'peerSend', 'peerAnswer', 'storeInfo', 'storeBuy', 'storeRestore', 'foldInfo', 'openLink'} and 'sfx' in sent, sent)
+              sent <= {'sfx', 'peerStart', 'peerStop', 'peerSend', 'peerAnswer', 'askReview', 'qrCode', 'share', 'storeInfo', 'storeBuy', 'storeRestore', 'foldInfo', 'openLink'} and 'sfx' in sent, sent)
 
         check('no script errors', not errors, errors)
         await browser.close()

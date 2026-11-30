@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 import UIKit
 import WebKit
@@ -115,7 +116,8 @@ final class GameWebView: WKWebView {
 /// Commands: "sfx" (sound), "peerStart", "peerStop", "peerSend", "peerAnswer" (second device; the page
 /// decides whether a table device that asks may join),
 /// "storeInfo", "storeBuy", "storeRestore" (the purchase that opens all themes),
-/// "openLink" (a legal page, opened in the browser), "foldInfo" (where the fold of a folding iPhone is).
+/// "openLink" (a legal page, opened in the browser), "foldInfo" (where the fold of a folding iPhone is),
+/// "askReview" (Apple's question for stars), "qrCode" and "share" (telling others about the app).
 final class GameCoordinator: NSObject, WKScriptMessageHandler {
     private weak var web: WKWebView?
     private let sounds = SoundBox()
@@ -193,6 +195,29 @@ final class GameCoordinator: NSObject, WKScriptMessageHandler {
             store.restore()
         case "foldInfo":
             (web as? GameWebView)?.reportFold(force: true)
+        case "askReview":
+            // The app only asks. Apple decides whether the question shows and limits how often.
+            if let scene = web?.window?.windowScene {
+                AppStore.requestReview(in: scene)
+            }
+        case "qrCode":
+            if let text = body["text"] as? String, let image = Self.qrCode(for: text) {
+                callPage("onQrCode", [image])
+            }
+        case "share":
+            if let text = body["url"] as? String, let url = URL(string: text), url.scheme == "https", let web {
+                var items: [Any] = []
+                if let note = body["text"] as? String, !note.isEmpty {
+                    items.append(String(note.prefix(200)))
+                }
+                items.append(url)
+                let sheet = UIActivityViewController(activityItems: items, applicationActivities: nil)
+                // An iPad shows the sheet as a popover and has to know where it comes from.
+                sheet.popoverPresentationController?.sourceView = web
+                sheet.popoverPresentationController?.sourceRect = CGRect(x: web.bounds.midX, y: web.bounds.midY, width: 0, height: 0)
+                sheet.popoverPresentationController?.permittedArrowDirections = []
+                web.window?.rootViewController?.present(sheet, animated: true)
+            }
         case "openLink":
             // The legal pages open in the browser, the game stays where it is.
             if let text = body["url"] as? String, let url = URL(string: text), url.scheme == "https" {
@@ -201,6 +226,19 @@ final class GameCoordinator: NSObject, WKScriptMessageHandler {
         default:
             break
         }
+    }
+
+    /// A QR code as a PNG data URL, black on white. Core Image draws it, so the page needs no code for it.
+    private static func qrCode(for text: String) -> String? {
+        guard text.utf8.count <= 300, let filter = CIFilter(name: "CIQRCodeGenerator") else { return nil }
+        filter.setValue(Data(text.utf8), forKey: "inputMessage")
+        filter.setValue("M", forKey: "inputCorrectionLevel")
+        guard
+            let small = filter.outputImage,
+            let image = CIContext().createCGImage(small.transformed(by: CGAffineTransform(scaleX: 12, y: 12)), from: small.extent.applying(CGAffineTransform(scaleX: 12, y: 12))),
+            let png = UIImage(cgImage: image).pngData()
+        else { return nil }
+        return "data:image/png;base64," + png.base64EncodedString()
     }
 
     /// Calls window.NativeBridge.<function>(...arguments). The arguments travel as JSON,

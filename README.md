@@ -45,6 +45,12 @@ Welche Karten zur Kostprobe gehören, bestimmt `GameLogic.taster(lang, perTheme)
 
 Zum Testen ohne App Store Connect: in Xcode eine StoreKit-Konfigurationsdatei anlegen (File > New > File > StoreKit Configuration File), darin ein Non-Consumable mit der Produkt-ID oben, und sie im Schema unter Run > Options > StoreKit Configuration auswählen.
 
+## Weitersagen und Bewertung
+
+Auf dem Ergebnisbildschirm steht neben "Einstellungen ändern" der Link "Weitersagen". Er öffnet ein Blatt mit einem QR-Code, den die Person am Nebenplatz mit der Kamera scannt, und dem Knopf "Link teilen" (Teilen-Menü von iOS). Beides kommt aus der App: den Code zeichnet Core Image (`qrCode` in `GameView.swift`), die Seite braucht dafür keinen eigenen Code. Das Ziel steht in `SHARE_URL` in `src/game.html` und ist die Store-Seite der App (`https://apps.apple.com/app/id<Apple-ID>`). Solange dort nichts eingetragen ist, gibt es den Link nicht; im Browser gibt es ihn nie.
+
+Nach der 2., 8. und 20. zu Ende gespielten Partie (`REVIEW_AT`) bittet die App Apple um die Sterne-Abfrage (`askReview`), zweieinhalb Sekunden nach dem Ergebnis. Ob die Abfrage wirklich erscheint, entscheidet Apple und begrenzt es auf wenige Male im Jahr. Die Zahl der gespielten Partien steht lokal unter `forbiddenWords.played`.
+
 ## Datenschutz und Impressum
 
 Auf der Startseite stehen unter den Einstellungen zwei Links: "Datenschutz" und "Impressum". Sie führen auf die Rechtsseiten unter `https://foxley.eu/nogo/`, je Sprache eine (Quellen in `web/`, Veröffentlichung in `store/legal-deployment.md`). Die Ziele stehen in `LINKS` in `src/game.html`: entweder eine Adresse für alle Sprachen oder je Sprache eine (`{de:'https://…', en:'https://…'}`; eine Sprache ohne eigene Adresse bekommt die englische, sonst die deutsche). Ein Link ohne Ziel wird nicht angezeigt, und nur Adressen mit `https://` gelten. In der App öffnet der Link den Browser (Befehl `openLink` in `GameView.swift`), das Spiel bleibt, wo es ist.
