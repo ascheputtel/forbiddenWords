@@ -106,7 +106,7 @@ Grenzen: Name 30 Zeichen, Untertitel 30, Werbetext 170, Suchbegriffe 100 (durch 
 
 - **Kategorie:** Spiele, Unterkategorien Wort und Familie.
 - **Preis:** Die App ist gratis. Aus jedem der acht Themen sind 20 Karten frei (die Kostprobe, 160 Karten), alle anderen öffnet ein einmaliger In-App-Kauf.
-- **In-App-Kauf:** Typ "Non-Consumable", Produkt-ID `de.foxley.verbotenewoerter.premium`, Preis 6,99 € (die Preise der anderen Länder schlägt App Store Connect vor). Der Kauf wird zusammen mit der App-Version zur Prüfung eingereicht und braucht ein Bildschirmfoto des Angebots. Voraussetzung ist der unterschriebene Vertrag für kostenpflichtige Apps mit Bank- und Steuerangaben.
+- **In-App-Kauf:** Typ "Non-Consumable", Produkt-ID `de.foxley.verbotenewoerter.premium`, Preis 9,99 € (die Preise der anderen Länder schlägt App Store Connect vor). Der Kauf wird zusammen mit der App-Version zur Prüfung eingereicht und braucht ein Bildschirmfoto des Angebots. Voraussetzung ist der unterschriebene Vertrag für kostenpflichtige Apps mit Bank- und Steuerangaben.
 - **Anzeigename und Beschreibung des Kaufs:**
   - Deutsch: "Vollversion" · "Schaltet alle Karten frei. Einmal zahlen."
   - English: "Full game" · "Unlocks all cards. Pay once."

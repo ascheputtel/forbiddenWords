@@ -23,7 +23,7 @@ FAKE = ("try{localStorage.setItem('forbiddenWords.intro','true');"
         "window.__out=[];window.__sfx=[];window.webkit={messageHandlers:{game:{postMessage:function(m){"
         "if(m.cmd==='sfx')window.__sfx.push(m.name);window.__out.push(JSON.parse(JSON.stringify(m)));"
         "if(m.cmd==='storeInfo')setTimeout(function(){window.NativeBridge&&window.NativeBridge.onStore("
-        "{owned:!window.__locked,price:'6,99\u00a0€',ready:true})},0)}}}};")
+        "{owned:!window.__locked,price:'9,99\u00a0€',ready:true})},0)}}}};")
 # true when the forbidden words of a card lie inside the card, below its band
 INSIDE = "(card => { var c = document.querySelector(card), box = c.querySelector('.nogo').getBoundingClientRect(), band = c.querySelector('.band').getBoundingClientRect(), label = c.querySelector('.nogo .label').getBoundingClientRect(), items = [...c.querySelectorAll('.nogo-list li')].map(l => l.getBoundingClientRect()); return items.length > 0 && label.top >= band.bottom - 1 && items.every(r => r.top >= label.bottom - 1 && r.bottom <= box.bottom + 1 && r.right <= box.right + 1); })"
 failed = []
@@ -663,7 +663,7 @@ async def main():
         await free.click('#btn-unlock')
         offer = await text(free, '#info-box')
         check('the offer shows the price of the store and all eight themes',
-              await free.is_visible('#info') and '6,99' in await text(free, '#shop-buy') and await free.locator('#info-box .perks li').count() == 8, offer)
+              await free.is_visible('#info') and '9,99' in await text(free, '#shop-buy') and await free.locator('#info-box .perks li').count() == 8, offer)
         check('the offer counts terms and forbidden words, taster against full game',
               (await text(free, '#shop-versus')).split()[0] == '160' and de(counts['total']) in await text(free, '#shop-versus')
               and de(counts['words']) + ' verbotene Wörter' in await text(free, '#shop-words') and counts['words'] == counts['total'] * 5
@@ -684,7 +684,7 @@ async def main():
         await free.evaluate("window.NativeBridge.onStoreProblem('cancelled')")
         check('a cancelled purchase needs no words', await free.locator('#shop-note').count() == 0 and await free.is_enabled('#shop-buy'))
         await free.click('#shop-buy')
-        await free.evaluate("window.NativeBridge.onStore({owned:true, price:'6,99 €', ready:true})")
+        await free.evaluate("window.NativeBridge.onStore({owned:true, price:'9,99 €', ready:true})")
         check('after the purchase every card is open',
               await free.is_hidden('#info') and await free.is_hidden('#btn-unlock')
               and 'Im Spiel: %d Karten' % counts['all'] in await pool()
@@ -725,7 +725,7 @@ async def main():
         check('the pointer sits between the result and the buttons, all on screen',
               box[0] <= box[1] and box[2] <= box[3] and box[4] <= box[5], box)
         await free.click('#end-offer')
-        check('the pointer opens the offer', await free.is_visible('#info') and '6,99' in await text(free, '#shop-buy'))
+        check('the pointer opens the offer', await free.is_visible('#info') and '9,99' in await text(free, '#shop-buy'))
         await free.click('#shop-later')
         # every card of the taster has been played: the next result says that they repeat from now on
         await free.evaluate("""() => { localStorage.setItem('forbiddenWords.games', '0');
@@ -735,7 +735,7 @@ async def main():
               await free.is_visible('#end-offer') and 'wiederholen' in await text(free, '#end-offer'), await text(free, '#end-offer'))
         await free.click('#end-offer')
         await free.click('#shop-buy')
-        await free.evaluate("window.NativeBridge.onStore({owned:true, price:'6,99 €', ready:true})")
+        await free.evaluate("window.NativeBridge.onStore({owned:true, price:'9,99 €', ready:true})")
         check('bought from the result screen, the pointer is gone', await free.is_hidden('#info') and await free.is_hidden('#end-offer'))
         await one_game(2)
         check('the full game never points to the store', await free.is_hidden('#end-offer'))
