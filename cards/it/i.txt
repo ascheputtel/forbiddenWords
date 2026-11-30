@@ -56,7 +56,7 @@ Schermata di blocco|telefono,ora,foto,scorrere,codice
 Sfondo|foto,telefono,immagine,scegliere,dietro
 Fotocamera frontale|selfie,viso,telefono,obiettivo,davanti
 Rallentatore|video,movimento,sport,lento,riprendere
-Time-lapse|video,accelerato,nuvole,ore,veloce
+Time-lapse|video,accelerato,nuvole,ore,veloce|jye
 Segreteria telefonica|messaggio,chiamata persa,parlare,bip,ascoltare|ye
 Telefono fisso|filo,casa,cornetta,antico,salotto|jye
 Prefisso|numero,città,zero,telefono,comporre|jye
@@ -66,7 +66,7 @@ Vibrazione|tremare,telefono,silenzioso,tasca,sentire
 Modalità silenziosa|telefono,suono,cinema,togliere,discreto
 Base di ricarica|batteria,corrente,appoggiare,senza fili,telefono
 Cavi aggrovigliati|groviglio,nodi,scrivania,prese,matassa
-Adattatore|presa,collegare,viaggio,spina,unire
+Adattatore|presa,collegare,viaggio,spina,unire|jye
 Ciabatta elettrica|corrente,prese,interruttore,multipla,collegare
 Cuffie con microfono|giocare,parlare,archetto,orecchie,gaming
 Auricolari senza fili|piccoli,musica,orecchie,custodia,bluetooth
@@ -78,7 +78,7 @@ Cabinato|gettone,sala giochi,leva,vecchio,schermo|jye
 Sala giochi|cabinati,gettoni,giocare,luci,rumore|jye
 Gioco per cellulare|app,giocare,autobus,toccare,telefono
 Gioco di corse|macchine,circuito,giocare,volante,veloce
-Platform|saltare,correre,livelli,ostacoli,personaggio
+Platform|saltare,correre,livelli,ostacoli,personaggio|jye
 Gioco di ruolo|personaggio,livello,missione,fantasy,eroe
 Open world|libero,mappa,esplorare,enorme,gioco|jy
 Missione|incarico,gioco,ricompensa,compiere,eroe|jy
@@ -93,7 +93,7 @@ Bug|errore,programma,gioco,bloccarsi,insetto
 Patch|aggiornamento,errore,correggere,gioco,sviluppatore|jy
 Versione beta|provare,incompiuto,presto,gioco,errori|jy
 Espansione|extra,comprare,aggiunta,gioco,scaricare|jy
-Acquisto in-app|soldi,monete,pagare,veri,sbloccare
+Acquisto in-app|soldi,monete,pagare,veri,sbloccare|jye
 Schermata di caricamento|aspettare,barra,gioco,consigli,per cento
 Barra di avanzamento|aspettare,per cento,piena,scaricamento,avanzare
 Classifica|posto,primo,punti,tabella,giocatori
@@ -133,33 +133,33 @@ Codice sorgente|programma,righe,scrivere,comandi,sviluppatore|jye
 Sito web|internet,indirizzo,visitare,browser,pagine
 Home page|prima,sito,aprire,browser,inizio
 Indirizzo web|www,punto,digitare,barra,sito
-Scheda del browser|aprire,tante,chiudere,finestra,navigare
-Cronologia|browser,visitate,pagine,cancellare,elenco
+Scheda del browser|aprire,tante,chiudere,finestra,navigare|jye
+Cronologia|browser,visitate,pagine,cancellare,elenco|jye
 Navigazione in incognito|cronologia,segreto,finestra,tracce,privata|jye
-Pop-up|pubblicità,comparire,fastidioso,chiudere,finestra
-Banner pubblicitario|annuncio,sito,lampeggiare,clic,fastidioso
+Pop-up|pubblicità,comparire,fastidioso,chiudere,finestra|jye
+Banner pubblicitario|annuncio,sito,lampeggiare,clic,fastidioso|jye
 Blocco della pubblicità|annunci,nascondere,browser,programma,fastidiosi|jye
-Captcha|robot,immagini,clic,semafori,dimostrare
+Captcha|robot,immagini,clic,semafori,dimostrare|jye
 Nome utente|accesso,account,inventare,nickname,entrare
 Accedere|password,account,utente,login,entrare
-Registrarsi|account,nuovo,modulo,creare,dati
+Registrarsi|account,nuovo,modulo,creare,dati|jye
 Verifica in due passaggi|codice,sicurezza,telefono,accesso,doppia|ye
 Phishing|truffa,mail,password,falso,link|jye
 Firewall|proteggere,rete,attacco,bloccare,muro|jye
 Antivirus|proteggere,computer,programma,scansione,minaccia|jye
 Crittografia|segreto,codice,sicuro,dati,chiave|jye
 Home banking|conto,bonifico,internet,soldi,app|ye
-Pagamento contactless|carta,telefono,avvicinare,bip,cassa
+Pagamento contactless|carta,telefono,avvicinare,bip,cassa|jye
 Streaming|guardare,internet,serie,film,caricare
 Maratona di serie|episodi,di fila,divano,notte,stagione|jye
 On demand|programmi,perso,dopo,internet,rivedere|jye
-Piattaforma video|clip,caricare,guardare,canale,internet
-Upload|file,internet,video,foto,caricare
+Piattaforma video|clip,caricare,guardare,canale,internet|jye
+Upload|file,internet,video,foto,caricare|jye
 Condividere|inviare,amici,post,passare,pulsante
 Inoltrare|messaggio,inviare,freccia,catena,di nuovo
-Catena di Sant’Antonio|inoltrare,sfortuna,dieci,sciocchezza,mandare
-Spunte blu|letto,messaggio,visualizzato,chat,due
-Stato|profilo,testo,online,immagine,ore
+Catena di Sant’Antonio|inoltrare,sfortuna,dieci,sciocchezza,mandare|jye
+Spunte blu|letto,messaggio,visualizzato,chat,due|jye
+Stato|profilo,testo,online,immagine,ore|jye
 Online|internet,connesso,verde,attivo,rete
 Offline|internet,scollegato,rete,spento,connessione
 Bloccare|contatto,impedire,messaggi,fastidioso,tranquillo
@@ -168,7 +168,7 @@ Social network|profilo,amici,pubblicare,piattaforma,internet|jye
 Profilo|pagina,foto,nome,dati,account
 Post|pubblicare,foto,testo,condividere,bacheca
 Bacheca|post,scorrere,home,infinita,novità|jye
-Tendenza|popolare,momento,hashtag,moda,onda
+Tendenza|popolare,momento,hashtag,moda,onda|jye
 Virale|diffondersi,veloce,video,milioni,visualizzazioni|jye
 Sfida|prova,video,imitare,tendenza,osare
 Video di reazione|guardare,faccia,commentare,clip,ridere|jy
@@ -206,7 +206,7 @@ Walkie-talkie|radio,bambini,parlare,passo,due
 Telegramma|messaggio,antico,stop,breve,poste|e
 Monitor|schermo,computer,pixel,pollici,guardare
 Cassa|musica,suono,scatola,forte,bassi
-Router|Wi-Fi,operatore,scatola,lampeggiare,fibra
+Router|Wi-Fi,operatore,scatola,lampeggiare,fibra|jye
 Cover del telefono|proteggere,custodia,cadere,retro,gomma
 Schermo rotto|crepato,vetro,caduto,ragnatela,incrinato
 Suoneria|squillare,melodia,forte,vibrare,telefono

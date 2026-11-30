@@ -65,26 +65,26 @@ Las Vegas|casino,désert,jeux,Nevada,lumières|ye
 Madrid|Espagne,capitale,royal,centre,Real
 Barcelone|Espagne,Gaudí,Catalogne,plage,ramblas
 Lisbonne|Portugal,capitale,tramway,collines,Atlantique|jye
-Athènes|Grèce,Acropole,capitale,antique,dieux
-Istanbul|Bosphore,mosquée,bazar,deux continents,turque
+Athènes|Grèce,Acropole,capitale,antique,dieux|jye
+Istanbul|Bosphore,mosquée,bazar,deux continents,turque|jye
 Moscou|Russie,Kremlin,capitale,place Rouge,bulbes|jye
 Prague|tchèque,pont,capitale,château,bière|jye
 Copenhague|Danemark,sirène,capitale,vélos,danois|jye
 Bruxelles|Belgique,Europe,frites,Manneken-Pis,Atomium
 Genève|Suisse,lac,jet d’eau,montres,Léman|jye
 Montréal|Québec,Canada,français,hiver,poutine|jye
-Dubaï|gratte-ciel,désert,Émirats,riche,luxe
-Pékin|Chine,capitale,Cité interdite,canard,Jeux olympiques
+Dubaï|gratte-ciel,désert,Émirats,riche,luxe|jye
+Pékin|Chine,capitale,Cité interdite,canard,Jeux olympiques|jye
 Sydney|Australie,opéra,port,pont,kangourou
-Rio de Janeiro|Brésil,Pain de Sucre,carnaval,statue,Copacabana
-Le Caire|Égypte,pyramides,Nil,capitale,désert
+Rio de Janeiro|Brésil,Pain de Sucre,carnaval,statue,Copacabana|jye
+Le Caire|Égypte,pyramides,Nil,capitale,désert|jye
 Washington|Amérique,capitale,président,Maison-Blanche,Capitole|jye
-Los Angeles|Californie,Hollywood,anges,plage,films
+Los Angeles|Californie,Hollywood,anges,plage,films|jye
 San Francisco|pont,Californie,collines,Golden Gate,brouillard|jye
 France|Paris,baguette,hexagone,tricolore,coq
 Angleterre|Londres,thé,roi,football,Manche
-Écosse|kilt,cornemuse,Nessie,Highlands,tartan
-Irlande|verte,île,Dublin,trèfle,Guinness
+Écosse|kilt,cornemuse,Nessie,Highlands,tartan|jye
+Irlande|verte,île,Dublin,trèfle,Guinness|jye
 Allemagne|Berlin,saucisses,voitures,bière,Rhin
 Italie|pizza,botte,pâtes,Rome,Vespa
 Espagne|Madrid,soleil,flamenco,tapas,paella
@@ -96,7 +96,7 @@ Danemark|Copenhague,briques,Vikings,nord,sirène|jye
 Suède|Stockholm,meubles,élans,boulettes,nord
 Norvège|fjords,Oslo,nord,saumon,trolls
 Finlande|sauna,lacs,Helsinki,nord,rennes
-Islande|volcans,geysers,île,Reykjavik,nord
+Islande|volcans,geysers,île,Reykjavik,nord|jye
 Grèce|Athènes,îles,dieux,Olympie,feta
 Portugal|Lisbonne,Algarve,Atlantique,morue,football
 Pologne|Varsovie,est,Cracovie,Baltique,Chopin
@@ -110,9 +110,9 @@ Mexique|tacos,Aztèques,cactus,Mayas,piment|jye
 Maroc|Marrakech,tajine,souk,Maghreb,thé|jye
 Tunisie|Tunis,plage,Maghreb,jasmin,Djerba|jye
 Sénégal|Dakar,Afrique,teranga,ouest,baobab|jye
-Thaïlande|Bangkok,plage,temples,Asie,vacances
+Thaïlande|Bangkok,plage,temples,Asie,vacances|jye
 Afrique du Sud|Le Cap,safari,Nelson Mandela,Springboks,arc-en-ciel|jye
-Nouvelle-Zélande|kiwi,moutons,îles,rugby,haka
+Nouvelle-Zélande|kiwi,moutons,îles,rugby,haka|jye
 Cuba|cigares,La Havane,île,Caraïbes,vieilles voitures|ye
 Argentine|tango,Buenos Aires,viande,Amérique du Sud,Messi|jye
 Pérou|Andes,Machu Picchu,lama,Incas,Lima|jye
@@ -147,13 +147,13 @@ Méditerranée|mer,vacances,sud,chaude,bleue
 Atlantique|océan,Amérique,ouest,traverser,vagues
 Pacifique|océan,immense,Hawaï,calme,Asie
 Mer Morte|sel,flotter,Israël,basse,Jordanie|jye
-Caraïbes|îles,pirates,plage,palmiers,chaud
+Caraïbes|îles,pirates,plage,palmiers,chaud|jye
 Hawaï|île,hula,collier,surf,volcan
 Maldives|îles,vacances,bungalow,turquoise,lune de miel|jye
 Groenland|glace,île,immense,Danemark,froid
 Sibérie|froid,Russie,immense,neige,taïga|jye
-Himalaya|montagnes,hautes,Népal,Everest,neige
-Grand Canyon|gorge,Amérique,profond,rouge,Arizona
+Himalaya|montagnes,hautes,Népal,Everest,neige|jye
+Grand Canyon|gorge,Amérique,profond,rouge,Arizona|jye
 Grande Barrière de corail|récif,Australie,plongée,immense,poissons|jye
 Triangle des Bermudes|disparaître,bateaux,avions,mystère,Atlantique|jye
 Pôle Sud|manchots,glace,froid,Antarctique,expédition
@@ -176,7 +176,7 @@ Chutes du Niagara|cascade,Canada,Amérique,immenses,bruit|jye
 Tour de Pise|Italie,penchée,tomber,photo,retenir
 Acropole|Athènes,temple,colonnes,Grèce,colline|jye
 Taj Mahal|Inde,blanc,tombeau,marbre,amour|jye
-Pont du Golden Gate|rouge,San Francisco,brouillard,suspendu,Amérique
+Pont du Golden Gate|rouge,San Francisco,brouillard,suspendu,Amérique|jye
 Basilique Saint-Pierre|Rome,pape,coupole,Vatican,église|jye
 Sagrada Família|Barcelone,Gaudí,église,inachevée,tours|ye
 Maison-Blanche|président,Washington,Amérique,habiter,ovale
@@ -299,7 +299,7 @@ Gilet de sauvetage|bateau,orange,sécurité,gonfler,porter
 Cockpit|pilote,avant,avion,instruments,commandes
 Piste d’atterrissage|aéroport,avion,se poser,lumières,longue
 Personnel de bord|boissons,sécurité,uniforme,couloir,servir
-Carte d’embarquement|vol,siège,porte,scanner,téléphone
+Carte d’embarquement|vol,siège,porte,scanner,téléphone|jye
 Bagage à main|avion,petit,cabine,coffre,emporter
 Escale|changer,vol,attendre,pause,correspondance|jye
 Parachute|sauter,avion,air,ouvrir,toile
@@ -357,16 +357,16 @@ Fontaine|eau,place,pièce,jeter,jaillir
 Statue|figure,pierre,bronze,debout,socle
 Vieille ville|colombages,ruelles,ancienne,pavés,centre
 Pavés|pierres,cahoter,ancien,rue,ronds|jye
-Maison à colombages|poutres,ancienne,bois,Alsace,Normandie
+Maison à colombages|poutres,ancienne,bois,Alsace,Normandie|jye
 Banlieue|périphérie,ville,immeubles,RER,trajet|jye
 Zone industrielle|usines,entrepôts,camions,périphérie,hangars|jye
 Usine|machines,produire,ouvriers,cheminée,chaîne
 Parc éolien|éoliennes,électricité,mer,tourner,énergie|jye
 Centrale électrique|électricité,énergie,tour,nucléaire,produire|jye
 Station d’épuration|eaux usées,nettoyer,bassins,odeur,tuyaux|jye
-Casse automobile|voitures,vieilles,presse,métal,épaves
+Casse automobile|voitures,vieilles,presse,métal,épaves|jye
 Égouts|eaux usées,tuyaux,souterrain,rats,bouche|jye
 Barrage|eau,mur,lac,électricité,retenir
 Écluse|bateau,canal,portes,monter,niveau|jye
-Digue|côte,vagues,protéger,inondation,béton
-Ponton|bois,lac,bateau,marcher,eau
+Digue|côte,vagues,protéger,inondation,béton|jye
+Ponton|bois,lac,bateau,marcher,eau|jye

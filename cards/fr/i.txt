@@ -57,7 +57,7 @@ Code PIN|chiffres,quatre,secret,taper,carte
 Fond d’écran|photo,téléphone,image,arrière-plan,choisir
 Caméra frontale|selfie,visage,téléphone,objectif,devant
 Ralenti|vidéo,caméra,mouvement,sport,lent
-Accéléré|rapide,vidéo,caméra,nuages,heures
+Accéléré|rapide,vidéo,caméra,nuages,heures|jye
 Messagerie vocale|message,appel manqué,parler,bip,écouter
 Répondeur|message,bip,parler,fixe,absent|ye
 Téléphone fixe|câble,maison,combiné,fil,ancien|jye
@@ -68,7 +68,7 @@ Vibreur|vibrer,téléphone,silencieux,poche,sentir
 Mode silencieux|téléphone,son,cinéma,couper,discret
 Station de charge|batterie,courant,poser,sans fil,téléphone
 Câbles emmêlés|désordre,nœuds,bureau,prises,fouillis
-Adaptateur|prise,brancher,voyage,relier,embout
+Adaptateur|prise,brancher,voyage,relier,embout|jye
 Multiprise|courant,barre,prises,interrupteur,brancher
 Casque micro|écouteurs,jouer,parler,arceau,oreilles
 Oreillettes|petites,musique,sans fil,oreilles,boîtier
@@ -80,7 +80,7 @@ Borne d’arcade|pièce,salle,levier,ancienne,écran|jye
 Salle d’arcade|bornes,pièces,jouer,lumières,bruit|jye
 Jeu mobile|appli,jouer,bus,toucher,téléphone
 Jeu de course|voitures,circuit,jouer,volant,rapide
-Jeu de plateforme|sauter,courir,niveaux,obstacles,personnage
+Jeu de plateforme|sauter,courir,niveaux,obstacles,personnage|jye
 Jeu de rôle|personnage,niveau,quête,fantastique,héros
 Monde ouvert|libre,carte,explorer,immense,jeu|jy
 Quête|mission,jeu,récompense,accomplir,héros|jy
@@ -95,7 +95,7 @@ Bug|erreur,programme,jeu,planter,insecte
 Correctif|mise à jour,erreur,réparer,jeu,développeur|jy
 Version bêta|tester,inachevé,tôt,jeu,erreurs|jy
 Extension|supplément,acheter,ajout,jeu,télécharger|jy
-Achat intégré|argent,pièces,payer,réel,débloquer
+Achat intégré|argent,pièces,payer,réel,débloquer|jye
 Écran de chargement|attendre,barre,jeu,astuces,pour cent
 Barre de progression|attendre,pour cent,pleine,téléchargement,avancer
 Classement|place,premier,points,tableau,joueurs
@@ -135,33 +135,33 @@ Code source|programme,lignes,écrire,commandes,développeur|jye
 Site web|internet,adresse,visiter,navigateur,pages
 Page d’accueil|première,site,ouvrir,navigateur,début
 Adresse web|www,point,taper,barre,site
-Onglet|navigateur,ouvrir,plusieurs,fermer,fenêtre
-Historique|navigateur,visités,pages,effacer,liste
+Onglet|navigateur,ouvrir,plusieurs,fermer,fenêtre|jye
+Historique|navigateur,visités,pages,effacer,liste|jye
 Navigation privée|historique,secret,fenêtre,traces,incognito|jye
-Fenêtre surgissante|pub,apparaître,agaçante,fermer,pop-up
-Bannière publicitaire|pub,site,clignoter,cliquer,agaçante
+Fenêtre surgissante|pub,apparaître,agaçante,fermer,pop-up|jye
+Bannière publicitaire|pub,site,clignoter,cliquer,agaçante|jye
 Bloqueur de publicité|pubs,cacher,navigateur,programme,agaçant|jye
-Captcha|robot,images,cliquer,feux,prouver
+Captcha|robot,images,cliquer,feux,prouver|jye
 Identifiant|connexion,nom,compte,inventer,pseudo
 Se connecter|mot de passe,compte,nom,accès,entrer
-S’inscrire|compte,nouveau,formulaire,créer,données
+S’inscrire|compte,nouveau,formulaire,créer,données|jye
 Double authentification|code,sécurité,téléphone,connexion,deux|ye
 Hameçonnage|arnaque,courriel,mot de passe,faux,cliquer|jye
 Pare-feu|protéger,réseau,attaque,bloquer,mur|jye
 Antivirus|protéger,ordinateur,logiciel,analyser,menace|jye
 Chiffrement|secret,code,sécurisé,données,clé|jye
 Banque en ligne|compte,virement,internet,argent,appli|ye
-Paiement sans contact|carte,téléphone,approcher,bip,caisse
+Paiement sans contact|carte,téléphone,approcher,bip,caisse|jye
 Streaming|regarder,internet,série,film,charger
 Enchaîner les épisodes|série,à la suite,canapé,nuit,saison|jye
 Rediffusion|émissions,raté,tard,internet,revoir|jye
-Plateforme vidéo|clips,publier,regarder,chaîne,internet
+Plateforme vidéo|clips,publier,regarder,chaîne,internet|jye
 Mise en ligne|fichier,internet,vidéo,photo,envoyer
 Partager|envoyer,amis,publication,transférer,bouton
 Transférer|message,envoyer,flèche,chaîne,encore
-Chaîne de messages|transférer,malheur,dix,bêtise,envoyer
-Accusé de lecture|bleu,coches,message,vu,discussion
-Statut|profil,texte,en ligne,image,heures
+Chaîne de messages|transférer,malheur,dix,bêtise,envoyer|jye
+Accusé de lecture|bleu,coches,message,vu,discussion|jye
+Statut|profil,texte,en ligne,image,heures|jye
 En ligne|internet,connecté,vert,actif,web
 Hors ligne|connexion,internet,déconnecté,web,coupé
 Bloquer|contact,interdire,messages,agaçant,tranquille
@@ -170,7 +170,7 @@ Réseau social|profil,amis,publier,plateforme,internet|jye
 Profil|page,photo,nom,infos,compte
 Publication|poster,photo,texte,partager,fil
 Fil d’actualité|publications,défiler,accueil,sans fin,nouveau|jye
-Tendance|populaire,moment,hashtag,mode,vague
+Tendance|populaire,moment,hashtag,mode,vague|jye
 Viral|se répandre,vite,vidéo,millions,clics|jye
 Défi|épreuve,vidéo,imiter,tendance,oser
 Vidéo de réaction|regarder,visage,commenter,clip,rire|jy
@@ -186,7 +186,7 @@ Dictée vocale|dicter,micro,parler,texte,téléphone
 Appli de traduction|langue,étranger,caméra,texte,comprendre
 Appli météo|pluie,soleil,prévisions,téléphone,degrés
 Appli de notes|noter,retenir,téléphone,liste,mémo
-Podomètre|marcher,dix mille,téléphone,jour,mouvement
+Podomètre|marcher,dix mille,téléphone,jour,mouvement|jye
 Bracelet connecté|compter,pouls,poignet,mesurer,sport
 Maison connectée|lumières,piloter,domotique,appli,objets|jye
 Aspirateur robot|poussière,rond,rouler,seul,sol
@@ -236,7 +236,7 @@ Hypertrucage|faux,vidéo,visage,arnaque,tromper|jye
 Bluetooth|connecter,sans fil,casque,appairer,bleu
 Partage de connexion|internet,téléphone,réseau,point d’accès,donner|jye
 Forfait|épuisé,internet,mois,gigas,mobile|jye
-Zone blanche|réseau,barres,campagne,appeler,aucun
+Zone blanche|réseau,barres,campagne,appeler,aucun|jye
 Espace de stockage|plein,téléphone,photos,supprimer,gigas
 Corbeille|supprimer,ordinateur,icône,fichiers,vider
 Marque-page|livre,page,retenir,navigateur,endroit

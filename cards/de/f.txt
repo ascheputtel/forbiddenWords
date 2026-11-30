@@ -7,7 +7,7 @@ Spider-Man|Spinne,Netz,Marvel,klettern,Superheld
 Kino|Film,Leinwand,Popcorn,Saal,Ticket
 Konzert|Bühne,live,Band,Musik,Ticket
 Schlagzeug|Trommel,Sticks,Rhythmus,Band,Becken
-Zombie|untot,Gehirn,Apokalypse,beißen,Horror
+Zombie|untot,Gehirn,Apokalypse,beißen,Horror|jye
 Titanic|Schiff,Eisberg,untergehen,Film,Ozean|jye
 Star Wars|Lichtschwert,Darth Vader,Jedi,Weltraum,Galaxie
 Netflix|Streaming,Serie,Abo,schauen,Filme
@@ -107,7 +107,7 @@ Voldemort|Bösewicht,Nase,Zauberer,Name,Schlange
 Indiana Jones|Peitsche,Hut,Archäologe,Abenteuer,Schatz|ye
 Zurück in die Zukunft|Zeitmaschine,Auto,Doc,Marty,DeLorean|ye
 Der weiße Hai|Fisch,Strand,Flosse,Zähne,Angst|ye
-Kevin allein zu Haus|Weihnachten,Einbrecher,Fallen,Familie,Paris
+Kevin allein zu Haus|Weihnachten,Einbrecher,Fallen,Familie,Paris|jye
 Fack ju Göhte|Lehrer,Schule,Chantal,Komödie,Zeki|jye
 Stranger Things|Elf,Upside Down,Achtziger,Kinder,Monster|jy
 Squid Game|Korea,Spiele,Masken,Geld,tödlich|ye
@@ -116,7 +116,7 @@ Tatort|Krimi,Sonntag,Kommissar,Mord,Ermittler|ye
 Tagesschau|Nachrichten,abends,Uhr,Sprecher,Fernsehen|jye
 Germany's Next Topmodel|Heidi,Laufsteg,Foto,Castingshow,Model|jye
 Dschungelcamp|Prüfung,Würmer,Australien,Promis,Stern|jye
-Wer wird Millionär|Quiz,Jauch,Joker,Fragen,Million
+Wer wird Millionär|Quiz,Jauch,Joker,Fragen,Million|jye
 Quizshow|Fragen,Kandidat,gewinnen,Moderator,Fernsehen
 Zeichentrickfilm|gemalt,Figuren,animiert,Kinder,Cartoon
 Dokumentation|Wirklichkeit,Tiere,Natur,lernen,Fernsehen|jye
@@ -185,28 +185,28 @@ Das hässliche Entlein|Schwan,grau,ausgelacht,Andersen,Teich
 Die kleine Meerjungfrau|Andersen,Stimme,Beine,Prinz,Kopenhagen
 Die Schneekönigin|Kay,Gerda,Eis,Spiegel,Andersen
 Max und Moritz|Streiche,Busch,sieben,Witwe,Hühner
-Till Eulenspiegel|Narr,Streiche,Spiegel,Eule,Mittelalter
-Baron Münchhausen|Lügen,Kanonenkugel,Zopf,Sumpf,reiten
+Till Eulenspiegel|Narr,Streiche,Spiegel,Eule,Mittelalter|jye
+Baron Münchhausen|Lügen,Kanonenkugel,Zopf,Sumpf,reiten|jye
 Robin Hood|Pfeil,Bogen,Reiche,Arme,Wald
-König Artus|Tafelrunde,Schwert,Ritter,Merlin,Stein
-Dracula|Vampir,Transsilvanien,Blut,Graf,Sarg
-Frankenstein|Monster,Schrauben,Wissenschaftler,Blitz,erschaffen
+König Artus|Tafelrunde,Schwert,Ritter,Merlin,Stein|jye
+Dracula|Vampir,Transsilvanien,Blut,Graf,Sarg|jye
+Frankenstein|Monster,Schrauben,Wissenschaftler,Blitz,erschaffen|jye
 Sherlock Holmes|Detektiv,Watson,Pfeife,London,Lupe
-Robinson Crusoe|Insel,Schiffbruch,Freitag,einsam,gestrandet
-Die Schatzinsel|Piraten,Karte,Holzbein,Papagei,Silver
+Robinson Crusoe|Insel,Schiffbruch,Freitag,einsam,gestrandet|jye
+Die Schatzinsel|Piraten,Karte,Holzbein,Papagei,Silver|jye
 Alice im Wunderland|Kaninchen,Loch,Hutmacher,Königin,Grinsekatze
 Der Zauberer von Oz|Dorothy,Vogelscheuche,Löwe,Blechmann,Ziegelsteinweg|jye
-Tom Sawyer|Mississippi,Zaun,streichen,Huckleberry,Abenteuer
+Tom Sawyer|Mississippi,Zaun,streichen,Huckleberry,Abenteuer|jye
 Moby Dick|Wal,weiß,Kapitän,Ahab,Harpune|jye
-Die drei Musketiere|Degen,einer,Frankreich,d'Artagnan,König
-Romeo und Julia|Liebe,Shakespeare,Balkon,Verona,Gift
+Die drei Musketiere|Degen,einer,Frankreich,d'Artagnan,König|jye
+Romeo und Julia|Liebe,Shakespeare,Balkon,Verona,Gift|jye
 Hamlet|Shakespeare,Schädel,Prinz,Dänemark,Frage|jye
 Faust|Goethe,Teufel,Pakt,Gretchen,Mephisto|jye
 Odysseus|Troja,Irrfahrt,Zyklop,Sirenen,Ithaka|jye
 Herkules|stark,Halbgott,Aufgaben,Griechenland,Löwe
 Die Zauberflöte|Mozart,Oper,Papageno,Königin,Nacht|jye
 Schwanensee|Ballett,Tschaikowski,Vögel,weiß,Tutu|jye
-Der Nussknacker|Ballett,Weihnachten,Mäusekönig,Tschaikowski,Holzfigur
+Der Nussknacker|Ballett,Weihnachten,Mäusekönig,Tschaikowski,Holzfigur|jye
 Peter und der Wolf|Instrumente,Ente,Großvater,Musikmärchen,Vogel
 Die Vier Jahreszeiten|Vivaldi,Geigen,Frühling,Konzert,Barock|jye
 Ode an die Freude|Beethoven,Europa,Hymne,Neunte,Schiller|jye
@@ -219,28 +219,28 @@ Animationsfilm|Computer,Figuren,gezeichnet,Kinder,Trick
 Katastrophenfilm|Vulkan,Erdbeben,Rettung,Untergang,Flucht|jye
 Fantasyfilm|Drachen,Zauberer,Elfen,Schwert,Magie
 Kurzfilm|Minuten,wenige,Festival,klein,Kino|jye
-Heimkino|Sofa,Beamer,Leinwand,Zuhause,Popcorn
+Heimkino|Sofa,Beamer,Leinwand,Zuhause,Popcorn|jye
 Autokino|Parkplatz,Leinwand,Wagen,Radio,draußen|jye
-Freilichtkino|draußen,Sommer,Leinwand,Decke,Abend
+Freilichtkino|draußen,Sommer,Leinwand,Decke,Abend|jye
 Kinokarte|Eintritt,Platz,Reihe,kaufen,abreißen
 Kinosaal|Sitze,dunkel,Leinwand,Reihen,Vorhang
 3D-Brille|aufsetzen,Kino,räumlich,Gläser,rot
-Abspann|Ende,Namen,Musik,laufen,Schluss
-Vorspann|Anfang,Namen,Titel,Musik,Beginn
+Abspann|Ende,Namen,Musik,laufen,Schluss|jye
+Vorspann|Anfang,Namen,Titel,Musik,Beginn|jye
 Filmplakat|Poster,Kino,Wand,Titel,Werbung
 Szene|Abschnitt,Film,drehen,Klappe,spielen
 Klappe|Film,Szene,Take,schlagen,Regisseur
 Kamera|filmen,Linse,Aufnahme,Objektiv,Stativ
-Drehort|Film,Ort,Kulisse,Team,dort
-Kulisse|Hintergrund,Bühne,Theater,gebaut,Wände
+Drehort|Film,Ort,Kulisse,Team,dort|jye
+Kulisse|Hintergrund,Bühne,Theater,gebaut,Wände|jye
 Requisite|Gegenstand,Bühne,Theater,Film,benutzen|jye
 Kostüm|verkleiden,Schauspieler,anziehen,Karneval,Rolle
 Maske|Gesicht,schminken,verstecken,Theater,Karneval
 Statist|Hintergrund,Film,Text,herumstehen,Menge|jye
-Nebenrolle|klein,Schauspieler,Film,wichtig,Haupt
+Nebenrolle|klein,Schauspieler,Film,wichtig,Haupt|jye
 Filmstar|berühmt,Hollywood,Schauspieler,roter Teppich,Autogramm
 Roter Teppich|Stars,Premiere,Fotografen,laufen,Kleider
-Premiere|erste,Aufführung,Kino,Stars,Abend
+Premiere|erste,Aufführung,Kino,Stars,Abend|jye
 Synchronstimme|deutsch,sprechen,Film,Schauspieler,übersetzen|jye
 Outtakes|Pannen,lachen,Fehler,Abspann,Dreh|jye
 Spezialeffekte|Computer,Explosion,Trick,Film,unecht
@@ -253,22 +253,22 @@ Pilotfolge|erste,Serie,Anfang,testen,Staffel|jye
 Serienfinale|letzte,Folge,Ende,Abschied,Staffel|jye
 Wiederholung|nochmal,Fernsehen,alt,gesendet,Sommer
 Seifenoper|täglich,Liebe,Drama,Folgen,endlos|ye
-Talkshow|Gäste,reden,Moderator,Sofa,Fernsehen
+Talkshow|Gäste,reden,Moderator,Sofa,Fernsehen|jye
 Kochshow|Küche,Fernsehen,Rezept,Jury,Herd
 Nachrichten|Fernsehen,Welt,aktuell,Sprecher,abends
 Wetterbericht|Karte,Sonne,Regen,Fernsehen,morgen
-Liveübertragung|direkt,Fernsehen,Fußball,jetzt,Kamera
+Liveübertragung|direkt,Fernsehen,Fußball,jetzt,Kamera|jye
 Fernsehprogramm|Sender,Zeitschrift,Uhrzeit,gucken,Abend
 Fernsehsender|Kanal,Programm,Logo,umschalten,Studio
 Einschaltquote|Zuschauer,Zahl,Fernsehen,messen,Erfolg|ye
 Hörspiel|hören,Geschichte,Stimmen,Kassette,Geräusche
 Radio|hören,Sender,Musik,Auto,Nachrichten
-Hitparade|Platz,Lieder,beliebt,Charts,eins
+Hitparade|Platz,Lieder,beliebt,Charts,eins|jye
 Charts|Platz,Hits,Woche,Liste,eins|jye
 Sommerhit|Urlaub,Lied,Strand,tanzen,Radio
 Hit|Lied,erfolgreich,bekannt,Radio,Charts
 Album|Lieder,Künstler,Platte,Sammlung,Cover
-Cover|Hülle,Bild,Album,nachsingen,neu
+Cover|Hülle,Bild,Album,nachsingen,neu|jye
 Songtext|Worte,Lied,singen,schreiben,Strophe
 Strophe|Lied,Text,Teil,Refrain,singen
 Melodie|Töne,Lied,summen,Noten,Ohr
@@ -276,8 +276,8 @@ Rhythmus|Takt,klatschen,Schlagzeug,Tempo,Gefühl
 Takt|Rhythmus,zählen,Noten,Dirigent,vier
 Noten|Musik,lesen,Linien,Schlüssel,Blatt
 Notenschlüssel|Violin,Linien,Anfang,Zeichen,geschwungen
-Tonleiter|hoch,runter,acht,Do,üben
-Akkord|Töne,gleichzeitig,Gitarre,Griff,drei
+Tonleiter|hoch,runter,acht,Do,üben|jye
+Akkord|Töne,gleichzeitig,Gitarre,Griff,drei|jye
 Bass|tief,Gitarre,Saiten,wummern,Band
 E-Gitarre|Strom,Verstärker,Rock,Saiten,laut
 Keyboard|Tasten,elektrisch,Klavier,Band,Töne
@@ -296,15 +296,15 @@ Xylophon|Stäbe,schlagen,Holz,Schlägel,Töne
 Glockenspiel|Metall,Stäbe,hell,schlagen,Schlägel
 Tamburin|Schellen,schütteln,rund,schlagen,Hand
 Rassel|schütteln,Baby,Körner,Geräusch,Rhythmus
-Kastagnetten|Spanien,klappern,Hand,Flamenco,Holz
-Bongos|Trommeln,Hände,zwei,klein,Kuba
+Kastagnetten|Spanien,klappern,Hand,Flamenco,Holz|jye
+Bongos|Trommeln,Hände,zwei,klein,Kuba|jye
 Gong|schlagen,Metall,rund,laut,Scheibe
 Pauke|groß,Kessel,schlagen,Orchester,Donner
 Becken|Schlagzeug,Metall,scheppern,zwei,Schwimmbad
-Verstärker|laut,Gitarre,Box,Strom,Kabel
-Mischpult|Regler,Ton,DJ,Knöpfe,Studio
+Verstärker|laut,Gitarre,Box,Strom,Kabel|jye
+Mischpult|Regler,Ton,DJ,Knöpfe,Studio|jye
 Tonstudio|aufnehmen,Mikrofon,Lied,Kabine,Regler
-Plattenspieler|Nadel,drehen,Vinyl,Teller,knistern
+Plattenspieler|Nadel,drehen,Vinyl,Teller,knistern|jye
 Stimmgabel|Ton,Metall,Kammerton,schlagen,stimmen|jye
 Metronom|Takt,ticken,Tempo,üben,Pendel|jye
 Notenständer|Blätter,Musik,stehen,klappen,Orchester
@@ -331,10 +331,10 @@ Popmusik|Radio,Charts,eingängig,Stars,tanzen
 Country|Cowboy,Amerika,Gitarre,Nashville,Hut|jye
 Marschmusik|Kapelle,Blech,Takt,Parade,laufen|ye
 Blaskapelle|Trompeten,Tracht,Fest,Marsch,Bayern
-Walzer|tanzen,Wien,Dreivierteltakt,drehen,Paar
+Walzer|tanzen,Wien,Dreivierteltakt,drehen,Paar|jye
 Tango|tanzen,Argentinien,Paar,Rose,leidenschaftlich|jye
 Salsa|tanzen,Kuba,Hüften,Paar,Soße|jye
-Polonaise|Schlange,Schultern,Party,laufen,Karneval
+Polonaise|Schlange,Schultern,Party,laufen,Karneval|jye
 Luftgitarre|unsichtbar,spielen,Rock,tun,Hände
 Mitsingen|Lied,Text,laut,Konzert,Refrain
 Summen|Melodie,Lippen,leise,Biene,Lied
@@ -344,7 +344,7 @@ Stehplatz|Konzert,Stadion,billiger,sitzen,Menge
 Fanartikel|Trikot,Schal,kaufen,Band,Shirt
 Autogrammstunde|Star,unterschreiben,Schlange,Fans,Foto
 Fanclub|Mitglieder,Star,Verein,begeistert,Treffen
-Idol|Vorbild,Star,bewundern,Poster,Fan
+Idol|Vorbild,Star,bewundern,Poster,Fan|jye
 Poster|Wand,Bild,Star,Zimmer,aufhängen
 Puppentheater|Kasperle,Figuren,Bühne,Kinder,Hand
 Marionette|Fäden,Puppe,Holz,bewegen,Theater
@@ -353,6 +353,6 @@ Comedy|lustig,Bühne,Witze,lachen,Mikrofon
 Kabarett|Politik,Bühne,Satire,lachen,Kleinkunst|ye
 Pantomime|stumm,Bewegung,Gesicht,weiß,Wand
 Souffleur|flüstern,Text,Theater,vergessen,Kasten|ye
-Lampenfieber|aufgeregt,Bühne,Auftritt,Angst,nervös
-Generalprobe|letzte,Übung,Aufführung,Theater,vorher
+Lampenfieber|aufgeregt,Bühne,Auftritt,Angst,nervös|jye
+Generalprobe|letzte,Übung,Aufführung,Theater,vorher|jye
 Casting|Auswahl,vorsingen,Jury,Rolle,Bewerber|jye

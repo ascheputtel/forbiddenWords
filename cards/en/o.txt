@@ -64,20 +64,20 @@ Las Vegas|casino,desert,gambling,Nevada,lights|ye
 Madrid|Spain,capital,royal,centre,Real
 Barcelona|Spain,Gaudí,Catalonia,beach,cathedral
 Lisbon|Portugal,capital,trams,hills,Atlantic|jye
-Athens|Greece,Acropolis,capital,ancient,gods
-Istanbul|Bosphorus,mosque,bazaar,two continents,Turkish
+Athens|Greece,Acropolis,capital,ancient,gods|jye
+Istanbul|Bosphorus,mosque,bazaar,two continents,Turkish|jye
 Moscow|Russia,Kremlin,capital,Red Square,domes|jye
 Prague|Czech,bridge,capital,castle,beer|jye
 Copenhagen|Denmark,mermaid,capital,bikes,Danish|jye
 Stockholm|Sweden,capital,islands,Nobel,Swedish|jye
 Brussels|Belgium,Europe,chips,sprouts,parliament|jye
-Dubai|skyscrapers,desert,Emirates,rich,luxury
-Beijing|China,capital,Forbidden City,duck,Olympics
+Dubai|skyscrapers,desert,Emirates,rich,luxury|jye
+Beijing|China,capital,Forbidden City,duck,Olympics|jye
 Sydney|Australia,opera house,harbour,bridge,kangaroo
-Rio de Janeiro|Brazil,Sugarloaf,carnival,statue,Copacabana
-Cairo|Egypt,pyramids,Nile,capital,desert
+Rio de Janeiro|Brazil,Sugarloaf,carnival,statue,Copacabana|jye
+Cairo|Egypt,pyramids,Nile,capital,desert|jye
 Washington|America,capital,president,White House,Capitol|jye
-Los Angeles|California,Hollywood,angels,beach,films
+Los Angeles|California,Hollywood,angels,beach,films|jye
 San Francisco|bridge,California,hills,Golden Gate,fog|jye
 England|London,tea,king,football,three lions
 Scotland|kilt,bagpipes,Nessie,Highlands,tartan
@@ -106,7 +106,7 @@ America|USA,states,Hollywood,Statue of Liberty,dollars
 Canada|maple,syrup,ice hockey,north,Mounties|jye
 Brazil|Rio,samba,football,Amazon,carnival
 Mexico|tacos,Aztecs,cactus,Maya,tequila|jye
-Thailand|Bangkok,beach,temples,Asia,holiday
+Thailand|Bangkok,beach,temples,Asia,holiday|jye
 South Africa|Cape Town,safari,Nelson Mandela,Springboks,rainbow|jye
 New Zealand|kiwi,sheep,islands,All Blacks,hobbits
 Cuba|cigars,Havana,island,Caribbean,vintage cars|ye
@@ -135,13 +135,13 @@ Mediterranean|holiday,sea,Spain,warm,Greece
 Atlantic|ocean,America,Europe,cross,Titanic
 Pacific|ocean,biggest,Hawaii,calm,Asia
 Dead Sea|salt,float,Israel,lowest,Jordan|jye
-Caribbean|islands,pirates,beach,palms,warm
+Caribbean|islands,pirates,beach,palms,warm|jye
 Hawaii|island,hula,garland,surfing,volcano
 Maldives|islands,holiday,bungalow,turquoise,honeymoon|jye
 Greenland|ice,island,biggest,Denmark,cold
 Siberia|cold,Russia,vast,snow,exile|jye
-Himalayas|mountains,highest,Nepal,Everest,snow
-Grand Canyon|gorge,America,deep,red,Arizona
+Himalayas|mountains,highest,Nepal,Everest,snow|jye
+Grand Canyon|gorge,America,deep,red,Arizona|jye
 Great Barrier Reef|coral,Australia,diving,biggest,fish|jye
 Bermuda Triangle|vanish,ships,planes,mystery,Atlantic|jye
 South Pole|penguins,ice,cold,Antarctic,Scott
@@ -163,7 +163,7 @@ Niagara Falls|waterfall,Canada,America,huge,roar|jye
 Leaning Tower of Pisa|Italy,tilt,fall,photo,prop
 Acropolis|Athens,temple,columns,Greece,hill|jye
 Taj Mahal|India,white,tomb,marble,love|jye
-Golden Gate Bridge|red,San Francisco,fog,suspension,America
+Golden Gate Bridge|red,San Francisco,fog,suspension,America|jye
 Louvre|Paris,gallery,Mona Lisa,pyramid,glass|jye
 St Peter's Basilica|Rome,pope,dome,Vatican,church|jye
 Sagrada Família|Barcelona,Gaudí,church,unfinished,towers|ye
@@ -217,7 +217,7 @@ Hospital|doctors,ill,beds,operation,ward
 Village|countryside,houses,church,pub,quiet
 City|big,skyscrapers,traffic,millions,busy
 Skyscraper|floors,lift,tall,city,glass
-Multi-storey|park,car,ticket,barrier,levels
+Multi-storey|park,car,ticket,barrier,levels|jye
 Newsagent|papers,sweets,corner,shop,magazines
 Launderette|washing,coins,machines,dryer,wait|ye
 Time zone|clock,hours,difference,world,travel|jye
@@ -288,7 +288,7 @@ Life jacket|boat,orange,safety,inflate,wear
 Cockpit|pilot,front,plane,instruments,controls
 Runway|airport,plane,land,lights,long
 Cabin crew|drinks,safety,uniform,aisle,serve
-Boarding pass|flight,seat,gate,scan,phone
+Boarding pass|flight,seat,gate,scan,phone|jye
 Hand luggage|plane,small,cabin,locker,carry
 Stopover|change,flight,wait,break,connection|jye
 Parachute|jump,plane,air,open,cord
@@ -307,12 +307,12 @@ Pool|swim,hotel,water,loungers,chlorine
 Parasol|beach,shade,open,sand,heat
 Beach towel|lie,sand,big,dry,stripes
 Cool box|cold,drinks,beach,ice packs,picnic
-Holdall|pack,handles,clothes,soft,carry
+Holdall|pack,handles,clothes,soft,carry|jye
 Travel sickness|queasy,car,ferry,bag,sick
 Currency|money,country,euro,dollar,change|jye
 Bureau de change|money,swap,rate,holiday,dollars|ye
 Hospitality|guests,welcome,invite,warm,stranger|jye
-Locals|live,tourists,know,area,residents
+Locals|live,tourists,know,area,residents|jye
 Backpacker|rucksack,hostel,young,gap year,cheap|jye
 Hostel|cheap,dormitory,rucksack,young,stay|jye
 Tent|poles,pegs,camping,sleep,canvas
@@ -350,7 +350,7 @@ Monument|statue,memory,stone,famous,square
 Statue|figure,stone,bronze,stand,plinth
 Old town|timber,alleys,ancient,cobbles,centre
 Cobbles|stones,bumpy,old,street,round|jye
-Thatched cottage|roof,straw,village,old,pretty
+Thatched cottage|roof,straw,village,old,pretty|jye
 Suburb|edge,city,quiet,houses,commute|jye
 Industrial estate|factories,warehouses,lorries,edge,units|jye
 Factory|machines,produce,workers,chimney,line
@@ -361,5 +361,5 @@ Scrapyard|cars,old,crusher,metal,broken
 Sewer|waste,pipes,underground,rats,drain|jye
 Dam|water,wall,reservoir,electricity,hold
 Canal lock|boat,gates,rise,water level,narrowboat|jye
-Sea wall|coast,waves,protect,flood,concrete
+Sea wall|coast,waves,protect,flood,concrete|jye
 Jetty|wooden,lake,boat,walk,water

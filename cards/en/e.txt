@@ -207,14 +207,14 @@ Trifle|layers,custard,sponge,jelly,sherry
 Christmas pudding|flames,brandy,fruit,coin,December
 Tomato soup|red,tin,cream,basil,bowl
 Chicken soup|ill,broth,noodles,cold,bowl
-Risotto|rice,Italy,stir,creamy,stock
-Paella|Spain,rice,seafood,pan,yellow
+Risotto|rice,Italy,stir,creamy,stock|jye
+Paella|Spain,rice,seafood,pan,yellow|jye
 Ravioli|pasta,filled,Italy,parcels,tin
 Pesto|basil,green,pasta,pine nuts,jar
 Bolognese|mince,tomato,spaghetti,sauce,Italy
 Mozzarella|cheese,white,ball,pizza,Italy
 Parmesan|cheese,grate,hard,Italy,pasta
-Feta|cheese,Greek,salty,cubes,salad
+Feta|cheese,Greek,salty,cubes,salad|jye
 Cheddar|cheese,mature,yellow,Somerset,grate
 Cream cheese|spread,white,bagel,soft,tub
 Houmous|chickpeas,dip,pitta,carrot sticks,tub
@@ -225,7 +225,7 @@ Wasabi|green,hot,sushi,Japan,paste|jye
 Soy sauce|dark,salty,Asia,sushi,bottle
 Taco|Mexico,shell,mince,crunchy,filled
 Guacamole|avocado,dip,Mexico,green,lime|jye
-Chilli con carne|beans,mince,spicy,Mexico,rice
+Chilli con carne|beans,mince,spicy,Mexico,rice|jye
 Bagel|hole,roll,New York,cream cheese,round
 Wrap|roll,flat,filled,hand,tortilla
 Baguette|France,long,stick,crusty,bread
@@ -252,7 +252,7 @@ Pear|fruit,tree,green,juicy,shape
 Plum|fruit,purple,stone,tree,prune
 Apricot|orange,stone,fruit,jam,dried
 Satsuma|orange,peel,Christmas,segments,stocking
-Grapefruit|bitter,pink,citrus,breakfast,halve
+Grapefruit|bitter,pink,citrus,breakfast,halve|jye
 Lime|green,sour,cocktail,lemon,small
 Pomegranate|seeds,red,juicy,cut,stain|jye
 Fig|fruit,sweet,Mediterranean,leaf,dried|jye
@@ -278,7 +278,7 @@ Walnut|crack,shell,brain,tree,halves
 Hazelnut|bush,brown,crack,squirrel,chocolate
 Almond|nut,flaked,milk,marzipan,cake
 Pistachio|green,shell,crack,ice cream,salted
-Sesame|seeds,bun,oil,small,open
+Sesame|seeds,bun,oil,small,open|jye
 Chives|green,herb,snip,onion,potato|jye
 Mint|fresh,green,tea,gum,leaves
 Oregano|pizza,herb,Italy,dried,sprinkle|jye
@@ -312,7 +312,7 @@ Bowl|round,salad,deep,cereal,soup
 Wine glass|stem,toast,clink,thin,red|jye
 Coffee machine|filter,beans,morning,button,kitchen
 Blender|whizz,smoothie,blades,loud,purée
-Deep-fat fryer|oil,chips,hot,basket,crispy
+Deep-fat fryer|oil,chips,hot,basket,crispy|jye
 Egg timer|minutes,ring,boil,sand,soft
 Oven gloves|hot,hold,kitchen,padded,hands
 Apron|kitchen,cook,tie,dirty,fabric
@@ -321,23 +321,23 @@ Spatula|flip,pancake,flat,fry,handle
 Ladle|scoop,deep,soup,handle,pot
 Peeler|potatoes,skin,blade,carrots,thin
 Grater|cheese,shred,holes,sharp,carrots
-Garlic press|clove,squeeze,crush,holes,kitchen
+Garlic press|clove,squeeze,crush,holes,kitchen|jye
 Salt shaker|holes,table,season,pepper,pot
 Pepper mill|twist,grind,corns,season,waiter
 Bread bin|loaf,store,lid,kitchen,fresh
 Tray|carry,canteen,waiter,flat,glasses
-Larder|food,shelves,pantry,tins,store
+Larder|food,shelves,pantry,tins,store|jye
 Freezer|ice,cold,frozen,peas,chest
-Use-by date|expired,packaging,day,off,stamp
+Use-by date|expired,packaging,day,off,stamp|jye
 Frozen food|freezer,supermarket,defrost,peas,cold
 Tin|can,preserve,metal,open,beans
 Starter|soup,first,menu,restaurant,small
 Main course|menu,middle,restaurant,full,dish
-Side dish|rice,chips,salad,extra,with
+Side dish|rice,chips,salad,extra,with|jye
 Seconds|again,plate,hungry,helping,another
 Canteen|lunch,work,tray,queue,staff
 Drive-through|car,window,order,burger,speaker
-Booking|table,restaurant,phone,time,reserve
+Booking|table,restaurant,phone,time,reserve|jye
 Table manners|behave,elbows,chew,polite,cutlery
 Slurping|noise,mouth,soup,rude,drink
 Calories|count,weight,energy,number,burn|jye
@@ -346,7 +346,7 @@ Diet|lose,weight,less,calories,healthy|jye
 Gluten-free|wheat,grain,intolerance,bread,without|jye
 Brunch|late,breakfast,lunch,Sunday,weekend|jye
 Midnight snack|night,fridge,secret,hungry,creep
-Craving|sudden,chocolate,appetite,want,urge
+Craving|sudden,chocolate,appetite,want,urge|jye
 Favourite food|best,taste,wish,birthday,dish
 Christmas dinner|turkey,crackers,sprouts,family,December
 Pub quiz|questions,team,pint,answers,evening|ye

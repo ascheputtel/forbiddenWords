@@ -79,7 +79,7 @@ Staff room|break,coffee,teachers,knock,private
 School bell|break,ring,end,lesson,sound
 Sports hall|PE,equipment,mats,school,indoor
 Parents' evening|teacher,talk,marks,mum,dad
-Form tutor|teacher,register,class,morning,responsible
+Form tutor|teacher,register,class,morning,responsible|jye
 Head teacher|boss,school,office,assembly,principal
 Primary school|year six,young,reception,infants,first
 Secondary school|eleven,GCSEs,uniform,big,year seven
@@ -93,7 +93,7 @@ Leavers' ball|dance,dress,suit,sixth form,celebrate|jye
 Resit|again,exam,fail,retake,marks|jye
 Skiving|absent,bunk off,school,secret,truant|jye
 Copying|neighbour,cheat,test,look,caught
-Lines|write,teacher,trouble,hundred,punishment
+Lines|write,teacher,trouble,hundred,punishment|jye
 Sick note|ill,letter,parents,signature,absent
 Phone ban|school,hand in,mobile,rule,confiscate
 A-levels|sixth form,exams,eighteen,university,grades|jye
@@ -153,7 +153,7 @@ Stadium|football,crowd,stands,pitch,huge
 Mexican wave|stadium,stand up,arms,crowd,round
 Football chant|stadium,sing,fans,terrace,loud|jye
 Tag|run,it,game,playground,catch
-French skipping|jump,elastic,legs,playground,ankles
+French skipping|jump,elastic,legs,playground,ankles|jye
 Musical chairs|music,sit,party,run,stop
 Chinese whispers|whisper,ear,pass on,line,message
 Treasure hunt|clues,search,prize,teams,map
@@ -191,7 +191,7 @@ Model railway|trains,small,tracks,loft,hobby|jye
 Babysitting|look after,children,pocket money,evening,parents|jye
 Dance class|learn,waltz,partner,steps,lessons|jye
 Youth club|meet,pool table,evening,teenagers,leader|jye
-Latin|language,Romans,dead,vocabulary,ancient
+Latin|language,Romans,dead,vocabulary,ancient|jye
 French|language,Paris,subject,bonjour,Channel
 Philosophy|think,Socrates,questions,meaning,wisdom|jye
 Break time|bell,playground,snack,minutes,free
@@ -229,7 +229,7 @@ School choir|sing,songs,concert,voices,rehearse
 Locker|key,books,corridor,store,metal
 Lost property|missing,box,coat,collect,found
 Fire drill|practice,alarm,line up,outside,register
-Tannoy|speaker,voice,announce,hear,message
+Tannoy|speaker,voice,announce,hear,message|jye
 University|study,lectures,degree,campus,students|jye
 Apprenticeship|trade,job,train,years,learn|jye
 Job application|CV,position,letter,interview,send|jye
@@ -249,13 +249,13 @@ Fencing|sword,mask,white,lunge,duel
 Archery|arrow,target,string,bow,bullseye
 Wrestling|mat,hold,fight,floor,pin
 Weightlifting|barbell,strong,lift,plates,muscles
-Shot put|heavy,metal,circle,athletics,push
+Shot put|heavy,metal,circle,athletics,push|jye
 Javelin|throw,spear,athletics,run-up,far
-Discus|disc,spin,athletics,Greece,throw
+Discus|disc,spin,athletics,Greece,throw|jye
 Hurdles|jump,barrier,run,track,athletics
 Sprint|hundred,metres,fast,blocks,run
 Decathlon|ten,events,athletics,days,points|jye
-Triathlon|swim,bike,run,three,endurance
+Triathlon|swim,bike,run,three,endurance|jye
 Cycle race|Tour,France,jersey,stage,pedal
 Mountain bike|off-road,hill,tyres,suspension,forest
 Rollerblades|wheels,boots,skate,pads,line
@@ -265,19 +265,19 @@ Diving|water,tank,deep,flippers,fish
 Waterskiing|boat,pull,rope,lake,skis
 Kitesurfing|kite,wind,board,sea,jump|jye
 Paddleboarding|board,stand,paddle,lake,balance|jye
-Synchronised swimming|water,together,music,figures,nose clip
+Synchronised swimming|water,together,music,figures,nose clip|jye
 High diving|board,ten,metres,somersault,water
 Cannonball|jump,splash,pool,knees,tuck
 Cross-country skiing|skis,snow,flat,trail,stamina
-Biathlon|ski,shoot,rifle,winter,penalty
+Biathlon|ski,shoot,rifle,winter,penalty|jye
 Ski jumping|ramp,fly,snow,far,winter
 Figure skating|ice,spin,routine,music,graceful
-Curling|brooms,stone,ice,sweep,slide
-Bobsleigh|ice,track,sled,fast,four
+Curling|brooms,stone,ice,sweep,slide|jye
+Bobsleigh|ice,track,sled,fast,four|jye
 Hiking|mountains,rucksack,walk,boots,trails
-Bouldering|climb,wall,without,rope,mat
+Bouldering|climb,wall,without,rope,mat|jye
 Parkour|jump,city,obstacles,walls,run|jye
-Slackline|strap,trees,balance,park,wobble
+Slackline|strap,trees,balance,park,wobble|jye
 Breakdance|dance,floor,spin,head,hip hop
 Pilates|mat,exercises,core,class,stretch|ye
 Weight training|dumbbells,muscles,gym,lift,strong|jye
@@ -293,7 +293,7 @@ Training|practise,sport,club,better,week
 Substitution|bench,player,on,off,manager
 Foul|rule,referee,kick,unfair,whistle
 Header|football,forehead,jump,cross,goal
-Cross|football,wing,high,box,header
+Cross|football,wing,high,box,header|jye
 Dribbling|ball,opponent,past,feet,trick
 Goal celebration|happy,football,run,score,arms
 Dugout|sit,substitutes,side,pitch,manager
@@ -306,7 +306,7 @@ Fair play|honest,rules,sport,respect,handshake
 Doping|banned,drugs,sport,test,cheat|jye
 Podium|place,three,medal,stand,winners
 Starting pistol|gun,race,go,begin,bang
-Home straight|race,end,last,metres,finish
+Home straight|race,end,last,metres,finish|jye
 Swimming cap|head,hair,pool,rubber,tight
 Diving board|pool,spring,water,metres,bounce
 Slide|playground,down,smooth,ladder,whee
@@ -332,7 +332,7 @@ Magic tricks|cards,wand,hat,vanish,abracadabra
 Juggling|balls,throw,air,three,circus
 Unicycle|wheel,saddle,balance,circus,ride
 Hula hoop|ring,hips,spin,plastic,waist
-Boules|balls,throw,France,beach,jack
+Boules|balls,throw,France,beach,jack|jye
 Board game|dice,counters,family,table,rainy
 Games night|friends,cards,dice,table,snacks
 Dominoes|tiles,dots,topple,row,match
@@ -363,7 +363,7 @@ Hopscotch|chalk,stone,hop,numbers,playground
 Tree house|wood,branches,ladder,build,den
 Den|blankets,chairs,hide,build,sofa
 Penknife|fold,blade,whittle,Swiss,red
-Whittling|knife,wood,stick,shavings,carve
+Whittling|knife,wood,stick,shavings,carve|jye
 Christmas market|mulled wine,stalls,December,lights,German
 Village fête|stalls,cakes,tombola,green,bunting
 Mother's Day|March,flowers,mum,Sunday,card

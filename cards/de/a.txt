@@ -245,7 +245,7 @@ Küchenwaage|wiegen,Gramm,backen,Mehl,Zutaten
 Schneidebrett|Messer,Holz,Gemüse,Küche,Unterlage
 Alufolie|silber,einwickeln,Rolle,glänzen,Butterbrot
 Frischhaltefolie|durchsichtig,abdecken,Rolle,kleben,Lebensmittel
-Einmachglas|Deckel,Marmelade,Gummi,Vorrat,haltbar
+Einmachglas|Deckel,Marmelade,Gummi,Vorrat,haltbar|jye
 Tischdecke|Stoff,Esstisch,Flecken,kariert,auflegen
 Untersetzer|Glas,Topf,heiß,Tisch,Bierdeckel
 Socken|Füße,Paar,Loch,Schuhe,stricken
@@ -321,7 +321,7 @@ Dreieck|Ecken,Seiten,Form,spitz,Geometrie
 Kreis|rund,Form,Mittelpunkt,Radius,Zirkel
 Quadrat|vier,Ecken,gleich,Seiten,Form
 Unendlich|Ende,Zahl,liegende,Acht,ewig|jye
-Dutzend|zwölf,Eier,Menge,Stück,alt
+Dutzend|zwölf,Eier,Menge,Stück,alt|jye
 Kilometer|Strecke,tausend,Meter,weit,Entfernung
 Jahrhundert|hundert,Jahre,Zeit,lang,Geschichte
 Wochenende|Samstag,Sonntag,frei,ausschlafen,zwei
@@ -332,7 +332,7 @@ Zukunft|später,morgen,Jahre,kommen,Vergangenheit
 Münze|Geld,rund,Metall,Kopf,Zahl
 Geldschein|Papier,Euro,Banknote,bezahlen,knistern
 Kontoauszug|Bank,Geld,Liste,Buchungen,drucken|ye
-Rabatt|billiger,Prozent,Angebot,sparen,Preis
+Rabatt|billiger,Prozent,Angebot,sparen,Preis|jye
 Schnäppchen|billig,Angebot,günstig,kaufen,Glück|jye
 Umtausch|zurückgeben,Kassenzettel,Laden,passen,Geld|jye
 Ausweis|Foto,Name,zeigen,Karte,Alter
@@ -381,4 +381,4 @@ Hufeisen|Pferd,Glück,Eisen,Tür,Schmied
 Glückskeks|China,Zettel,Spruch,Restaurant,knacken
 Horoskop|Sternzeichen,Zukunft,Zeitung,Sterne,Vorhersage|jye
 Sternzeichen|Geburt,zwölf,Löwe,Horoskop,Waage|jye
-Zeitkapsel|vergraben,Zukunft,Erinnerung,öffnen,Jahre
+Zeitkapsel|vergraben,Zukunft,Erinnerung,öffnen,Jahre|jye

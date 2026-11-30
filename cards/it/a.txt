@@ -310,7 +310,7 @@ Futuro|dopo,domani,anni,venire,passato
 Moneta|soldi,rotonda,metallo,testa,croce
 Banconota|carta,euro,soldi,pagare,portafoglio
 Estratto conto|banca,soldi,elenco,movimenti,mensile|ye
-Sconto|economico,per cento,offerta,risparmiare,prezzo
+Sconto|economico,per cento,offerta,risparmiare,prezzo|jye
 Affare|economico,offerta,saldi,comprare,fortuna|jye
 Reso|restituire,scontrino,negozio,soldi,difettoso|jye
 Carta d’identità|foto,nome,mostrare,età,documento
@@ -355,4 +355,4 @@ Ferro di cavallo|zoccolo,fortuna,porta,maniscalco,metallo
 Biscotto della fortuna|ristorante,bigliettino,messaggio,rompere,predizione
 Oroscopo|segno,futuro,rivista,stelle,predizione|jye
 Segno zodiacale|nascita,dodici,leone,oroscopo,bilancia|jye
-Capsula del tempo|sotterrare,futuro,ricordi,aprire,anni
+Capsula del tempo|sotterrare,futuro,ricordi,aprire,anni|jye

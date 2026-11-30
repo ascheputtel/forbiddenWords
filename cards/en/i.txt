@@ -57,7 +57,7 @@ Lock screen|phone,time,photo,swipe,code
 Wallpaper image|photo,screen,phone,background,choose
 Front camera|selfie,face,phone,lens,flip
 Slow motion|video,camera,movement,sport,replay
-Time-lapse|fast,video,camera,clouds,hours
+Time-lapse|fast,video,camera,clouds,hours|jye
 Voicemail|message,missed,speak,beep,listen
 Answerphone|message,beep,speak,landline,tape|ye
 Landline|telephone,cable,home,cord,old|jye
@@ -68,7 +68,7 @@ Vibrate|buzz,phone,silent,pocket,feel
 Silent mode|phone,sound,cinema,off,quiet
 Charging dock|battery,power,stand,wireless,phone
 Tangled cables|mess,knots,desk,plugs,chaos
-Adapter|plug,fit,socket,travel,connect
+Adapter|plug,fit,socket,travel,connect|jye
 Extension socket|power,strip,plugs,switch,four
 Headset|headphones,microphone,gaming,talk,band
 Earbuds|small,music,wireless,ears,case
@@ -80,7 +80,7 @@ Arcade machine|coin,amusements,lever,old,screen|jye
 Amusement arcade|machines,coins,seaside,lights,noise|jye
 Mobile game|app,play,bus,tap,phone
 Racing game|cars,track,play,wheel,fast
-Platform game|jump,run,levels,ledges,character
+Platform game|jump,run,levels,ledges,character|jye
 Role-playing game|character,level,quest,fantasy,hero
 Open world|free,map,explore,huge,game|jy
 Quest|task,game,reward,complete,hero|jy
@@ -95,7 +95,7 @@ Bug|error,program,game,glitch,insect
 Patch|update,error,fix,game,developer|jy
 Beta version|test,unfinished,early,game,errors|jy
 Expansion pack|extra,buy,add-on,game,download|jy
-In-app purchase|money,coins,pay,real,unlock
+In-app purchase|money,coins,pay,real,unlock|jye
 Loading screen|wait,bar,game,tips,percent
 Progress bar|wait,percent,full,download,loading
 Leaderboard|place,first,points,table,players
@@ -112,7 +112,7 @@ Graphics card|computer,games,picture,expensive,power|jye
 Processor|computer,chip,calculate,heart,fast|jye
 Hard drive|store,computer,data,gigabytes,spin|jye
 Operating system|software,computer,start,programs,interface|jye
-Desktop|screen,icons,background,computer,folders
+Desktop|screen,icons,background,computer,folders|jye
 File|save,computer,open,name,document
 Folder|files,yellow,computer,organise,open
 Double-click|mouse,twice,open,fast,button
@@ -136,33 +136,33 @@ Source code|program,lines,write,commands,developer|jye
 Website|internet,address,visit,browser,pages
 Homepage|first,website,open,browser,start
 Web address|www,dot,type,bar,site
-Tab|browser,open,several,close,window
-Browser history|visited,pages,delete,list,sites
+Tab|browser,open,several,close,window|jye
+Browser history|visited,pages,delete,list,sites|jye
 Private browsing|incognito,history,secret,window,traces|jye
-Pop-up|window,advert,appear,annoying,close
-Banner ad|advert,website,flash,click,annoying
+Pop-up|window,advert,appear,annoying,close|jye
+Banner ad|advert,website,flash,click,annoying|jye
 Ad blocker|adverts,hide,browser,program,annoying|jye
-Captcha|robot,pictures,click,traffic lights,prove
+Captcha|robot,pictures,click,traffic lights,prove|jye
 Username|login,name,account,invent,sign in
 Sign in|password,account,log in,name,access
-Sign up|account,new,form,register,details
+Sign up|account,new,form,register,details|jye
 Two-step verification|code,security,phone,login,double|ye
 Phishing|scam,email,password,fake,click|jye
 Firewall|protect,network,attack,block,wall|jye
 Antivirus|protect,computer,malware,scan,software|jye
 Encryption|secret,code,secure,data,key|jye
 Online banking|account,transfer,internet,money,app|ye
-Contactless payment|card,phone,tap,beep,till
+Contactless payment|card,phone,tap,beep,till|jye
 Streaming|watch,internet,series,film,buffer
 Binge-watching|series,episodes,in a row,sofa,night|jye
 Catch-up TV|programmes,missed,later,internet,watch|jye
-Video platform|clips,upload,watch,channel,internet
+Video platform|clips,upload,watch,channel,internet|jye
 Upload|file,internet,video,photo,send
 Share|send,friends,post,forward,button
 Forward|message,send,arrow,chain,again
-Chain message|forward,bad luck,ten,nonsense,send
-Read receipt|blue,ticks,message,seen,chat
-Status|profile,text,online,picture,hours
+Chain message|forward,bad luck,ten,nonsense,send|jye
+Read receipt|blue,ticks,message,seen,chat|jye
+Status|profile,text,online,picture,hours|jye
 Online|internet,connected,green,active,web
 Offline|connection,internet,disconnected,web,off
 Block|contact,bar,messages,annoying,peace
@@ -171,7 +171,7 @@ Social network|profile,friends,post,platform,internet|jye
 Profile|page,photo,name,details,account
 Post|publish,photo,text,share,feed
 Feed|posts,scroll,home,endless,new|jye
-Trend|popular,now,hashtag,fashion,wave
+Trend|popular,now,hashtag,fashion,wave|jye
 Viral|spread,fast,video,millions,clicks|jye
 Challenge|task,video,copy,trend,dare
 Reaction video|watch,face,comment,clip,laugh|jy
@@ -209,7 +209,7 @@ Walkie-talkie|radio,children,speak,over,two
 Telegram|message,old,stop,short,post|e
 Monitor|screen,watch,pixels,display,inches
 Speaker|music,sound,box,loud,bass
-Router|Wi-Fi,internet,box,flash,antennas
+Router|Wi-Fi,internet,box,flash,antennas|jye
 Phone case|protect,smartphone,cover,drop,back
 Cracked screen|broken,smashed,glass,dropped,spider web
 Ringtone|phone,call,tune,loud,vibrate

@@ -311,7 +311,7 @@ Futur|tard,demain,années,venir,passé
 Pièce de monnaie|argent,ronde,métal,pile,face
 Billet de banque|papier,euros,argent,payer,portefeuille
 Relevé de compte|banque,argent,liste,opérations,mensuel|ye
-Réduction|moins cher,pour cent,offre,économiser,prix
+Réduction|moins cher,pour cent,offre,économiser,prix|jye
 Bonne affaire|pas cher,offre,soldes,acheter,chance|jye
 Remboursement|rendre,ticket,magasin,argent,défectueux|jye
 Carte d’identité|photo,nom,montrer,âge,papiers
@@ -356,4 +356,4 @@ Fer à cheval|cheval,chance,porte,forgeron,métal
 Biscuit chinois|restaurant,papier,message,casser,prédiction
 Horoscope|signe,avenir,magazine,étoiles,prédiction|jye
 Signe astrologique|naissance,douze,lion,horoscope,balance|jye
-Capsule temporelle|enterrer,futur,souvenirs,ouvrir,années
+Capsule temporelle|enterrer,futur,souvenirs,ouvrir,années|jye

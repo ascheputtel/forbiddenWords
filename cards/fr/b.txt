@@ -68,7 +68,7 @@ Programmeur|code,ordinateur,logiciel,taper,développeur
 Chercheur|découvrir,laboratoire,expédition,étudier,science
 Inventeur|idée,brevet,construire,ampoule,créer
 Professeur d’université|faculté,cours,savant,étudiants,amphi|jye
-Éducateur de jeunes enfants|crèche,jouer,petits,groupe,soin
+Éducateur de jeunes enfants|crèche,jouer,petits,groupe,soin|jye
 Entraîneur|équipe,séance,sport,tactique,banc
 Pilote de course|Formule,rapide,voiture,casque,circuit
 Footballeur|but,club,ballon,maillot,professionnel
@@ -130,7 +130,7 @@ Veinard|chance,gagner,loto,hasard,bonheur
 Gourmand|bonbons,chocolat,cachette,manger,sucre
 Rat de bibliothèque|livres,lire,pages,dévorer,lunettes
 Poisson dans l’eau|nager,barboter,piscine,mouillé,bain
-Pantouflard|intérieur,maison,canapé,télévision,sortir
+Pantouflard|intérieur,maison,canapé,télévision,sortir|jye
 Farceur|blagues,drôle,rire,humour,tours
 Tête de mule|refuser,têtu,céder,bouder,insister
 Méchant|mal,film,vilain,héros,plan
@@ -190,7 +190,7 @@ Douanier|frontière,contrôle,valise,aéroport,contrebande|jye
 Surveillant de prison|cellule,clés,détenus,garder,barreaux
 Procureur|accuser,tribunal,robe,crime,prouver|ye
 Notaire|contrat,authentifier,testament,maison,signature|e
-Personnalité politique|parti,élection,discours,Assemblée,gouverner
+Personnalité politique|parti,élection,discours,Assemblée,gouverner|jye
 Ministre|gouvernement,portefeuille,politique,conseil,ministère|jye
 Ambassadeur|étranger,pays,représenter,diplomate,ambassade|ye
 Diplomate|étranger,négocier,ambassade,poli,État|ye
@@ -203,24 +203,24 @@ Représentant|vendre,porte,mallette,sonner,produits|ye
 Pâtissier|gâteaux,crème,sucré,cuire,tartes
 Barista|café,machine,mousse,comptoir,dessin|jye
 Sommelier|vin,goûter,restaurant,conseiller,nez|ye
-Agent d’entretien|serpillière,bureau,seau,nettoyer,chiffon
+Agent d’entretien|serpillière,bureau,seau,nettoyer,chiffon|jye
 Groom|valise,uniforme,porter,pourboire,hôtel|jye
-Guide touristique|groupe,vacances,expliquer,parapluie,monuments
+Guide touristique|groupe,vacances,expliquer,parapluie,monuments|jye
 Chauffeur routier|camion,autoroute,chargement,aire,longtemps
-Coursier|livrer,vite,colis,vélo,scooter
+Coursier|livrer,vite,colis,vélo,scooter|jye
 Livreur de pizzas|apporter,boîte,scooter,sonner,pourboire
 Déménageur|cartons,porter,meubles,camion,escaliers
 Magasinier|étagères,colis,chariot,entrepôt,trier|jye
 Ouvrier d’usine|chaîne,machines,équipe,atelier,produire
 Soudeur|étincelles,masque,métal,chaud,assembler|jye
-Serrurier|clés,métal,portes,ouvrir,crocheter
+Serrurier|clés,métal,portes,ouvrir,crocheter|jye
 Forgeron|marteau,enclume,fer,feu,fer à cheval
 Bijoutier|bijoux,bagues,précieux,fin,vitrine
 Horloger|engrenages,loupe,réparer,tic-tac,temps
 Cordonnier|chaussures,semelle,réparer,cuir,talon
 Tailleur|coudre,tissu,mètre,aiguille,costume
-Carreleur|carreaux,salle de bain,sol,genoux,joints
-Vitrier|fenêtre,vitre,cassée,couper,poser
+Carreleur|carreaux,salle de bain,sol,genoux,joints|jye
+Vitrier|fenêtre,vitre,cassée,couper,poser|jye
 Tailleur de pierre|pierre,burin,cathédrale,marteau,poussière|jye
 Carrossier|peinture,pistolet,masque,briller,garage|jye
 Laveur de vitres|verre,seau,raclette,échelle,propre
@@ -243,11 +243,11 @@ Historien|passé,recherche,sources,histoire,archives|jye
 Géologue|roches,Terre,couches,volcans,marteau|jye
 Présentateur météo|prévisions,nuages,carte,températures,télévision
 Explorateur polaire|glace,expédition,Arctique,froid,traîneau
-Spéléologue|sombre,lampe,grimper,stalactites,explorer
+Spéléologue|sombre,lampe,grimper,stalactites,explorer|jye
 Explorateur|bateau,inconnu,carte,expédition,découvrir
 Pilote d’essai|avion,nouveau,dangereux,tester,cockpit|jye
 Gardien de phare|lumière,côte,seul,escaliers,bateaux
-Docker|conteneurs,grue,bateaux,charger,quai
+Docker|conteneurs,grue,bateaux,charger,quai|jye
 Sportif|s’entraîner,compétition,forme,médaille,piste
 Nageur|eau,ligne,crawl,bassin,bonnet
 Gymnaste|barres,poutre,salto,salle,souple
@@ -264,9 +264,9 @@ Cracheur de feu|flamme,cirque,bouche,dangereux,souffler
 Ventriloque|marionnette,lèvres,parler,scène,bouger
 Voyant|avenir,boule de cristal,cartes,voir,foire
 Artiste de rue|trottoir,chapeau,pièces,statue,jongler
-Sculpteur|pierre,statue,burin,art,figure
+Sculpteur|pierre,statue,burin,art,figure|jye
 Musicien|instrument,jouer,groupe,concert,notes
-Compositeur|musique,écrire,notes,opéra,mélodie
+Compositeur|musique,écrire,notes,opéra,mélodie|jye
 Pianiste|piano,touches,concert,mains,queue
 Batteur|caisses,baguettes,groupe,rythme,cymbales
 Guitariste|cordes,groupe,solo,gratter,rock
@@ -307,7 +307,7 @@ Parent solo|un,enfant,sans,conjoint,seul|jye
 Couple marié|mariage,alliances,deux,mari,femme
 Mariée|mariage,robe,blanche,voile,bouquet
 Marié|mariage,costume,alliance,épouse,témoin
-Témoin de mariage|alliances,ami,discours,signer,mairie
+Témoin de mariage|alliances,ami,discours,signer,mairie|jye
 Fiancé|bague,demande,mariage,promis,couple|jye
 Veuve|mari,décédé,seule,deuil,noir|jye
 Personne âgée|pension,expérience,petits-enfants,retraite,sagesse
@@ -317,7 +317,7 @@ Enfant|petit,jouer,jeune,parents,grandir
 Bachelier|lycée,examen,diplôme,terminale,résultats|jye
 Élève|école,apprendre,classe,devoirs,cartable
 Collègue|travail,ensemble,bureau,entreprise,équipe
-Salarié|entreprise,employé,patron,travailler,fiche de paie
+Salarié|entreprise,employé,patron,travailler,fiche de paie|jye
 Client|acheter,magasin,roi,payer,servir
 Patient|malade,médecin,hôpital,soigner,salle d’attente
 Passager|avion,bateau,voyager,billet,siège
@@ -336,8 +336,8 @@ Enfant prodige|doué,jeune,Mozart,talent,tôt
 Expert|savoir,connaître,demander,pro,spécialiste
 Amateur|novice,loisir,expert,inexpérimenté,passion|jye
 Modèle|admirer,imiter,idole,bien,suivre
-Marginal|seul,groupe,différent,exclu,bord
-Solitaire|seul,groupe,retiré,loup,calme
+Marginal|seul,groupe,différent,exclu,bord|jye
+Solitaire|seul,groupe,retiré,loup,calme|jye
 Meneur|groupe,chef,décider,devant,suivre
 Bagarreur|dispute,ennuis,chamailler,fort,toujours
 Médiateur|dispute,calmer,paix,deux,solution|jye
@@ -352,16 +352,16 @@ Rêveur|pensées,absent,fenêtre,nuages,imagination
 Pipelette|parler,sans arrêt,raconter,bouche,toujours
 Petit coquin|malin,enfant,bêtises,drôle,sage
 Maladroit|gauche,trébucher,lâcher,cassé,catastrophe
-Tire-au-flanc|travail,éviter,paresseux,excuses,se cacher
-Lambin|lent,temps,attendre,se dépêcher,retard
+Tire-au-flanc|travail,éviter,paresseux,excuses,se cacher|jye
+Lambin|lent,temps,attendre,se dépêcher,retard|jye
 Radin|argent,pas cher,promotions,avare,économiser
-Gourmet|cuisine,savourer,restaurant,goût,fin
+Gourmet|cuisine,savourer,restaurant,goût,fin|jye
 Glouton|manger,faim,beaucoup,rassasié,vite
-Globe-trotter|voyager,pays,sac à dos,route,monde
+Globe-trotter|voyager,pays,sac à dos,route,monde|jye
 Aventurier|danger,jungle,courageux,expédition,vivre
 Sauveteur|aide,accident,sauver,héros,courage
 Bénévole|gratuit,aider,association,temps libre,volontaire|jye
-Donateur|argent,donner,sang,association,aider
+Donateur|argent,donner,sang,association,aider|jye
 Prix Nobel de la paix|récompense,Oslo,monde,médaille,lauréat|jye
 Champion olympique|or,médaille,Jeux,athlète,podium
 Champion du monde|titre,meilleur,coupe,tournoi,vainqueur
@@ -377,8 +377,8 @@ Phénix|cendres,oiseau,feu,renaître,flammes
 Génie de la lampe|vœux,trois,bouteille,frotter,Aladin
 Ange|ailes,ciel,auréole,Noël,gardien
 Diable|enfer,cornes,rouge,mal,fourche
-Bouffon du roi|grelots,bonnet,blagues,Moyen Âge,cour
-Écuyer|chevalier,serviteur,jeune,cheval,armure
+Bouffon du roi|grelots,bonnet,blagues,Moyen Âge,cour|jye
+Écuyer|chevalier,serviteur,jeune,cheval,armure|jye
 Empereur|empire,couronne,Napoléon,Rome,manchot
 Tsar|Russie,souverain,autrefois,empereur,couronne|jye
 Légionnaire|Romains,soldat,casque,bouclier,marcher

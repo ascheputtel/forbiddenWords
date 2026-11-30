@@ -193,31 +193,31 @@ Pincho|palillo,pan,País Vasco,barra,bar
 Menú del día|primero,segundo,postre,restaurante,mediodía|jye
 Sopa de ajo|pan,huevo,pimentón,Castilla,caliente
 Caldo|enfermo,fideos,resfriado,taza,pollo
-Risotto|arroz,Italia,remover,cremoso,queso
+Risotto|arroz,Italia,remover,cremoso,queso|jye
 Raviolis|pasta,rellenos,Italia,cuadrados,salsa
 Pesto|albahaca,verde,pasta,piñones,bote
 Boloñesa|carne picada,tomate,espaguetis,salsa,Italia
 Mozzarella|queso,blanca,bola,pizza,Italia
 Parmesano|queso,rallar,duro,Italia,pasta
-Queso feta|griego,salado,dados,ensalada,blanco
+Queso feta|griego,salado,dados,ensalada,blanco|jye
 Queso manchego|oveja,curado,cuña,Mancha,corteza
 Queso de cabra|rulo,blanco,ensalada,suave,rodaja
 Queso de untar|blanco,pan,suave,tarrina,cremoso
-Hummus|garbanzos,mojar,pita,sésamo,puré
-Cuscús|sémola,Magreb,verduras,cordero,granos
+Hummus|garbanzos,mojar,pita,sésamo,puré|jye
+Cuscús|sémola,Magreb,verduras,cordero,granos|jye
 Curri|India,picante,arroz,amarillo,salsa
 Rollito de primavera|chino,frito,verduras,crujiente,entrante
 Wasabi|verde,picante,sushi,Japón,pasta|jye
 Salsa de soja|oscura,salada,Asia,sushi,botella
 Taco|México,tortilla,carne,picante,relleno
 Guacamole|aguacate,salsa,México,verde,lima|jye
-Chili con carne|frijoles,picada,picante,México,arroz
-Bagel|agujero,panecillo,Nueva York,redondo,relleno
+Chili con carne|frijoles,picada,picante,México,arroz|jye
+Bagel|agujero,panecillo,Nueva York,redondo,relleno|jye
 Wrap|enrollar,tortilla,relleno,mano,rollo
 Baguete|Francia,larga,barra,crujiente,pan
 Pan integral|oscuro,sano,semillas,rebanada,fibra
 Pan de molde|rebanadas,cuadrado,blando,sándwich,bolsa
-Biscote|seco,desayuno,mantequilla,crujiente,tostado
+Biscote|seco,desayuno,mantequilla,crujiente,tostado|jye
 Torrijas|pan,leche,huevo,Semana Santa,canela
 Bizcocho|esponjoso,horno,yogur,merienda,molde
 Tarta de queso|base,galleta,cremosa,horno,postre
@@ -245,22 +245,22 @@ Pera|fruta,árbol,verde,jugosa,forma
 Ciruela|fruta,morada,hueso,árbol,pasa
 Albaricoque|naranja,hueso,fruta,mermelada,seco
 Mandarina|naranja,pelar,invierno,gajos,pequeña
-Pomelo|amargo,rosa,cítrico,desayuno,mitad
+Pomelo|amargo,rosa,cítrico,desayuno,mitad|jye
 Lima|verde,ácida,cóctel,pequeña,cítrico
 Higo|fruta,dulce,higuera,hoja,seco|jye
 Dátil|palmera,dulce,seco,marrón,pegajoso|jye
 Pasa|uva,bizcocho,arrugada,pequeña,seca
-Grosella|roja,baya,arbusto,ácida,racimo
+Grosella|roja,baya,arbusto,ácida,racimo|jye
 Mora|negra,zarzas,arbusto,verano,coger
 Arándano|azul,pequeño,magdalena,baya,bosque
 Melón|amarillo,dulce,jamón,pepitas,verano
 Maracuyá|semillas,ácida,zumo,tropical,morada|jye
 Espárrago|verde,blanco,puntas,primavera,Navarra|jye
 Puerro|verde,blanco,crema,verdura,largo
-Apio|ramas,crujiente,verde,caldo,hilos
+Apio|ramas,crujiente,verde,caldo,hilos|jye
 Col rizada|verde,hojas,sana,invierno,verdura|jye
 Boniato|naranja,asado,raíz,otoño,dulce
-Jengibre|picante,raíz,infusión,galleta,fresco
+Jengibre|picante,raíz,infusión,galleta,fresco|jye
 Guindilla|picante,roja,arder,pequeña,México
 Judías verdes|vainas,largas,verdura,patata,hervir
 Garbanzos|hummus,cocido,redondos,legumbre,bote|jye
@@ -268,8 +268,8 @@ Avellana|arbusto,marrón,partir,ardilla,chocolate
 Almendra|fruto seco,turrón,leche,garrapiñada,blanca
 Pistacho|verde,cáscara,abrir,helado,salado
 Pipas|girasol,cáscara,sal,bolsa,parque
-Sésamo|semillas,pan,aceite,pequeño,ábrete
-Cebollino|verde,hierba,picar,fino,queso
+Sésamo|semillas,pan,aceite,pequeño,ábrete|jye
+Cebollino|verde,hierba,picar,fino,queso|jye
 Menta|fresca,verde,té,chicle,hojas
 Orégano|pizza,hierba,Italia,seco,espolvorear|jye
 Romero|agujas,hierba,cordero,monte,ramita|jye
@@ -279,15 +279,15 @@ Nuez moscada|rallar,especia,dura,marrón,bechamel|jye
 Vinagre|ácido,ensalada,aceite,botella,aliño
 Aceite de oliva|virgen,botella,ensalada,freír,Jaén
 Margarina|mantequilla,vegetal,untar,tarrina,grasa
-Sirope de arce|Canadá,tortitas,dulce,árbol,pegajoso
+Sirope de arce|Canadá,tortitas,dulce,árbol,pegajoso|jye
 Azúcar glas|blanco,fino,espolvorear,tarta,polvo
-Levadura química|sobre,bizcocho,subir,blanca,polvos
+Levadura química|sobre,bizcocho,subir,blanca,polvos|jye
 Pan rallado|rebozar,huevo,dorado,croquetas,crujiente
 Agua con gas|burbujas,botella,chispeante,mineral,sifón
 Zumo de naranja|mañana,vitamina,exprimir,brik,vaso
 Horchata|chufa,Valencia,blanca,fría,verano
 Granizado|hielo,limón,verano,pajita,frío
-Mosto|uva,dulce,sin alcohol,bar,vaso
+Mosto|uva,dulce,sin alcohol,bar,vaso|jye
 Clara|cerveza,limón,mezcla,verano,terraza|ye
 Tinto de verano|vino,gaseosa,hielo,terraza,limón|ye
 Sangría|vino,fruta,jarra,verano,turistas|ye
@@ -317,29 +317,29 @@ Espátula|dar la vuelta,tortilla,plana,sartén,mango
 Cucharón|servir,hondo,sopa,mango,olla
 Pelador|patatas,pelar,cuchilla,zanahorias,fino
 Rallador|queso,rallar,agujeros,afilado,zanahoria
-Prensa de ajos|diente,apretar,machacar,agujeros,cocina
+Prensa de ajos|diente,apretar,machacar,agujeros,cocina|jye
 Salero|agujeros,mesa,sazonar,pimentero,agitar
 Molinillo de pimienta|girar,moler,granos,sazonar,camarero
 Panera|mesa,rebanadas,mimbre,comida,restaurante
 Bandeja|llevar,comedor,camarero,plana,vasos
 Despensa|comida,estantes,conservas,guardar,armario
 Congelador|hielo,frío,congelados,guisantes,arcón
-Fecha de caducidad|caducado,envase,día,malo,etiqueta
+Fecha de caducidad|caducado,envase,día,malo,etiqueta|jye
 Congelados|congelador,supermercado,descongelar,frío,bolsas
 Lata de conserva|metal,conservar,abrir,atún,guardar
 Entrante|principio,menú,restaurante,pequeño,compartir
 Plato principal|menú,segundo,restaurante,fuerte,carne
-Guarnición|arroz,patatas,verduras,con,al lado
+Guarnición|arroz,patatas,verduras,con,al lado|jye
 Repetir|otra vez,plato,hambre,comedor,segundo
-Autoservicio|coche,ventanilla,pedir,hamburguesa,recoger
-Reserva|mesa,restaurante,teléfono,hora,personas
+Autoservicio|coche,ventanilla,pedir,hamburguesa,recoger|jye
+Reserva|mesa,restaurante,teléfono,hora,personas|jye
 Buenos modales|comportarse,codos,masticar,educado,cubiertos
 Calorías|contar,energía,cifra,quemar,dieta|jye
 Vitaminas|sano,fruta,letras,pastillas,naranja
 Dieta|adelgazar,menos,calorías,sana,equilibrada|jye
 Sin gluten|trigo,cereal,intolerancia,pan,evitar|jye
 Brunch|tarde,desayuno,almuerzo,domingo,fin de semana|jye
-Antojo|repentino,chocolate,apetito,ganas,picar
+Antojo|repentino,chocolate,apetito,ganas,picar|jye
 Plato favorito|mejor,sabor,ganas,cumpleaños,encantar
 Cena de Nochebuena|familia,langostinos,turrón,diciembre,cordero
 Uvas de Nochevieja|doce,campanadas,medianoche,suerte,Puerta del Sol

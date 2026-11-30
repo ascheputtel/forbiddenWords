@@ -176,7 +176,7 @@ Train guard|railway,tickets,announce,uniform,whistle|jye
 Bouncer|club,door,big,turn away,ID|ye
 Bartender|drinks,mix,bar,cocktails,night|ye
 Surgeon|operate,scalpel,hospital,mask,hands
-Paediatrician|children,doctor,vaccinate,check-up,stickers
+Paediatrician|children,doctor,vaccinate,check-up,stickers|jye
 Optician|glasses,lenses,eye test,frames,shop
 Midwife|birth,baby,help,pregnant,delivery
 Physiotherapist|massage,exercises,back,injury,stretch|jye
@@ -206,22 +206,22 @@ Barista|coffee,machine,froth,café,pattern|jye
 Sommelier|wine,taste,restaurant,recommend,nose|ye
 Cleaner|mop,office,bucket,tidy,cloth
 Porter|suitcase,uniform,carry,tip,hotel|jye
-Tour guide|group,holiday,explain,umbrella,sights
+Tour guide|group,holiday,explain,umbrella,sights|jye
 Lorry driver|truck,motorway,load,services,long
-Courier|deliver,fast,parcel,bike,van
+Courier|deliver,fast,parcel,bike,van|jye
 Pizza delivery|bring,box,moped,ring,tip
 Furniture remover|boxes,carry,house,van,stairs
 Warehouse worker|shelves,parcels,forklift,hall,sort|jye
 Factory worker|assembly line,machines,shift,hall,produce
 Welder|sparks,mask,metal,hot,join|jye
-Locksmith|keys,metal,doors,open,pick
+Locksmith|keys,metal,doors,open,pick|jye
 Blacksmith|hammer,anvil,iron,fire,horseshoe
-Goldsmith|jewellery,rings,precious,fine,workshop
+Goldsmith|jewellery,rings,precious,fine,workshop|jye
 Watchmaker|cogs,magnifier,repair,tick,time
 Cobbler|shoes,sole,repair,leather,heel
 Tailor|sew,fabric,tape measure,needle,suit
-Tiler|tiles,bathroom,floor,kneel,grout
-Glazier|window,pane,broken,cut,fit
+Tiler|tiles,bathroom,floor,kneel,grout|jye
+Glazier|window,pane,broken,cut,fit|jye
 Stonemason|stone,chisel,gravestone,hammer,dust|jye
 Car sprayer|paint,spray,mask,shine,garage|jye
 Window cleaner|glass,bucket,squeegee,ladder,clean
@@ -244,12 +244,12 @@ Historian|past,research,sources,history,archive|jye
 Geologist|rocks,Earth,layers,volcanoes,hammer|jye
 Weather forecaster|forecast,clouds,map,temperature,television
 Polar explorer|ice,expedition,Arctic,cold,sledge
-Caver|dark,lamp,climb,stalactites,explore
+Caver|dark,lamp,climb,stalactites,explore|jye
 Explorer|ship,unknown,map,expedition,discover
 Test pilot|plane,new,dangerous,try out,cockpit|jye
 Harbour pilot|ship,port,guide,board,channel|ye
 Lighthouse keeper|light,coast,lonely,stairs,ships
-Docker|containers,crane,ships,load,quay
+Docker|containers,crane,ships,load,quay|jye
 Athlete|train,competition,fit,medal,track
 Swimmer|water,lane,crawl,pool,cap
 Gymnast|bars,beam,somersault,hall,flexible
@@ -266,9 +266,9 @@ Fire-eater|flame,circus,mouth,dangerous,blow
 Ventriloquist|dummy,lips,speak,stage,move
 Fortune teller|future,crystal ball,cards,see,fairground
 Street performer|high street,hat,coins,statue,juggle
-Sculptor|stone,statue,chisel,art,figure
+Sculptor|stone,statue,chisel,art,figure|jye
 Musician|instrument,play,band,concert,notes
-Composer|music,write,notes,opera,melody
+Composer|music,write,notes,opera,melody|jye
 Pianist|piano,keys,concert,hands,grand
 Drummer|drums,sticks,band,rhythm,cymbals
 Guitarist|strings,band,solo,strum,rock
@@ -310,10 +310,10 @@ Single parent|one,child,without,partner,alone|jye
 Married couple|wedding,rings,two,husband,wife
 Bride|wedding,dress,white,veil,bouquet
 Groom|wedding,suit,ring,bride,best man
-Best man|wedding,rings,friend,speech,groom
+Best man|wedding,rings,friend,speech,groom|jye
 Fiancée|ring,proposal,wedding,engaged,couple|jye
 Widow|husband,died,alone,grief,black|jye
-Senior citizen|pension,experience,grandchildren,retired,bus pass
+Senior citizen|pension,experience,grandchildren,retired,bus pass|jye
 Young person|teenager,puberty,school,youth,fourteen
 Child|small,play,young,parents,grow
 Reception child|uniform,primary,four,first,read
@@ -340,7 +340,7 @@ Expert|knowledge,know about,ask,pro,specialist
 Layperson|beginner,clue,expert,inexperienced,opposite|jye
 Role model|admire,copy,idol,good,look up to
 Outsider|alone,group,different,left out,edge
-Loner|alone,group,withdrawn,wolf,solitary
+Loner|alone,group,withdrawn,wolf,solitary|jye
 Leader|group,boss,decide,front,follow
 Squabbler|row,trouble,bicker,loud,always
 Mediator|argument,settle,peace,both,solution|jye
@@ -356,16 +356,16 @@ Chatterbox|talk,non-stop,tell,mouth,always
 Cheeky monkey|bold,child,pranks,funny,naughty
 Whirlwind|child,lively,run,energy,sit still
 Butterfingers|clumsy,trip,drop,broken,mishap
-Shirker|work,avoid,lazy,excuses,hide
-Dawdler|slow,time,wait,hurry,late
-Penny-pincher|money,cheap,offers,stingy,discount
-Foodie|food,enjoy,restaurant,taste,gourmet
+Shirker|work,avoid,lazy,excuses,hide|jye
+Dawdler|slow,time,wait,hurry,late|jye
+Penny-pincher|money,cheap,offers,stingy,discount|jye
+Foodie|food,enjoy,restaurant,taste,gourmet|jye
 Greedy guts|eat,hungry,lots,full,seconds
-Globetrotter|travel,countries,rucksack,on the road,world
+Globetrotter|travel,countries,rucksack,on the road,world|jye
 Adventurer|danger,jungle,brave,expedition,experience
 Lifesaver|help,accident,rescue,hero,courage
 Volunteer|unpaid,help,charity,free time,choose|jye
-Donor|money,give,blood,charity,help
+Donor|money,give,blood,charity,help|jye
 Nobel laureate|award,Stockholm,science,peace,medal|jye
 Olympic champion|gold,medal,Games,athlete,podium
 World champion|title,best,trophy,tournament,winner
@@ -380,11 +380,11 @@ Phoenix|ashes,bird,fire,rise,flames
 Genie|lamp,wishes,three,bottle,rub
 Angel|wings,heaven,halo,Christmas,guardian
 Devil|hell,horns,red,evil,trident
-Court jester|king,bells,cap,jokes,Middle Ages
-Squire|knight,servant,young,horse,armour
+Court jester|king,bells,cap,jokes,Middle Ages|jye
+Squire|knight,servant,young,horse,armour|jye
 Emperor|empire,crown,ruler,Rome,penguin
 Tsar|Russia,ruler,old,emperor,crown|jye
-Legionary|Romans,soldier,helmet,shield,march
+Legionary|Romans,soldier,helmet,shield,march|jye
 Cave dweller|Stone Age,club,fur,fire,mammoth
 Neanderthal|Stone Age,early human,extinct,cave,valley|jye
 Monk|monastery,habit,pray,bald,silence

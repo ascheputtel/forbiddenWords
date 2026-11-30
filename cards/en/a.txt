@@ -309,7 +309,7 @@ Future|later,tomorrow,years,come,past
 Coin|money,round,metal,heads,tails
 Banknote|paper,pounds,money,pay,wallet
 Bank statement|account,money,list,transactions,monthly|ye
-Discount|cheaper,percent,offer,save,price
+Discount|cheaper,percent,offer,save,price|jye
 Bargain|cheap,offer,deal,buy,lucky|jye
 Refund|return,receipt,shop,money back,faulty|jye
 ID card|photo,name,show,age,proof

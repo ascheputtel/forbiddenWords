@@ -57,7 +57,7 @@ Pantalla de bloqueo|móvil,hora,foto,deslizar,código
 Fondo de pantalla|foto,móvil,imagen,elegir,detrás
 Cámara frontal|selfi,cara,móvil,objetivo,delante
 Cámara lenta|vídeo,movimiento,deporte,despacio,grabar
-Cámara rápida|vídeo,acelerado,nubes,horas,deprisa
+Cámara rápida|vídeo,acelerado,nubes,horas,deprisa|jye
 Buzón de voz|mensaje,llamada perdida,hablar,pitido,escuchar
 Contestador automático|mensaje,señal,hablar,fijo,ausente|ye
 Teléfono fijo|cable,casa,auricular,antiguo,salón|jye
@@ -68,7 +68,7 @@ Vibración|temblar,móvil,silencio,bolsillo,notar
 Modo silencio|móvil,sonido,cine,quitar,discreto
 Base de carga|batería,corriente,apoyar,sin cable,móvil
 Cables enredados|lío,nudos,escritorio,enchufes,maraña
-Adaptador|enchufe,conectar,viaje,clavija,unir
+Adaptador|enchufe,conectar,viaje,clavija,unir|jye
 Regleta|corriente,enchufes,interruptor,varios,conectar
 Cascos con micrófono|auriculares,jugar,hablar,diadema,orejas
 Auriculares inalámbricos|pequeños,música,sin cable,orejas,estuche
@@ -80,7 +80,7 @@ Máquina recreativa|moneda,salón,palanca,antigua,pantalla|jye
 Salón recreativo|máquinas,monedas,jugar,luces,ruido|jye
 Juego para móvil|aplicación,jugar,autobús,tocar,teléfono
 Juego de carreras|coches,circuito,jugar,volante,rápido
-Juego de plataformas|saltar,correr,niveles,obstáculos,personaje
+Juego de plataformas|saltar,correr,niveles,obstáculos,personaje|jye
 Juego de rol|personaje,nivel,misión,fantasía,héroe
 Mundo abierto|libre,mapa,explorar,enorme,juego|jy
 Misión|encargo,juego,recompensa,cumplir,héroe|jy
@@ -95,7 +95,7 @@ Fallo informático|error,programa,juego,colgarse,bicho
 Parche|actualización,error,arreglar,juego,desarrollador|jy
 Versión beta|probar,inacabado,pronto,juego,errores|jy
 Expansión|extra,comprar,añadido,juego,descargar|jy
-Compra dentro de la aplicación|dinero,monedas,pagar,real,desbloquear
+Compra dentro de la aplicación|dinero,monedas,pagar,real,desbloquear|jye
 Pantalla de carga|esperar,barra,juego,consejos,por ciento
 Barra de progreso|esperar,por ciento,llena,descarga,avanzar
 Clasificación|puesto,primero,puntos,tabla,jugadores
@@ -127,7 +127,7 @@ Cursor|flecha,pantalla,mover,clic,puntero
 Alfombrilla|ratón,escritorio,tela,deslizar,debajo
 Salvapantallas|pausa,imágenes,moverse,ordenador,esperar|ye
 Reiniciar|apagar,encender,bloqueado,ordenador,arreglar
-Cuelgue|programa,bloquearse,de repente,error,congelado
+Cuelgue|programa,bloquearse,de repente,error,congelado|jye
 Mensaje de error|ventana,problema,ordenador,aceptar,código
 Copia de seguridad|datos,guardar,perder,disco,duplicado|jye
 Programación|código,órdenes,ordenador,escribir,lenguaje
@@ -135,33 +135,33 @@ Código fuente|programa,líneas,escribir,órdenes,desarrollador|jye
 Página web|internet,dirección,visitar,navegador,sitio
 Página de inicio|primera,sitio,abrir,navegador,principio
 Dirección web|www,punto,teclear,barra,sitio
-Pestaña|navegador,abrir,varias,cerrar,ventana
-Historial|navegador,visitadas,páginas,borrar,lista
+Pestaña|navegador,abrir,varias,cerrar,ventana|jye
+Historial|navegador,visitadas,páginas,borrar,lista|jye
 Navegación privada|historial,secreto,ventana,rastro,incógnito|jye
-Ventana emergente|anuncio,aparecer,molesta,cerrar,saltar
-Banner publicitario|anuncio,página,parpadear,clic,molesto
+Ventana emergente|anuncio,aparecer,molesta,cerrar,saltar|jye
+Banner publicitario|anuncio,página,parpadear,clic,molesto|jye
 Bloqueador de anuncios|publicidad,ocultar,navegador,programa,molesto|jye
-Captcha|robot,imágenes,clic,semáforos,demostrar
+Captcha|robot,imágenes,clic,semáforos,demostrar|jye
 Nombre de usuario|acceso,cuenta,inventar,apodo,entrar
 Iniciar sesión|contraseña,cuenta,usuario,acceso,entrar
-Registrarse|cuenta,nueva,formulario,crear,datos
+Registrarse|cuenta,nueva,formulario,crear,datos|jye
 Verificación en dos pasos|código,seguridad,móvil,acceso,doble|ye
 Phishing|estafa,correo,contraseña,falso,enlace|jye
 Cortafuegos|proteger,red,ataque,bloquear,muro|jye
 Antivirus|proteger,ordenador,programa,analizar,amenaza|jye
 Cifrado|secreto,código,seguro,datos,clave|jye
 Banca en línea|cuenta,transferencia,internet,dinero,aplicación|ye
-Pago sin contacto|tarjeta,móvil,acercar,pitido,caja
+Pago sin contacto|tarjeta,móvil,acercar,pitido,caja|jye
 Streaming|ver,internet,serie,película,cargar
 Maratón de series|capítulos,seguidos,sofá,noche,temporada|jye
 A la carta|programas,perdido,tarde,internet,volver a ver|jye
-Plataforma de vídeos|clips,subir,ver,canal,internet
+Plataforma de vídeos|clips,subir,ver,canal,internet|jye
 Subir un archivo|internet,vídeo,foto,enviar,cargar
 Compartir|enviar,amigos,publicación,pasar,botón
 Reenviar|mensaje,enviar,flecha,cadena,otra vez
-Cadena de mensajes|reenviar,mala suerte,diez,tontería,pasar
-Doble check azul|leído,mensaje,visto,chat,palomitas
-Estado|perfil,texto,en línea,imagen,horas
+Cadena de mensajes|reenviar,mala suerte,diez,tontería,pasar|jye
+Doble check azul|leído,mensaje,visto,chat,palomitas|jye
+Estado|perfil,texto,en línea,imagen,horas|jye
 En línea|internet,conectado,verde,activo,red
 Sin conexión|internet,desconectado,red,cortado,apagado
 Bloquear|contacto,prohibir,mensajes,pesado,tranquilo
@@ -170,7 +170,7 @@ Red social|perfil,amigos,publicar,plataforma,internet|jye
 Perfil|página,foto,nombre,datos,cuenta
 Publicación|subir,foto,texto,compartir,muro
 Muro de novedades|publicaciones,deslizar,inicio,sin fin,nuevo|jye
-Tendencia|popular,momento,etiqueta,moda,ola
+Tendencia|popular,momento,etiqueta,moda,ola|jye
 Viral|extenderse,rápido,vídeo,millones,visitas|jye
 Reto|prueba,vídeo,imitar,tendencia,atreverse
 Vídeo de reacción|ver,cara,comentar,clip,reír|jy
@@ -208,7 +208,7 @@ Walkie-talkie|radio,niños,hablar,cambio,dos
 Telegrama|mensaje,antiguo,stop,corto,correos|e
 Monitor|pantalla,ordenador,píxeles,pulgadas,mirar
 Altavoz|música,sonido,caja,fuerte,graves
-Router|wifi,operadora,aparato,parpadear,fibra
+Router|wifi,operadora,aparato,parpadear,fibra|jye
 Funda del móvil|proteger,teléfono,carcasa,caer,trasera
 Pantalla rota|agrietada,cristal,caído,telaraña,rajada
 Tono de llamada|sonar,melodía,fuerte,vibrar,móvil

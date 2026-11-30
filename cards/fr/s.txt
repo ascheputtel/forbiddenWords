@@ -54,7 +54,7 @@ Skatepark|planche,rampe,figures,half-pipe,roulettes
 Interrogation surprise|note,écrire,réviser,feuille,silence
 Maths|calculs,nombres,matière,formules,équations
 Géographie|pays,cartes,matière,atlas,fleuves
-SVT|animaux,plantes,matière,cellules,corps
+SVT|animaux,plantes,matière,cellules,corps|jye
 Chimie|expériences,laboratoire,substances,formules,matière|jye
 Physique|forces,électricité,matière,expériences,formules|jye
 Arts plastiques|peindre,pinceau,matière,dessiner,créer
@@ -194,7 +194,7 @@ Train miniature|rails,petit,circuit,grenier,loisir|jye
 Baby-sitting|garder,enfants,argent de poche,soir,parents|jye
 Cours de danse|apprendre,valse,partenaire,rythme,leçons|jye
 Maison des jeunes|rencontrer,baby-foot,soir,ados,animateur|jye
-Latin|langue,Romains,morte,déclinaisons,ancien
+Latin|langue,Romains,morte,déclinaisons,ancien|jye
 Anglais|langue,Londres,matière,hello,Manche
 Philosophie|penser,Socrate,questions,sens,terminale|jye
 Récré|sonnerie,cour,goûter,minutes,libre
@@ -223,7 +223,7 @@ Cours particuliers|difficultés,notes,réviser,payer,soutien
 Note|vingt,zéro,bulletin,chiffre,moyenne
 Vacances de la Toussaint|novembre,octobre,semaines,école,automne
 Voyage scolaire|car,étranger,professeurs,Angleterre,classe|jye
-Journal du collège|écrire,articles,rédaction,imprimer,élèves
+Journal du collège|écrire,articles,rédaction,imprimer,élèves|jye
 Spectacle de fin d’année|scène,parents,chanter,juin,école
 Club théâtre|scène,jouer,pièce,midi,rôles
 Chorale de l’école|chanter,chansons,concert,voix,répéter
@@ -237,7 +237,7 @@ Candidature|CV,poste,lettre,entretien,envoyer|jye
 CV|candidature,emplois,liste,expérience,parcours|jye
 Bourse d’études|argent,étudier,mérite,frais,aide|ye
 Water-polo|piscine,but,lancer,équipe,mouillé
-Hockey sur gazon|crosse,herbe,balle,courbe,but
+Hockey sur gazon|crosse,herbe,balle,courbe,but|jye
 Football américain|casque,ovale,touchdown,quarterback,épaulettes
 Baseball|batte,Amérique,lancer,gant,base
 Squash|mur,raquette,balle,salle,rapide|jye
@@ -249,14 +249,14 @@ Baby-foot|barres,tourner,joueurs,balle,café
 Escrime|épée,masque,blanc,fente,duel
 Tir à l’arc|flèche,cible,corde,viser,centre
 Lutte|tapis,prise,combat,sol,plaquer
-Haltérophilie|barre,fort,soulever,disques,muscles
-Lancer du poids|lourd,métal,cercle,athlétisme,pousser
+Haltérophilie|barre,fort,soulever,disques,muscles|jye
+Lancer du poids|lourd,métal,cercle,athlétisme,pousser|jye
 Lancer du javelot|lance,athlétisme,élan,loin,pointe
-Lancer du disque|rond,tourner,athlétisme,Grèce,loin
+Lancer du disque|rond,tourner,athlétisme,Grèce,loin|jye
 Course de haies|sauter,obstacle,courir,piste,athlétisme
 Sprint|cent,mètres,rapide,starting-blocks,courir
 Décathlon|dix,épreuves,athlétisme,jours,points|jye
-Triathlon|nager,vélo,courir,trois,endurance
+Triathlon|nager,vélo,courir,trois,endurance|jye
 Tour de France|vélo,maillot jaune,étapes,juillet,cyclistes
 VTT|chemins,colline,pneus,suspension,forêt
 Rollers|roues,chaussures,patiner,protections,ligne
@@ -266,25 +266,25 @@ Plongée|eau,bouteille,profond,palmes,poissons
 Ski nautique|bateau,tirer,corde,lac,skis
 Kitesurf|aile,vent,planche,mer,sauter|jye
 Paddle|planche,debout,pagaie,lac,équilibre|jye
-Natation synchronisée|eau,ensemble,musique,figures,pince-nez
+Natation synchronisée|eau,ensemble,musique,figures,pince-nez|jye
 Plongeon|plongeoir,dix,mètres,salto,eau
 Ski de fond|skis,neige,plat,piste,endurance
 Biathlon|ski,tirer,carabine,hiver,pénalité
 Saut à ski|tremplin,voler,neige,loin,hiver
 Patinage artistique|glace,pirouette,programme,musique,gracieux
-Curling|balais,pierre,glace,frotter,glisser
-Bobsleigh|glace,piste,traîneau,rapide,quatre
+Curling|balais,pierre,glace,frotter,glisser|jye
+Bobsleigh|glace,piste,traîneau,rapide,quatre|jye
 Randonnée|montagne,sac à dos,marcher,chaussures,sentiers
-Bloc|grimper,mur,sans,corde,tapis
+Bloc|grimper,mur,sans,corde,tapis|jye
 Parkour|sauter,ville,obstacles,murs,courir|jye
-Slackline|sangle,arbres,équilibre,parc,trembler
+Slackline|sangle,arbres,équilibre,parc,trembler|jye
 Breakdance|danser,sol,tourner,tête,hip-hop
 Pilates|tapis,exercices,gainage,cours,étirer|ye
 Musculation|haltères,muscles,salle,soulever,fort|jye
 Abdos|ventre,muscles,allongé,relever,exercice
 Squat|jambes,descendre,monter,exercice,genoux
 Traction|barre,tirer,bras,menton,suspendu
-Jumping jack|sauter,bras,jambes,exercice,écarter
+Jumping jack|sauter,bras,jambes,exercice,écarter|jye
 Échauffement|sport,avant,étirer,muscles,trottiner
 Point de côté|courir,douleur,ventre,respirer,sport
 Sueur|chaud,mouillé,sport,front,odeur
@@ -293,7 +293,7 @@ Entraînement|répéter,sport,club,progresser,semaine
 Remplacement|banc,joueur,entrer,sortir,entraîneur
 Faute|règle,arbitre,tacle,injuste,sifflet
 Tête|football,front,sauter,centre,but
-Centre|football,aile,haut,surface,tête
+Centre|football,aile,haut,surface,tête|jye
 Dribble|ballon,adversaire,passer,pieds,feinte
 Célébration de but|joie,football,courir,marquer,bras
 Banc de touche|assis,remplaçants,côté,terrain,entraîneur
@@ -306,7 +306,7 @@ Fair-play|honnête,règles,sport,respect,serrer la main
 Dopage|interdit,produits,sport,contrôle,tricher|jye
 Podium|place,trois,médaille,monter,vainqueurs
 Pistolet de départ|coup,course,partez,début,pan
-Dernière ligne droite|course,fin,mètres,arrivée,sprint
+Dernière ligne droite|course,fin,mètres,arrivée,sprint|jye
 Bonnet de bain|tête,cheveux,piscine,caoutchouc,serré
 Plongeoir|piscine,ressort,eau,mètres,rebondir
 Toboggan|aire de jeux,glisser,lisse,échelle,descendre

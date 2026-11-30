@@ -214,18 +214,18 @@ Pecorino|pecora,stagionato,Sardegna,Roma,grattugiare
 Ricotta|bianca,fresca,siero,cannoli,morbida
 Mascarpone|cremoso,dolci,bianco,vaschetta,grasso|jye
 Burrata|Puglia,cremosa,sacchetto,stracciatella,fresca|jye
-Feta|greco,salato,cubetti,insalata,bianco
+Feta|greco,salato,cubetti,insalata,bianco|jye
 Formaggio spalmabile|bianco,pane,morbido,vaschetta,cremoso
-Hummus|ceci,intingere,pita,sesamo,crema
-Cuscus|semola,Nord Africa,verdure,Trapani,chicchi
+Hummus|ceci,intingere,pita,sesamo,crema|jye
+Cuscus|semola,Nord Africa,verdure,Trapani,chicchi|jye
 Curry|India,piccante,riso,giallo,salsa
 Involtino primavera|fritto,verdure,croccante,antipasto,agrodolce
 Wasabi|verde,piccante,sushi,Giappone,pasta|jye
 Salsa di soia|scura,salata,Asia,sushi,bottiglietta
 Taco|Messico,tortilla,carne,piccante,ripieno
 Guacamole|avocado,salsa,Messico,verde,lime|jye
-Chili con carne|fagioli,macinata,piccante,Messico,riso
-Bagel|buco,panino,New York,rotondo,ripieno
+Chili con carne|fagioli,macinata,piccante,Messico,riso|jye
+Bagel|buco,panino,New York,rotondo,ripieno|jye
 Baguette|Francia,lunga,filone,croccante,pane
 Pane integrale|scuro,sano,semi,fetta,fibre
 Pancarré|fette,quadrato,morbido,tramezzino,busta
@@ -266,7 +266,7 @@ Pera|frutto,albero,verde,succosa,formaggio
 Prugna|frutto,viola,nocciolo,albero,secca
 Albicocca|arancione,nocciolo,frutto,marmellata,vellutata
 Mandarino|arancione,sbucciare,inverno,spicchi,piccolo
-Pompelmo|amaro,rosa,agrume,colazione,metà
+Pompelmo|amaro,rosa,agrume,colazione,metà|jye
 Lime|verde,aspro,cocktail,piccolo,agrume
 Melagrana|chicchi,rossa,succosa,aprire,macchiare|jye
 Fico|frutto,dolce,foglia,secco,settembre|jye
@@ -274,7 +274,7 @@ Fico d’India|spine,Sicilia,cactus,sbucciare,semi|jye
 Cachi|arancione,autunno,molle,dolce,albero|jye
 Dattero|palma,dolce,secco,marrone,appiccicoso|jye
 Uvetta|uva,panettone,raggrinzita,piccola,secca
-Ribes|rosso,bacca,cespuglio,aspro,grappolo
+Ribes|rosso,bacca,cespuglio,aspro,grappolo|jye
 Mora|nera,rovi,cespuglio,estate,raccogliere
 Mirtillo|blu,piccolo,muffin,bacca,bosco
 Melone|arancione,dolce,prosciutto,semi,estate
@@ -284,7 +284,7 @@ Porro|verde,bianco,vellutata,verdura,lungo
 Sedano|coste,croccante,verde,brodo,fili
 Cavolo nero|Toscana,foglie,scuro,inverno,zuppa|jye
 Patata dolce|arancione,arrostita,radice,autunno,americana
-Zenzero|piccante,radice,tisana,biscotto,fresco
+Zenzero|piccante,radice,tisana,biscotto,fresco|jye
 Peperoncino|piccante,rosso,bruciare,piccolo,Calabria
 Fagiolini|baccelli,lunghi,verdura,patate,lessare
 Ceci|hummus,zuppa,rotondi,legume,barattolo|jye
@@ -299,8 +299,8 @@ Nocciola|cespuglio,marrone,schiacciare,Piemonte,cioccolato
 Mandorla|frutta secca,torrone,latte,confetti,bianca
 Pistacchio|verde,guscio,aprire,gelato,Bronte
 Semi di girasole|guscio,sale,sacchetto,sgranocchiare,uccellini
-Sesamo|semi,pane,olio,piccolo,apriti
-Erba cipollina|verde,erba,tritare,sottile,formaggio
+Sesamo|semi,pane,olio,piccolo,apriti|jye
+Erba cipollina|verde,erba,tritare,sottile,formaggio|jye
 Menta|fresca,verde,tè,gomma,foglie
 Origano|pizza,erba,secco,spolverare,Sicilia|jye
 Rosmarino|aghi,erba,patate,arrosto,rametto|jye
@@ -313,13 +313,13 @@ Olio d’oliva|extravergine,bottiglia,insalata,frantoio,Puglia
 Passata di pomodoro|bottiglia,rossa,sugo,estate,conserva
 Besciamella|bianca,latte,farina,burro,lasagne|jye
 Margarina|burro,vegetale,spalmare,vaschetta,grasso
-Sciroppo d’acero|Canada,pancake,dolce,albero,appiccicoso
+Sciroppo d’acero|Canada,pancake,dolce,albero,appiccicoso|jye
 Zucchero a velo|bianco,fine,spolverare,torta,polvere
 Lievito per dolci|bustina,torta,crescere,bianco,polvere
 Pangrattato|impanare,uovo,dorato,cotoletta,croccante
 Acqua frizzante|bollicine,bottiglia,gassata,minerale,liscia
 Spremuta d’arancia|mattina,vitamina,spremere,bar,bicchiere
-Latte di mandorla|Sicilia,bianco,fresco,dolce,estate
+Latte di mandorla|Sicilia,bianco,fresco,dolce,estate|jye
 Aranciata|bibita,bollicine,agrume,lattina,dolce
 Chinotto|bibita,scuro,amaro,agrume,bollicine|ye
 Spritz|arancione,aperitivo,Veneto,ghiaccio,bollicine|ye
@@ -348,29 +348,29 @@ Spatola|girare,frittata,piatta,padella,manico
 Mestolo|servire,fondo,minestra,manico,pentola
 Pelapatate|patate,sbucciare,lama,carote,sottile
 Grattugia|formaggio,grattugiare,buchi,affilata,parmigiano
-Spremiaglio|spicchio,premere,schiacciare,buchi,cucina
+Spremiaglio|spicchio,premere,schiacciare,buchi,cucina|jye
 Saliera|buchi,tavola,condire,pepiera,agitare
 Macinapepe|girare,macinare,grani,condire,cameriere
 Cestino del pane|tavola,fette,vimini,pranzo,ristorante
 Vassoio|portare,mensa,cameriere,piatto,bicchieri
 Dispensa|cibo,ripiani,conserve,riporre,armadio
 Congelatore|ghiaccio,freddo,surgelati,piselli,pozzetto
-Data di scadenza|scaduto,confezione,giorno,andato a male,etichetta
+Data di scadenza|scaduto,confezione,giorno,andato a male,etichetta|jye
 Surgelati|congelatore,supermercato,scongelare,freddo,buste
 Scatoletta|metallo,conservare,aprire,tonno,dispensa
 Antipasto|inizio,menù,ristorante,affettati,tagliere
 Primo piatto|pasta,risotto,menù,ristorante,inizio
 Secondo piatto|carne,pesce,menù,ristorante,dopo
 Contorno|patate,verdure,insalata,accanto,secondo
-Asporto|portare via,cartone,pizza,ordinare,casa
-Prenotazione|tavolo,ristorante,telefono,ora,persone
+Asporto|portare via,cartone,pizza,ordinare,casa|jye
+Prenotazione|tavolo,ristorante,telefono,ora,persone|jye
 Buone maniere|comportarsi,gomiti,masticare,educato,posate
 Calorie|contare,energia,cifra,bruciare,dieta|jye
 Vitamine|sano,frutta,lettere,pastiglie,arancia
 Dieta|dimagrire,meno,calorie,sana,equilibrata|jye
 Senza glutine|grano,cereale,intolleranza,pane,celiaco|jye
 Brunch|tardi,colazione,pranzo,domenica,fine settimana|jye
-Languorino|improvviso,cioccolato,appetito,voglia,spuntino
+Languorino|improvviso,cioccolato,appetito,voglia,spuntino|jye
 Piatto preferito|migliore,gusto,voglia,compleanno,adorare
 Pranzo di Natale|famiglia,tortellini,parenti,dicembre,panettone
 Cenone di Capodanno|lenticchie,cotechino,mezzanotte,spumante,famiglia

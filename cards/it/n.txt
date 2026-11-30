@@ -175,16 +175,16 @@ Lince|orecchie,ciuffi,felino,Alpi,macchie|jye
 Iena|ridere,Africa,carogne,branco,savana
 Alce|corna,Canada,enorme,bosco,nord
 Renna|Babbo Natale,slitta,corna,nord,Finlandia
-Bisonte|bufalo,prateria,America,branco,massiccio
-Antilope|Africa,corna,saltare,savana,veloce
+Bisonte|bufalo,prateria,America,branco,massiccio|jye
+Antilope|Africa,corna,saltare,savana,veloce|jye
 Stambecco|corna,Alpi,arrampicarsi,rocce,Gran Paradiso
-Camoscio|Alpi,corna,agile,rocce,salti
+Camoscio|Alpi,corna,agile,rocce,salti|jye
 Marmotta|fischiare,Alpi,letargo,dormire,tana
 Lepre|orecchie,saltare,campo,tartaruga,veloce
 Leone marino|foca,palla,circo,ruggire,pinne
 Orca|balena,nero,bianco,assassina,mare
 Manta|piatta,mare,enorme,planare,pesce
-Anguilla|lunga,pesce,scivolosa,elettrica,serpente
+Anguilla|lunga,pesce,scivolosa,elettrica,serpente|jye
 Salmone|rosa,pesce,fiume,risalire,affumicato
 Trota|pesce,torrente,puntini,pescare,montagna
 Tonno|scatoletta,mare,panino,sushi,rosso
@@ -194,7 +194,7 @@ Conchiglia|spiaggia,raccogliere,mare,perla,ascoltare
 Astice|chele,rosso,caro,mare,crostaceo
 Gambero|rosa,mare,sgusciare,griglia,piccolo
 Riccio di mare|spine,mare,rotondo,calpestare,piede
-Tritone|stagno,coda,anfibio,piccolo,salamandra
+Tritone|stagno,coda,anfibio,piccolo,salamandra|jye
 Rospo|verruche,rana,marrone,stagno,principe
 Lucertola|coda,perdere,sole,rettile,muro
 Geco|muro,attaccarsi,zampe,rettile,estate
@@ -203,8 +203,8 @@ Struzzo|uccello,correre,sabbia,testa,grande
 Colibrì|minuscolo,uccello,volo,nettare,ali
 Tucano|becco,colori,giungla,uccello,grande
 Pellicano|becco,sacca,pesce,uccello,acqua
-Gru|uccello,zampe,grigia,migratrice,cantiere
-Airone|uccello,laguna,zampe,pesce,in piedi
+Gru|uccello,zampe,grigia,migratrice,cantiere|jye
+Airone|uccello,laguna,zampe,pesce,in piedi|jye
 Oca|starnazzare,gioco,piume,bianca,Campidoglio
 Tacchino|ringraziamento,ripieno,uccello,glu glu,cortile
 Gallo|cantare,cresta,mattina,galline,chicchirichì
@@ -221,7 +221,7 @@ Calabrone|vespa,grande,puntura,pericoloso,nido
 Scarabeo|insetto,corazza,nero,strisciare,Egitto
 Scarabeo stercorario|palla,rotolare,sterco,nero,insetto
 Falena|luce,notte,farfalla,lampada,grigia
-Tarma|armadio,buchi,maglioni,lana,naftalina
+Tarma|armadio,buchi,maglioni,lana,naftalina|jye
 Pulce|saltare,cane,grattare,minuscola,circo
 Pidocchi|capelli,grattare,scuola,pettine,lendini
 Zecca|sangue,mordere,bosco,malattia,togliere
@@ -229,7 +229,7 @@ Scarafaggio|cucina,schifo,strisciare,infestazione,nero
 Grillo|cantare,estate,notte,insetto,cri-cri
 Mantide religiosa|zampe,verde,maschio,mangiare,insetto|jye
 Millepiedi|zampe,lungo,strisciare,mille,scarpe
-Afidi|pianta,coccinella,succhiare,verdi,rose
+Afidi|pianta,coccinella,succhiare,verdi,rose|jye
 Tarantola|pelosa,grande,terrario,ragno,otto
 Sanguisuga|succhiare,stagno,verme,medicina,pelle|jye
 Pony|piccolo,cavalcare,criniera,bambini,maneggio
@@ -263,28 +263,28 @@ Pino marittimo|ombrello,pinoli,costa,resina,Roma
 Castagna|marrone,autunno,riccio,arrostita,calda
 Ulivo|olive,olio,Puglia,albero,Mediterraneo
 Mandorlo|fiori,bianco,Sicilia,albero,frutta secca
-Salice piangente|rami,pendere,fiume,albero,triste
+Salice piangente|rami,pendere,fiume,albero,triste|jye
 Bambù|panda,Asia,veloce,crescere,canna
-Edera|arrampicarsi,muro,verde,rampicante,foglie
-Felce|foglie,bosco,verde,ombra,preistoria
+Edera|arrampicarsi,muro,verde,rampicante,foglie|jye
+Felce|foglie,bosco,verde,ombra,preistoria|jye
 Ortica|pungere,pelle,erbaccia,toccare,bruciore
-Cardo|spina,viola,erbaccia,Scozia,fiore
+Cardo|spina,viola,erbaccia,Scozia,fiore|jye
 Margherita|bianca,prato,piccola,petali,m’ama
-Violetta|viola,piccola,profumo,primavera,bosco
+Violetta|viola,piccola,profumo,primavera,bosco|jye
 Papavero|rosso,campo,primavera,fragile,grano
 Lavanda|viola,profumo,campi,tarme,sacchetto
-Garofano|rosso,fiore,occhiello,profumo,petali
+Garofano|rosso,fiore,occhiello,profumo,petali|jye
 Mimosa|gialla,otto marzo,festa della donna,rametto,profumo
 Stella alpina|bianca,montagna,rara,Alpi,protetta
 Ninfea|stagno,foglia,galleggiare,rana,fiore
-Canneto|riva,stagno,steli,alti,palude
+Canneto|riva,stagno,steli,alti,palude|jye
 Alga|verde,mare,viscida,spiaggia,sushi
 Pigna|squame,bosco,raccogliere,pinoli,scoiattolo
 Ghianda|quercia,cappuccio,scoiattolo,autunno,cinghiale
-Linfa|appiccicosa,albero,corteccia,sciroppo,gocciolare
+Linfa|appiccicosa,albero,corteccia,sciroppo,gocciolare|jye
 Corteccia|albero,tronco,fuori,ruvida,pelle
 Ramo|albero,rametto,spezzare,sedersi,legno
-Gemma|primavera,fiore,aprirsi,rametto,piccola
+Gemma|primavera,fiore,aprirsi,rametto,piccola|jye
 Polline|allergia,ape,giallo,starnutire,fiore
 Semi|piantare,terra,germogliare,piccoli,bustina
 Spine|rosa,pungere,appuntite,rovo,graffiare
@@ -299,7 +299,7 @@ Duna|sabbia,deserto,spiaggia,vento,cumulo
 Oasi|deserto,acqua,palme,cammelli,miraggio
 Savana|Africa,erba,leoni,secca,safari
 Macchia mediterranea|arbusti,costa,profumo,sempreverde,Sardegna|jye
-Sorgente|acqua,origine,fiume,sgorgare,montagna
+Sorgente|acqua,origine,fiume,sgorgare,montagna|jye
 Ruscello|piccolo,acqua,mormorare,scorrere,torrente
 Lago|acqua,nuotare,riva,barca,tranquillo
 Mare|sale,onde,spiaggia,navi,largo
@@ -314,9 +314,9 @@ Roccia|pietra,grande,arrampicare,dura,masso
 Sasso|piccolo,rotondo,liscio,fiume,rimbalzare
 Sabbia|spiaggia,granelli,deserto,castello,fine
 Argilla|terra,appiccicosa,marrone,ceramica,modellare
-Cristallo di rocca|brillare,trasparente,pietra,punte,quarzo
+Cristallo di rocca|brillare,trasparente,pietra,punte,quarzo|jye
 Diamante|duro,caro,brillare,anello,pietra preziosa
-Ambra|resina,gialla,insetto,gioiello,fossile
+Ambra|resina,gialla,insetto,gioiello,fossile|jye
 Fossile|pietra,dinosauro,antico,impronta,roccia
 Vento|soffiare,aria,burrasca,aquilone,brezza
 Scirocco|vento,caldo,sud,Africa,sabbia|jye
@@ -325,10 +325,10 @@ Pioggerella|fine,gocce,leggera,bagnato,grigio
 Strada ghiacciata|scivolare,inverno,lastra,gelo,incidente
 Gelata|freddo,congelato,inverno,sotto zero,parabrezza
 Ondata di caldo|estate,gradi,sudare,giorni,ventaglio
-Siccità|secco,pioggia,raccolti,acqua,crepe
+Siccità|secco,pioggia,raccolti,acqua,crepe|jye
 Uragano|tempesta,America,occhio,nome,distruzione
-Crepuscolo|sera,buio,luce,imbrunire,pipistrelli
-Orizzonte|linea,cielo,mare,lontano,sole
+Crepuscolo|sera,buio,luce,imbrunire,pipistrelli|jye
+Orizzonte|linea,cielo,mare,lontano,sole|jye
 Estate|caldo,vacanze,sole,spiaggia,luglio
 Marte|rosso,pianeta,robot,dio,vicino
 Saturno|anelli,pianeta,gas,lune,sesto
@@ -347,9 +347,9 @@ Migrazione degli uccelli|sud,inverno,volare,stormi,viaggio
 Branco|lupi,gruppo,capo,cacciare,insieme
 Sciame|api,insetti,gruppo,nuvola,insieme
 Gregge|pecore,capre,gruppo,pastore,insieme
-Territorio|zona,marcare,difendere,animale,spazio
+Territorio|zona,marcare,difendere,animale,spazio|jye
 Preda|cacciare,mangiare,predatore,catturare,vittima
-Mimetismo|nascondere,colore,invisibile,camaleonte,esercito
+Mimetismo|nascondere,colore,invisibile,camaleonte,esercito|jye
 Pelliccia|peli,morbida,animale,calda,accarezzare
 Piuma|uccello,leggera,cuscino,volare,solletico
 Becco|uccello,beccare,appuntito,bocca,anatra
@@ -357,6 +357,6 @@ Artiglio|affilato,gatto,uccello,graffiare,zampa
 Zampa|cane,gatto,piede,cuscinetto,impronta
 Pinna|pesce,nuotare,squalo,schiena,sub
 Proboscide|elefante,naso,lunga,afferrare,acqua
-Branchie|pesce,respirare,acqua,lato,ossigeno
+Branchie|pesce,respirare,acqua,lato,ossigeno|jye
 Antenne|lumaca,insetto,testa,sentire,televisione
 Bozzolo|bruco,farfalla,seta,tessere,avvolgere

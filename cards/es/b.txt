@@ -55,7 +55,7 @@ Frutero|fruta,verdura,kilos,puesto,pesar
 Churrero|masa,aceite,freír,mañana,chocolate
 Castañera|otoño,asar,calle,cucurucho,brasas
 Quiosquero|periódicos,revistas,chuches,calle,puesto
-Lotero|décimos,Navidad,suerte,administración,premio
+Lotero|décimos,Navidad,suerte,administración,premio|jye
 Maquinista|vías,locomotora,cabina,señales,estación
 Taxista|coche,cliente,carrera,ciudad,taxímetro
 Basurero|contenedores,residuos,camión,vaciar,madrugada
@@ -74,7 +74,7 @@ Programador|código,ordenador,aplicaciones,teclear,desarrollador
 Investigador|descubrir,laboratorio,expedición,estudiar,ciencia
 Inventor|idea,patente,construir,bombilla,crear
 Profesor universitario|facultad,clases,sabio,estudiantes,aula magna|jye
-Educador infantil|guardería,jugar,pequeños,grupo,cuidar
+Educador infantil|guardería,jugar,pequeños,grupo,cuidar|jye
 Entrenador|equipo,sesión,deporte,táctica,banquillo
 Piloto de carreras|Fórmula,rápido,coche,casco,circuito
 Futbolista|gol,club,balón,camiseta,profesional
@@ -137,7 +137,7 @@ Suertudo|fortuna,ganar,lotería,azar,trébol
 Goloso|caramelos,chocolate,escondite,comer,azúcar
 Ratón de biblioteca|libros,leer,páginas,devorar,estantes
 Pez en el agua|nadar,chapotear,piscina,mojado,a gusto
-Hogareño|dentro,casa,sofá,tele,salir
+Hogareño|dentro,casa,sofá,tele,salir|jye
 Bromista|bromas,gracioso,reír,humor,inocentadas
 Cabezota|negarse,terco,ceder,enfadarse,insistir
 Villano|malo,película,héroe,plan,malvado
@@ -183,7 +183,7 @@ Coctelero|bebidas,mezclar,barra,copas,noche|ye
 Cirujano|operar,bisturí,hospital,mascarilla,manos
 Pediatra|niños,doctor,vacunar,revisión,cartilla
 Óptico|gafas,cristales,vista,monturas,tienda
-Matrona|parto,bebé,ayudar,embarazada,nacimiento
+Matrona|parto,bebé,ayudar,embarazada,nacimiento|jye
 Fisioterapeuta|masaje,ejercicios,espalda,lesión,estirar|jye
 Psicólogo|sentimientos,hablar,mente,terapia,diván|jye
 Técnico de laboratorio|muestras,bata,probeta,analizar,resultados|jye
@@ -193,7 +193,7 @@ Inspector de policía|investigar,crimen,paisano,pistas,caso|jye
 Comisario|delito,investigar,jefe,comisaría,asunto
 Guardaespaldas|proteger,famoso,gafas oscuras,fuerte,pinganillo
 Agente de aduanas|frontera,control,maleta,aeropuerto,contrabando|jye
-Funcionario de prisiones|celda,llaves,presos,vigilar,barrotes
+Funcionario de prisiones|celda,llaves,presos,vigilar,barrotes|jye
 Fiscal|acusar,tribunal,toga,delito,probar|ye
 Notario|contrato,firma,testamento,escritura,piso|e
 Político|partido,elecciones,discurso,Congreso,gobernar
@@ -211,21 +211,21 @@ Barista|café,máquina,espuma,barra,dibujo|jye
 Sumiller|vino,catar,restaurante,aconsejar,nariz|ye
 Personal de limpieza|fregona,oficina,cubo,limpiar,trapo
 Botones|maleta,uniforme,llevar,propina,hotel|jye
-Guía turístico|grupo,vacaciones,explicar,paraguas,monumentos
+Guía turístico|grupo,vacaciones,explicar,paraguas,monumentos|jye
 Camionero|camión,autopista,carga,área,horas
 Mensajero|entregar,rápido,paquete,bici,moto
 Repartidor de pizzas|traer,caja,moto,timbre,propina
 Mozo de mudanzas|cajas,cargar,muebles,camión,escaleras
 Mozo de almacén|estanterías,paquetes,carretilla,nave,clasificar|jye
-Operario de fábrica|cadena,máquinas,turno,taller,producir
+Operario de fábrica|cadena,máquinas,turno,taller,producir|jye
 Soldador|chispas,careta,metal,caliente,unir|jye
-Cerrajero|llaves,metal,puertas,abrir,cerradura
+Cerrajero|llaves,metal,puertas,abrir,cerradura|jye
 Herrero|martillo,yunque,hierro,fuego,herradura
 Joyero|joyas,anillos,precioso,fino,escaparate
 Relojero|engranajes,lupa,arreglar,tictac,tiempo
 Sastre|coser,tela,metro,aguja,traje
-Alicatador|azulejos,baño,suelo,rodillas,juntas
-Cristalero|ventana,vidrio,roto,cortar,colocar
+Alicatador|azulejos,baño,suelo,rodillas,juntas|jye
+Cristalero|ventana,vidrio,roto,cortar,colocar|jye
 Cantero|piedra,cincel,catedral,martillo,polvo|jye
 Chapista|pintura,pistola,mascarilla,brillar,taller|jye
 Limpiacristales|vidrio,cubo,rasqueta,escalera,limpio
@@ -236,7 +236,7 @@ Viticultor|vino,uvas,viñas,vendimia,bodega|ye
 Pastor|ovejas,rebaño,perro,cayado,monte
 Adiestrador de perros|órdenes,premios,sentado,obediencia,correa
 Profesor de equitación|caballo,clases,picadero,silla,cuerda
-Animalista|salvar,animales,manifestarse,crueldad,ayudar
+Animalista|salvar,animales,manifestarse,crueldad,ayudar|jye
 Ecologista|naturaleza,manifestarse,clima,salvar,reciclar
 Biólogo marino|océano,peces,investigación,bucear,coral|jye
 Biólogo|animales,plantas,investigación,microscopio,vida|jye
@@ -247,11 +247,11 @@ Historiador|pasado,investigación,fuentes,historia,archivos|jye
 Geólogo|rocas,Tierra,capas,volcanes,martillo|jye
 Meteorólogo|previsión,nubes,mapa,temperaturas,tele
 Explorador polar|hielo,expedición,Ártico,frío,trineo
-Espeleólogo|oscuro,linterna,trepar,estalactitas,explorar
+Espeleólogo|oscuro,linterna,trepar,estalactitas,explorar|jye
 Explorador|barco,desconocido,mapa,expedición,descubrir
 Piloto de pruebas|avión,nuevo,peligroso,probar,cabina|jye
 Farero|luz,costa,solo,escaleras,barcos
-Estibador|contenedores,grúa,barcos,cargar,muelle
+Estibador|contenedores,grúa,barcos,cargar,muelle|jye
 Sereno|noche,llaves,calle,antiguo,vigilar|e
 Afilador|cuchillos,silbato,bicicleta,piedra,calle|ye
 Deportista|entrenar,competición,forma,medalla,pista
@@ -270,9 +270,9 @@ Tragafuegos|llama,circo,boca,peligroso,soplar
 Ventrílocuo|muñeco,labios,hablar,escenario,mover
 Adivino|futuro,bola de cristal,cartas,ver,feria
 Artista callejero|acera,sombrero,monedas,estatua,malabares
-Escultor|piedra,estatua,cincel,arte,figura
+Escultor|piedra,estatua,cincel,arte,figura|jye
 Músico|instrumento,tocar,grupo,concierto,notas
-Compositor|música,escribir,notas,ópera,melodía
+Compositor|música,escribir,notas,ópera,melodía|jye
 Pianista|piano,teclas,concierto,manos,cola
 Baterista|bombo,baquetas,grupo,ritmo,platillos
 Guitarrista|cuerdas,grupo,solo,rasguear,rock
@@ -290,7 +290,7 @@ Reportero|micrófono,lugar,contar,cámara,tele
 Redactor|textos,periódico,escribir,revisar,redacción|jye
 Librero|tienda,novelas,aconsejar,vender,leer
 Poeta|poemas,rimas,escribir,versos,Bécquer
-Trovador|laúd,cantar,Edad Media,versos,corte
+Trovador|laúd,cantar,Edad Media,versos,corte|jye
 Ilustrador|dibujar,libros,imágenes,infantil,lápiz|jye
 Dibujante de cómics|bocadillos,personajes,viñetas,álbum,lápiz
 Diseñador gráfico|logo,ordenador,crear,cartel,creativo|jye
@@ -313,7 +313,7 @@ Familia monoparental|un,hijo,sin,pareja,solo|jye
 Recién casados|boda,anillos,dos,luna de miel,arroz
 Novia|boda,vestido,blanco,velo,ramo
 Novio|boda,traje,anillo,altar,chaqué
-Testigo de boda|anillos,amigo,firmar,ceremonia,acta
+Testigo de boda|anillos,amigo,firmar,ceremonia,acta|jye
 Prometido|anillo,pedida,boda,pareja,compromiso|jye
 Viuda|marido,fallecido,sola,luto,negro|jye
 Persona mayor|pensión,experiencia,nietos,jubilación,sabiduría
@@ -341,8 +341,8 @@ Fundador|empresa,start-up,idea,principio,primero|jye
 Genio|inteligente,dotado,Einstein,excepcional,ideas
 Niño prodigio|dotado,joven,Mozart,talento,pronto
 Experto|saber,conocer,preguntar,profesional,especialista
-Referente|admirar,imitar,ídolo,bueno,seguir
-Solitario|solo,grupo,retirado,lobo,tranquilo
+Referente|admirar,imitar,ídolo,bueno,seguir|jye
+Solitario|solo,grupo,retirado,lobo,tranquilo|jye
 Líder|grupo,jefe,decidir,delante,seguir
 Peleón|bronca,líos,discutir,fuerte,siempre
 Mediador|pelea,calmar,paz,dos,solución|jye
@@ -360,22 +360,22 @@ Patoso|torpe,tropezar,caer,romper,desastre
 Holgazán|trabajo,evitar,perezoso,excusas,esconderse
 Tardón|lento,tiempo,esperar,prisa,retraso
 Tacaño|dinero,barato,ofertas,avaro,ahorrar
-Gourmet|cocina,saborear,restaurante,gusto,fino
+Gourmet|cocina,saborear,restaurante,gusto,fino|jye
 Glotón|comer,hambre,mucho,lleno,deprisa
-Trotamundos|viajar,países,mochila,ruta,mundo
+Trotamundos|viajar,países,mochila,ruta,mundo|jye
 Aventurero|peligro,selva,valiente,expedición,vivir
 Rescatista|ayuda,accidente,salvar,héroe,valor
 Voluntario|gratis,ayudar,asociación,tiempo libre,solidario|jye
-Donante|dinero,dar,sangre,asociación,ayudar
+Donante|dinero,dar,sangre,asociación,ayudar|jye
 Premio Nobel de la Paz|galardón,Oslo,mundo,medalla,ganador|jye
 Campeón olímpico|oro,medalla,Juegos,atleta,podio
 Campeón del mundo|título,mejor,copa,torneo,vencedor
-Plusmarquista|mejor,libro,rápido,batir,mundo
+Plusmarquista|mejor,libro,rápido,batir,mundo|jye
 Leyenda|famoso,historia,inolvidable,estrella,mito
 Fallero|Valencia,traje,marzo,ofrenda,ninot
-Casteller|torre,Cataluña,faja,subir,humana
+Casteller|torre,Cataluña,faja,subir,humana|jye
 Costalero|paso,Semana Santa,cargar,debajo,procesión|jye
-Pregonero|fiestas,balcón,anunciar,discurso,inicio
+Pregonero|fiestas,balcón,anunciar,discurso,inicio|jye
 Elfo|orejas puntiagudas,bosque,arco,fantasía,inmortal
 Duende|pequeño,travieso,gorro,bosque,esconder
 Centauro|caballo,mitad,arco,Grecia,leyenda|jye
@@ -389,7 +389,7 @@ Bufón|cascabeles,gorro,bromas,Edad Media,corte
 Escudero|caballero,sirviente,joven,caballo,armadura
 Emperador|imperio,corona,Napoleón,Roma,pingüino
 Zar|Rusia,soberano,antiguamente,emperador,corona|jye
-Legionario|romanos,soldado,casco,escudo,marchar
+Legionario|romanos,soldado,casco,escudo,marchar|jye
 Cavernícola|prehistoria,garrote,pieles,fuego,mamut
 Neandertal|prehistoria,extinguido,cueva,valle,antepasado|jye
 Mosquetero|espada,rey,capa,todos para uno,sombrero

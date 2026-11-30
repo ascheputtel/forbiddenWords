@@ -2,7 +2,7 @@
 Cinéma|film,écran,pop-corn,salle,billet
 Concert|scène,direct,groupe,musique,foule
 Tambour|baguettes,rythme,frapper,fanfare,peau
-Zombie|mort-vivant,cerveau,apocalypse,mordre,horreur
+Zombie|mort-vivant,cerveau,apocalypse,mordre,horreur|jye
 Rappeur|rimes,rythme,micro,paroles,hip-hop
 Comédie musicale|chanter,danser,scène,théâtre,spectacle|jye
 Bande-annonce|extrait,film,court,cinéma,avant|jye
@@ -68,25 +68,25 @@ Le Corbeau et le Renard|fromage,flatter,arbre,La Fontaine,bec
 La Cigale et la Fourmi|chanter,été,hiver,La Fontaine,danser
 Le Lièvre et la Tortue|course,partir à point,lent,La Fontaine,gagner
 Le roi Arthur|Table ronde,épée,chevaliers,Merlin,rocher
-Dracula|vampire,Transylvanie,sang,comte,cercueil
-Frankenstein|monstre,boulons,savant,foudre,créer
+Dracula|vampire,Transylvanie,sang,comte,cercueil|jye
+Frankenstein|monstre,boulons,savant,foudre,créer|jye
 Robin des Bois|arc,flèches,riches,pauvres,forêt
 Sherlock Holmes|détective,Watson,pipe,Londres,loupe
 Arsène Lupin|gentleman,cambrioleur,monocle,chapeau,Leblanc
-Robinson Crusoé|île,naufrage,Vendredi,seul,échoué
-L’Île au trésor|pirates,carte,jambe de bois,perroquet,Silver
+Robinson Crusoé|île,naufrage,Vendredi,seul,échoué|jye
+L’Île au trésor|pirates,carte,jambe de bois,perroquet,Silver|jye
 Alice au pays des merveilles|lapin,terrier,chapelier,reine,chat
 Le Magicien d’Oz|Dorothy,épouvantail,lion,fer-blanc,route jaune
-Tom Sawyer|Mississippi,barrière,peindre,Huckleberry,aventure
+Tom Sawyer|Mississippi,barrière,peindre,Huckleberry,aventure|jye
 Moby Dick|baleine,blanche,capitaine,Achab,harpon|jye
-Roméo et Juliette|amour,Shakespeare,balcon,Vérone,poison
+Roméo et Juliette|amour,Shakespeare,balcon,Vérone,poison|jye
 Hamlet|Shakespeare,crâne,prince,Danemark,question|jye
-Les Misérables|Hugo,Jean Valjean,Cosette,Gavroche,Javert
+Les Misérables|Hugo,Jean Valjean,Cosette,Gavroche,Javert|jye
 Quasimodo|bossu,Notre-Dame,cloches,Esmeralda,Hugo
 Le Comte de Monte-Cristo|Dumas,prison,vengeance,trésor,château d’If|jye
 Cyrano de Bergerac|nez,Roxane,poète,épée,Rostand|jye
-Vingt mille lieues sous les mers|Nemo,sous-marin,Verne,Nautilus,calmar
-Le Tour du monde en 80 jours|Phileas Fogg,pari,Verne,Passepartout,voyage
+Vingt mille lieues sous les mers|Nemo,sous-marin,Verne,Nautilus,calmar|jye
+Le Tour du monde en 80 jours|Phileas Fogg,pari,Verne,Passepartout,voyage|jye
 Molière|théâtre,comédies,Avare,perruque,Louis XIV|jye
 Victor Hugo|écrivain,Misérables,poète,barbe,exil|jye
 Ulysse|Troie,voyage,Cyclope,sirènes,Ithaque|jye
@@ -94,7 +94,7 @@ Hercule|fort,demi-dieu,travaux,Grèce,lion
 La Flûte enchantée|Mozart,opéra,Papageno,reine,nuit|jye
 Carmen|opéra,Bizet,Séville,toréador,habanera|jye
 Le Lac des cygnes|ballet,Tchaïkovski,oiseaux,blanc,tutu|jye
-Casse-Noisette|ballet,Noël,roi des souris,Tchaïkovski,soldat
+Casse-Noisette|ballet,Noël,roi des souris,Tchaïkovski,soldat|jye
 Pierre et le Loup|instruments,canard,grand-père,oiseau,Prokofiev
 Les Quatre Saisons|Vivaldi,violons,printemps,concerto,baroque|jye
 Le Boléro|Ravel,répétitif,tambour,orchestre,crescendo|jye
@@ -121,9 +121,9 @@ Grand écran|cinéma,immense,blanc,projecteur,toile
 Série télévisée|épisodes,regarder,saisons,semaine,suivre
 Coupure pub|télévision,pause,publicités,agaçant,attendre
 Service de streaming|abonnement,séries,en ligne,regarder,mensuel|jye
-Cinéma maison|canapé,projecteur,écran,salon,pop-corn
+Cinéma maison|canapé,projecteur,écran,salon,pop-corn|jye
 Ciné-parc|voitures,écran,dehors,radio,Amérique|jye
-Cinéma en plein air|dehors,été,écran,couverture,soir
+Cinéma en plein air|dehors,été,écran,couverture,soir|jye
 Place de cinéma|entrée,siège,rangée,acheter,billet
 Salle de cinéma|sièges,sombre,écran,rangées,fauteuils
 Lunettes 3D|porter,cinéma,relief,verres,rouges
@@ -133,16 +133,16 @@ Affiche de film|cinéma,mur,titre,publicité,image
 Scène|partie,film,tourner,clap,acte
 Clap|film,scène,prise,claquer,réalisateur
 Caméra|filmer,objectif,enregistrer,tourner,trépied
-Lieu de tournage|film,endroit,décor,équipe,extérieur
+Lieu de tournage|film,endroit,décor,équipe,extérieur|jye
 Décor|fond,scène,théâtre,construit,peint
 Accessoire|objet,scène,théâtre,film,utiliser|jye
 Costume|déguiser,acteur,porter,rôle,habits
 Masque|visage,cacher,théâtre,carnaval,yeux
 Figurant|fond,film,texte,foule,debout|jye
-Second rôle|petit,acteur,film,important,principal
+Second rôle|petit,acteur,film,important,principal|jye
 Vedette de cinéma|célèbre,Hollywood,acteur,tapis rouge,autographe
 Tapis rouge|stars,Cannes,photographes,marcher,robes
-Avant-première|première,projection,cinéma,stars,soir
+Avant-première|première,projection,cinéma,stars,soir|jye
 Doublage|voix,langue,film,acteur,traduire|jye
 Bêtisier|erreurs,rire,ratés,tournage,fou rire|jye
 Effets spéciaux|ordinateur,explosion,trucage,film,faux
@@ -155,29 +155,29 @@ Narrateur|voix,histoire,raconter,livre,conte
 Dernier épisode|fin,série,adieu,saison,conclusion|jye
 Rediffusion télé|encore,télévision,ancien,repasser,été
 Feuilleton|quotidien,amour,drame,épisodes,sans fin|ye
-Émission de débat|invités,parler,animateur,plateau,télévision
+Émission de débat|invités,parler,animateur,plateau,télévision|jye
 Émission de cuisine|recette,télévision,jury,chef,plat
 Bulletin météo|carte,soleil,pluie,télévision,demain
-Retransmission en direct|télévision,football,maintenant,caméra,live
+Retransmission en direct|télévision,football,maintenant,caméra,live|jye
 Programme télé|chaînes,magazine,horaires,regarder,soir
 Chaîne de télévision|programme,logo,zapper,studio,numéro
 Audience|téléspectateurs,nombre,télévision,mesurer,succès|ye
-Pièce radiophonique|écouter,histoire,voix,bruitages,théâtre
+Pièce radiophonique|écouter,histoire,voix,bruitages,théâtre|jye
 Radio|écouter,station,musique,voiture,infos
-Hit-parade|place,chansons,populaires,classement,un
+Hit-parade|place,chansons,populaires,classement,un|jye
 Tube de l’été|vacances,chanson,plage,danser,radio
 Tube|chanson,succès,connu,radio,classement
 Album|chansons,artiste,disque,collection,pochette
-Reprise|chanson,chanter,autre,nouvelle,originale
+Reprise|chanson,chanter,autre,nouvelle,originale|jye
 Paroles|texte,chanson,chanter,écrire,couplet
 Couplet|chanson,texte,partie,refrain,chanter
 Mélodie|air,chanson,fredonner,notes,oreille
 Rythme|tempo,taper,percussions,cadence,sentir
-Mesure|rythme,compter,notes,chef,quatre
+Mesure|rythme,compter,notes,chef,quatre|jye
 Partition|lire,lignes,clé,page,jouer
 Clé de sol|lignes,début,signe,arrondie,portée
-Gamme|monter,descendre,huit,do,travailler
-Accord|notes,ensemble,guitare,doigts,trois
+Gamme|monter,descendre,huit,do,travailler|jye
+Accord|notes,ensemble,guitare,doigts,trois|jye
 Basse|grave,cordes,groupe,quatre,gronder
 Guitare électrique|ampli,rock,cordes,fort,brancher
 Orgue|église,tuyaux,touches,pédales,immense
@@ -197,15 +197,15 @@ Ukulélé|petit,cordes,Hawaï,gratter,quatre
 Xylophone|lames,taper,bois,baguettes,notes
 Tambourin|cymbalettes,secouer,rond,taper,main
 Maracas|secouer,graines,paire,rythme,latino
-Bongos|tambours,mains,deux,petits,Cuba
+Bongos|tambours,mains,deux,petits,Cuba|jye
 Gong|taper,métal,rond,fort,disque
 Cymbales|fracas,métal,deux,claquer,batterie
-Castagnettes|Espagne,claquer,main,flamenco,bois
+Castagnettes|Espagne,claquer,main,flamenco,bois|jye
 Micro|chanter,parler,fort,scène,câble
-Ampli|fort,guitare,boîte,courant,câble
-Table de mixage|curseurs,son,DJ,boutons,studio
+Ampli|fort,guitare,boîte,courant,câble|jye
+Table de mixage|curseurs,son,DJ,boutons,studio|jye
 Studio d’enregistrement|enregistrer,micro,chanson,cabine,curseurs
-Platine|aiguille,tourner,vinyle,disque,craquer
+Platine|aiguille,tourner,vinyle,disque,craquer|jye
 Diapason|note,métal,taper,la,accorder|jye
 Métronome|mesure,tic-tac,tempo,travailler,balancier|jye
 Pupitre|partitions,poser,plier,orchestre,pages
@@ -223,13 +223,13 @@ Première partie|avant,concert,inconnu,attendre,chauffer|jye
 Musicien de rue|trottoir,chapeau,pièces,guitare,dehors
 Comptine|chanter,enfants,simple,souris verte,air
 Chanson populaire|ancienne,chanter,tradition,région,connue|jye
-Canon|chanter,décalé,groupes,Frère Jacques,suite
+Canon|chanter,décalé,groupes,Frère Jacques,suite|jye
 Chant de Noël|chanter,sapin,Petit Papa,décembre,chorale
 DJ|platines,disques,musique,boîte,mixer
 Hip-hop|rap,danse,rythme,culture,breakdance|jye
 Rock|guitare,fort,groupe,batterie,énergie|jye
 Musique classique|Mozart,orchestre,violon,ancienne,Beethoven|jye
-Variété|radio,chanson,française,stars,télévision
+Variété|radio,chanson,française,stars,télévision|jye
 Jazz|saxophone,improviser,Nouvelle-Orléans,swing,trompette|jye
 Blues|triste,guitare,Amérique,musique,harmonica|ye
 Reggae|Jamaïque,Bob Marley,détendu,rythme,île|jye
@@ -239,7 +239,7 @@ Punk|crête,fort,guitare,rebelle,clous|jye
 Country|cow-boy,Amérique,guitare,Nashville,chapeau|jye
 Fanfare|trompettes,uniforme,défilé,cuivres,village
 Bal musette|accordéon,danser,guinguette,valse,populaire|ye
-Valse|danser,Vienne,trois temps,tourner,couple
+Valse|danser,Vienne,trois temps,tourner,couple|jye
 Tango|danser,Argentine,couple,rose,passion|jye
 Salsa|danser,Cuba,hanches,couple,sauce|jye
 Guitare imaginaire|invisible,jouer,rock,semblant,mains
@@ -252,19 +252,19 @@ Tournée|concerts,villes,groupe,voyager,car|jye
 Clip|vidéo,chanson,regarder,chanteur,danser
 Billet de concert|entrée,cher,acheter,groupe,complet
 Place debout|concert,stade,moins cher,assis,fosse
-Produits dérivés|tee-shirt,écharpe,acheter,groupe,stand
-Séance de dédicaces|star,signer,queue,fans,photo
+Produits dérivés|tee-shirt,écharpe,acheter,groupe,stand|jye
+Séance de dédicaces|star,signer,queue,fans,photo|jye
 Fan-club|membres,star,groupe,passionnés,rencontre
-Idole|modèle,star,admirer,affiche,fan
+Idole|modèle,star,admirer,affiche,fan|jye
 Affiche|mur,image,star,chambre,accrocher
 Guignol|marionnettes,Lyon,gendarme,bâton,castelet
 Marionnette|fils,poupée,bois,bouger,théâtre
 Spectacle de magie|tours,lapin,chapeau,scène,étonner
-One-man-show|drôle,scène,blagues,rire,humoriste
+One-man-show|drôle,scène,blagues,rire,humoriste|jye
 Mime|silencieux,gestes,visage,blanc,mur
 Souffleur|chuchoter,texte,théâtre,oublier,trou|ye
-Trac|nerveux,scène,jouer,peur,ventre
-Répétition générale|dernière,spectacle,théâtre,avant,costumes
+Trac|nerveux,scène,jouer,peur,ventre|jye
+Répétition générale|dernière,spectacle,théâtre,avant,costumes|jye
 Audition|sélection,chanter,jury,rôle,essai|jye
 César|récompense,cinéma,français,cérémonie,acteur|jye
 Festival de Cannes|Palme d’or,tapis rouge,films,mai,Croisette|jye

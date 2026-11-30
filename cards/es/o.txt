@@ -66,8 +66,8 @@ Tokio|Japón,capital,sushi,neones,inmensa|jye
 Hollywood|películas,letras,Los Ángeles,estrellas,colina
 Las Vegas|casino,desierto,juego,Nevada,luces|ye
 Lisboa|Portugal,capital,tranvía,colinas,Atlántico|jye
-Atenas|Grecia,Acrópolis,capital,antigua,dioses
-Estambul|Bósforo,mezquita,bazar,dos continentes,turca
+Atenas|Grecia,Acrópolis,capital,antigua,dioses|jye
+Estambul|Bósforo,mezquita,bazar,dos continentes,turca|jye
 Moscú|Rusia,Kremlin,capital,plaza Roja,cúpulas|jye
 Praga|checa,puente,capital,castillo,cerveza|jye
 Copenhague|Dinamarca,sirenita,capital,bicis,danés|jye
@@ -75,19 +75,19 @@ Bruselas|Bélgica,Europa,patatas,Manneken Pis,Atomium
 Buenos Aires|Argentina,tango,capital,obelisco,porteños|jye
 Ciudad de México|capital,Zócalo,enorme,tacos,altura|jye
 La Habana|Cuba,malecón,coches antiguos,capital,Caribe|jye
-Dubái|rascacielos,desierto,Emiratos,rico,lujo
-Pekín|China,capital,Ciudad Prohibida,pato,olímpicos
+Dubái|rascacielos,desierto,Emiratos,rico,lujo|jye
+Pekín|China,capital,Ciudad Prohibida,pato,olímpicos|jye
 Sídney|Australia,ópera,puerto,puente,bahía
-Río de Janeiro|Brasil,Pan de Azúcar,carnaval,Cristo,Copacabana
-El Cairo|Egipto,pirámides,Nilo,capital,desierto
+Río de Janeiro|Brasil,Pan de Azúcar,carnaval,Cristo,Copacabana|jye
+El Cairo|Egipto,pirámides,Nilo,capital,desierto|jye
 Washington|América,capital,presidente,Casa Blanca,Capitolio|jye
-Los Ángeles|California,Hollywood,playa,películas,estrellas
+Los Ángeles|California,Hollywood,playa,películas,estrellas|jye
 San Francisco|puente,California,cuestas,Golden Gate,niebla|jye
 España|Madrid,península,toro,roja,eñe
 Francia|París,baguete,torre Eiffel,Pirineos,cruasán
 Inglaterra|Londres,té,rey,fútbol,Canal
-Escocia|falda,gaita,Nessie,Highlands,cuadros
-Irlanda|verde,isla,Dublín,trébol,duendes
+Escocia|falda,gaita,Nessie,Highlands,cuadros|jye
+Irlanda|verde,isla,Dublín,trébol,duendes|jye
 Alemania|Berlín,salchichas,coches,cerveza,Rin
 Italia|pizza,bota,pasta,Roma,Vespa
 Portugal|Lisboa,Algarve,vecino,bacalao,fado
@@ -99,7 +99,7 @@ Dinamarca|Copenhague,vikingos,norte,sirenita,ladrillos|jye
 Suecia|Estocolmo,muebles,alces,albóndigas,norte
 Noruega|fiordos,Oslo,norte,salmón,troles
 Finlandia|sauna,lagos,Helsinki,norte,renos
-Islandia|volcanes,géiseres,isla,Reikiavik,norte
+Islandia|volcanes,géiseres,isla,Reikiavik,norte|jye
 Grecia|Atenas,islas,dioses,Olimpia,feta
 Polonia|Varsovia,este,Cracovia,Báltico,Chopin
 Croacia|vacaciones,Adriático,costa,islas,Dubrovnik
@@ -114,9 +114,9 @@ Perú|Andes,Machu Picchu,llama,incas,Lima|jye
 Colombia|Bogotá,café,cumbia,Caribe,esmeraldas|jye
 Cuba|puros,La Habana,isla,Caribe,son|ye
 Marruecos|Marrakech,tajín,zoco,Estrecho,té|jye
-Tailandia|Bangkok,playa,templos,Asia,vacaciones
+Tailandia|Bangkok,playa,templos,Asia,vacaciones|jye
 Sudáfrica|Ciudad del Cabo,safari,Nelson Mandela,rugby,arcoíris|jye
-Nueva Zelanda|kiwi,ovejas,islas,rugby,haka
+Nueva Zelanda|kiwi,ovejas,islas,rugby,haka|jye
 Corea del Sur|Seúl,K-pop,Asia,península,kimchi|jye
 Vaticano|papa,diminuto,Roma,San Pedro,Estado|jye
 Mónaco|pequeño,rico,Fórmula,príncipe,casino|jye
@@ -152,13 +152,13 @@ Mediterráneo|mar,vacaciones,cálido,azul,Levante
 Atlántico|océano,América,oeste,cruzar,olas
 Pacífico|océano,inmenso,Hawái,tranquilo,Asia
 Mar Muerto|sal,flotar,Israel,bajo,Jordania|jye
-Caribe|islas,piratas,playa,palmeras,cálido
+Caribe|islas,piratas,playa,palmeras,cálido|jye
 Hawái|isla,hula,collar,surf,volcán
 Maldivas|islas,vacaciones,cabaña,turquesa,luna de miel|jye
 Groenlandia|hielo,isla,inmensa,Dinamarca,frío
 Siberia|frío,Rusia,inmensa,nieve,taiga|jye
-Himalaya|montañas,altas,Nepal,Everest,nieve
-Gran Cañón|garganta,América,profundo,rojo,Arizona
+Himalaya|montañas,altas,Nepal,Everest,nieve|jye
+Gran Cañón|garganta,América,profundo,rojo,Arizona|jye
 Gran Barrera de Coral|arrecife,Australia,buceo,inmensa,peces|jye
 Triángulo de las Bermudas|desaparecer,barcos,aviones,misterio,Atlántico|jye
 Polo Sur|pingüinos,hielo,frío,Antártida,expedición
@@ -183,7 +183,7 @@ Torre de Pisa|Italia,inclinada,caer,foto,sujetar
 Acrópolis|Atenas,templo,columnas,Grecia,colina|jye
 Taj Mahal|India,blanco,tumba,mármol,amor|jye
 Machu Picchu|Perú,incas,ruinas,Andes,montaña|jye
-Puente Golden Gate|rojo,San Francisco,niebla,colgante,América
+Puente Golden Gate|rojo,San Francisco,niebla,colgante,América|jye
 Louvre|París,museo,Gioconda,pirámide,cristal|jye
 Basílica de San Pedro|Roma,papa,cúpula,Vaticano,iglesia|jye
 Casa Blanca|presidente,Washington,América,vivir,oval
@@ -210,7 +210,7 @@ Atlas|mapas,libro,países,páginas,colegio
 GPS|coche,ruta,voz,girar,destino
 Monumento|turistas,visitar,famoso,ciudad,foto
 Agencia de viajes|vacaciones,reservar,catálogo,aconsejar,vuelos|ye
-Morriña|echar de menos,casa,triste,Galicia,nostalgia
+Morriña|echar de menos,casa,triste,Galicia,nostalgia|jye
 Ganas de viajar|irse,lejos,mundo,soñar,maleta|jye
 Quemadura de sol|rojo,piel,ardor,crema,pelarse
 Colchoneta hinchable|inflar,flotar,piscina,tumbarse,bomba
@@ -308,7 +308,7 @@ Chaleco salvavidas|barco,naranja,seguridad,inflar,llevar
 Cabina del piloto|delante,avión,instrumentos,mandos,comandante
 Pista de aterrizaje|aeropuerto,avión,tomar tierra,luces,larga
 Tripulación de cabina|bebidas,seguridad,uniforme,pasillo,servir
-Tarjeta de embarque|vuelo,asiento,puerta,escanear,móvil
+Tarjeta de embarque|vuelo,asiento,puerta,escanear,móvil|jye
 Equipaje de mano|avión,pequeño,cabina,compartimento,llevar
 Escala|cambiar,vuelo,esperar,pausa,conexión|jye
 Paracaídas|saltar,avión,aire,abrir,tela
@@ -330,7 +330,7 @@ Mareo|náuseas,coche,barco,bolsa,vomitar
 Divisa|dinero,país,euro,dólar,cambiar|jye
 Casa de cambio|dinero,cambiar,tipo,vacaciones,dólares|ye
 Hospitalidad|invitados,bienvenida,acoger,cálido,forastero|jye
-Lugareños|vivir,turistas,conocer,zona,pueblo
+Lugareños|vivir,turistas,conocer,zona,pueblo|jye
 Mochilero|mochila,albergue,joven,viaje,barato|jye
 Tienda de campaña|varillas,piquetas,camping,dormir,lona
 Saco de dormir|camping,calor,cremallera,tienda,meterse
@@ -372,10 +372,10 @@ Fábrica|máquinas,producir,obreros,chimenea,cadena
 Parque eólico|molinos,electricidad,viento,girar,energía|jye
 Central eléctrica|electricidad,energía,torre,nuclear,producir|jye
 Depuradora|aguas residuales,limpiar,balsas,olor,tuberías|jye
-Desguace|coches,viejos,prensa,metal,chatarra
+Desguace|coches,viejos,prensa,metal,chatarra|jye
 Alcantarillas|aguas residuales,tuberías,subterráneo,ratas,boca|jye
 Embalse|agua,presa,lago,electricidad,sequía
 Esclusa|barco,canal,compuertas,subir,nivel|jye
-Dique|costa,olas,proteger,puerto,hormigón
-Embarcadero|madera,lago,barco,andar,agua
+Dique|costa,olas,proteger,puerto,hormigón|jye
+Embarcadero|madera,lago,barco,andar,agua|jye
 Granada|Alhambra,Andalucía,Sierra Nevada,tapas,Albaicín

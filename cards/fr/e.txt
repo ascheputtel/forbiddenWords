@@ -115,7 +115,7 @@ Menu|restaurant,commander,plats,prix,entrée
 Serveur|restaurant,servir,pourboire,commande,plateau
 Pourboire|serveur,restaurant,pièces,merci,supplément|jye
 Restauration rapide|vite,burger,frites,gras,emporter
-Friterie|frites,baraque,nord,cornet,sauce
+Friterie|frites,baraque,nord,cornet,sauce|jye
 Boulangerie|pain,croissants,gâteaux,matin,four
 Glacier ambulant|camion,été,cornet,musique,plage
 Livre de cuisine|recettes,lire,ingrédients,photos,chef
@@ -195,20 +195,20 @@ Escargots|coquille,ail,persil,Bourgogne,beurre|jye
 Soupe à l’oignon|gratinée,fromage,croûtons,bol,hiver
 Soupe de tomates|rouge,brique,crème,basilic,bol
 Bouillon de poule|malade,vermicelles,rhume,bol,chaud
-Risotto|riz,Italie,remuer,crémeux,bouillon
+Risotto|riz,Italie,remuer,crémeux,bouillon|jye
 Paella|Espagne,riz,fruits de mer,poêle,jaune
 Raviolis|pâtes,farcis,Italie,carrés,boîte
 Pesto|basilic,vert,pâtes,pignons,pot
 Bolognaise|viande hachée,tomate,spaghettis,sauce,Italie
 Mozzarella|fromage,blanche,boule,pizza,Italie
 Parmesan|fromage,râper,dur,Italie,pâtes
-Feta|fromage,grec,salée,cubes,salade
+Feta|fromage,grec,salée,cubes,salade|jye
 Camembert|fromage,Normandie,rond,boîte,coulant
 Roquefort|fromage,bleu,brebis,fort,Aveyron|jye
 Comté|fromage,Jura,meule,fruité,vache
 Fromage de chèvre|bûche,crottin,blanc,salade,chaud
 Fromage à tartiner|blanc,pain,doux,barquette,ail
-Houmous|pois chiches,tremper,pita,sésame,purée
+Houmous|pois chiches,tremper,pita,sésame,purée|jye
 Couscous|semoule,Maghreb,légumes,merguez,bouillon
 Curry|Inde,épicé,riz,jaune,sauce
 Nem|frit,Vietnam,croustillant,menthe,entrée
@@ -216,8 +216,8 @@ Wasabi|vert,piquant,sushi,Japon,pâte|jye
 Sauce soja|foncée,salée,Asie,sushi,bouteille
 Taco|Mexique,coque,viande,croquant,garni
 Guacamole|avocat,sauce,Mexique,vert,citron|jye
-Chili con carne|haricots,viande,épicé,Mexique,riz
-Bagel|trou,petit pain,New York,rond,garni
+Chili con carne|haricots,viande,épicé,Mexique,riz|jye
+Bagel|trou,petit pain,New York,rond,garni|jye
 Wrap|rouler,galette,garni,main,tortilla
 Pain complet|foncé,sain,graines,tranche,miche
 Pain de mie|tranches,carré,mou,toast,sachet
@@ -242,7 +242,7 @@ Crème brûlée|caramel,croûte,vanille,dessert,chalumeau
 Mousse au chocolat|dessert,aérienne,œufs,cuillère,noire
 Île flottante|blancs,neige,crème anglaise,caramel,dessert
 Clafoutis|cerises,gâteau,four,Limousin,noyaux
-Far breton|pruneaux,Bretagne,gâteau,dense,four
+Far breton|pruneaux,Bretagne,gâteau,dense,four|jye
 Sablé|biscuit,beurre,Bretagne,rond,friable
 Pâte d’amande|amandes,sucrée,colorée,fruits,modeler
 Caramel|sucre,brun,mou,beurre salé,coller
@@ -269,10 +269,10 @@ Melon|orange,sucré,jambon,pépins,Cavaillon
 Fruit de la passion|graines,acide,jus,tropical,violet|jye
 Asperge|verte,blanche,pointes,printemps,botte|jye
 Poireau|vert,blanc,soupe,vinaigrette,légume
-Céleri|branches,croquant,vert,soupe,rave
+Céleri|branches,croquant,vert,soupe,rave|jye
 Chou frisé|vert,feuilles,sain,hiver,légume|jye
 Patate douce|orange,frites,racine,légume,sucrée
-Gingembre|piquant,racine,infusion,biscuit,frais
+Gingembre|piquant,racine,infusion,biscuit,frais|jye
 Piment|fort,rouge,brûler,Espelette,Mexique
 Haricots verts|cosses,longs,légume,beurre,équeuter
 Lentilles|légumes secs,petites,rondes,vertes,Puy|jye
@@ -280,7 +280,7 @@ Pois chiches|houmous,falafel,ronds,légumes secs,boîte|jye
 Noisette|buisson,brune,casser,écureuil,chocolat
 Amande|fruit sec,effilée,lait,frangipane,gâteau
 Pistache|verte,coque,casser,glace,salée
-Sésame|graines,pain,huile,petit,ouvre-toi
+Sésame|graines,pain,huile,petit,ouvre-toi|jye
 Ciboulette|verte,herbe,ciseler,oignon,fromage blanc|jye
 Menthe|fraîche,verte,thé,sirop,feuilles
 Origan|pizza,herbe,Italie,séché,saupoudrer|jye
@@ -292,8 +292,8 @@ Huile d’olive|Italie,bouteille,salade,cuire,verte
 Margarine|beurre,végétale,tartiner,barquette,gras
 Sirop d’érable|Canada,crêpes,sucré,arbre,collant
 Sucre glace|blanc,fin,saupoudrer,gâteau,poudre
-Levure chimique|sachet,gâteau,gonfler,blanche,rose
-Chapelure|panure,œuf,dorée,poisson,croquant
+Levure chimique|sachet,gâteau,gonfler,blanche,rose|jye
+Chapelure|panure,œuf,dorée,poisson,croquant|jye
 Eau gazeuse|bulles,bouteille,pétillante,plate,minérale
 Jus d’orange|matin,vitamine,presser,brique,verre
 Diabolo|limonade,sirop,menthe,bar,enfants
@@ -317,36 +317,36 @@ Cafetière|filtre,grains,matin,bouton,cuisine
 Mixeur|mixer,smoothie,lames,bruit,purée
 Friteuse|huile,frites,chaude,panier,croustillant
 Minuteur|minutes,sonner,cuire,œuf,temps
-Maniques|chaud,tenir,cuisine,four,mains
+Maniques|chaud,tenir,cuisine,four,mains|jye
 Tablier|cuisine,cuisiner,nouer,sale,tissu
 Cuillère en bois|remuer,casserole,manche,soupe,spatule
 Spatule|retourner,crêpe,plate,poêle,manche
 Louche|servir,creuse,soupe,manche,marmite
 Économe|pommes de terre,éplucher,lame,carottes,fin
 Râpe|fromage,râper,trous,coupante,carottes
-Presse-ail|gousse,presser,écraser,trous,cuisine
+Presse-ail|gousse,presser,écraser,trous,cuisine|jye
 Salière|trous,table,assaisonner,poivrière,secouer
 Moulin à poivre|tourner,moudre,grains,assaisonner,serveur
 Corbeille à pain|table,tranches,osier,repas,restaurant
 Plateau|porter,cantine,serveur,plat,verres
-Garde-manger|nourriture,étagères,conserves,stocker,placard
+Garde-manger|nourriture,étagères,conserves,stocker,placard|jye
 Congélateur|glace,froid,surgelés,petits pois,coffre
-Date de péremption|périmé,emballage,jour,mauvais,étiquette
+Date de péremption|périmé,emballage,jour,mauvais,étiquette|jye
 Surgelés|congélateur,supermarché,décongeler,froid,sachets
 Boîte de conserve|métal,conserver,ouvrir,haricots,stocker
 Entrée|début,menu,restaurant,petite,crudités
 Plat principal|menu,milieu,restaurant,résistance,viande
-Accompagnement|riz,frites,légumes,avec,à côté
+Accompagnement|riz,frites,légumes,avec,à côté|jye
 Rab|encore,assiette,faim,cantine,deuxième
 Drive|voiture,vitre,commander,burger,borne
-Réservation|table,restaurant,téléphone,heure,personnes
+Réservation|table,restaurant,téléphone,heure,personnes|jye
 Bonnes manières|se tenir,coudes,mâcher,poli,couverts
 Calories|compter,énergie,chiffre,brûler,régime|jye
 Vitamines|sain,fruits,lettres,comprimés,orange
 Régime|maigrir,moins,calories,sain,équilibré|jye
 Sans gluten|blé,céréale,intolérance,pain,éviter|jye
 Brunch|tard,matin,midi,dimanche,week-end|jye
-Fringale|soudaine,chocolat,appétit,envie,grignoter
+Fringale|soudaine,chocolat,appétit,envie,grignoter|jye
 Plat préféré|meilleur,goût,envie,anniversaire,adorer
 Repas de Noël|dinde,bûche,famille,réveillon,décembre
 Apéritif|avant,cacahuètes,verre,amis,olives|ye

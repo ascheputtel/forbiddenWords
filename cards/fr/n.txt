@@ -176,8 +176,8 @@ Lynx|oreilles,pinceaux,félin,forêt,œil|jye
 Hyène|rire,Afrique,charognard,meute,savane
 Élan|bois,Canada,immense,forêt,orignal
 Renne|père Noël,traîneau,bois,Rudolphe,nord
-Bison|buffle,prairie,Amérique,troupeau,poilu
-Antilope|Afrique,cornes,bondir,savane,rapide
+Bison|buffle,prairie,Amérique,troupeau,poilu|jye
+Antilope|Afrique,cornes,bondir,savane,rapide|jye
 Bouquetin|cornes,Alpes,grimper,rochers,chamois
 Marmotte|siffler,Alpes,hiberner,dormir,terrier
 Lièvre|oreilles,bondir,champ,tortue,rapide
@@ -185,7 +185,7 @@ Fouine|voiture,câbles,mordre,grenier,nuit|jye
 Otarie|phoque,ballon,cirque,rugir,nageoires
 Orque|épaulard,noir,blanc,tueuse,mer
 Raie|plate,mer,dard,planer,poisson
-Anguille|longue,poisson,glissante,électrique,serpent
+Anguille|longue,poisson,glissante,électrique,serpent|jye
 Saumon|rose,poisson,rivière,remonter,fumé
 Truite|poisson,ruisseau,points,pêcher,amandes
 Thon|boîte,mer,sandwich,sushi,rouge
@@ -195,7 +195,7 @@ Coquillage|plage,ramasser,mer,perle,écouter
 Homard|pinces,rouge,cher,mer,crustacé
 Crevette|rose,mer,décortiquer,cocktail,petite
 Oursin|piquants,mer,rond,marcher,pied
-Triton|mare,queue,amphibien,petit,salamandre
+Triton|mare,queue,amphibien,petit,salamandre|jye
 Crapaud|pustules,grenouille,brun,mare,prince
 Lézard|queue,perdre,soleil,reptile,mur
 Gecko|mur,coller,pattes,reptile,tropical
@@ -205,8 +205,8 @@ Autruche|oiseau,courir,sable,tête,grand
 Colibri|minuscule,oiseau,vol,nectar,ailes
 Toucan|bec,coloré,forêt,oiseau,gros
 Pélican|bec,poche,poisson,oiseau,eau
-Grue|oiseau,pattes,grise,migratrice,chantier
-Héron|oiseau,étang,pattes,poisson,debout
+Grue|oiseau,pattes,grise,migratrice,chantier|jye
+Héron|oiseau,étang,pattes,poisson,debout|jye
 Oie|cacarder,foie,plumes,jars,blanche
 Dinde|Noël,marrons,oiseau,glouglou,volaille
 Coq|chanter,crête,matin,poules,cocorico
@@ -224,7 +224,7 @@ Bourdon|gros,bourdonner,poilu,fleur,abeille
 Frelon|guêpe,gros,piqûre,dangereux,nid
 Scarabée|insecte,carapace,noir,ramper,Égypte
 Bousier|boule,rouler,crotte,noir,insecte
-Mite|lumière,armoire,trous,nuit,papillon
+Mite|lumière,armoire,trous,nuit,papillon|jye
 Puce|sauter,chien,gratter,minuscule,marché
 Poux|cheveux,gratter,école,peigne,lentes
 Tique|sang,mordre,forêt,maladie,retirer
@@ -232,7 +232,7 @@ Cafard|cuisine,dégoûtant,ramper,nuisible,blues
 Grillon|chanter,été,soir,insecte,pré
 Mante religieuse|pattes,verte,mâle,manger,insecte|jye
 Mille-pattes|pattes,long,ramper,cent,chaussures
-Puceron|plante,coccinelle,sucer,vert,rosiers
+Puceron|plante,coccinelle,sucer,vert,rosiers|jye
 Mygale|poilue,grosse,terrarium,araignée,huit
 Sangsue|sucer,mare,ver,médecine,peau|jye
 Poney|petit,monter,crinière,enfants,club
@@ -263,26 +263,26 @@ Bouleau|blanc,écorce,arbre,pollen,fin|jye
 Sapin|aiguilles,Noël,pommes de pin,vert,forêt
 Marron|brun,automne,bogue,ramasser,chaud
 Érable|feuille,Canada,sirop,arbre,hélicoptère
-Saule pleureur|branches,pendre,rivière,arbre,triste
+Saule pleureur|branches,pendre,rivière,arbre,triste|jye
 Bambou|panda,Asie,vite,pousser,canne
-Lierre|grimper,mur,vert,ramper,feuilles
-Fougère|feuilles,forêt,verte,ombre,préhistoire
+Lierre|grimper,mur,vert,ramper,feuilles|jye
+Fougère|feuilles,forêt,verte,ombre,préhistoire|jye
 Ortie|piquer,peau,mauvaise herbe,soupe,toucher
-Chardon|piquant,violet,mauvaise herbe,Écosse,fleur
+Chardon|piquant,violet,mauvaise herbe,Écosse,fleur|jye
 Pâquerette|blanche,pelouse,petite,couronne,pétales
-Violette|violet,petite,parfum,printemps,Toulouse
+Violette|violet,petite,parfum,printemps,Toulouse|jye
 Muguet|premier mai,clochettes,blanc,bonheur,brin
 Coquelicot|rouge,champ,été,fragile,gentil
 Lavande|violette,parfum,Provence,mites,sachet
 Nénuphar|mare,feuille,flotter,grenouille,fleur
-Roseaux|rive,étang,tiges,hauts,marais
+Roseaux|rive,étang,tiges,hauts,marais|jye
 Algue|verte,mer,gluante,plage,sushi
 Pomme de pin|écailles,forêt,ramasser,bricolage,écureuil
 Gland|chêne,chapeau,écureuil,automne,sanglier
-Sève|collante,arbre,écorce,sirop,couler
+Sève|collante,arbre,écorce,sirop,couler|jye
 Écorce|arbre,tronc,dehors,rugueuse,peau
 Branche|arbre,rameau,casser,assis,bois
-Bourgeon|printemps,fleur,ouvrir,rameau,petit
+Bourgeon|printemps,fleur,ouvrir,rameau,petit|jye
 Pollen|allergie,abeille,jaune,éternuer,fleur
 Graines|planter,terre,germer,petites,sachet
 Épines|rose,piquer,pointues,haie,griffer
@@ -314,7 +314,7 @@ Sable|plage,grains,désert,château,fin
 Argile|terre,collante,brune,poterie,modeler
 Cristal|briller,transparent,pierre,pointes,neige
 Diamant|dur,cher,briller,bague,pierre précieuse
-Ambre|résine,jaune,insecte,bijou,fossile
+Ambre|résine,jaune,insecte,bijou,fossile|jye
 Fossile|pierre,dinosaure,ancien,empreinte,roche
 Nuage|ciel,blanc,pluie,coton,flotter
 Vent|souffler,air,tempête,cerf-volant,brise
@@ -323,10 +323,10 @@ Bruine|fine,gouttes,légère,mouillé,gris
 Verglas|glisser,hiver,route,gelé,accident
 Gel|froid,gelé,hiver,moins,pare-brise
 Canicule|chaud,été,degrés,transpirer,jours
-Sécheresse|sec,pluie,récoltes,eau,craquelé
+Sécheresse|sec,pluie,récoltes,eau,craquelé|jye
 Ouragan|tempête,Amérique,œil,prénom,destruction
-Crépuscule|soir,sombre,lumière,tombée,chauves-souris
-Horizon|ligne,ciel,mer,loin,soleil
+Crépuscule|soir,sombre,lumière,tombée,chauves-souris|jye
+Horizon|ligne,ciel,mer,loin,soleil|jye
 Été|chaud,vacances,soleil,plage,juillet
 Mars|rouge,planète,robot,chocolat,voisine
 Saturne|anneaux,planète,gaz,lunes,sixième
@@ -342,11 +342,11 @@ Galaxie|étoiles,Voie lactée,espace,spirale,milliards
 Big Bang|début,univers,explosion,milliards,théorie|jye
 Parc national|nature,protégé,garde,animaux,sauvage
 Incendie de forêt|flammes,été,sec,fumée,Canadair
-Migration|sud,hiver,voler,oiseaux,voyage
+Migration|sud,hiver,voler,oiseaux,voyage|jye
 Meute|loups,groupe,chef,chasser,ensemble
 Essaim|abeilles,insectes,groupe,nuée,ensemble
 Troupeau|vaches,moutons,groupe,berger,ensemble
-Territoire|zone,marquer,défendre,animal,espace
+Territoire|zone,marquer,défendre,animal,espace|jye
 Proie|chasser,manger,prédateur,attraper,victime
 Camouflage|cacher,couleur,invisible,caméléon,armée
 Fourrure|poils,douce,animal,chaude,caresser
@@ -356,6 +356,6 @@ Griffe|pointue,chat,oiseau,griffer,patte
 Patte|chien,chat,pied,coussinet,empreinte
 Nageoire|poisson,nager,requin,dos,dorsale
 Trompe|éléphant,nez,longue,attraper,eau
-Branchies|poisson,respirer,eau,côté,oxygène
+Branchies|poisson,respirer,eau,côté,oxygène|jye
 Antennes|escargot,insecte,tête,sentir,télévision
 Cocon|chenille,papillon,soie,tisser,envelopper

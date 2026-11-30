@@ -176,14 +176,14 @@ Lynx|ears,tufts,wild cat,forest,shy|jye
 Hyena|laugh,Africa,scavenger,pack,savannah
 Moose|antlers,Canada,huge,forest,elk
 Reindeer|Santa,sleigh,antlers,Rudolph,Christmas
-Bison|buffalo,prairie,America,herd,shaggy
-Antelope|Africa,horns,leap,savannah,fast
+Bison|buffalo,prairie,America,herd,shaggy|jye
+Antelope|Africa,horns,leap,savannah,fast|jye
 Mountain goat|horns,Alps,climb,rocks,steep
 Hare|ears,hop,field,tortoise,fast
 Sea lion|seal,ball,circus,roar,flippers
 Orca|killer,black,white,whale,sea
 Stingray|flat,sea,tail,glide,fish
-Eel|long,fish,slippery,electric,snake
+Eel|long,fish,slippery,electric,snake|jye
 Salmon|pink,fish,river,leap,smoked
 Trout|fish,stream,spots,angling,fry
 Tuna|tin,sea,sandwich,sushi,fish
@@ -203,8 +203,8 @@ Ostrich|bird,run,sand,head,biggest
 Hummingbird|tiny,bird,hover,nectar,wings
 Toucan|beak,colourful,rainforest,bird,big
 Pelican|beak,pouch,fish,bird,water
-Crane|bird,legs,grey,dance,building site
-Heron|bird,pond,legs,fish,stand
+Crane|bird,legs,grey,dance,building site|jye
+Heron|bird,pond,legs,fish,stand|jye
 Goose|honk,Christmas,feathers,golden,white
 Turkey|Christmas,dinner,bird,gobble,country
 Cockerel|crow,comb,morning,hens,farm
@@ -229,7 +229,7 @@ Tick|blood,bite,woods,disease,remove
 Cockroach|kitchen,disgusting,crawl,pest,survive
 Praying mantis|arms,green,male,eat,insect|jye
 Centipede|legs,long,crawl,hundred,shoes
-Greenfly|plant,ladybird,suck,pest,roses
+Greenfly|plant,ladybird,suck,pest,roses|jye
 Tarantula|hairy,big,tank,spider,eight
 Leech|suck,pond,worm,medicine,skin|jye
 Pony|small,ride,mane,children,Shetland
@@ -259,26 +259,26 @@ Silver birch|white,bark,tree,pollen,peel|jye
 Fir tree|needles,Christmas,cones,green,evergreen
 Conker|brown,autumn,spiky,string,horse chestnut
 Maple|leaf,Canada,syrup,tree,helicopter
-Weeping willow|branches,hang,river,tree,sad
+Weeping willow|branches,hang,river,tree,sad|jye
 Bamboo|panda,Asia,fast,grow,cane
 Ivy|climb,wall,green,creep,holly
-Fern|fronds,forest,green,shade,prehistoric
+Fern|fronds,forest,green,shade,prehistoric|jye
 Stinging nettle|sting,skin,weed,dock leaf,touch
-Thistle|prickly,purple,weed,Scotland,flower
+Thistle|prickly,purple,weed,Scotland,flower|jye
 Daisy|white,lawn,small,chain,petals
-Violet|purple,small,scent,spring,blue
+Violet|purple,small,scent,spring,blue|jye
 Snowdrop|white,spring,first,bell,winter
 Poppy|red,field,November,remembrance,seeds
 Lavender|purple,scent,France,moths,bag
 Water lily|pond,leaf,float,frog,flower
-Reeds|bank,pond,stalks,tall,marsh
+Reeds|bank,pond,stalks,tall,marsh|jye
 Seaweed|green,sea,slimy,beach,sushi
 Pine cone|scales,forest,collect,craft,squirrel
 Acorn|oak,cup,squirrel,autumn,nut
-Sap|sticky,tree,bark,syrup,drip
+Sap|sticky,tree,bark,syrup,drip|jye
 Bark|tree,trunk,outside,rough,dog
 Branch|tree,twig,snap,sit,wood
-Bud|spring,blossom,open,twig,small
+Bud|spring,blossom,open,twig,small|jye
 Pollen|hay fever,bee,yellow,sneeze,flower
 Seeds|plant,soil,sprout,small,packet
 Thorns|rose,prick,sharp,hedge,scratch
@@ -291,8 +291,8 @@ Cliff|steep,sea,rocks,edge,coast
 Coast|sea,land,beach,shore,waves
 Sand dune|desert,beach,wind,hill,grass
 Oasis|desert,water,palms,camels,band
-Savannah|Africa,grass,lions,dry,safari
-Bog|wet,peat,sink,mist,marsh
+Savannah|Africa,grass,lions,dry,safari|jye
+Bog|wet,peat,sink,mist,marsh|jye
 Stream|small,water,babble,flow,brook
 Lake|water,swim,shore,boat,still
 Sea|salt,waves,beach,ships,wide
@@ -309,7 +309,7 @@ Sand|beach,grains,desert,castle,fine
 Clay|soil,sticky,brown,bricks,mould
 Crystal|sparkle,clear,stone,points,snow
 Diamond|hard,expensive,sparkle,ring,gem
-Amber|resin,yellow,insect,jewellery,traffic light
+Amber|resin,yellow,insect,jewellery,traffic light|jye
 Fossil|stone,dinosaur,old,imprint,rock
 Wind|blow,air,storm,kite,breeze
 Thunder|lightning,loud,storm,rumble,crash
@@ -317,10 +317,10 @@ Drizzle|fine,drops,light,wet,grey
 Black ice|slip,winter,road,frozen,accident
 Frost|cold,frozen,winter,minus,windscreen
 Heatwave|hot,summer,degrees,sweat,days
-Drought|dry,rain,crops,water,cracked
+Drought|dry,rain,crops,water,cracked|jye
 Hurricane|storm,America,eye,name,destruction
-Dusk|evening,dark,light,twilight,bats
-Horizon|line,sky,sea,far,sun
+Dusk|evening,dark,light,twilight,bats|jye
+Horizon|line,sky,sea,far,sun|jye
 Summer|hot,holidays,sun,beach,July
 Mars|red,planet,rover,chocolate,neighbour
 Saturn|rings,planet,gas,moons,sixth
@@ -336,11 +336,11 @@ Galaxy|stars,Milky Way,space,spiral,billions
 Big Bang|beginning,universe,explosion,billions,theory|jye
 National park|nature,protected,ranger,wildlife,wilderness
 Wildfire|flames,summer,dry,smoke,forest
-Migration|south,winter,fly,birds,flock
+Migration|south,winter,fly,birds,flock|jye
 Pack|wolves,group,leader,hunt,together
 Swarm|bees,insects,group,cloud,together
 Herd|cows,elephants,group,shepherd,together
-Territory|area,mark,defend,animal,patch
+Territory|area,mark,defend,animal,patch|jye
 Prey|hunt,eat,predator,catch,victim
 Camouflage|hide,colour,invisible,chameleon,army
 Fur|hair,soft,animal,warm,stroke
@@ -351,6 +351,6 @@ Paw|dog,cat,foot,pad,print
 Fin|fish,swim,shark,back,diver
 Antlers|stag,head,shed,branches,wall
 Trunk|elephant,nose,long,tree,suitcase
-Gills|fish,breathe,water,side,oxygen
+Gills|fish,breathe,water,side,oxygen|jye
 Antennae|snail,insect,head,feel,aerial
 Cocoon|caterpillar,butterfly,silk,spin,wrap

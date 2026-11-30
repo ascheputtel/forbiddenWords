@@ -2,7 +2,7 @@
 Cinema|film,screen,popcorn,seats,ticket
 Concert|stage,live,band,music,crowd
 Drums|sticks,beat,rhythm,band,cymbals
-Zombie|undead,brains,apocalypse,bite,horror
+Zombie|undead,brains,apocalypse,bite,horror|jye
 Rapper|rhyme,beat,microphone,lyrics,hip hop
 Musical|sing,dance,stage,theatre,show|jye
 Trailer|preview,film,short,cinema,advert|jye
@@ -66,25 +66,25 @@ Jack and the Beanstalk|giant,cow,magic,climb,fee-fi-fo-fum
 The Three Little Pigs|wolf,straw,sticks,bricks,huff
 The Gingerbread Man|run,catch,fox,oven,biscuit
 King Arthur|Round Table,sword,knights,Merlin,stone
-Dracula|vampire,Transylvania,blood,count,coffin
-Frankenstein|monster,bolts,scientist,lightning,create
-Robinson Crusoe|island,shipwreck,Friday,alone,stranded
-Treasure Island|pirates,map,wooden leg,parrot,Silver
+Dracula|vampire,Transylvania,blood,count,coffin|jye
+Frankenstein|monster,bolts,scientist,lightning,create|jye
+Robinson Crusoe|island,shipwreck,Friday,alone,stranded|jye
+Treasure Island|pirates,map,wooden leg,parrot,Silver|jye
 Alice in Wonderland|rabbit,hole,hatter,queen,Cheshire cat
 The Wizard of Oz|Dorothy,scarecrow,lion,tin man,yellow brick road
-Tom Sawyer|Mississippi,fence,paint,Huckleberry,adventure
+Tom Sawyer|Mississippi,fence,paint,Huckleberry,adventure|jye
 Moby Dick|whale,white,captain,Ahab,harpoon|jye
-The Three Musketeers|sword,one,France,d'Artagnan,king
-Romeo and Juliet|love,Shakespeare,balcony,Verona,poison
+The Three Musketeers|sword,one,France,d'Artagnan,king|jye
+Romeo and Juliet|love,Shakespeare,balcony,Verona,poison|jye
 Hamlet|Shakespeare,skull,prince,Denmark,question|jye
 Macbeth|Shakespeare,Scotland,witches,dagger,king|jye
-Oliver Twist|Dickens,orphan,gruel,pickpocket,workhouse
+Oliver Twist|Dickens,orphan,gruel,pickpocket,workhouse|jye
 A Christmas Carol|Scrooge,ghosts,Dickens,humbug,Tiny Tim
 Odysseus|Troy,voyage,Cyclops,sirens,Ithaca|jye
 Hercules|strong,demigod,labours,Greece,lion
 The Magic Flute|Mozart,opera,Papageno,queen,night|jye
 Swan Lake|ballet,Tchaikovsky,birds,white,tutu|jye
-The Nutcracker|ballet,Christmas,mouse king,Tchaikovsky,soldier
+The Nutcracker|ballet,Christmas,mouse king,Tchaikovsky,soldier|jye
 Peter and the Wolf|instruments,duck,grandfather,bird,Prokofiev
 The Four Seasons|Vivaldi,violins,spring,concerto,baroque|jye
 Ode to Joy|Beethoven,Europe,anthem,ninth,choir|jye
@@ -111,28 +111,28 @@ Big screen|cinema,huge,white,projector,film
 TV series|episodes,watch,seasons,weekly,box set
 Advert break|television,interval,commercials,annoying,kettle
 Streaming service|subscription,series,online,watch,monthly|jye
-Home cinema|sofa,projector,screen,lounge,popcorn
+Home cinema|sofa,projector,screen,lounge,popcorn|jye
 Drive-in cinema|car park,screen,car,radio,outside|jye
-Open-air cinema|outside,summer,screen,blanket,evening
+Open-air cinema|outside,summer,screen,blanket,evening|jye
 Cinema ticket|entry,seat,row,buy,tear
-Auditorium|seats,dark,screen,rows,curtain
+Auditorium|seats,dark,screen,rows,curtain|jye
 3D glasses|wear,cinema,depth,lenses,red
-Credits|end,names,music,roll,finish
-Opening titles|start,names,title,music,beginning
+Credits|end,names,music,roll,finish|jye
+Opening titles|start,names,title,music,beginning|jye
 Film poster|cinema,wall,title,advert,picture
 Scene|part,film,shoot,clapperboard,act
 Clapperboard|film,scene,take,snap,director
 Film camera|shoot,lens,record,roll,tripod
-Location|film,place,set,crew,shoot
-Scenery|background,stage,theatre,built,painted
+Location|film,place,set,crew,shoot|jye
+Scenery|background,stage,theatre,built,painted|jye
 Prop|object,stage,theatre,film,use|jye
 Costume|dress up,actor,wear,part,wardrobe
 Mask|face,hide,theatre,carnival,eyes
 Extra|background,film,lines,crowd,stand|jye
-Supporting role|small,actor,film,important,lead
+Supporting role|small,actor,film,important,lead|jye
 Film star|famous,Hollywood,actor,red carpet,autograph
 Red carpet|stars,premiere,photographers,walk,gowns
-Premiere|first,showing,cinema,stars,evening
+Premiere|first,showing,cinema,stars,evening|jye
 Dubbing|voice,language,film,actor,translate|jye
 Bloopers|mistakes,laugh,errors,credits,shoot|jye
 Special effects|computer,explosion,trick,film,fake
@@ -145,21 +145,21 @@ Pilot episode|first,series,start,test,season|jye
 Series finale|last,episode,end,goodbye,season|jye
 Repeat|again,television,old,shown,summer
 Soap opera|daily,love,drama,episodes,endless|ye
-Chat show|guests,talk,host,sofa,television
+Chat show|guests,talk,host,sofa,television|jye
 Cooking show|kitchen,television,recipe,judges,bake
 Weather report|map,sun,rain,television,tomorrow
-Live broadcast|direct,television,football,now,camera
+Live broadcast|direct,television,football,now,camera|jye
 TV guide|channels,magazine,times,watch,evening
 TV channel|programme,logo,switch,studio,number
 Viewing figures|audience,number,television,measure,success|ye
-Radio play|listen,story,voices,sounds,drama
+Radio play|listen,story,voices,sounds,drama|jye
 Radio|listen,station,music,car,news
 Top ten|place,songs,popular,charts,one
 Charts|place,hits,week,list,one|jye
 Summer hit|holiday,song,beach,dance,radio
 Hit|song,successful,famous,radio,charts
 Album|songs,artist,record,collection,cover
-Cover version|song,sing,another,new,original
+Cover version|song,sing,another,new,original|jye
 Lyrics|words,song,sing,write,verse
 Verse|song,text,part,chorus,sing
 Melody|tune,song,hum,notes,ear
@@ -167,8 +167,8 @@ Rhythm|beat,clap,drums,tempo,feel
 Beat|rhythm,count,notes,conductor,four
 Sheet music|read,lines,clef,page,play
 Treble clef|lines,start,sign,curly,stave
-Musical scale|up,down,eight,do,practise
-Chord|notes,together,guitar,fingers,three
+Musical scale|up,down,eight,do,practise|jye
+Chord|notes,together,guitar,fingers,three|jye
 Bass guitar|low,strings,thump,band,four
 Electric guitar|amp,rock,strings,loud,plug
 Keyboards|keys,electric,piano,band,sounds
@@ -190,14 +190,14 @@ Ukulele|small,strings,Hawaii,strum,four
 Xylophone|bars,hit,wood,beaters,notes
 Tambourine|jingles,shake,round,hit,hand
 Maracas|shake,rattle,pair,beans,Latin
-Bongos|drums,hands,two,small,Cuba
+Bongos|drums,hands,two,small,Cuba|jye
 Gong|hit,metal,round,loud,dinner
 Cymbals|crash,metal,two,clash,drums
 Microphone|sing,speak,loud,stage,cable
-Amplifier|loud,guitar,box,power,cable
-Mixing desk|sliders,sound,DJ,knobs,studio
+Amplifier|loud,guitar,box,power,cable|jye
+Mixing desk|sliders,sound,DJ,knobs,studio|jye
 Recording studio|record,microphone,song,booth,sliders
-Record player|needle,spin,vinyl,turntable,crackle
+Record player|needle,spin,vinyl,turntable,crackle|jye
 Tuning fork|note,metal,hit,pitch,tune|jye
 Metronome|beat,tick,tempo,practise,pendulum|jye
 Music stand|sheets,stand,fold,orchestra,pages
@@ -215,7 +215,7 @@ Support act|first,concert,unknown,wait,warm up|jye
 Busking|street,hat,coins,guitar,outside
 Nursery rhyme|sing,children,simple,Humpty,tune
 Folk song|old,sing,tradition,country,fiddle|jye
-Round|sing,after,groups,London's Burning,staggered
+Round|sing,after,groups,London's Burning,staggered|jye
 Christmas carol|sing,door,Silent Night,December,choir
 DJ|decks,records,music,club,mix
 Hip hop|rap,dance,beats,culture,breakdance|jye
@@ -230,10 +230,10 @@ Heavy metal|loud,guitars,black,hard,hair|jye
 Punk|hair,loud,guitar,rebel,studs|jye
 Country music|cowboy,America,guitar,Nashville,hat|jye
 Brass band|trumpets,uniform,march,colliery,bandstand
-Waltz|dance,Vienna,three,spin,couple
+Waltz|dance,Vienna,three,spin,couple|jye
 Tango|dance,Argentina,couple,rose,passion|jye
 Salsa|dance,Cuba,hips,couple,sauce|jye
-Conga|line,shoulders,party,dance,kick
+Conga|line,shoulders,party,dance,kick|jye
 Air guitar|invisible,play,rock,pretend,hands
 Singing along|song,lyrics,loud,concert,chorus
 Humming|tune,lips,quiet,bee,closed
@@ -244,10 +244,10 @@ Tour|concerts,cities,band,travel,bus|jye
 Music video|clip,song,watch,singer,dance
 Concert ticket|entry,expensive,buy,band,sold out
 Standing ticket|concert,stadium,cheaper,sit,crowd
-Merchandise|shirt,scarf,buy,band,stall
-Signing session|star,autograph,queue,fans,photo
+Merchandise|shirt,scarf,buy,band,stall|jye
+Signing session|star,autograph,queue,fans,photo|jye
 Fan club|members,star,group,keen,meet
-Idol|role model,star,admire,poster,fan
+Idol|role model,star,admire,poster,fan|jye
 Poster|wall,picture,star,bedroom,hang
 Punch and Judy|puppets,seaside,crocodile,sausages,booth
 Puppet|strings,doll,wood,move,theatre
@@ -256,9 +256,9 @@ Stand-up comedy|funny,stage,jokes,laugh,microphone
 Pantomime|Christmas,behind you,dame,theatre,oh no
 Mime|silent,movement,face,white,wall
 Prompter|whisper,lines,theatre,forget,box|ye
-Stage fright|nervous,stage,perform,fear,butterflies
-Dress rehearsal|last,practice,performance,theatre,before
+Stage fright|nervous,stage,perform,fear,butterflies|jye
+Dress rehearsal|last,practice,performance,theatre,before|jye
 Audition|selection,sing,judges,part,try out|jye
 Oscar|award,Hollywood,gold,ceremony,actor|jye
-Castanets|Spain,click,hand,flamenco,wood
+Castanets|Spain,click,hand,flamenco,wood|jye
 Drum|hit,sticks,rhythm,loud,skin

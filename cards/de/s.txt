@@ -148,7 +148,7 @@ La-Ola-Welle|Stadion,aufstehen,Arme,Zuschauer,rundherum
 Fangesang|Stadion,singen,Fans,Kurve,laut|jye
 Verstecken|suchen,zählen,finden,Spiel,Augen
 Fangen|rennen,ticken,Spiel,Schulhof,abschlagen
-Gummitwist|hüpfen,Band,Beine,Schulhof,springen
+Gummitwist|hüpfen,Band,Beine,Schulhof,springen|jye
 Topfschlagen|Löffel,Kindergeburtstag,Augen,verbunden,heiß
 Reise nach Jerusalem|Stühle,Musik,setzen,Kindergeburtstag,rennen
 Stille Post|flüstern,Ohr,weitersagen,Reihe,Wort
@@ -202,12 +202,12 @@ Babysitten|aufpassen,Kinder,Taschengeld,abends,Eltern|jye
 Tanzschule|lernen,Walzer,Partner,Schritte,Kurs|jye
 Pfadfinder|Halstuch,Zelten,Gruppe,Knoten,Natur
 Jugendzentrum|Treffpunkt,Kicker,Nachmittag,Jugendliche,Betreuer|jye
-Latein|Sprache,Römer,tot,Vokabeln,Fach
+Latein|Sprache,Römer,tot,Vokabeln,Fach|jye
 Französisch|Sprache,Paris,Fach,Vokabeln,Nachbarland
 Sachkunde|Grundschule,Fach,Natur,Heimat,Experimente
 Sozialkunde|Politik,Fach,Gesellschaft,Staat,Wirtschaft|jye
 Philosophie|denken,Fach,Sokrates,Fragen,Sinn|jye
-Ethik|Fach,Moral,Werte,Religion,richtig
+Ethik|Fach,Moral,Werte,Religion,richtig|jye
 Pause|Klingel,Hof,Brot,Minuten,frei
 Klassenfoto|Fotograf,lächeln,Reihe,Jahr,Gruppe
 Klassenkasse|Geld,sammeln,Ausflug,Eltern,einzahlen
@@ -216,7 +216,7 @@ Schulweg|laufen,morgens,Ampel,Ranzen,Hause
 Schulbuch|lernen,Seiten,Fach,ausleihen,Einband
 Arbeitsblatt|Kopie,ausfüllen,Lehrer,Zettel,Aufgaben
 Hausaufgabenheft|eintragen,vergessen,Termine,aufschreiben,Woche
-Collegeblock|Papier,Spirale,kariert,abreißen,schreiben
+Collegeblock|Papier,Spirale,kariert,abreißen,schreiben|jye
 Ordner|abheften,Löcher,Blätter,Rücken,Regal
 Locher|Papier,zwei,stanzen,Konfetti,abheften
 Tacker|Klammern,heften,Papier,zusammen,drücken
@@ -230,9 +230,9 @@ Tafeldienst|wischen,Woche,Klasse,sauber,Aufgabe
 Turnbeutel|Sportsachen,Kordel,vergessen,Schuhe,Stoff
 Pausenaufsicht|Lehrer,Hof,aufpassen,Streit,herumlaufen
 Schuluniform|England,gleich,Kleidung,Krawatte,Pflicht
-Schulabschluss|Zeugnis,Ende,Abitur,geschafft,Feier
+Schulabschluss|Zeugnis,Ende,Abitur,geschafft,Feier|jye
 Vokabeltest|Englisch,lernen,Wörter,abfragen,Note
-Mündliche Note|melden,mitmachen,Unterricht,sagen,Beteiligung
+Mündliche Note|melden,mitmachen,Unterricht,sagen,Beteiligung|jye
 Melden|Finger,Arm,heben,drankommen,wissen
 Vorlesen|Buch,laut,Stimme,Klasse,Geschichte
 Kopfrechnen|Mathe,Zahlen,schnell,Taschenrechner,denken
@@ -258,7 +258,7 @@ Lebenslauf|Bewerbung,Stationen,Tabelle,Foto,Daten|jye
 Stipendium|Geld,Studium,begabt,Förderung,bekommen|ye
 Wasserball|Schwimmbad,Tor,werfen,Mannschaft,nass
 Hockey|Schläger,Rasen,Ball,krumm,Tor
-Rugby|Ei,England,tackeln,Gedränge,hart
+Rugby|Ei,England,tackeln,Gedränge,hart|jye
 American Football|Helm,Ei,Touchdown,Quarterback,Amerika
 Baseball|Schläger,Amerika,werfen,Handschuh,Homerun
 Squash|Wand,Schläger,Gummiball,Halle,schnell|jye
@@ -271,13 +271,13 @@ Fechten|Degen,Maske,weiß,stechen,Duell
 Bogenschießen|Pfeil,Ziel,Sehne,spannen,Scheibe
 Ringen|Matte,Griff,Kampf,Boden,werfen
 Gewichtheben|Hantel,stark,stemmen,Scheiben,Muskeln
-Kugelstoßen|schwer,Metall,Ring,Leichtathletik,weit
+Kugelstoßen|schwer,Metall,Ring,Leichtathletik,weit|jye
 Speerwurf|werfen,Stab,Leichtathletik,Anlauf,weit
-Diskuswurf|Scheibe,drehen,Leichtathletik,Griechenland,werfen
-Hürdenlauf|springen,Hindernis,rennen,Bahn,Leichtathletik
+Diskuswurf|Scheibe,drehen,Leichtathletik,Griechenland,werfen|jye
+Hürdenlauf|springen,Hindernis,rennen,Bahn,Leichtathletik|jye
 Sprint|hundert,Meter,schnell,Startblock,rennen
 Zehnkampf|Disziplinen,Leichtathletik,Tage,Punkte,König|jye
-Triathlon|schwimmen,Rad,laufen,drei,Ausdauer
+Triathlon|schwimmen,Rad,laufen,drei,Ausdauer|jye
 Radrennen|Tour,Frankreich,Trikot,Etappe,treten
 Mountainbike|Gelände,Berg,Reifen,Federung,Wald
 Inlineskates|Rollen,Schuhe,fahren,Schützer,Reihe
@@ -287,20 +287,20 @@ Tauchen|Wasser,Flasche,tief,Flossen,Fische
 Wasserski|Boot,ziehen,Seil,See,Bretter
 Kitesurfen|Drachen,Wind,Brett,Meer,springen|jye
 Stand-up-Paddling|Brett,stehen,Paddel,See,Gleichgewicht|jye
-Synchronschwimmen|Wasser,gleichzeitig,Musik,Figuren,Nasenklammer
+Synchronschwimmen|Wasser,gleichzeitig,Musik,Figuren,Nasenklammer|jye
 Turmspringen|Brett,zehn,Meter,Salto,Wasser
 Arschbombe|springen,spritzen,Schwimmbad,Knie,platschen
 Rodeln|Schlitten,Schnee,Berg,runter,Winter
 Langlauf|Ski,Schnee,flach,Loipe,Ausdauer
-Biathlon|Ski,schießen,Gewehr,Winter,Strafrunde
+Biathlon|Ski,schießen,Gewehr,Winter,Strafrunde|jye
 Skispringen|Schanze,fliegen,Schnee,weit,Winter
 Eiskunstlauf|Schlittschuhe,Pirouette,Kür,Musik,elegant
-Curling|Besen,Stein,Eis,wischen,schieben
-Bobfahren|Eiskanal,Schlitten,schnell,vier,Winter
+Curling|Besen,Stein,Eis,wischen,schieben|jye
+Bobfahren|Eiskanal,Schlitten,schnell,vier,Winter|jye
 Wandern|Berge,Rucksack,laufen,Schuhe,Wege
-Bouldern|klettern,Wand,ohne,Seil,Matte
+Bouldern|klettern,Wand,ohne,Seil,Matte|jye
 Parkour|springen,Stadt,Hindernisse,Mauern,laufen|jye
-Slackline|Band,Bäume,balancieren,Park,wackeln
+Slackline|Band,Bäume,balancieren,Park,wackeln|jye
 Breakdance|tanzen,Boden,drehen,Kopf,Hip-Hop
 Pilates|Matte,Übungen,Körpermitte,Kurs,dehnen|ye
 Krafttraining|Gewichte,Muskeln,Hanteln,Studio,stark|jye
@@ -316,13 +316,13 @@ Training|üben,Sport,Verein,besser,Woche
 Auswechslung|Bank,Spieler,rein,raus,Trainer
 Foul|Regel,Schiedsrichter,treten,unfair,pfeifen
 Kopfball|Fußball,Stirn,springen,Flanke,Tor
-Flanke|Fußball,Seite,hoch,Strafraum,Kopfball
+Flanke|Fußball,Seite,hoch,Strafraum,Kopfball|jye
 Dribbling|Ball,Gegner,vorbei,Füße,Trick
 Torjubel|freuen,Fußball,rennen,Treffer,Arme
 Trainerbank|sitzen,Ersatz,Rand,Spielfeld,Coach
 Derby|Rivalen,Stadt,Fußball,Nachbar,Spiel|jye
 Europameisterschaft|Länder,Fußball,Turnier,Kontinent,vier
-Auswärtsspiel|fahren,Gegner,fremd,Stadion,Fans
+Auswärtsspiel|fahren,Gegner,fremd,Stadion,Fans|jye
 Unentschieden|gleich,Punkt,Spiel,Ergebnis,Remis
 Finale|Endspiel,letztes,Pokal,Sieger,zwei
 Fairplay|ehrlich,Regeln,Sport,Respekt,Handschlag
@@ -350,14 +350,14 @@ Häkeln|Wolle,Nadel,Maschen,Haken,Topflappen
 Nähen|Nadel,Faden,Stoff,Maschine,Kleidung
 Backen|Ofen,Kuchen,Teig,Mehl,Plätzchen
 Gärtnern|Beet,Pflanzen,Erde,gießen,Blumen
-Heimwerken|Hammer,bohren,Baumarkt,selbst,reparieren
+Heimwerken|Hammer,bohren,Baumarkt,selbst,reparieren|jye
 Sammeln|Briefmarken,Sticker,Album,tauschen,Hobby
 Zaubern|Trick,Karten,Stab,Hut,verschwinden
 Jonglieren|Bälle,werfen,Luft,drei,Zirkus
 Einrad|Reifen,Sattel,Gleichgewicht,Zirkus,fahren
 Hula-Hoop|Reifen,Hüfte,kreisen,Plastik,drehen
 Federball|Schläger,Garten,leicht,Netz,schlagen
-Boccia|Kugeln,werfen,Italien,Strand,nah
+Boccia|Kugeln,werfen,Italien,Strand,nah|jye
 Brettspiel|Würfel,Figuren,Spielplan,Familie,Tisch
 Spieleabend|Freunde,Karten,Würfel,Tisch,Snacks
 Quartett|Karten,vier,Autos,stechen,sammeln

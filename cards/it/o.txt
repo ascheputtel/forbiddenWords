@@ -69,28 +69,28 @@ Tokyo|Giappone,capitale,sushi,neon,immensa|jye
 Hollywood|film,scritta,Los Angeles,stelle,collina
 Las Vegas|casinò,deserto,gioco,Nevada,luci|ye
 Lisbona|Portogallo,capitale,tram,colline,Atlantico|jye
-Atene|Grecia,Acropoli,capitale,antica,dei
-Istanbul|Bosforo,moschea,bazar,due continenti,turca
+Atene|Grecia,Acropoli,capitale,antica,dei|jye
+Istanbul|Bosforo,moschea,bazar,due continenti,turca|jye
 Praga|ceca,ponte,capitale,castello,orologio|jye
 Copenaghen|Danimarca,sirenetta,capitale,biciclette,danese|jye
 Bruxelles|Belgio,Europa,patatine,Manneken Pis,Atomium
 Buenos Aires|Argentina,tango,capitale,obelisco,Plata|jye
 Città del Messico|capitale,Zócalo,enorme,tacos,altitudine|jye
 L’Avana|Cuba,lungomare,auto d’epoca,capitale,Caraibi|jye
-Dubai|grattacieli,deserto,Emirati,ricco,lusso
-Pechino|Cina,capitale,Città Proibita,anatra,olimpiadi
+Dubai|grattacieli,deserto,Emirati,ricco,lusso|jye
+Pechino|Cina,capitale,Città Proibita,anatra,olimpiadi|jye
 Sydney|Australia,opera,porto,ponte,baia
-Rio de Janeiro|Brasile,Pan di Zucchero,carnevale,Cristo,Copacabana
-Il Cairo|Egitto,piramidi,Nilo,capitale,deserto
+Rio de Janeiro|Brasile,Pan di Zucchero,carnevale,Cristo,Copacabana|jye
+Il Cairo|Egitto,piramidi,Nilo,capitale,deserto|jye
 Washington|America,capitale,presidente,Casa Bianca,Campidoglio|jye
-Los Angeles|California,Hollywood,spiaggia,film,stelle
+Los Angeles|California,Hollywood,spiaggia,film,stelle|jye
 San Francisco|ponte,California,salite,Golden Gate,nebbia|jye
 Italia|stivale,pizza,pasta,tricolore,penisola
 Spagna|Madrid,paella,flamenco,penisola,Barcellona
 Francia|Parigi,baguette,Torre Eiffel,croissant,Alpi
 Inghilterra|Londra,tè,re,calcio,Manica
-Scozia|kilt,cornamusa,Nessie,Highlands,quadri
-Irlanda|verde,isola,Dublino,trifoglio,folletti
+Scozia|kilt,cornamusa,Nessie,Highlands,quadri|jye
+Irlanda|verde,isola,Dublino,trifoglio,folletti|jye
 Germania|Berlino,würstel,automobili,birra,Reno
 Portogallo|Lisbona,Algarve,baccalà,fado,Atlantico
 Austria|Vienna,Alpi,sci,Mozart,valzer
@@ -101,7 +101,7 @@ Danimarca|Copenaghen,vichinghi,nord,sirenetta,danese|jye
 Svezia|Stoccolma,alci,polpette,nord,Nobel
 Norvegia|fiordi,Oslo,nord,salmone,troll
 Finlandia|sauna,laghi,Helsinki,nord,renne
-Islanda|vulcani,geyser,isola,Reykjavík,nord
+Islanda|vulcani,geyser,isola,Reykjavík,nord|jye
 Grecia|Atene,isole,dei,Olimpia,feta
 Polonia|Varsavia,est,Cracovia,Baltico,Chopin
 Croazia|vacanze,Adriatico,costa,isole,Dubrovnik
@@ -116,9 +116,9 @@ Perù|Ande,Machu Picchu,lama,inca,Lima|jye
 Colombia|Bogotà,caffè,cumbia,Caraibi,smeraldi|jye
 Cuba|Avana,isola,Caraibi,salsa,auto d’epoca|ye
 Marocco|Marrakech,tajine,suk,tè alla menta,Atlante|jye
-Thailandia|Bangkok,spiaggia,templi,Asia,vacanze
+Thailandia|Bangkok,spiaggia,templi,Asia,vacanze|jye
 Sudafrica|Città del Capo,safari,Nelson Mandela,rugby,arcobaleno|jye
-Nuova Zelanda|kiwi,pecore,isole,rugby,haka
+Nuova Zelanda|kiwi,pecore,isole,rugby,haka|jye
 Corea del Sud|Seul,K-pop,Asia,penisola,kimchi|jye
 Vaticano|papa,minuscolo,Roma,San Pietro,Stato|jye
 San Marino|piccolo,repubblica,monte,Romagna,rocca|jye
@@ -158,13 +158,13 @@ Adriatico|mare,Rimini,est,Croazia,riviera
 Atlantico|oceano,America,ovest,attraversare,onde
 Pacifico|oceano,immenso,Hawaii,calmo,Asia
 Mar Morto|sale,galleggiare,Israele,basso,Giordania|jye
-Caraibi|isole,pirati,spiaggia,palme,caldo
+Caraibi|isole,pirati,spiaggia,palme,caldo|jye
 Hawaii|isola,hula,collana,surf,vulcano
 Maldive|isole,vacanze,palafitta,turchese,luna di miele|jye
 Groenlandia|ghiaccio,isola,immensa,Danimarca,freddo
 Siberia|freddo,Russia,immensa,neve,taiga|jye
-Himalaya|montagne,alte,Nepal,Everest,neve
-Grand Canyon|gola,America,profondo,rosso,Arizona
+Himalaya|montagne,alte,Nepal,Everest,neve|jye
+Grand Canyon|gola,America,profondo,rosso,Arizona|jye
 Grande barriera corallina|scogliera,Australia,immersioni,immensa,pesci|jye
 Triangolo delle Bermuda|sparire,navi,aerei,mistero,Atlantico|jye
 Polo Sud|pinguini,ghiaccio,freddo,Antartide,spedizione
@@ -196,9 +196,9 @@ Cascate del Niagara|acqua,Canada,America,immense,rumore|jye
 Acropoli|Atene,tempio,colonne,Grecia,collina|jye
 Taj Mahal|India,bianco,tomba,marmo,amore|jye
 Machu Picchu|Perù,inca,rovine,Ande,montagna|jye
-Golden Gate|rosso,San Francisco,nebbia,sospeso,ponte
+Golden Gate|rosso,San Francisco,nebbia,sospeso,ponte|jye
 Louvre|Parigi,museo,Gioconda,piramide,vetro|jye
-Sagrada Familia|Barcellona,Gaudí,chiesa,incompiuta,torri
+Sagrada Familia|Barcellona,Gaudí,chiesa,incompiuta,torri|jye
 Casa Bianca|presidente,Washington,America,abitare,ovale
 Porto|navi,acqua,gru,molo,pescatori
 Area di servizio|autostrada,sosta,benzina,bagni,panino
@@ -239,11 +239,11 @@ Visita guidata|pullman,turisti,monumenti,guida,gruppo|jye
 Chiesa|pregare,campanile,campane,prete,messa
 Duomo|cattedrale,piazza,città,cupola,vescovo
 Campanile|chiesa,campane,alto,ore,torre
-Reggia|re,regina,lussuosa,giardini,palazzo
+Reggia|re,regina,lussuosa,giardini,palazzo|jye
 Rovine|rotto,antico,castello,muri,crollato|jye
 Municipio|sindaco,comune,matrimonio,bandiera,edificio
 Piazza|centro,fontana,tavolini,passeggiare,incontrarsi
-Portici|Bologna,camminare,coperti,archi,pioggia
+Portici|Bologna,camminare,coperti,archi,pioggia|jye
 Zona pedonale|negozi,camminare,centro,macchine,passeggiare
 ZTL|centro,telecamere,multa,traffico,varco|ye
 Centro commerciale|negozi,galleria,scale mobili,cinema,parcheggio
@@ -283,7 +283,7 @@ Deviazione|lavori,cartello,gialla,percorso,altra
 Rifugio alpino|escursione,dormire,legno,vetta,letti a castello
 Funivia|montagna,cabina,salire,cavo,sospesa
 Lungomare|spiaggia,passeggiare,onde,ringhiera,gelato|jye
-Belvedere|alto,scale,guardare,lontano,vista
+Belvedere|alto,scale,guardare,lontano,vista|jye
 Museo all’aperto|fuori,antiche,case,passato,villaggio|jye
 Orto botanico|piante,serra,fiori,tropicale,sentieri|jye
 Planetario|stelle,cupola,spazio,poltrone,proiettore|jye
@@ -299,7 +299,7 @@ Camion dei pompieri|rosso,scala,sirena,idrante,lampeggianti
 Volante della polizia|lampeggianti,pattuglia,sirena,inseguimento,agenti
 Ruspa|pala,cantiere,scavare,gialla,terra
 Gru da cantiere|alta,sollevare,gancio,carichi,palazzo
-Muletto|bancali,sollevare,magazzino,forche,guidare
+Muletto|bancali,sollevare,magazzino,forche,guidare|jye
 Pista ciclabile|bicicletta,corsia,sicurezza,strada,dipinta
 Marciapiede|pedoni,camminare,strada,bordo,lato
 Lampione|luce,notte,palo,illuminare,strada
@@ -324,7 +324,7 @@ Giubbotto di salvataggio|barca,arancione,sicurezza,gonfiare,indossare
 Cabina di pilotaggio|davanti,aereo,strumenti,comandi,comandante
 Pista di atterraggio|aeroporto,aereo,toccare terra,luci,lunga
 Assistenti di volo|bevande,sicurezza,divisa,corridoio,servire
-Carta d’imbarco|volo,posto,uscita,scansionare,telefono
+Carta d’imbarco|volo,posto,uscita,scansionare,telefono|jye
 Bagaglio a mano|aereo,piccolo,cabina,cappelliera,portare
 Scalo|cambiare,volo,aspettare,pausa,coincidenza|jye
 Paracadute|saltare,aereo,aria,aprire,tela
@@ -368,7 +368,7 @@ Casa di riposo|anziani,cure,vivere,stanze,visite
 Studio medico|sala d’attesa,malato,appuntamento,dottore,visita
 Sala d’attesa|dottore,riviste,seduto,chiamare,sedie
 Ferramenta|attrezzi,viti,chiodi,vernice,bancone
-Mobilificio|letti,divani,armadi,comprare,montare
+Mobilificio|letti,divani,armadi,comprare,montare|jye
 Grande magazzino|piani,reparti,scale mobili,vestiti,vetrine
 Mercato|bancarelle,frutta,verdura,fresco,pesce
 Negozio di giocattoli|bambole,bambini,scaffali,letterina,regalo
@@ -385,9 +385,9 @@ Fabbrica|macchine,produrre,operai,ciminiera,catena
 Parco eolico|pale,elettricità,vento,girare,energia|jye
 Centrale elettrica|elettricità,energia,torre,nucleare,produrre|jye
 Depuratore|acque reflue,pulire,vasche,odore,tubature|jye
-Sfasciacarrozze|macchine,rottami,pressa,metallo,ferrovecchio
+Sfasciacarrozze|macchine,rottami,pressa,metallo,ferrovecchio|jye
 Fognature|acque reflue,tubature,sotterraneo,topi,tombino|jye
 Diga|acqua,sbarramento,lago,elettricità,cemento
 Chiusa|barca,canale,paratoie,salire,livello|jye
 Molo|porto,onde,barche,cemento,attraccare
-Pontile|legno,lago,barca,camminare,acqua
+Pontile|legno,lago,barca,camminare,acqua|jye

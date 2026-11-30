@@ -124,7 +124,7 @@ Golf|mazza,buca,green,pallina,tee
 Sci|neve,pista,montagna,bastoncini,inverno
 Snowboard|neve,tavola,pista,inverno,di lato
 Pattinaggio su ghiaccio|lame,pista,scivolare,inverno,freddo
-Canottaggio|barca,acqua,remi,di spalle,otto
+Canottaggio|barca,acqua,remi,di spalle,otto|jye
 Arrampicata|parete,corda,appigli,salire,imbrago
 Jogging|correre,scarpe,parco,resistenza,piano
 Flessioni|braccia,pavimento,spingere,forza,esercizio
@@ -199,7 +199,7 @@ Collezione di francobolli|album,posta,passatempo,rari,antichi|ye
 Trenino elettrico|binari,piccolo,circuito,plastico,passatempo|jye
 Corso di ballo|imparare,valzer,coppia,passi,scuola|jye
 Oratorio|parrocchia,calcetto,pomeriggio,ragazzi,animatori
-Latino|lingua,romani,morta,declinazioni,antico
+Latino|lingua,romani,morta,declinazioni,antico|jye
 Inglese|lingua,Londra,materia,hello,corso
 Filosofia|pensare,Socrate,domande,senso,liceo|jye
 Foto di classe|fotografo,sorridere,file,anno,gruppo
@@ -241,7 +241,7 @@ Curriculum|candidatura,lavori,elenco,esperienza,dati|jye
 Borsa di studio|soldi,studiare,voti,aiuto,tasse|ye
 Laurea|università,corona d’alloro,tesi,dottore,festa|jye
 Pallanuoto|piscina,porta,tirare,squadra,calottina
-Hockey su prato|bastone,erba,pallina,ricurvo,porta
+Hockey su prato|bastone,erba,pallina,ricurvo,porta|jye
 Football americano|casco,ovale,touchdown,quarterback,spalline
 Baseball|mazza,America,lanciare,guantone,base
 Squash|parete,racchetta,pallina,sala,veloce|jye
@@ -254,13 +254,13 @@ Scherma|spada,maschera,bianco,stoccata,fioretto
 Tiro con l’arco|freccia,bersaglio,corda,mirare,centro
 Lotta|materassina,presa,combattimento,terra,atterrare
 Sollevamento pesi|bilanciere,forte,alzare,dischi,muscoli
-Getto del peso|pesante,metallo,pedana,atletica,spingere
+Getto del peso|pesante,metallo,pedana,atletica,spingere|jye
 Lancio del giavellotto|lancia,atletica,rincorsa,lontano,punta
-Lancio del disco|rotondo,girare,atletica,Grecia,lontano
+Lancio del disco|rotondo,girare,atletica,Grecia,lontano|jye
 Corsa a ostacoli|saltare,barriere,correre,pista,atletica
 Sprint|cento,metri,veloce,blocchi,correre
 Decathlon|dieci,prove,atletica,giorni,punti|jye
-Triathlon|nuotare,bici,correre,tre,resistenza
+Triathlon|nuotare,bici,correre,tre,resistenza|jye
 Giro d’Italia|ciclismo,maglia rosa,tappe,maggio,gruppo
 Mountain bike|sentieri,salita,ruote,sospensioni,bosco
 Pattini in linea|ruote,scarponi,pattinare,protezioni,fila
@@ -270,33 +270,33 @@ Immersioni|acqua,bombola,profondo,pinne,pesci
 Sci nautico|motoscafo,trainare,corda,lago,onde
 Kitesurf|aquilone,vento,tavola,mare,saltare|jye
 SUP|tavola,in piedi,pagaia,mare,equilibrio|jye
-Nuoto sincronizzato|acqua,insieme,musica,figure,molletta
+Nuoto sincronizzato|acqua,insieme,musica,figure,molletta|jye
 Tuffi|trampolino,dieci,metri,salto mortale,acqua
 Sci di fondo|neve,pianura,pista,resistenza,binari
-Biathlon|sci,sparare,carabina,inverno,penalità
+Biathlon|sci,sparare,carabina,inverno,penalità|jye
 Salto con gli sci|trampolino,volare,neve,lontano,inverno
 Pattinaggio artistico|ghiaccio,piroetta,programma,musica,elegante
-Curling|scope,pietra,ghiaccio,strofinare,scivolare
-Bob|ghiaccio,pista,slitta,veloce,quattro
-Escursionismo|montagna,zaino,camminare,scarponi,sentieri
-Boulder|arrampicare,parete,senza,corda,materasso
+Curling|scope,pietra,ghiaccio,strofinare,scivolare|jye
+Bob|ghiaccio,pista,slitta,veloce,quattro|jye
+Escursionismo|montagna,zaino,camminare,scarponi,sentieri|jye
+Boulder|arrampicare,parete,senza,corda,materasso|jye
 Parkour|saltare,città,ostacoli,muri,correre|jye
-Slackline|fettuccia,alberi,equilibrio,parco,tremare
+Slackline|fettuccia,alberi,equilibrio,parco,tremare|jye
 Breakdance|ballare,pavimento,girare,testa,hip hop
 Pilates|tappetino,esercizi,addome,corso,allungare|ye
 Sala pesi|manubri,muscoli,palestra,sollevare,forte|jye
 Addominali|pancia,muscoli,sdraiato,salire,esercizio
 Squat|gambe,scendere,salire,esercizio,ginocchia
-Trazioni|sbarra,tirare,braccia,mento,appeso
+Trazioni|sbarra,tirare,braccia,mento,appeso|jye
 Riscaldamento muscolare|sport,prima,allungare,corsetta,infortunio
 Fitta al fianco|correre,dolore,pancia,respirare,milza
 Sudore|caldo,bagnato,sport,fronte,odore
-Società sportiva|iscritto,allenamento,quota,squadra,tessera
+Società sportiva|iscritto,allenamento,quota,squadra,tessera|jye
 Allenamento|ripetere,sport,club,migliorare,settimana
 Sostituzione|panchina,entrare,uscire,allenatore,cambio
 Fallo|regola,arbitro,entrata,scorretto,fischio
 Colpo di testa|calcio,fronte,saltare,cross,gol
-Cross|calcio,fascia,alto,colpire,area
+Cross|calcio,fascia,alto,colpire,area|jye
 Dribbling|pallone,avversario,superare,piedi,finta
 Esultanza|gioia,calcio,correre,segnare,braccia
 Panchina|seduti,riserve,lato,campo,allenatore
@@ -309,7 +309,7 @@ Fair play|onesto,regole,sport,rispetto,stretta di mano
 Doping|vietato,sostanze,sport,controllo,imbroglio|jye
 Podio|posto,tre,medaglia,salire,vincitori
 Partenza|sparo,gara,via,inizio,pronti
-Rettilineo finale|gara,fine,metri,traguardo,volata
+Rettilineo finale|gara,fine,metri,traguardo,volata|jye
 Cuffia da nuoto|testa,capelli,piscina,gomma,stretta
 Trampolino|piscina,molla,acqua,metri,rimbalzare
 Scivolo|parco,scendere,liscio,scaletta,giù
@@ -328,7 +328,7 @@ Cucito|ago,filo,stoffa,macchina,vestiti
 Preparare dolci|forno,torta,impasto,farina,ricetta
 Giardinaggio|vasi,piante,terra,annaffiare,fiori
 Fai da te|martello,trapano,fine settimana,da soli,riparare
-Collezionismo|francobolli,figurine,album,scambiare,passione
+Collezionismo|francobolli,figurine,album,scambiare,passione|jye
 Giochi di prestigio|carte,bacchetta,cilindro,sparire,abracadabra
 Giocoleria|palline,lanciare,aria,tre,circo
 Monociclo|ruota,sellino,equilibrio,circo,pedalare

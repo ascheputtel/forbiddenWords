@@ -65,8 +65,8 @@ Mario Kart|Rennen,Nintendo,Bananen,Panzer,Regenbogen
 Super Mario|Klempner,Nintendo,Mütze,Pilze,springen
 Roblox|Spiele,Klötzchen,Robux,Figuren,online|kjy
 Among Us|Verräter,Raumschiff,Aufgaben,abstimmen,verdächtig|kjy
-Tetris|Blöcke,fallen,Reihen,drehen,Klassiker
-Pac-Man|gelb,Geister,fressen,Labyrinth,Punkte
+Tetris|Blöcke,fallen,Reihen,drehen,Klassiker|jye
+Pac-Man|gelb,Geister,fressen,Labyrinth,Punkte|jye
 FIFA|Fußball,Konsole,zocken,Mannschaften,Ultimate
 Die Sims|Leben,Haus,bauen,Figuren,simulieren|jye
 Twitch|Streams,lila,zuschauen,Gaming,live|jy
@@ -79,7 +79,7 @@ USB-Stick|speichern,klein,Daten,stecken,Anschluss
 Bildschirm|Monitor,gucken,Pixel,Anzeige,Zoll
 Lautsprecher|Musik,Ton,Boxen,laut,Bass
 Webcam|Kamera,Video,Laptop,Konferenz,filmen
-Router|WLAN,Internet,Kasten,blinken,Antennen
+Router|WLAN,Internet,Kasten,blinken,Antennen|jye
 Powerbank|Akku,laden,unterwegs,Strom,Handy
 Handyhülle|Schutz,Smartphone,Case,runterfallen,Rückseite
 Displayschaden|Riss,kaputt,gesprungen,Glas,runtergefallen
@@ -112,7 +112,7 @@ Deepfake|gefälscht,Video,Gesicht,Betrug,täuschen|jye
 Bluetooth|verbinden,kabellos,Kopfhörer,Funk,koppeln
 Hotspot|Internet,teilen,Handy,Verbindung,mobil|jye
 Datenvolumen|aufgebraucht,Internet,Monat,Gigabyte,mobil|jye
-Funkloch|Empfang,Netz,Balken,Land,telefonieren
+Funkloch|Empfang,Netz,Balken,Land,telefonieren|jye
 Speicherplatz|voll,Handy,Fotos,löschen,Gigabyte
 Papierkorb|löschen,Computer,Symbol,Dateien,leeren
 Lesezeichen|Buch,Seite,merken,Browser,Stelle
@@ -143,7 +143,7 @@ Sperrbildschirm|Handy,Uhrzeit,Foto,wischen,Code
 Hintergrundbild|Foto,Bildschirm,Handy,Desktop,einstellen
 Frontkamera|Selfie,vorne,Handy,Linse,Gesicht
 Zeitlupe|langsam,Video,Kamera,Bewegung,Sport
-Zeitraffer|schnell,Video,Kamera,Wolken,Stunden
+Zeitraffer|schnell,Video,Kamera,Wolken,Stunden|jye
 Videoanruf|sehen,Kamera,telefonieren,Gesicht,Bildschirm
 Mailbox|Nachricht,Anruf,sprechen,Piepton,abhören
 Anrufbeantworter|Nachricht,Piepton,sprechen,Festnetz,abhören|ye
@@ -155,7 +155,7 @@ Vibration|brummen,Handy,lautlos,Tasche,spüren
 Lautlos|Handy,Ton,Kino,Vibration,stumm
 Ladestation|Akku,Strom,stellen,kabellos,Handy
 Kabelsalat|Durcheinander,Knoten,Schreibtisch,Stecker,Chaos
-Adapter|Stecker,passen,Anschluss,Reise,Verbindung
+Adapter|Stecker,passen,Anschluss,Reise,Verbindung|jye
 Mehrfachsteckdose|Strom,Leiste,Stecker,Schalter,Kabel
 Headset|Kopfhörer,Mikrofon,zocken,sprechen,Bügel
 Ohrstöpsel|klein,Musik,kabellos,Ohr,Etui
@@ -167,7 +167,7 @@ Arcade-Automat|Münze,Spielhalle,Hebel,alt,Bildschirm|jye
 Spielhalle|Automaten,Münzen,zocken,Lichter,Lärm|jye
 Handyspiel|App,zocken,unterwegs,tippen,Bus
 Rennspiel|Autos,Strecke,zocken,Lenkrad,schnell
-Jump 'n' Run|springen,rennen,Plattform,Level,Figur
+Jump 'n' Run|springen,rennen,Plattform,Level,Figur|jye
 Rollenspiel|Charakter,Level,Quest,Fantasy,Held
 Open World|frei,Karte,erkunden,riesig,Spiel|jy
 Quest|Aufgabe,Spiel,Belohnung,erfüllen,Held|jy
@@ -182,7 +182,7 @@ Bug|Fehler,Programm,Spiel,hängen,Käfer
 Patch|Update,Fehler,beheben,Spiel,Entwickler|jy
 Beta-Version|testen,unfertig,früh,Spiel,Fehler|jy
 DLC|Erweiterung,kaufen,Zusatz,Spiel,herunterladen|jy
-In-App-Kauf|Geld,App,Münzen,bezahlen,echt
+In-App-Kauf|Geld,App,Münzen,bezahlen,echt|jye
 Ladebildschirm|warten,Balken,Spiel,Tipps,Prozent
 Ladebalken|warten,Prozent,voll,Download,Fortschritt
 Rangliste|Platz,erster,Punkte,Tabelle,Spieler
@@ -200,7 +200,7 @@ Prozessor|Computer,Chip,rechnen,Herz,schnell|jye
 Festplatte|speichern,Computer,Daten,Gigabyte,drehen|jye
 Arbeitsspeicher|RAM,Computer,schnell,Gigabyte,Programme|jye
 Betriebssystem|Software,Computer,starten,Programme,Oberfläche|jye
-Desktop|Bildschirm,Symbole,Hintergrund,Computer,Fläche
+Desktop|Bildschirm,Symbole,Hintergrund,Computer,Fläche|jye
 Datei|speichern,Computer,öffnen,Name,Dokument
 Doppelklick|Maus,zweimal,öffnen,schnell,Taste
 Rechtsklick|Maus,Menü,Taste,Seite,Optionen
@@ -223,33 +223,33 @@ Quellcode|Programm,Zeilen,schreiben,Befehle,Entwickler|jye
 Webseite|Internet,Adresse,aufrufen,Browser,Inhalt
 Startseite|erste,Webseite,öffnen,Browser,Home
 Internetadresse|www,Punkt,eingeben,Leiste,Seite
-Tab|Browser,Reiter,öffnen,mehrere,schließen
-Verlauf|Browser,besucht,Seiten,löschen,Liste
+Tab|Browser,Reiter,öffnen,mehrere,schließen|jye
+Verlauf|Browser,besucht,Seiten,löschen,Liste|jye
 Inkognito-Modus|privat,Browser,Verlauf,heimlich,Spuren|jye
-Pop-up|Fenster,Werbung,aufspringen,nervig,schließen
-Werbebanner|Anzeige,Webseite,blinken,klicken,nervig
+Pop-up|Fenster,Werbung,aufspringen,nervig,schließen|jye
+Werbebanner|Anzeige,Webseite,blinken,klicken,nervig|jye
 Werbeblocker|Anzeigen,ausblenden,Browser,Programm,nervig|jye
-Captcha|Roboter,Bilder,anklicken,Ampeln,beweisen
+Captcha|Roboter,Bilder,anklicken,Ampeln,beweisen|jye
 Benutzername|Login,Name,Konto,ausdenken,anmelden
 Anmelden|Passwort,Konto,einloggen,Name,Zugang
-Registrieren|Konto,neu,Formular,anmelden,Daten
+Registrieren|Konto,neu,Formular,anmelden,Daten|jye
 Zwei-Faktor-Authentifizierung|Code,Sicherheit,Handy,Anmeldung,doppelt|ye
 Phishing|Betrug,Mail,Passwort,gefälscht,klicken|jye
 Firewall|Schutz,Netzwerk,Angriff,blockieren,Mauer|jye
 Antivirenprogramm|Schutz,Computer,Schädling,scannen,Software|jye
 Verschlüsselung|geheim,Code,sicher,Daten,Schlüssel|jye
 Onlinebanking|Konto,Überweisung,Internet,Geld,TAN|ye
-Kontaktlos bezahlen|Karte,Handy,halten,piepen,Kasse
+Kontaktlos bezahlen|Karte,Handy,halten,piepen,Kasse|jye
 Streaming|gucken,Internet,Serie,Film,laden
 Binge-Watching|Serie,Folgen,hintereinander,Sofa,Nacht|jye
 Mediathek|Sendungen,nachschauen,Fernsehen,Internet,verpasst|jye
-Videoplattform|Clips,hochladen,gucken,Kanal,Internet
+Videoplattform|Clips,hochladen,gucken,Kanal,Internet|jye
 Hochladen|Datei,Internet,Video,Foto,senden
 Teilen|schicken,Freunde,Beitrag,weiterleiten,Knopf
 Weiterleiten|Nachricht,schicken,Pfeil,Kettenbrief,nochmal
-Kettenbrief|weiterleiten,Pech,Nachricht,zehn,Unsinn
-Gelesen-Haken|blau,zwei,Nachricht,gesehen,Chat
-Status|Profil,Text,online,Bild,Stunden
+Kettenbrief|weiterleiten,Pech,Nachricht,zehn,Unsinn|jye
+Gelesen-Haken|blau,zwei,Nachricht,gesehen,Chat|jye
+Status|Profil,Text,online,Bild,Stunden|jye
 Online|Internet,verbunden,grün,aktiv,Netz
 Offline|Verbindung,Internet,getrennt,Netz,aus
 Blockieren|Kontakt,sperren,Nachrichten,nervig,Ruhe
@@ -258,7 +258,7 @@ Soziales Netzwerk|Profil,Freunde,posten,Plattform,Internet|jye
 Profil|Seite,Foto,Name,Angaben,Konto
 Beitrag|posten,Foto,Text,veröffentlichen,Feed
 Feed|Beiträge,scrollen,Startseite,endlos,neu|jye
-Trend|beliebt,gerade,Hashtag,angesagt,Welle
+Trend|beliebt,gerade,Hashtag,angesagt,Welle|jye
 Viral|verbreiten,schnell,Video,Millionen,Klicks|jye
 Challenge|Aufgabe,Video,nachmachen,Trend,Mutprobe
 Reaction-Video|gucken,Gesicht,kommentieren,Clip,lachen|jy

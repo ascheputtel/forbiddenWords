@@ -311,7 +311,7 @@ Futuro|después,mañana,años,venir,pasado
 Moneda|dinero,redonda,metal,cara,cruz
 Billete|papel,euros,dinero,pagar,cartera
 Extracto bancario|banco,dinero,lista,movimientos,mensual|ye
-Descuento|barato,por ciento,oferta,ahorrar,precio
+Descuento|barato,por ciento,oferta,ahorrar,precio|jye
 Ganga|barato,oferta,rebajas,comprar,suerte|jye
 Devolución|devolver,tique,tienda,dinero,defectuoso|jye
 DNI|foto,nombre,enseñar,edad,documento
@@ -356,4 +356,4 @@ Herradura|caballo,suerte,puerta,herrero,metal
 Galleta de la fortuna|chino,papelito,mensaje,romper,predicción
 Horóscopo|signo,futuro,revista,estrellas,predicción|jye
 Signo del zodiaco|nacimiento,doce,leo,horóscopo,libra|jye
-Cápsula del tiempo|enterrar,futuro,recuerdos,abrir,años
+Cápsula del tiempo|enterrar,futuro,recuerdos,abrir,años|jye

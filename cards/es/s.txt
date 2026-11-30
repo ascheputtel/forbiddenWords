@@ -87,7 +87,7 @@ Dictado|escribir,leer,faltas,ortografía,escuchar
 Redacción|escribir,lengua,texto,introducción,tema
 Trabajo en grupo|juntos,equipo,colegio,mural,tarea
 Granja escuela|colegio,noches,campo,actividades,animales
-Semana blanca|esquí,montaña,colegio,invierno,nieve
+Semana blanca|esquí,montaña,colegio,invierno,nieve|jye
 Fiesta de graduación|bailar,vestido,traje,instituto,celebrar|jye
 Repetir curso|otra vez,año,notas,clase,suspender
 Hacer pellas|faltar,instituto,escondidas,saltarse,novillos|jye
@@ -192,7 +192,7 @@ Colección de sellos|álbum,correo,afición,raros,antiguos|ye
 Tren en miniatura|vías,pequeño,circuito,maqueta,afición|jye
 Dar clases de baile|aprender,vals,pareja,pasos,academia|jye
 Centro juvenil|quedar,futbolín,tarde,adolescentes,monitor|jye
-Latín|lengua,romanos,muerta,declinaciones,antiguo
+Latín|lengua,romanos,muerta,declinaciones,antiguo|jye
 Inglés|idioma,Londres,asignatura,hello,academia
 Filosofía|pensar,Sócrates,preguntas,sentido,bachillerato|jye
 Foto de clase|fotógrafo,sonreír,filas,curso,grupo
@@ -218,23 +218,23 @@ Cálculo mental|mates,números,rápido,cabeza,operaciones
 Tablas de multiplicar|por,aprender,de memoria,mates,siete
 Clases particulares|dificultades,notas,repasar,pagar,refuerzo
 Nota|diez,cero,boletín,cifra,media
-Puente de noviembre|festivo,días,colegio,otoño,santos
+Puente de noviembre|festivo,días,colegio,otoño,santos|jye
 Viaje de fin de curso|autobús,compañeros,profesores,junio,excursión|jye
-Revista del instituto|escribir,artículos,redacción,imprimir,alumnos
+Revista del instituto|escribir,artículos,redacción,imprimir,alumnos|jye
 Festival de fin de curso|escenario,padres,cantar,junio,colegio
 Grupo de teatro|escenario,actuar,obra,tarde,papeles
 Coro del colegio|cantar,canciones,concierto,voces,ensayar
 Taquilla|llave,libros,pasillo,guardar,metal
 Objetos perdidos|caja,abrigo,recoger,olvidado,encontrar
 Simulacro de incendio|práctica,alarma,fila,fuera,lista
-Megafonía|voz,aviso,oír,mensaje,altavoz
+Megafonía|voz,aviso,oír,mensaje,altavoz|jye
 Universidad|estudiar,clases,carrera,campus,facultad|jye
 Formación profesional|oficio,empresa,prácticas,grado,ciclo|jye
 Solicitud de empleo|currículum,puesto,carta,entrevista,enviar|jye
 Currículum|solicitud,empleos,lista,experiencia,datos|jye
 Beca|dinero,estudiar,notas,ayuda,matrícula|ye
 Waterpolo|piscina,portería,lanzar,equipo,mojado
-Hockey sobre hierba|palo,césped,bola,curvo,portería
+Hockey sobre hierba|palo,césped,bola,curvo,portería|jye
 Fútbol americano|casco,ovalado,touchdown,quarterback,hombreras
 Béisbol|bate,América,lanzar,guante,base
 Squash|pared,raqueta,pelota,sala,rápido|jye
@@ -246,14 +246,14 @@ Futbolín|barras,girar,jugadores,bola,bar
 Esgrima|espada,careta,blanco,estocada,duelo
 Tiro con arco|flecha,diana,cuerda,apuntar,centro
 Lucha libre|tapiz,llave,combate,suelo,derribar
-Halterofilia|barra,fuerte,levantar,discos,músculos
-Lanzamiento de peso|pesado,metal,círculo,atletismo,empujar
+Halterofilia|barra,fuerte,levantar,discos,músculos|jye
+Lanzamiento de peso|pesado,metal,círculo,atletismo,empujar|jye
 Lanzamiento de jabalina|lanza,atletismo,carrera,lejos,punta
-Lanzamiento de disco|redondo,girar,atletismo,Grecia,lejos
+Lanzamiento de disco|redondo,girar,atletismo,Grecia,lejos|jye
 Carrera de vallas|saltar,obstáculo,correr,pista,atletismo
 Esprint|cien,metros,rápido,tacos,correr
 Decatlón|diez,pruebas,atletismo,días,puntos|jye
-Triatlón|nadar,bici,correr,tres,resistencia
+Triatlón|nadar,bici,correr,tres,resistencia|jye
 Vuelta a España|ciclismo,maillot rojo,etapas,septiembre,pelotón
 Bicicleta de montaña|caminos,cuesta,ruedas,suspensión,bosque
 Patines en línea|ruedas,botas,patinar,protecciones,fila
@@ -263,24 +263,24 @@ Buceo|agua,botella,profundo,aletas,peces
 Esquí acuático|lancha,tirar,cuerda,lago,esquís
 Kitesurf|cometa,viento,tabla,mar,saltar|jye
 Paddle surf|tabla,de pie,remo,mar,equilibrio|jye
-Natación sincronizada|agua,juntas,música,figuras,pinza
+Natación sincronizada|agua,juntas,música,figuras,pinza|jye
 Salto de trampolín|tabla,diez,metros,mortal,agua
 Esquí de fondo|esquís,nieve,llano,pista,resistencia
-Biatlón|esquí,disparar,rifle,invierno,penalización
+Biatlón|esquí,disparar,rifle,invierno,penalización|jye
 Salto de esquí|trampolín,volar,nieve,lejos,invierno
 Patinaje artístico|hielo,pirueta,programa,música,elegante
-Curling|escobas,piedra,hielo,frotar,deslizar
-Bobsleigh|hielo,pista,trineo,rápido,cuatro
+Curling|escobas,piedra,hielo,frotar,deslizar|jye
+Bobsleigh|hielo,pista,trineo,rápido,cuatro|jye
 Senderismo|montaña,mochila,caminar,botas,sendas
-Búlder|trepar,pared,sin,cuerda,colchoneta
+Búlder|trepar,pared,sin,cuerda,colchoneta|jye
 Parkour|saltar,ciudad,obstáculos,muros,correr|jye
-Slackline|cinta,árboles,equilibrio,parque,temblar
+Slackline|cinta,árboles,equilibrio,parque,temblar|jye
 Breakdance|bailar,suelo,girar,cabeza,hip hop
 Pilates|esterilla,ejercicios,abdomen,clase,estirar|ye
 Musculación|pesas,músculos,gimnasio,levantar,fuerte|jye
 Abdominales|barriga,músculos,tumbado,subir,ejercicio
 Sentadilla|piernas,bajar,subir,ejercicio,rodillas
-Dominada|barra,tirar,brazos,barbilla,colgado
+Dominada|barra,tirar,brazos,barbilla,colgado|jye
 Saltos de tijera|saltar,brazos,piernas,ejercicio,abrir
 Calentamiento|deporte,antes,estirar,músculos,trotar
 Flato|correr,dolor,barriga,respirar,deporte
@@ -290,7 +290,7 @@ Entrenamiento|repetir,deporte,club,mejorar,semana
 Cambio de jugador|banquillo,entrar,salir,entrenador,sustitución
 Falta|regla,árbitro,entrada,injusto,pitido
 Remate de cabeza|fútbol,frente,saltar,centro,gol
-Centro al área|fútbol,banda,alto,rematar,córner
+Centro al área|fútbol,banda,alto,rematar,córner|jye
 Regate|balón,rival,pasar,pies,finta
 Celebración de gol|alegría,fútbol,correr,marcar,brazos
 Banquillo|sentados,suplentes,lado,campo,entrenador
@@ -303,7 +303,7 @@ Juego limpio|honrado,reglas,deporte,respeto,dar la mano
 Dopaje|prohibido,sustancias,deporte,control,trampa|jye
 Podio|puesto,tres,medalla,subir,ganadores
 Pistoletazo de salida|disparo,carrera,ya,principio,pum
-Recta final|carrera,fin,metros,meta,esprint
+Recta final|carrera,fin,metros,meta,esprint|jye
 Gorro de baño|cabeza,pelo,piscina,goma,apretado
 Trampolín|piscina,muelle,agua,metros,rebotar
 Tobogán|parque,deslizarse,liso,escalera,bajar

@@ -79,7 +79,7 @@ Ratón|queso,gris,chillar,trampa,pequeño
 Rata|alcantarilla,cola,roedor,gris,plaga
 Topo|ciego,cavar,montículo,tierra,césped
 Castor|presa,dientes,cola,madera,roer
-Corzo|bosque,Bambi,tímido,cría,marrón
+Corzo|bosque,Bambi,tímido,cría,marrón|jye
 Ciervo|cuernos,bosque,berrea,cierva,caza
 Jabalí|bosque,pelos,colmillos,cerdo,bellotas
 Tejón|rayas,madriguera,negro,blanco,nocturno
@@ -175,15 +175,15 @@ Lince ibérico|orejas,pinceles,felino,Doñana,peligro|jye
 Hiena|reír,África,carroñera,manada,sabana
 Alce|cuernos,Canadá,enorme,bosque,norte
 Reno|Papá Noel,trineo,cuernos,Rodolfo,norte
-Bisonte|búfalo,pradera,América,manada,Altamira
-Antílope|África,cuernos,saltar,sabana,rápido
+Bisonte|búfalo,pradera,América,manada,Altamira|jye
+Antílope|África,cuernos,saltar,sabana,rápido|jye
 Cabra montesa|cuernos,sierra,trepar,rocas,picos
 Marmota|silbar,Alpes,hibernar,dormir,madriguera
 Liebre|orejas,saltar,campo,tortuga,rápida
 León marino|foca,pelota,circo,rugir,aletas
 Orca|ballena,negro,blanco,asesina,mar
 Raya|plana,mar,aguijón,planear,pez
-Anguila|larga,pez,resbaladiza,eléctrica,serpiente
+Anguila|larga,pez,resbaladiza,eléctrica,serpiente|jye
 Salmón|rosa,pez,río,remontar,ahumado
 Trucha|pez,arroyo,puntos,pescar,Navarra
 Atún|lata,mar,bocadillo,sushi,rojo
@@ -193,7 +193,7 @@ Concha|playa,recoger,mar,perla,escuchar
 Bogavante|pinzas,rojo,caro,mar,marisco
 Gamba|rosa,mar,pelar,plancha,pequeña
 Erizo de mar|pinchos,mar,redondo,pisar,pie
-Tritón|charca,cola,anfibio,pequeño,salamandra
+Tritón|charca,cola,anfibio,pequeño,salamandra|jye
 Sapo|verrugas,rana,marrón,charca,príncipe
 Lagartija|cola,perder,sol,reptil,pared
 Salamanquesa|pared,pegarse,patas,reptil,verano
@@ -202,8 +202,8 @@ Avestruz|ave,correr,arena,cabeza,grande
 Colibrí|diminuto,ave,vuelo,néctar,alas
 Tucán|pico,colores,selva,ave,grande
 Pelícano|pico,bolsa,pescado,ave,agua
-Grulla|ave,patas,gris,migratoria,obra
-Garza|ave,laguna,patas,pez,de pie
+Grulla|ave,patas,gris,migratoria,obra|jye
+Garza|ave,laguna,patas,pez,de pie|jye
 Oca|graznar,juego,plumas,ganso,blanca
 Pavo|Navidad,relleno,ave,glugú,corral
 Gallo|cantar,cresta,mañana,gallinas,quiquiriquí
@@ -227,7 +227,7 @@ Cucaracha|cocina,asco,arrastrarse,plaga,canción
 Grillo|cantar,verano,noche,insecto,cri-cri
 Mantis religiosa|patas,verde,macho,comer,insecto|jye
 Ciempiés|patas,largo,arrastrarse,cien,zapatos
-Pulgón|planta,mariquita,chupar,verde,rosales
+Pulgón|planta,mariquita,chupar,verde,rosales|jye
 Tarántula|peluda,grande,terrario,araña,ocho
 Sanguijuela|chupar,charca,gusano,medicina,piel|jye
 Poni|pequeño,montar,crin,niños,picadero
@@ -260,26 +260,26 @@ Abeto|agujas,Navidad,piñas,verde,bosque
 Castaña|marrón,otoño,erizo,asada,calentita
 Olivo|aceitunas,aceite,Jaén,árbol,Mediterráneo
 Almendro|flor,blanco,febrero,árbol,fruto seco
-Sauce llorón|ramas,colgar,río,árbol,triste
+Sauce llorón|ramas,colgar,río,árbol,triste|jye
 Bambú|panda,Asia,rápido,crecer,caña
-Hiedra|trepar,pared,verde,enredadera,hojas
-Helecho|hojas,bosque,verde,sombra,prehistoria
+Hiedra|trepar,pared,verde,enredadera,hojas|jye
+Helecho|hojas,bosque,verde,sombra,prehistoria|jye
 Ortiga|picar,piel,mala hierba,tocar,escozor
-Cardo|pincho,morado,mala hierba,Escocia,flor
+Cardo|pincho,morado,mala hierba,Escocia,flor|jye
 Margarita|blanca,césped,pequeña,pétalos,me quiere
-Violeta|morada,pequeña,perfume,primavera,caramelo
+Violeta|morada,pequeña,perfume,primavera,caramelo|jye
 Amapola|roja,campo,primavera,frágil,trigo
 Lavanda|morada,perfume,campos,polillas,saquito
 Clavel|rojo,flor,ojal,Andalucía,flamenca
 Nenúfar|estanque,hoja,flotar,rana,flor
-Juncos|orilla,estanque,tallos,altos,ribera
+Juncos|orilla,estanque,tallos,altos,ribera|jye
 Alga|verde,mar,viscosa,playa,sushi
 Piña de pino|escamas,bosque,recoger,piñones,ardilla
 Bellota|encina,capucha,ardilla,otoño,jamón
-Savia|pegajosa,árbol,corteza,jarabe,gotear
+Savia|pegajosa,árbol,corteza,jarabe,gotear|jye
 Corteza|árbol,tronco,fuera,rugosa,piel
 Rama|árbol,ramita,romper,sentarse,madera
-Brote|primavera,flor,abrir,ramita,pequeño
+Brote|primavera,flor,abrir,ramita,pequeño|jye
 Polen|alergia,abeja,amarillo,estornudar,flor
 Semillas|plantar,tierra,germinar,pequeñas,sobre
 Espinas|rosa,pinchar,puntiagudas,zarza,arañar
@@ -294,7 +294,7 @@ Duna|arena,desierto,playa,viento,montículo
 Oasis|desierto,agua,palmeras,camellos,espejismo
 Sabana|África,hierba,leones,seca,safari
 Dehesa|encinas,cerdos,Extremadura,pasto,toros|jye
-Manantial|agua,origen,río,brotar,montaña
+Manantial|agua,origen,río,brotar,montaña|jye
 Arroyo|pequeño,agua,murmurar,fluir,riachuelo
 Lago|agua,nadar,orilla,barca,tranquilo
 Mar|sal,olas,playa,barcos,ancho
@@ -309,9 +309,9 @@ Roca|piedra,grande,trepar,dura,bloque
 Guijarro|pequeño,redondo,liso,río,rebotar
 Arena|playa,granos,desierto,castillo,fina
 Arcilla|tierra,pegajosa,marrón,cerámica,modelar
-Cristal de roca|brillar,transparente,piedra,puntas,cuarzo
+Cristal de roca|brillar,transparente,piedra,puntas,cuarzo|jye
 Diamante|duro,caro,brillar,anillo,piedra preciosa
-Ámbar|resina,amarillo,insecto,joya,fósil
+Ámbar|resina,amarillo,insecto,joya,fósil|jye
 Fósil|piedra,dinosaurio,antiguo,huella,roca
 Viento|soplar,aire,temporal,cometa,brisa
 Trueno|rayo,ruido,tormenta,retumbar,fuerte
@@ -321,8 +321,8 @@ Helada|frío,congelado,invierno,bajo cero,parabrisas
 Ola de calor|verano,grados,sudar,días,abanico
 Sequía|seco,lluvia,cosechas,agua,agrietado
 Huracán|temporal,América,ojo,nombre,destrucción
-Crepúsculo|tarde,oscuro,luz,anochecer,murciélagos
-Horizonte|línea,cielo,mar,lejos,sol
+Crepúsculo|tarde,oscuro,luz,anochecer,murciélagos|jye
+Horizonte|línea,cielo,mar,lejos,sol|jye
 Verano|calor,vacaciones,sol,playa,julio
 Marte|rojo,planeta,robot,chocolatina,vecino
 Saturno|anillos,planeta,gas,lunas,sexto
@@ -337,11 +337,11 @@ Galaxia|estrellas,Vía Láctea,espacio,espiral,millones
 Big Bang|principio,universo,explosión,millones,teoría|jye
 Parque nacional|naturaleza,protegido,guarda,animales,Doñana
 Incendio forestal|llamas,verano,seco,humo,hidroavión
-Migración|sur,invierno,volar,aves,viaje
+Migración|sur,invierno,volar,aves,viaje|jye
 Manada|lobos,grupo,jefe,cazar,juntos
 Enjambre|abejas,insectos,grupo,nube,juntos
 Rebaño|ovejas,vacas,grupo,pastor,juntos
-Territorio|zona,marcar,defender,animal,espacio
+Territorio|zona,marcar,defender,animal,espacio|jye
 Presa|cazar,comer,depredador,atrapar,víctima
 Camuflaje|esconder,color,invisible,camaleón,ejército
 Pelaje|pelos,suave,animal,caliente,acariciar
@@ -351,6 +351,6 @@ Garra|afilada,gato,ave,arañar,pata
 Pata|perro,gato,pie,almohadilla,huella
 Aleta|pez,nadar,tiburón,espalda,buzo
 Trompa|elefante,nariz,larga,agarrar,agua
-Branquias|pez,respirar,agua,lado,oxígeno
+Branquias|pez,respirar,agua,lado,oxígeno|jye
 Antenas|caracol,insecto,cabeza,sentir,televisión
 Capullo|oruga,mariposa,seda,tejer,envolver

@@ -175,10 +175,10 @@ Sackgasse|Ende,Straße,umdrehen,Schild,wenden
 Umleitung|Baustelle,Schild,gelb,Strecke,anders
 Zeltplatz|Camping,Heringe,Schlafsack,Wiese,Lagerfeuer
 Berghütte|Alpen,wandern,übernachten,Holz,Gipfel
-Gipfelkreuz|Berg,Spitze,Ziel,wandern,Foto
+Gipfelkreuz|Berg,Spitze,Ziel,wandern,Foto|jye
 Seilbahn|Berg,Gondel,hoch,Kabine,schweben
 Strandkorb|Nordsee,sitzen,Wind,geflochten,mieten
-Wattwanderung|Nordsee,Ebbe,Schlamm,barfuß,Würmer
+Wattwanderung|Nordsee,Ebbe,Schlamm,barfuß,Würmer|jye
 Promenade|Strand,spazieren,Meer,Ufer,flanieren|jye
 Aussichtsturm|hoch,Treppen,gucken,weit,Plattform
 Tropfsteinhöhle|Stalaktiten,dunkel,feucht,Führung,kühl|jye
@@ -196,8 +196,8 @@ Nürnberg|Lebkuchen,Franken,Christkindlesmarkt,Bratwurst,Bayern|jye
 Madrid|Spanien,Hauptstadt,König,Mitte,Prado
 Barcelona|Spanien,Gaudí,Katalonien,Strand,Kathedrale
 Lissabon|Portugal,Hauptstadt,Straßenbahn,Hügel,Atlantik|jye
-Athen|Griechenland,Akropolis,Hauptstadt,Antike,Götter
-Istanbul|Türkei,Bosporus,Moschee,Basar,Kontinente
+Athen|Griechenland,Akropolis,Hauptstadt,Antike,Götter|jye
+Istanbul|Türkei,Bosporus,Moschee,Basar,Kontinente|jye
 Moskau|Russland,Kreml,Hauptstadt,Roter Platz,Zwiebeltürme|jye
 Prag|Tschechien,Brücke,Hauptstadt,Burg,Moldau|jye
 Budapest|Ungarn,Donau,Hauptstadt,Bäder,Parlament|jye
@@ -205,13 +205,13 @@ Kopenhagen|Dänemark,Meerjungfrau,Hauptstadt,Fahrräder,Norden|jye
 Stockholm|Schweden,Hauptstadt,Inseln,Nobelpreis,Norden|jye
 Zürich|Schweiz,Banken,See,teuer,Uhren|jye
 Brüssel|Belgien,Europa,Pommes,Atomium,Parlament|jye
-Dubai|Wolkenkratzer,Wüste,Emirate,reich,Luxus
-Peking|China,Hauptstadt,Verbotene Stadt,Ente,Olympia
+Dubai|Wolkenkratzer,Wüste,Emirate,reich,Luxus|jye
+Peking|China,Hauptstadt,Verbotene Stadt,Ente,Olympia|jye
 Sydney|Australien,Oper,Hafen,Brücke,Känguru
-Rio de Janeiro|Brasilien,Zuckerhut,Karneval,Statue,Copacabana
-Kairo|Ägypten,Pyramiden,Nil,Hauptstadt,Wüste
+Rio de Janeiro|Brasilien,Zuckerhut,Karneval,Statue,Copacabana|jye
+Kairo|Ägypten,Pyramiden,Nil,Hauptstadt,Wüste|jye
 Washington|Amerika,Hauptstadt,Präsident,Weißes Haus,Kapitol|jye
-Los Angeles|Kalifornien,Hollywood,Engel,Strand,Filme
+Los Angeles|Kalifornien,Hollywood,Engel,Strand,Filme|jye
 San Francisco|Brücke,Kalifornien,Hügel,Golden Gate,Nebel|jye
 Portugal|Lissabon,Algarve,Atlantik,Nachbar,Fußball
 Belgien|Brüssel,Pommes,Schokolade,Waffeln,Nachbarland
@@ -221,12 +221,12 @@ Ungarn|Budapest,Gulasch,Paprika,Plattensee,Donau|jye
 Kroatien|Urlaub,Adria,Küste,Inseln,Dubrovnik
 Norwegen|Fjorde,Oslo,Norden,Lachs,Trolle
 Finnland|Sauna,Seen,Helsinki,Norden,Rentiere
-Island|Vulkane,Geysire,Insel,Reykjavik,Norden
-Irland|grün,Insel,Dublin,Kleeblatt,Schafe
-Schottland|Kilt,Dudelsack,Nessie,Hochland,Karo
-Thailand|Bangkok,Strand,Tempel,Asien,Urlaub
+Island|Vulkane,Geysire,Insel,Reykjavik,Norden|jye
+Irland|grün,Insel,Dublin,Kleeblatt,Schafe|jye
+Schottland|Kilt,Dudelsack,Nessie,Hochland,Karo|jye
+Thailand|Bangkok,Strand,Tempel,Asien,Urlaub|jye
 Südafrika|Kapstadt,Safari,Nelson Mandela,Kap,Süden|jye
-Neuseeland|Kiwi,Schafe,Inseln,weit,Hobbits
+Neuseeland|Kiwi,Schafe,Inseln,weit,Hobbits|jye
 Kuba|Zigarren,Havanna,Insel,Karibik,Oldtimer|ye
 Argentinien|Tango,Buenos Aires,Steak,Südamerika,Messi|jye
 Peru|Anden,Machu Picchu,Lama,Inka,Südamerika|jye
@@ -238,7 +238,7 @@ Bayern|München,Lederhose,Berge,Süden,Weißwurst
 Ruhrgebiet|Kohle,Zechen,Dortmund,Pott,Städte|jye
 Sylt|Insel,Nordsee,reich,Strandkorb,Friesland|jye
 Rügen|Insel,Ostsee,Kreidefelsen,größte,Strand|jye
-Zugspitze|höchster,Berg,Deutschland,Gipfel,Alpen
+Zugspitze|höchster,Berg,Deutschland,Gipfel,Alpen|jye
 Matterhorn|Schweiz,Berg,spitz,Zermatt,Schokolade|jye
 Donau|Fluss,Wien,lang,Walzer,Schwarzes Meer
 Elbe|Fluss,Hamburg,Dresden,Nordsee,lang|jye
@@ -248,20 +248,20 @@ Mittelmeer|Urlaub,Italien,Spanien,warm,Süden
 Atlantik|Ozean,Amerika,Europa,überqueren,Titanic
 Pazifik|Ozean,größter,Hawaii,still,Asien
 Totes Meer|Salz,schweben,Israel,tief,baden|jye
-Karibik|Inseln,Piraten,Strand,Palmen,warm
+Karibik|Inseln,Piraten,Strand,Palmen,warm|jye
 Hawaii|Insel,Hula,Blumenkette,Surfen,Vulkan
 Malediven|Inseln,Urlaub,Wasserbungalow,türkis,Flitterwochen|jye
 Grönland|Eis,Insel,größte,Dänemark,kalt
 Sibirien|kalt,Russland,weit,Schnee,Taiga|jye
-Himalaya|Gebirge,höchste,Nepal,Everest,Schnee
-Grand Canyon|Schlucht,Amerika,tief,rot,Fluss
+Himalaya|Gebirge,höchste,Nepal,Everest,Schnee|jye
+Grand Canyon|Schlucht,Amerika,tief,rot,Fluss|jye
 Great Barrier Reef|Korallen,Australien,tauchen,größtes,Fische|jye
 Bermudadreieck|verschwinden,Schiffe,Flugzeuge,Rätsel,Atlantik|jye
 Südpol|Pinguine,Eis,kalt,Antarktis,Expedition
 Schiefer Turm von Pisa|Italien,schräg,umfallen,Foto,stützen
 Akropolis|Athen,Tempel,Säulen,Griechenland,Hügel|jye
 Taj Mahal|Indien,weiß,Grabmal,Marmor,Liebe|jye
-Golden Gate Bridge|rot,San Francisco,Nebel,Hängebrücke,Amerika
+Golden Gate Bridge|rot,San Francisco,Nebel,Hängebrücke,Amerika|jye
 Tower Bridge|London,Themse,klappen,Türme,England|jye
 Buckingham Palace|London,König,Wachen,Bärenfellmütze,England|jye
 Louvre|Paris,Museum,Mona Lisa,Pyramide,Glas|jye
@@ -313,7 +313,7 @@ Schwimmweste|Boot,orange,Sicherheit,aufblasen,tragen
 Cockpit|Pilot,vorne,Flugzeug,Instrumente,Steuer
 Landebahn|Flughafen,Flugzeug,aufsetzen,Lichter,lang
 Flugbegleiter|Getränke,Sicherheit,Uniform,Gang,servieren
-Bordkarte|Flug,Sitzplatz,Gate,scannen,einsteigen
+Bordkarte|Flug,Sitzplatz,Gate,scannen,einsteigen|jye
 Handgepäck|Flugzeug,klein,Kabine,Fach,mitnehmen
 Zwischenlandung|umsteigen,Flug,warten,Stopp,Anschluss|jye
 Fallschirm|springen,Flugzeug,Luft,öffnen,Schnur
@@ -334,12 +334,12 @@ Strandtuch|liegen,Sand,groß,Frottee,trocknen
 Kühlbox|kalt,Getränke,Strand,Akkus,Picknick
 Reisetasche|packen,Griffe,Kleidung,weich,tragen
 Reiseapotheke|Pflaster,Tabletten,Urlaub,Notfall,Tasche|jye
-Reisekrankheit|übel,Auto,Schiff,Tüte,spucken
+Reisekrankheit|übel,Auto,Schiff,Tüte,spucken|jye
 Impfpass|gelb,Arzt,Spritzen,Heft,eintragen|jye
 Währung|Geld,Land,Euro,Dollar,wechseln|jye
 Wechselstube|Geld,tauschen,Kurs,Urlaub,Dollar|ye
 Gastfreundschaft|Besuch,willkommen,einladen,herzlich,fremd|jye
-Einheimische|wohnen,dort,Touristen,kennen,Ort
+Einheimische|wohnen,dort,Touristen,kennen,Ort|jye
 Backpacker|Rucksack,Hostel,jung,Weltreise,günstig|jye
 Hostel|günstig,Mehrbettzimmer,Rucksack,jung,übernachten|jye
 Zelt|Stangen,Heringe,Camping,schlafen,Plane
@@ -349,11 +349,11 @@ Gaskocher|Camping,Flamme,Topf,kochen,Kartusche
 Wanderkarte|Wege,Berge,falten,Papier,Orientierung
 Wanderschuhe|Berge,Profil,fest,Blasen,schnüren
 Gipfel|Berg,Spitze,Kreuz,Ziel,Aussicht
-Alm|Kühe,Berge,Sommer,Hütte,Wiese
+Alm|Kühe,Berge,Sommer,Hütte,Wiese|jye
 Skigebiet|Pisten,Lifte,Schnee,Berge,Winter
 Après-Ski|Hütte,feiern,Musik,Piste,trinken|ye
 Kurort|Erholung,Bad,Klinik,Luft,Therme|ye
-Therme|warm,Wasser,Sauna,entspannen,Becken
+Therme|warm,Wasser,Sauna,entspannen,Becken|jye
 Sauna|heiß,schwitzen,Holz,Aufguss,Finnland
 Wellness|entspannen,Massage,Hotel,Sauna,Bademantel|jye
 Apotheke|Medikamente,Rezept,Tabletten,Schild,krank
@@ -384,7 +384,7 @@ Statue|Figur,Stein,Bronze,stehen,Sockel
 Litfaßsäule|Plakate,rund,Werbung,kleben,Straße|ye
 Altstadt|Fachwerk,Gassen,alt,Kopfsteinpflaster,Zentrum
 Kopfsteinpflaster|Steine,holprig,Altstadt,Straße,rund|jye
-Fachwerkhaus|Balken,alt,Holz,Altstadt,schwarz
+Fachwerkhaus|Balken,alt,Holz,Altstadt,schwarz|jye
 Hinterhof|Haus,Mülltonnen,hinten,Wäsche,Berlin|jye
 Vorort|Rand,Stadt,ruhig,Häuser,pendeln|jye
 Industriegebiet|Fabriken,Lager,Lastwagen,Rand,Hallen|jye
@@ -394,7 +394,7 @@ Kraftwerk|Strom,Energie,Kühlturm,Kohle,erzeugen|jye
 Kläranlage|Abwasser,reinigen,Becken,stinken,Kanal|jye
 Schrottplatz|Autos,alt,Presse,Metall,kaputt
 Kanalisation|Abwasser,Rohre,unterirdisch,Ratten,Gully|jye
-Staudamm|Wasser,Mauer,See,Strom,aufhalten
+Staudamm|Wasser,Mauer,See,Strom,aufhalten|jye
 Schleuse|Schiff,Kanal,Tore,heben,Wasserstand|jye
-Deich|Nordsee,Schafe,Schutz,Flut,Wall
+Deich|Nordsee,Schafe,Schutz,Flut,Wall|jye
 Steg|Holz,See,Boot,laufen,Wasser
