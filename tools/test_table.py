@@ -828,6 +828,11 @@ async def main():
         legal.on('pageerror', lambda e: errors.append(str(e)))
         await legal.add_init_script(FAKE)
         await legal.goto(PAGE)
+        check('legal links are off the start screen', await legal.is_hidden('#legal'))
+        await legal.click('#tile-more')
+        check('help and legal links are directly before the Done button',
+              await legal.is_visible('#grp-legal') and await text(legal, '#legal-title') == 'Hilfe & Rechtliches'
+              and await legal.locator('#grp-legal + #sheet-done').count() == 1)
         # the targets are constants in the page, so the test changes them in a copy
         source = pathlib.Path(PAGE[len('file://'):]).read_text(encoding='utf-8')
         found = re.findall(r'var LINKS = \{.*?\n\};', source, re.S)
@@ -850,12 +855,14 @@ async def main():
                 path.write_text(source.replace(empty, 'var LINKS = ' + links + ';'), encoding='utf-8')
                 return path.as_uri()
             await legal.goto(copy('none.html', "{ privacy: '', imprint: '' }"))
+            await legal.click('#tile-more')
             check('support stays visible when the legal links have no target',
                   await legal.is_visible('#btn-support') and await legal.is_hidden('#link-privacy')
                   and await legal.is_hidden('#link-imprint'))
             with_links = copy('links.html', "{ privacy: {de:'https://example.com/datenschutz', en:'https://example.com/privacy'},"
                                             " imprint: 'https://example.com/impressum' }")
             await legal.goto(with_links)
+            await legal.click('#tile-more')
             check('legal links show once they have a target',
                   await legal.is_visible('#link-privacy') and await legal.is_visible('#link-imprint')
                   and (await text(legal, '#legal')).split() == ['Support', 'Datenschutz', 'Impressum'], await text(legal, '#legal'))
@@ -867,12 +874,14 @@ async def main():
             check('in the app a legal link opens in the browser, in the language on screen',
                   opened == ['https://example.com/datenschutz'] and 'example.com' not in legal.url, opened)
             await french.goto(with_links)
+            await french.click('#tile-more')
             check('on the web a legal link is a plain link, with the English page as the fallback',
                   await french.get_attribute('#link-privacy', 'href') == 'https://example.com/privacy'
                   and await french.get_attribute('#link-privacy', 'target') == '_blank'
                   and await french.is_hidden('#btn-support')
                   and (await text(french, '#legal')).split() == ['Confidentialité', 'Mentions', 'légales'], await text(french, '#legal'))
             await legal.goto(copy('unsafe.html', "{ privacy: 'https://example.com/privacy', imprint: 'javascript:alert(1)' }"))
+            await legal.click('#tile-more')
             check('a target that is not https is not shown',
                   await legal.is_visible('#link-privacy') and await legal.is_hidden('#link-imprint'))
 
@@ -882,6 +891,10 @@ async def main():
         narrow.on('pageerror', lambda e: errors.append(str(e)))
         await narrow.add_init_script(FAKE)
         await narrow.goto(PAGE)
+        await narrow.click('#tile-more')
+        check('the language picker fits the settings sheet on a narrow phone',
+              await narrow.locator('#sheet').evaluate('(sheet) => sheet.scrollWidth === sheet.clientWidth'))
+        await narrow.click('#sheet-done')
         await narrow.fill('#name-0', 'Die Schweigeminuten')
         await narrow.click('#btn-start')
         fits = await narrow.evaluate("(() => { var h = document.querySelector('#scr-hand .bigname'); h.style.overflowWrap = 'normal';"
@@ -998,7 +1011,7 @@ async def main():
         if SHOTS:
             await duo.screenshot(path=str(SHOTS / 'duo-play-laptop.png'))
         # a sheet is longer than half a screen: it starts at the top, and nothing in it lies across the fold
-        ACROSS = ("(id => [...document.querySelectorAll(id + ' :is(h2, .seg, .optbox, .cats > *, .rules > li, .btn, p)')]"
+        ACROSS = ("(id => [...document.querySelectorAll(id + ' :is(h2, .seg, .optbox, .legal, .cats > *, .rules > li, .btn, p)')]"
                   ".map(e => e.getBoundingClientRect()).filter(r => r.height && r.top < 512 && r.bottom > 488).length)")
         await duo.evaluate("document.getElementById('btn-pause').click()")
         await duo.evaluate("[...document.querySelectorAll('#dlg-box .btn')].pop().click()")      # end the game
