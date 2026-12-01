@@ -207,12 +207,14 @@ final class GameCoordinator: NSObject, WKScriptMessageHandler {
             }
         case "share":
             if let text = body["url"] as? String, let url = URL(string: text), url.scheme == "https", let web {
-                var items: [Any] = []
+                // Keep the caption and link in one plain-text item so iOS doesn't copy the caption as URL-encoded text.
+                let item: Any
                 if let note = body["text"] as? String, !note.isEmpty {
-                    items.append(String(note.prefix(200)))
+                    item = "\(note.prefix(200))\n\(url.absoluteString)"
+                } else {
+                    item = url
                 }
-                items.append(url)
-                let sheet = UIActivityViewController(activityItems: items, applicationActivities: nil)
+                let sheet = UIActivityViewController(activityItems: [item], applicationActivities: nil)
                 // An iPad shows the sheet as a popover and has to know where it comes from.
                 sheet.popoverPresentationController?.sourceView = web
                 sheet.popoverPresentationController?.sourceRect = CGRect(x: web.bounds.midX, y: web.bounds.midY, width: 0, height: 0)
