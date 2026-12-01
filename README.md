@@ -51,9 +51,11 @@ Auf dem Ergebnisbildschirm steht neben "Einstellungen ändern" der Link "Weiters
 
 Nach der 2., 8. und 20. zu Ende gespielten Partie (`REVIEW_AT`) bittet die App Apple um die Sterne-Abfrage (`askReview`), zweieinhalb Sekunden nach dem Ergebnis. Ob die Abfrage wirklich erscheint, entscheidet Apple und begrenzt es auf wenige Male im Jahr. Die Zahl der gespielten Partien steht lokal unter `forbiddenWords.played`.
 
-## Datenschutz und Impressum
+## Support, Datenschutz und Impressum
 
 Auf der Startseite stehen unter den Einstellungen zwei Links: "Datenschutz" und "Impressum". Sie führen auf die Rechtsseiten unter `https://foxley.eu/nogo/`, je Sprache eine (Quellen in `web/`, Veröffentlichung in `store/legal-deployment.md`). Die Ziele stehen in `LINKS` in `src/game.html`: entweder eine Adresse für alle Sprachen oder je Sprache eine (`{de:'https://…', en:'https://…'}`; eine Sprache ohne eigene Adresse bekommt die englische, sonst die deutsche). Ein Link ohne Ziel wird nicht angezeigt, und nur Adressen mit `https://` gelten. In der App öffnet der Link den Browser (Befehl `openLink` in `GameView.swift`), das Spiel bleibt, wo es ist.
+
+In der iOS-App steht daneben „Support“. Der Link öffnet einen E-Mail-Entwurf mit einem Betreff in der gewählten Spielsprache. Im Text stehen die installierte Version und Build-Nummer aus dem App-Bundle. Kann iOS den Entwurf nicht öffnen, zeigt die App die Supportseite in der gewählten Sprache im Browser.
 
 ## Geplant: Rückmeldungen zu Releases
 

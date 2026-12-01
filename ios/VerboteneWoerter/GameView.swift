@@ -117,6 +117,7 @@ final class GameWebView: WKWebView {
 /// decides whether a table device that asks may join),
 /// "storeInfo", "storeBuy", "storeRestore" (the purchase that opens all themes),
 /// "openLink" (a legal page, opened in the browser), "foldInfo" (where the fold of a folding iPhone is),
+/// "openSupport" (a mail draft with the installed app version and build),
 /// "askReview" (Apple's question for stars), "qrCode" and "share" (telling others about the app).
 final class GameCoordinator: NSObject, WKScriptMessageHandler {
     private weak var web: WKWebView?
@@ -223,8 +224,39 @@ final class GameCoordinator: NSObject, WKScriptMessageHandler {
             if let text = body["url"] as? String, let url = URL(string: text), url.scheme == "https" {
                 UIApplication.shared.open(url)
             }
+        case "openSupport":
+            openSupport(language: body["lang"] as? String)
         default:
             break
+        }
+    }
+
+    private func openSupport(language: String?) {
+        let subject: String
+        let pageSuffix: String
+        switch language {
+        case "de": (subject, pageSuffix) = ("NoGo – Hilfe zur App", "")
+        case "fr": (subject, pageSuffix) = ("NoGo – Assistance", "-fr")
+        case "es": (subject, pageSuffix) = ("NoGo – Soporte", "-es")
+        case "it": (subject, pageSuffix) = ("NoGo – Assistenza", "-it")
+        default: (subject, pageSuffix) = ("NoGo – App support", "-en")
+        }
+
+        let bundle = Bundle.main
+        let version = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–"
+        let build = bundle.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "–"
+        var mail = URLComponents()
+        mail.scheme = "mailto"
+        mail.path = "nogo@foxley.eu"
+        mail.queryItems = [
+            URLQueryItem(name: "subject", value: subject),
+            URLQueryItem(name: "body", value: "\r\n\r\nNoGo \(version) (Build \(build))"),
+        ]
+        guard let url = mail.url else { return }
+        UIApplication.shared.open(url) { opened in
+            if !opened, let page = URL(string: "https://foxley.eu/nogo/support\(pageSuffix).html") {
+                UIApplication.shared.open(page)
+            }
         }
     }
 

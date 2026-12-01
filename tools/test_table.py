@@ -836,6 +836,10 @@ async def main():
         own = await legal.evaluate("[document.getElementById('link-privacy').href, document.getElementById('link-imprint').href]")
         check('the app links to its own privacy policy and legal notice, in German on a German phone',
               own == ['https://foxley.eu/nogo/datenschutz.html', 'https://foxley.eu/nogo/impressum.html'] and await legal.is_visible('#legal'), own)
+        await legal.click('#btn-support')
+        support = await legal.evaluate("window.__out.filter(m => m.cmd === 'openSupport')")
+        check('the support button asks the app to open a draft in the game language',
+              support == [{'cmd': 'openSupport', 'lang': 'de'}], support)
         check('there is a page for each of the five languages',
               all(found[0].count('-%s.html' % lang) == 2 for lang in ('en', 'fr', 'es', 'it')) and found[0].count('https://foxley.eu/nogo/') == 10 if found else False)
         check('the page keeps the screen edges clear once, not twice',
@@ -846,13 +850,15 @@ async def main():
                 path.write_text(source.replace(empty, 'var LINKS = ' + links + ';'), encoding='utf-8')
                 return path.as_uri()
             await legal.goto(copy('none.html', "{ privacy: '', imprint: '' }"))
-            check('no legal links without a target', await legal.is_hidden('#legal'))
+            check('support stays visible when the legal links have no target',
+                  await legal.is_visible('#btn-support') and await legal.is_hidden('#link-privacy')
+                  and await legal.is_hidden('#link-imprint'))
             with_links = copy('links.html', "{ privacy: {de:'https://example.com/datenschutz', en:'https://example.com/privacy'},"
                                             " imprint: 'https://example.com/impressum' }")
             await legal.goto(with_links)
             check('legal links show once they have a target',
                   await legal.is_visible('#link-privacy') and await legal.is_visible('#link-imprint')
-                  and (await text(legal, '#legal')).split() == ['Datenschutz', 'Impressum'], await text(legal, '#legal'))
+                  and (await text(legal, '#legal')).split() == ['Support', 'Datenschutz', 'Impressum'], await text(legal, '#legal'))
             if SHOTS:
                 await legal.screenshot(path=str(SHOTS / 'legal-links.png'))
             await legal.evaluate("window.__out.length = 0")
@@ -864,6 +870,7 @@ async def main():
             check('on the web a legal link is a plain link, with the English page as the fallback',
                   await french.get_attribute('#link-privacy', 'href') == 'https://example.com/privacy'
                   and await french.get_attribute('#link-privacy', 'target') == '_blank'
+                  and await french.is_hidden('#btn-support')
                   and (await text(french, '#legal')).split() == ['Confidentialité', 'Mentions', 'légales'], await text(french, '#legal'))
             await legal.goto(copy('unsafe.html', "{ privacy: 'https://example.com/privacy', imprint: 'javascript:alert(1)' }"))
             check('a target that is not https is not shown',
