@@ -55,6 +55,10 @@ Nach der 2., 8. und 20. zu Ende gespielten Partie (`REVIEW_AT`) bittet die App A
 
 Auf der Startseite stehen unter den Einstellungen zwei Links: "Datenschutz" und "Impressum". Sie führen auf die Rechtsseiten unter `https://foxley.eu/nogo/`, je Sprache eine (Quellen in `web/`, Veröffentlichung in `store/legal-deployment.md`). Die Ziele stehen in `LINKS` in `src/game.html`: entweder eine Adresse für alle Sprachen oder je Sprache eine (`{de:'https://…', en:'https://…'}`; eine Sprache ohne eigene Adresse bekommt die englische, sonst die deutsche). Ein Link ohne Ziel wird nicht angezeigt, und nur Adressen mit `https://` gelten. In der App öffnet der Link den Browser (Befehl `openLink` in `GameView.swift`), das Spiel bleibt, wo es ist.
 
+## Geplant: Rückmeldungen zu Releases
+
+Das Support-Tool soll jede Fehlermeldung mit dem konkreten Fix und der Version verknüpfen, die ihn enthält. Sobald diese Version veröffentlicht ist, soll das Tool eine Antwort im ursprünglichen E-Mail-Verlauf vorbereiten. Nach Freigabe geht die Antwort an die Person, die den Fehler gemeldet hat.
+
 ## Sprachen
 
 Die App startet in der Sprache des Geräts, sonst auf Englisch. In den Einstellungen lässt sie sich umstellen. Mit der Sprache wechseln Texte, Themen, Teamnamen und Karten. Ein Tischgerät zeigt die Sprache des Spielgeräts.
